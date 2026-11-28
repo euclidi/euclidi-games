@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "pack": "Stein Games Classic Weapons Pack v1.1",
+  "author": "Stein Games",
+  "license": "CC0-1.0",
+  "sourcePage": "https://stein-indie.itch.io/classic-weapons-pack",
+  "sourceArchiveSha256": "e91fd8954226cf99f72bd27065e0ef1042675a96cd9b600d77c623c2f50e90c0",
+  "assetCount": 8,
+  "models": [
+    {
+      "name": "1911",
+      "path": "stein-classic-weapons-1024/1911/SKM_1911.fbx",
+      "sourceFiles": 9,
+      "note": "FBX deduplicated by identical hash; original full-resolution maps included here."
+    },
+    {
+      "name": "AK47",
+      "path": "stein-classic-weapons-1024/AK47/SKM_AK47.fbx",
+      "sourceFiles": 4,
+      "note": "FBX deduplicated by identical hash; original full-resolution maps included here."
+    },
+    {
+      "name": "LeverAction",
+      "path": "stein-classic-weapons-source-v1.1/LeverAction/SKM_LeverAction.fbx",
+      "sourceFiles": 5
+    },
+    {
+      "name": "M14",
+      "path": "stein-classic-weapons-source-v1.1/M14/SKM_M14.fbx",
+      "sourceFiles": 4
+    },
+    {
+      "name": "M700",
+      "path": "stein-classic-weapons-source-v1.1/M700/SKM_M700.fbx",
+      "sourceFiles": 4,
+      "tags": [
+        "sniper-rifle"
+      ]
+    },
+    {
+      "name": "Mac10",
+      "path": "stein-classic-weapons-source-v1.1/Mac10/SKM_Mac10.fbx",
+      "sourceFiles": 5
+    },
+    {
+      "name": "MP5",
+      "path": "stein-classic-weapons-source-v1.1/MP5/SKM_MP5.fbx",
+      "sourceFiles": 5
+    },
+    {
+      "name": "Tec9",
+      "path": "stein-classic-weapons-source-v1.1/Tec9/SKM_Tec9.fbx",
+      "sourceFiles": 2
+    }
+  ],
+  "files": [
+    {
+      "archivePath": "WeaponsPack/1911/SKM_1911.fbx",
+      "path": "stein-classic-weapons-1024/1911/SKM_1911.fbx",
+      "bytes": 587180,
+      "sha256": "c309d110f5c6ca91481fd21d8fdbfed3ca9d6aeca7363a92662bfb4ec4d06ac9",
+      "deduplicated": true,
+      "format": ".fbx"
+    },
+    {
+      "archivePath": "WeaponsPack/1911/T_1911_AO.png",
+      "path": "stein-classic-weapons-source-v1.1/1911/T_1911_AO.png",
+      "bytes": 1845441,
+      "sha256": "b25b4b5616d0788c355d65cd20db1f10c92394d70bd041cd9b0d9ebcf937f4bb",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/1911/T_1911_C.png",
+      "path": "stein-classic-weapons-source-v1.1/1911/T_1911_C.png",
+      "bytes": 5277177,
+      "sha256": "4d34747707363ee57b2294195e6ea67668ef9f5d75a15af73921a4b49bcecd91",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/1911/T_1911_M.png",
+      "path": "stein-classic-weapons-source-v1.1/1911/T_1911_M.png",
+      "bytes": 957502,
+      "sha256": "7473dfb3644456825b1423634f0059a6f5d63ba06d60000ba0aac5e522363322",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/1911/T_1911_R.png",
+      "path": "stein-classic-weapons-source-v1.1/1911/T_1911_R.png",
+      "bytes": 3898905,
+      "sha256": "06af0b9c8f8b8a30fadf930ddddbf64be063ccbcfe4a7612411c9ab67e1b56c3",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/1911/T_1911_R1.png",
+      "path": "stein-classic-weapons-source-v1.1/1911/T_1911_R1.png",
+      "bytes": 2456218,
+      "sha256": "c013a85f52c4865e0c5d08877ed3743e293108abfde9d16e08220f5d7d3260bc",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/1911/T_1911_R2.png",
+      "path": "stein-classic-weapons-source-v1.1/1911/T_1911_R2.png",
+      "bytes": 4046513,
+      "sha256": "462e7655f8ed58d6747b815990ae65b8c9b3f03e4a3cbbe42c0261178b969400",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/1911/T_1911_RMAO.png",
+      "path": "stein-classic-weapons-source-v1.1/1911/T_1911_RMAO.png",
+      "bytes": 3375492,
+      "sha256": "b0732ba4e30843e0f7e7b315543d31614e6221e83011093bbd09d73b48c52bbf",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/1911/T_1991_N.png",
+      "path": "stein-classic-weapons-source-v1.1/1911/T_1991_N.png",
+      "bytes": 4817648,
+      "sha256": "e353e7a97ef585d208269f22795e1ddd90f843d83bfd5c3207dbca45f19841f1",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/AK47/SKM_AK47.fbx",
+      "path": "stein-classic-weapons-1024/AK47/SKM_AK47.fbx",
+      "bytes": 865420,
+      "sha256": "b477a963e34173eee5814c731416926386305cdb2caacfd5ce6310eadc26b34f",
+      "deduplicated": true,
+      "format": ".fbx"
+    },
+    {
+      "archivePath": "WeaponsPack/AK47/T_AK47_C.png",
+      "path": "stein-classic-weapons-source-v1.1/AK47/T_AK47_C.png",
+      "bytes": 6436445,
+      "sha256": "2b1d7dd605e799f395e1b16971d3d3f87f8ba0c064b7640d47cf4fa093117ae2",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/AK47/T_AK47_N.png",
+      "path": "stein-classic-weapons-source-v1.1/AK47/T_AK47_N.png",
+      "bytes": 6110389,
+      "sha256": "9022f2c3b43102ba3a9ec572b6a343762bedc8c6ed173003814a940a7c693dd1",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/AK47/T_AK47_RMAO.png",
+      "path": "stein-classic-weapons-source-v1.1/AK47/T_AK47_RMAO.png",
+      "bytes": 3525646,
+      "sha256": "57ccf839b2bad454c6c44f8cd3ee720c5553c9c3b3b51252365f9a797c650b0f",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/LeverAction/SKM_LeverAction.fbx",
+      "path": "stein-classic-weapons-source-v1.1/LeverAction/SKM_LeverAction.fbx",
+      "bytes": 570332,
+      "sha256": "b2bf25bd47e9c4f6404897f67ad2a76a02971365fb7a689761936891d4591c69",
+      "deduplicated": false,
+      "format": ".fbx"
+    },
+    {
+      "archivePath": "WeaponsPack/LeverAction/T_LeverAction_C.png",
+      "path": "stein-classic-weapons-source-v1.1/LeverAction/T_LeverAction_C.png",
+      "bytes": 5124049,
+      "sha256": "a37f61c5dbbcfea32734c9dcceb5c6573aac39beab84331a49456b70ba85816d",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/LeverAction/T_LeverAction_N.png",
+      "path": "stein-classic-weapons-source-v1.1/LeverAction/T_LeverAction_N.png",
+      "bytes": 5339536,
+      "sha256": "31fcd3e9cd69020ad8c88be99d70acaed6c4ea45cf4bdc92af8e8da139613fb3",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/LeverAction/T_LeverAction_R2.png",
+      "path": "stein-classic-weapons-source-v1.1/LeverAction/T_LeverAction_R2.png",
+      "bytes": 3867669,
+      "sha256": "cd174db3444c2fb4f18fc4ed041af59b01ffee0c113706ed2f3a9c4e073aaf1e",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/LeverAction/T_LeverAction_RMAO.png",
+      "path": "stein-classic-weapons-source-v1.1/LeverAction/T_LeverAction_RMAO.png",
+      "bytes": 2647905,
+      "sha256": "f90d041cea3590dc032f4179c57ec35fdd0a48c2021f094cd32f44381ad8f922",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/license.txt",
+      "path": "stein-classic-weapons-source-v1.1/license.txt",
+      "bytes": 229,
+      "sha256": "e951f2b0020950145353d5d30354625ff2b1de12337c4695c2aaf1f8d30cef98",
+      "deduplicated": false,
+      "format": ".txt"
+    },
+    {
+      "archivePath": "WeaponsPack/M14/SKM_M14.fbx",
+      "path": "stein-classic-weapons-source-v1.1/M14/SKM_M14.fbx",
+      "bytes": 815932,
+      "sha256": "33c47f9401e241ae0f8156c04c14c2cc1ac1d592a500c0834c456d2c5f05fb73",
+      "deduplicated": false,
+      "format": ".fbx"
+    },
+    {
+      "archivePath": "WeaponsPack/M14/T_M14_C.png",
+      "path": "stein-classic-weapons-source-v1.1/M14/T_M14_C.png",
+      "bytes": 5485107,
+      "sha256": "80153c950fde5c3fb07ba749995b0366a5ea2701fd0460cbc452cdf81a162f38",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/M14/T_M14_N.png",
+      "path": "stein-classic-weapons-source-v1.1/M14/T_M14_N.png",
+      "bytes": 5501968,
+      "sha256": "7c0dfd99a2d59cff811c0d5b05f5c72da3f06dbcb14895cc62a81211062062d2",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/M14/T_M14_RMAO.png",
+      "path": "stein-classic-weapons-source-v1.1/M14/T_M14_RMAO.png",
+      "bytes": 3156166,
+      "sha256": "83669291763a8b4ffca28ec7dc58cfcd47e7d53d6bde1063936ea3f8cbce2518",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/M700/SKM_M700.fbx",
+      "path": "stein-classic-weapons-source-v1.1/M700/SKM_M700.fbx",
+      "bytes": 638732,
+      "sha256": "b7e003e01be8441e452730bc06c38c5e9752e523ae1b401ed2a6cc6cdca16840",
+      "deduplicated": false,
+      "format": ".fbx"
+    },
+    {
+      "archivePath": "WeaponsPack/M700/T_M700_C.png",
+      "path": "stein-classic-weapons-source-v1.1/M700/T_M700_C.png",
+      "bytes": 5558951,
+      "sha256": "fd17964b05e7349fda35df13debbb89bc0e7e600c0bb9d69b6d6f93e25f46549",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/M700/T_M700_N.png",
+      "path": "stein-classic-weapons-source-v1.1/M700/T_M700_N.png",
+      "bytes": 4476772,
+      "sha256": "08861e90d493c5c1a3d4df46b332b17cf7327757866f3c177386811c2745ba9a",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/M700/T_M700_RMAO.png",
+      "path": "stein-classic-weapons-source-v1.1/M700/T_M700_RMAO.png",
+      "bytes": 2358387,
+      "sha256": "d79f93f3e6c6c73ab71d016a06bebc3766e4d2e7d0c6b3ff0344928e1f0411ba",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/Mac10/SKM_Mac10.fbx",
+      "path": "stein-classic-weapons-source-v1.1/Mac10/SKM_Mac10.fbx",
+      "bytes": 839676,
+      "sha256": "db7f7e6e12d5b105869a2f5d0953006864f60c0e07e021f1501273472ed414af",
+      "deduplicated": false,
+      "format": ".fbx"
+    },
+    {
+      "archivePath": "WeaponsPack/Mac10/T_Mac10_C.png",
+      "path": "stein-classic-weapons-source-v1.1/Mac10/T_Mac10_C.png",
+      "bytes": 5591914,
+      "sha256": "3f1db665638ba5d74579fe399c6f54eb681a52629ebf62318025ae296e9ed1e2",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/Mac10/T_Mac10_N.png",
+      "path": "stein-classic-weapons-source-v1.1/Mac10/T_Mac10_N.png",
+      "bytes": 4900751,
+      "sha256": "858bdb9ad64074e60f677743e58276b3187a8f746a5f3774b8a8005c1d9bef7d",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/Mac10/T_Mac10_R2.png",
+      "path": "stein-classic-weapons-source-v1.1/Mac10/T_Mac10_R2.png",
+      "bytes": 4429941,
+      "sha256": "b99194748a5f62d895f6b805d0c8c1b62853af7fced625006f2a4ca7ce31fafc",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/Mac10/T_Mac10_RMAO.PNG",
+      "path": "stein-classic-weapons-source-v1.1/Mac10/T_Mac10_RMAO.PNG",
+      "bytes": 3720628,
+      "sha256": "3c663158647f773ee3cb2d251d9aa335d06f3f983309a1394cda30ca652d9b3e",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/MP5/SKM_MP5.fbx",
+      "path": "stein-classic-weapons-source-v1.1/MP5/SKM_MP5.fbx",
+      "bytes": 757020,
+      "sha256": "5f65262e22a6d3b8f2473db5b5232cf0223388bce462333cb6c31a9ad6e92bd9",
+      "deduplicated": false,
+      "format": ".fbx"
+    },
+    {
+      "archivePath": "WeaponsPack/MP5/T_MP5_C.png",
+      "path": "stein-classic-weapons-source-v1.1/MP5/T_MP5_C.png",
+      "bytes": 4395430,
+      "sha256": "732d20a50075ba06613021801a9d7fdfcd44101d6245811b0728841d8c7a185b",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/MP5/T_MP5_N.png",
+      "path": "stein-classic-weapons-source-v1.1/MP5/T_MP5_N.png",
+      "bytes": 5282922,
+      "sha256": "8c381e5d777ec04e2876b0f67f007419afa12e7d8262e4f4a2e6cac7bb41fedf",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/MP5/T_MP5_R2.png",
+      "path": "stein-classic-weapons-source-v1.1/MP5/T_MP5_R2.png",
+      "bytes": 3802111,
+      "sha256": "0e90e020d8cee1f65e7289f03607d6c5dc7e0fac067a9460af257ad502da3d1b",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/MP5/T_MP5_RMAO.png",
+      "path": "stein-classic-weapons-source-v1.1/MP5/T_MP5_RMAO.png",
+      "bytes": 2294028,
+      "sha256": "caf330696f2cdcf95c80489eb0e1705e4095dfd262d8134e56d9e7a1ce71073b",
+      "deduplicated": false,
+      "format": ".png"
+    },
+    {
+      "archivePath": "WeaponsPack/Tec9/SKM_Tec9.fbx",
+      "path": "stein-classic-weapons-source-v1.1/Tec9/SKM_Tec9.fbx",
+      "bytes": 617052,
+      "sha256": "116fa4049185a15267dca11edb03718a60b8108c227a5ccec60d0d4ad40eeaed",
+      "deduplicated": false,
+      "format": ".fbx"
+    },
+    {
+      "archivePath": "WeaponsPack/Tec9/T_Tec9_C.png",
+      "path": "stein-classic-weapons-source-v1.1/Tec9/T_Tec9_C.png",
+      "bytes": 4884534,
+      "sha256": "e2abe29b016ef7a1d07913c22bc95ce41d8ab5e593d3ecee117bca9a960ce959",
+      "deduplicated": false,
+      "format": ".png"
+    }
+  ]
+}

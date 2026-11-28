@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "name": "Reusable weapon source library",
+  "purpose": "Discoverable source geometry for firearm, bow, crossbow, modular weapon, and attachment iteration.",
+  "sourcedModelFormCount": 98,
+  "countNote": "Counts source model forms in the three indexed firearm packs: 78 Quaternius GLBs, 12 vinish.dev attachment GLBs, and eight Stein firearm families. The Stein 1911 and AK47 FBX meshes were already present in the library and remain deduplicated; their original source maps are included. Existing archery and blaster kits are listed for discovery but not included in this count.",
+  "packs": [
+    {
+      "id": "quaternius-modular-sci-fi-guns",
+      "name": "Quaternius Sci-Fi Modular Gun Pack",
+      "path": "../quaternius/modular-sci-fi-guns/",
+      "sourceUrl": "https://quaternius.com/packs/scifimodularguns.html",
+      "license": "CC0-1.0",
+      "licenseFile": "../quaternius/modular-sci-fi-guns/LICENSE-CC0-1.0.txt",
+      "sourceRecord": "../quaternius/modular-sci-fi-guns/source-record.json",
+      "manifest": "../quaternius/modular-sci-fi-guns/asset_manifest.json",
+      "format": ["GLB 2.0"],
+      "assetCount": 78,
+      "coverage": {
+        "assembledForms": 20,
+        "separateComponents": 58,
+        "componentCategories": {
+          "barrel": 8,
+          "receiverBody": 20,
+          "cylinder": 1,
+          "grip": 10,
+          "handguard": 1,
+          "magazine": 3,
+          "scope": 2,
+          "sight": 3,
+          "stock": 10
+        }
+      },
+      "caveat": "No cross-model socket compatibility data is supplied."
+    },
+    {
+      "id": "vinish-ammo-scopes-attachments",
+      "name": "Ammo, Scopes and Attachments",
+      "path": "../vinish/ammo-scopes-and-attachments/",
+      "sourceUrl": "https://vinish.dev/free-3d-models/ammo-scopes-and-attachments",
+      "license": "CC BY 4.0",
+      "licenseFile": "../vinish/ammo-scopes-and-attachments/LICENSE-CC-BY-4.0.txt",
+      "creditsFile": "../vinish/ammo-scopes-and-attachments/CREDITS.txt",
+      "sourceRecord": "../vinish/ammo-scopes-and-attachments/source-record.json",
+      "manifest": "../vinish/ammo-scopes-and-attachments/asset_manifest.json",
+      "format": ["GLB 2.0"],
+      "assetCount": 12,
+      "caveat": "Attribution is required; rail clamp orientation must be aligned to the target model."
+    },
+    {
+      "id": "stein-classic-weapons-v1_1",
+      "name": "Stein Games Classic Weapons Pack v1.1",
+      "path": "../stein-classic-weapons-source-v1.1/",
+      "sourceUrl": "https://stein-indie.itch.io/classic-weapons-pack",
+      "license": "CC0-1.0",
+      "licenseFile": "../stein-classic-weapons-source-v1.1/license.txt",
+      "sourceRecord": "../stein-classic-weapons-source-v1.1/source-record.json",
+      "manifest": "../stein-classic-weapons-source-v1.1/asset_manifest.json",
+      "format": ["FBX", "PNG"],
+      "assetCount": 8,
+      "models": ["1911", "AK47", "LeverAction", "M14", "M700", "Mac10", "MP5", "Tec9"],
+      "textureResolution": "2048x2048 source maps",
+      "caveat": "Material channels are engine-dependent; 1911 and AK47 lighter 1024 derivatives are available separately."
+    },
+    {
+      "id": "kaykit-archery-existing",
+      "name": "KayKit Archery and ranged animation resources",
+      "path": "../fps-and-archery/",
+      "license": "CC0-1.0",
+      "sourceRecord": "../fps-and-archery/sources.json",
+      "format": ["glTF", "GLB"],
+      "coverage": ["bows", "crossbows", "arrows", "bolts", "quiver", "character", "ranged animation references"],
+      "caveat": "Stylized art and rig conventions differ from the firearm packs."
+    },
+    {
+      "id": "kenney-blaster-kit-existing",
+      "name": "Kenney Blaster Kit",
+      "path": "../kenney/blaster-kit/",
+      "sourceUrl": "https://kenney.nl/assets/blaster-kit",
+      "license": "CC0-1.0",
+      "format": ["GLB"],
+      "assetCount": 18,
+      "coverage": ["blasters", "ammo", "magazines", "grenades", "attachments"],
+      "caveat": "Stylized low-poly kit kept separate from detailed firearm art."
+    }
+  ]
+}
