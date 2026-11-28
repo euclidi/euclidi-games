@@ -3,7 +3,7 @@ const stage=document.querySelector('#stage'), status=document.querySelector('#st
 let W=5.4,H=3.2;const D=1.44,DT=1/120;
 let simAge=0,damageWindow=0,roomObjects=[];
 const activeDamage=()=>simAge>1.5&&damageWindow>0;
-function chamberDimensions(){const a=stage.clientWidth/Math.max(1,stage.clientHeight);return a<.93?[3.25,Math.min(6.5,3.25/Math.max(.50,a))]:[Math.min(8.4,Math.max(5.4,3.2*a)),3.2];}
+function chamberDimensions(){const a=stage.clientWidth/Math.max(1,stage.clientHeight);return a<.93?[2.45,Math.min(4.9,2.45/Math.max(.50,a))]:[Math.min(8.4,Math.max(5.4,3.2*a)),3.2];}
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 let THREE,R,renderer,scene,camera,world,events,skin,geo,fluidMesh,boneMat,parts=[],joints=[],grabs=new Map(),drops=[],reserve=0,acc=0,last=0,ac=null,frameCount=0,breaks=0;
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
