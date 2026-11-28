@@ -1,5 +1,5 @@
-import {WORLDS as EFFECTS,acoustic} from './world-core.mjs?v=0.8.0';
-import {createWorlds} from './worlds.mjs?v=0.8.0';
+import {WORLDS as EFFECTS,acoustic} from './world-core.mjs?v=0.8.1';
+import {createWorlds} from './worlds.mjs?v=0.8.1';
 import {releaseAt} from './bubble-core.mjs?v=0.6.0';
 import {startLiteral} from './literal-capture.mjs?v=0.8.0';
 'use strict';
@@ -11,10 +11,11 @@ import {startLiteral} from './literal-capture.mjs?v=0.8.0';
  let visual='terminal',bubbleDue=Infinity,bubbleQuiet=0,lastResult=0,resultFinal=true;
  const effects=createWorlds($('motion-stage'),effectTone);
  const activeEffect=()=>effects;
- let meterStream=null,meterSource=null,analyser=null,meterBuf=null,meterEpoch=0,meterAt=0,signal={};
+ let meterStream=null,meterSource=null,analyser=null,meterBuf=null,meterEpoch=0,meterAt=0,signal={},literalMeter=new Float32Array(4096),literalCount=0;
+ function readLiteral(samples,rate){if(samples.length>=literalMeter.length){literalMeter.set(samples.subarray(samples.length-literalMeter.length));literalCount=literalMeter.length;}else{literalMeter.copyWithin(0,samples.length);literalMeter.set(samples,literalMeter.length-samples.length);literalCount=Math.min(literalMeter.length,literalCount+samples.length);}if(literalCount===literalMeter.length)readSignal(literalMeter,rate);}
  function readSignal(samples,rate){const t=now();if(t-meterAt<65)return;meterAt=t;signal=acoustic(samples,rate);}
  async function startMeter(){const token=++meterEpoch;if(!audio||!navigator.mediaDevices?.getUserMedia)return;try{const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false,channelCount:1}});if(!enabled||token!==meterEpoch){stream.getTracks().forEach(t=>t.stop());return;}meterStream=stream;meterSource=audio.createMediaStreamSource(stream);analyser=audio.createAnalyser();analyser.fftSize=4096;meterBuf=new Float32Array(analyser.fftSize);meterSource.connect(analyser);}catch{signal={};}}
- function stopMeter(){meterEpoch++;meterStream?.getTracks().forEach(t=>t.stop());try{meterSource?.disconnect();analyser?.disconnect()}catch{}meterStream=meterSource=analyser=meterBuf=null;signal={};meterAt=0;}
+ function stopMeter(){meterEpoch++;meterStream?.getTracks().forEach(t=>t.stop());try{meterSource?.disconnect();analyser?.disconnect()}catch{}meterStream=meterSource=analyser=meterBuf=null;signal={};meterAt=0;literalMeter.fill(0);literalCount=0;}
  const now=()=>performance.now(),join=(a,b)=>[a.trim(),b.trim()].filter(Boolean).join(' ');
  function message(text,retry=true){prompt.replaceChildren(document.createTextNode(text+' '));const c=document.createElement('span');c.id='promptCursor';c.textContent='_';c.setAttribute('aria-hidden','true');prompt.append(c);prompt.disabled=!retry;prompt.hidden=false;output.hidden=true;}
  function ready(){prompt.hidden=true;output.hidden=false;$('preview').hidden=true;}
@@ -29,7 +30,7 @@ import {startLiteral} from './literal-capture.mjs?v=0.8.0';
   if(e.kind==='erase'){base=e.value;ledger.discard();literalSegments.clear();literalPending.clear();tone();}
   output.dataset.phase=e.kind==='erase'?'erase':'write';output.scrollTop=output.scrollHeight;
  }
- function loop(time){if(!enabled)return;if(visual!=='terminal'){if(analyser&&meterBuf&&time-meterAt>=65){analyser.getFloatTimeDomainData(meterBuf);readSignal(meterBuf,audio.sampleRate)}effects.setSignal({...signal,speaking});}if(visual!=='terminal'&&!speaking&&time>=bubbleDue){const text=timeline.snapshot().target;if(text.trim()){activeEffect().release(text);timeline.clear();ledger.discard();literalSegments.clear();literalPending.clear();base='';transcript.textContent='';tail.replaceChildren();}bubbleDue=Infinity;}const e=timeline.step(time);if(e)paint(e);else{const phase=timeline.snapshot().phase;if(output.dataset.phase!==phase)output.dataset.phase=phase;}frame=requestAnimationFrame(loop);}
+ function loop(time){if(!enabled)return;if(visual!=='terminal'){if(analyser&&meterBuf&&time-meterAt>=65){analyser.getFloatTimeDomainData(meterBuf);readSignal(meterBuf,audio.sampleRate)}effects.setSignal({...((time-meterAt<350)?signal:{}),speaking});}if(visual!=='terminal'&&!speaking&&time>=bubbleDue){const text=timeline.snapshot().target;if(text.trim()){activeEffect().release(text);timeline.clear();ledger.discard();literalSegments.clear();literalPending.clear();base='';transcript.textContent='';tail.replaceChildren();}bubbleDue=Infinity;}const e=timeline.step(time);if(e)paint(e);else{const phase=timeline.snapshot().phase;if(output.dataset.phase!==phase)output.dataset.phase=phase;}frame=requestAnimationFrame(loop);}
  function beginSpeech(){if(!enabled)return;bubbleDue=Infinity;if(timeline.snapshot().phase==='erase'){base=timeline.snapshot().shown;ledger.discard();}speaking=true;lastVoice=now();timeline.speak(lastVoice);}
  function quiet(){speaking=false;lastVoice=now();bubbleQuiet=lastVoice;if(visual!=='terminal')bubbleDue=releaseAt(bubbleQuiet,lastResult,resultFinal);else timeline.quiet(lastVoice);}
  function stop(text){enabled=false;bubbleDue=Infinity;bubbleQuiet=lastResult=0;resultFinal=true;effects.reset();stopMeter();run++;literalClose?.();literalClose=null;literalSegments.clear();literalPending.clear();literalQuiet=false;clearTimeout(restart);clearTimeout(tailTimer);cancelAnimationFrame(frame);const r=recognition;recognition=null;try{r?.abort();}catch{}audio?.close().catch(()=>{});audio=null;timeline.clear();ledger.reset();transcript.textContent='';tail.replaceChildren();base='';speaking=false;if(text)message(text);$('preview').hidden=visual==='terminal';}
@@ -47,13 +48,13 @@ import {startLiteral} from './literal-capture.mjs?v=0.8.0';
   r.onend=()=>{if(recognition!==r)return;recognition=null;base=timeline.snapshot().target;ledger.reset();if(speaking)quiet();if(enabled){if(++failures>12){stop('speech service stopped — tap to retry');return;}restart=setTimeout(native,100);}};
   try{r.start();}catch{stop('microphone could not start — tap to retry');}
  }
- function activate(){if(enabled||(mode==='words'&&!Recognition))return;effects.reset();$('preview').hidden=true;enabled=true;failures=0;try{if(Audio){audio=new Audio();audio.resume().catch(()=>{});}}catch{}frame=requestAnimationFrame(loop);message('requesting microphone access…',false);if(mode==='words'){native();startMeter();}else literal();}
+ function activate(){if(enabled||(mode==='words'&&!Recognition))return;effects.reset();$('preview').hidden=true;enabled=true;failures=0;try{if(Audio){audio=new Audio();audio.resume().catch(()=>{});}}catch{}frame=requestAnimationFrame(loop);message('requesting microphone access…',false);if(mode==='words'){native();if(enabled&&visual!=='terminal')startMeter();}else literal();}
  async function literal(){
   const stamp=++run;message('loading literal sound model…',false);
   const current=()=>enabled&&run===stamp;
   const close=await startLiteral(audio,{
    ready:()=>{if(current())ready();},
-   audio:(samples,rate)=>{if(current())readSignal(samples,rate);},
+   audio:(samples,rate)=>{if(current()&&visual!=='terminal')readLiteral(samples,rate);},
    progress:p=>{if(current())message('loading literal sound model'+(Number.isFinite(p)?' '+Math.round(p)+'%':'')+'…',false);},
    error:m=>{if(current())stop(m);},
    speech:()=>{if(current()){literalQuiet=false;beginSpeech();}},
@@ -66,7 +67,7 @@ import {startLiteral} from './literal-capture.mjs?v=0.8.0';
  }
  function setMode(value){effects.reset();mode=value;modeButton.textContent=value==='literal'?'literal sounds · switch to words':'words · try literal sounds';modeButton.setAttribute('aria-label',value==='literal'?'Switch to normal English words':'Try experimental literal phoneme recognition');try{localStorage.setItem('echo.english.mode',value);}catch{}message(value==='literal'?'tap to enable literal microphone':Recognition?'tap to enable microphone':'English speech unavailable — try literal mode',value==='literal'||!!Recognition);}
  function closeMenu(){effectMenu.hidden=true;visualButton.setAttribute('aria-expanded','false');}
- function setVisual(value){if(!EFFECTS.some(e=>e.id===value))value='terminal';visual=value;document.body.dataset.visual=value;visualButton.textContent='effect: '+EFFECTS.find(e=>e.id===value).name.toLowerCase();$('preview').hidden=value==='terminal'||enabled;visualButton.setAttribute('aria-label','Change visual effect, current '+value);try{localStorage.setItem('echo.visual',value);}catch{}bubbleDue=Infinity;effects.show(value);for(const b of effectMenu.querySelectorAll('button'))b.setAttribute('aria-current',String(b.dataset.effect===value));closeMenu();if(value!=='terminal'){activeEffect().draw(timeline.snapshot().shown);timeline.speak(now());if(enabled&&!speaking&&timeline.snapshot().target)quiet();}else if(enabled&&!speaking&&timeline.snapshot().target)quiet();}
+ function setVisual(value){if(!EFFECTS.some(e=>e.id===value))value='terminal';visual=value;document.body.dataset.visual=value;visualButton.textContent='effect: '+EFFECTS.find(e=>e.id===value).name.toLowerCase();$('preview').hidden=value==='terminal'||enabled;visualButton.setAttribute('aria-label','Change visual effect, current '+value);try{localStorage.setItem('echo.visual',value);}catch{}bubbleDue=Infinity;effects.show(value);if(enabled&&mode==='words'){if(value==='terminal')stopMeter();else if(!meterStream)startMeter();}for(const b of effectMenu.querySelectorAll('button'))b.setAttribute('aria-current',String(b.dataset.effect===value));closeMenu();if(value!=='terminal'){activeEffect().draw(timeline.snapshot().shown);timeline.speak(now());if(enabled&&!speaking&&timeline.snapshot().target)quiet();}else if(enabled&&!speaking&&timeline.snapshot().target)quiet();}
  function openMenu(){effectMenu.hidden=false;visualButton.setAttribute('aria-expanded','true');effectMenu.querySelector('[aria-current=true]')?.focus({preventScroll:true});}
  for(const entry of EFFECTS){const b=document.createElement('button');b.type='button';b.dataset.effect=entry.id;b.setAttribute('aria-current','false');const dot=document.createElement('span');dot.className='effect-dot';dot.style.setProperty('--swatch',entry.dark);const info=document.createElement('span');info.className='effect-info';const title=document.createElement('strong');title.textContent=entry.name;const desc=document.createElement('small');desc.textContent=entry.desc;info.append(title,desc);b.append(dot,info);b.addEventListener('click',()=>{setVisual(entry.id);visualButton.focus();});effectMenu.append(b);}
  document.addEventListener('pointerdown',e=>{if(!effectMenu.hidden&&!effectMenu.contains(e.target)&&!visualButton.contains(e.target))closeMenu();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!effectMenu.hidden){closeMenu();visualButton.focus();}});

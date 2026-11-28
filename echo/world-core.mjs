@@ -29,7 +29,7 @@ function createWorld(id,w=400,h=700,seed=17){
  const sound=kind=>{events.push(kind);if(events.length>16)events.shift()};
  const hue=()=>pitch?clamp(190+(pitch-160)*.46,35,310):rand(155,240);
  const newBubble=(x=w*.5,y=h*.57,words='')=>p(x,y,19,{target:26,words,live:true,life:10,hue:hue(),vx:rand(-8,8),vy:0});
- function pop(b){if(!b||!bodies.includes(b))return;fx(b.x,b.y,Math.min(90,Math.max(22,Array.from(b.words||'').length)),b.words||'',b.hue);bodies=bodies.filter(x=>x!==b);if(active===b)active=null;sound('pop')}
+ function pop(b){if(!b||!bodies.includes(b))return;const glyphs=Array.from(b.words||'').filter(ch=>ch.trim()).slice(0,180);fx(b.x,b.y,22,'',b.hue);for(let i=0;i<glyphs.length;i++){fx(b.x+(i%14-6.5)*Math.min(9,b.r/8),b.y+(Math.floor(i/14)-Math.floor(glyphs.length/28))*10,1,glyphs[i],b.hue);}bodies=bodies.filter(x=>x!==b);if(active===b)active=null;sound('pop')}
  function plant(x,words){const b=p(x,floor(),rand(8,17),{height:3,target:rand(75,150)+Math.min(80,words.length*2),words,seed:rng(),hue:rand(80,145),growth:0});return b}
  function fluid(x,y,words,n){for(let i=0;i<n;i++)p(x+rand(-22,22),y+rand(-12,12),rand(5,10),{vx:rand(-45,45),vy:rand(-15,45),hue:hue(),ch:pick(words||' '),life:20})}
  function ice(x,y,words){return p(x,y,1,{target:Math.min(min()*.32,32+words.length*4),words,seed:rng(),hue:rand(185,220),broken:false})}
@@ -75,15 +75,18 @@ function createWorld(id,w=400,h=700,seed=17){
  dt=clamp(dt,0,.05);time+=dt;level+=(clamp(signal.level||0,0,1)-level)*(1-Math.exp(-12*dt));pitch=signal.pitch||0;speak=!!signal.speaking||level>.08;beat=Math.max(0,beat-dt*2);if(level-prev>.055)beat=1;prev=level;pulse+=dt*(1+level*3);clock+=dt;
  if(pointer){pointer.life-=dt;if(pointer.life<=0)pointer=null}
  if(speak&&clock>.13){clock=0;
+  if(id==='bubbles'&&!active&&level>.10)active=newBubble();
   if(id==='bubbles'&&active){active.target=clamp(active.target+level*3,28,min()*.35);if(level>.78&&active.r>48){pop(active);active=null}}
+  if(id==='terrarium'&&!active&&level>.10)active=plant(w*.5,'');
   if(id==='terrarium')for(const b of bodies)b.target=Math.min(h*.47,b.target+level*1.4);
   if(id==='liquid'&&level>.08)fluid(w*.5,h*.31,'',Math.ceil(level*5));
-  if(id==='frost'){if(level>.65){for(const b of [...bodies])if(rng()<level*.25){fx(b.x,b.y,22,b.words,b.hue);bodies=bodies.filter(z=>z!==b);if(active===b)active=null;sound('crack')}}else if(active)active.target=Math.min(min()*.36,active.target+2)}
+  if(id==='frost'){if(!active&&level>.08&&level<.65)active=ice(w*.5,h*.45,'');if(level>.65){for(const b of [...bodies])if(rng()<level*.25){fx(b.x,b.y,22,b.words,b.hue);bodies=bodies.filter(z=>z!==b);if(active===b)active=null;sound('crack')}}else if(active)active.target=Math.min(min()*.36,active.target+2)}
   if(id==='sea'||id==='culture')fx(w*.5,h*.46,Math.ceil(level*4),text,hue());
   if(id==='machine'&&beat>.5&&level>.15)marble('');
   if(id==='ink'&&level>.06)ink(w*.5+Math.sin(time)*16,h*.48,'',Math.ceil(level*7));
   if(id==='storm')charge=clamp(charge+level*.16,0,1.5);
  }
+ if(!speak&&active&&!text.trim()){if(id==='bubbles'){active.live=false;active.vy=-24;}active=null;}
  charge=Math.max(0,charge-dt*.065);
  for(const b of bodies){
   b.age+=dt;const a=b.phase+time;let move=true;

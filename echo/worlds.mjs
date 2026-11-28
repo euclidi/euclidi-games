@@ -1,4 +1,4 @@
-import {WORLDS,createWorld,clamp} from './world-core.mjs?v=0.8.0';
+import {WORLDS,createWorld,clamp} from './world-core.mjs?v=0.8.1';
 const TAU=Math.PI*2;
 export function createWorlds(stage,onSound){
  const canvas=document.createElement('canvas');canvas.setAttribute('aria-label','Interactive speech world');stage.replaceChildren(canvas);const c=canvas.getContext('2d');
@@ -30,16 +30,17 @@ export function createWorlds(stage,onSound){
  function cell(b,s,light){const r=b.r*(1+.045*Math.sin(s.time*2+b.phase)),g=c.createRadialGradient(b.x-r*.2,b.y-r*.24,0,b.x,b.y,r);g.addColorStop(0,hs(b.hue,55,light?73:38,.58));g.addColorStop(.7,hs(b.hue,60,light?56:44,.22));g.addColorStop(1,hs(b.hue+25,65,light?35:72,.8));circle(b.x,b.y,r,g,hs(b.hue,60,light?37:76,.75),1.3);circle(b.x+r*.14,b.y-r*.1,r*.29,hs(b.hue+55,70,light?45:70,.7));for(let i=0;i<5;i++){const a=i*TAU/5+b.phase+s.time*.15;circle(b.x+Math.cos(a)*r*.62,b.y+Math.sin(a)*r*.62,r*.07,hs(b.hue+30,70,light?40:78,.7))}label(b.words,b.x,b.y+r+10,80,light?'#416348':'#cce8bd',8)}
  function paint(s){const light=document.documentElement.dataset.theme==='light';c.setTransform(dpr,0,0,dpr,0,0);backdrop(s,light);switch(id){case'bubbles':s.bodies.forEach(b=>bubble(b,s,light));break;case'terrarium':s.bodies.forEach(b=>plant(b,s,light));break;case'liquid':liquid(s,light);break;case'frost':s.bodies.forEach(b=>crystal(b,light));break;case'sea':s.bodies.forEach(b=>jelly(b,s,light));break;case'machine':apparatus(s,light);break;case'ink':ink(s,light);break;case'storm':storm(s,light);break;case'paper':s.bodies.forEach(b=>bird(b,s,light));break;case'culture':s.bodies.forEach(b=>cell(b,s,light));break}
  for(const d of s.dust){c.save();c.globalAlpha=clamp(1-d.age/d.life,0,1);c.translate(d.x,d.y);c.rotate(d.rot);if(d.ch)label(d.ch,0,0,20,hs(d.hue,45,light?40:80),11);else circle(0,0,d.r,hs(d.hue,65,light?45:76,.7));c.restore()}
+ if(preview){label('SAMPLE SPEECH',w*.5,h*.16,180,light?'#54616a':'#9caab3',9)}
  if(s.text&&id!=='bubbles'&&id!=='terrarium'&&id!=='frost'){label(s.text,w*.5,h*.88,Math.min(w*.85,550),light?'#46515a':'#c2cbd0',12)}
  }
  function tick(t){if(!active)return;fit();const dt=last?clamp((t-last)/1000,0,.045):0;last=t;if(preview){const elapsed=(t-previewAt)/1000;if(elapsed<2.4){world.input(previewText.slice(0,Math.floor(elapsed*20)));signal={level:.22+.15*Math.sin(elapsed*7)**2,pitch:180+50*Math.sin(elapsed*3),speaking:true}}else if(!previewRelease){world.release(previewText);previewRelease=true;signal={}}else if(elapsed>6.5){preview=0;signal={}}}
  world.step(rm.matches?dt*.5:dt,signal);const s=world.snapshot();paint(s);if(s.events.length&&t-lastSound>90){lastSound=t;onSound?.(id,s.events.at(-1))}raf=requestAnimationFrame(tick)}
  function show(value){cancelAnimationFrame(raf);id=value;active=!!c&&WORLDS.slice(1).some(e=>e.id===id);stage.hidden=!active;preview=0;previewRelease=false;signal={};last=0;if(active){fit();world=createWorld(id,w,h);raf=requestAnimationFrame(tick)}else world=null}
- function reset(){if(active)world=createWorld(id,w,h);signal={};preview=0;lastCaption=''}
+ function reset(){if(active)world=createWorld(id,w,h);signal={};preview=0;lastCaption='';canvas.dataset.preview='false'}
  function draw(text){if(!active||preview)return;lastCaption=text;world.input(text)}
  function release(text){if(!active||preview)return false;return world.release(text)}
  function setSignal(value){if(!preview)signal=value||{}}
- function demo(){if(!active)return;reset();preview=1;previewAt=performance.now();previewRelease=false;previewText='Words become little worlds.'}
+ function demo(){if(!active)return;reset();preview=1;canvas.dataset.preview='true';previewAt=performance.now();previewRelease=false;previewText='Words become little worlds.'}
  function touch(e,kind){if(!active)return;const r=canvas.getBoundingClientRect();world.touch(e.clientX-r.left,e.clientY-r.top,kind)}
  canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture?.(e.pointerId);touch(e,'down')});canvas.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='mouse')touch(e,'move')});
  return {show,reset,draw,release,setSignal,demo};
