@@ -1,4 +1,4 @@
-import {getTheme,themePCM} from './themes.js?v=180';
+import {getTheme,themePCM} from './themes.js?v=181';
 
 export const RATE=96000,TICK=1584,PHASE=1048576;
 export const waves=Array.from({length:8},(_,w)=>Array.from({length:32},(_,i)=>{let x=i*Math.PI/16,s=Math.sin(x),t=2/Math.PI*Math.asin(s),v=[s,.8*s+.2*Math.sin(3*x),t,.68*s+.32*Math.sin(2*x),.6*t+.4*Math.sin(3*x),i<16?.83:-.83,.65*s+.2*Math.sin(4*x)+.15*Math.sin(7*x),.4*s+.35*Math.sin(2*x)+.25*Math.sin(5*x)][w];return Math.max(-8,Math.min(7,Math.round(v*7)))}));
