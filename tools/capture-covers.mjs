@@ -6,6 +6,7 @@ const base=process.env.COVER_BASE||'http://127.0.0.1:8765/euclidi-games/';
 const out=process.env.COVER_OUTPUT||'cover-captures';
 const source=process.env.GITHUB_SHA||'local';
 const recipes={
+  "ballistics lab":{slug:"ballistics-lab",selector:"#view canvas",prepare:async p=>{await p.waitForFunction(()=>window.BallisticsLab?.snapshot().ready,null,{timeout:60000});await p.locator('#fire').click();await p.waitForFunction(()=>window.BallisticsLab.snapshot().damage[0]>0,null,{timeout:10000});await p.locator('#inspect').click();await p.waitForTimeout(300);}},
   "pull it out":{slug:"pull-it-out",selector:"#stage",prepare:async p=>{await p.waitForFunction(()=>window.PullItOut?.snapshot().ready,null,{timeout:60000});}},
   "innuendo town":{slug:"innuendo-town",selector:"#canvas canvas",prepare:async p=>{await p.locator('#boot').waitFor({state:'hidden',timeout:60000});}},
   "voidrunner":{slug:"voidrunner",selector:"#vr21scene",prepare:async p=>{await p.waitForFunction(()=>document.querySelector('#vr21')?.inspect?.().mapReady,null,{timeout:60000});for(let i=0;i<3;i++)await p.locator('#vr21quality').click();await p.waitForTimeout(1200);}},
