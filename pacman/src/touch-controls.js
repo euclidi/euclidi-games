@@ -1,4 +1,4 @@
-import {mix} from './themes.js?v=181';
+import {mix} from './themes.js?v=182';
 // Four-way arcade control math and local bitmap joystick art.
 export const CONTROL_MODES=['pad','joystick','off'];
 export function nextControl(mode){return CONTROL_MODES[(CONTROL_MODES.indexOf(mode)+1)%CONTROL_MODES.length]}
