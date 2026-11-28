@@ -10,3 +10,6 @@ Verify real alternating multilingual audio on physical devices, especially witho
 
 ## v0.4
 English-only playtest, compare spoken words with interim and final results, measure actual speech-to-text latency and word error rate using recorded consented samples if available. If browser accuracy remains insufficient, evaluate dedicated English streaming ASR rather than hard-coded substitutions. Old multilingual work is archived in source and not active.
+
+## v0.5
+Test literal mode on real audio: stretched vowel, repeated syllables, ordinary English, silence and sustained sounds; measure model warm-up, inference time and memory on Android. Compare to native words mode. Refine alignment and consider stronger phoneme models only if device budget allows.

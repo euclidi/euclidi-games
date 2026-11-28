@@ -10,3 +10,6 @@ Owner requested automatic language switching. Explicit language-token classifica
 
 ## v0.4 — English refinement (owner supersedes multilingual direction)
 English-only en-US continuous browser recognition, interim results enabled, no language switch or model download. Prioritize short presentation latency over artificial typing: bounded catch-up across frames, local corrections, monotonic result ledger with stale-final rejection after erasure. Preserve three-second silence, reverse animation, audio, themes and catalog navigation. No hard-coded correction of example words or claims of phoneme-level accuracy. Acoustic recognition is delegated to the browser service.
+
+## v0.5 — literal English vocalization experiment
+Owner reports stretched vowels and repeated syllables lost by lexical ASR. Add opt-in phoneme CTC path with acoustic duration-aware rendering, partial clip inference, local model and one unobtrusive mode control. Words mode remains default and unchanged. Phonetic spelling is approximate; no claim that arbitrary sounds or exact timing are recognized. This reuses the prior browser worker/Transformers architecture, with a different model; first-use download explicitly disclosed.

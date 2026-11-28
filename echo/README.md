@@ -1,5 +1,8 @@
-# ECHO — v0.4.0
+# ECHO — v0.5.0
 
 Minimal English voice-to-text experiment. [Play](https://euclidi.github.io/euclidi-games/echo/). Tap the central prompt, grant microphone access and speak naturally. English (US) continuous interim recognition streams hypotheses into the terminal; changes replace only the mistaken portion rather than replaying the entire phrase. The display catches up in a roughly 96–128 ms animation budget after receiving browser results. Actual speech-to-result latency and accuracy depend on the browser's recognition service. Three seconds of silence trigger reverse erasure with a quiet electronic sound; renewed speech interrupts erasure. The top-right control switches light/dark, and the logo returns to the catalog.
 
 No model download, multilingual detector, extra menu or backend in this release. Serve over HTTPS or localhost. Chrome Android is the primary device target; browsers lacking Web Speech show a compatibility message. ECHO saves only theme preference, never transcripts or audio. Browser recognition may process audio remotely. See [Spec](SPEC.md), [Roadmap](ROADMAP.md), [Status](STATUS.md). Earlier experimental model files are retained in source but not loaded by this version.
+
+## Experimental literal sound option
+Tap the small bottom mode switch and enable the microphone. English Gruut phoneme CTC inference runs locally in a worker; it produces approximate sound spelling, not normal orthography, and stretches held sounds from estimated voiced durations. It is opt-in because the pinned q4 model is approximately 90 MB and actual device latency/accuracy remain unverified. No audio upload by literal mode. The earlier 'no model download' statement applies to words mode only. Source: https://huggingface.co/onnx-community/wav2vec2-ljspeech-gruut-ONNX (Apache-2.0).
