@@ -1,4 +1,4 @@
-# Status — 2026-11-28 — development 0.5
+# Status — 2026-11-28 — development 0.6
 
 Source implementation commits: material d3a1bff12c9c3b092df30455f88c8e66efbf003f, worker 8462f9506aae5d091bdf77be417955b7991b4bf9, material test b586c05b56c2de8f9c3e905582ea50de6c4986f2, range 35e52ddfe8ab09949596265d23557bc2bb6a40d3.
 
@@ -28,3 +28,8 @@ Publication workflow c3a1444 builds Rust/WASM, runs reference and parity tests, 
 ## Revision 0.5 — sandbox feedback
 
 Start empty; each fictional shot requires a deliberate reload action with visible viewmodel motion. Added cosmetic sight geometry and exterior details, firmer visual response and damage-driven residual surface dents. This is a fictional visual dent, not a simulated penetration channel, true cavity, or calibrated real gel. Core relaxation kernel remains unchanged. Inspection controls collapse into optional tools and specimen placement can be dragged directly. Browser smoke now checks loading and shot gating. Source syntax parsed; runtime and visual quality pending. No sourced high-quality rifle or rigged hands yet; no functional internal mechanism.
+
+
+## Revision 0.6 — viewmodel refinement
+
+Owner requested continued model improvement. Cosmetic sculpt now uses subdivided longitudinal curves, smoothed seams, a reworked stock silhouette, fine surface textures and a nonfunctional muzzle appearance. Added dedicated rifle inspection mode (drag to rotate, wheel to zoom) and integrated the CC0 WRAD arms GLB from the repository with approximate runtime visual posing. The arms are a low-poly asset, and pose quality/contact/clipping have not been visually verified. No internal working weapon mechanism or real-world construction dimensions; model is a fictional visual prop. No gel equations changed. Source module syntax passed; browser QA extended to require the arm asset and capture rifle view. New release/deployment unverified. Revision 0.5 Pages deployment succeeded at 76d9133 (Actions 46162239909); prior owner feedback and records retained.

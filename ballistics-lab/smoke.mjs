@@ -9,9 +9,14 @@ try {
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
   assert((await p.goto(base)).ok());
   await p.waitForFunction(()=>window.BallisticsLab?.snapshot().ready,null,{timeout:60000});
-  assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().revision),'0.5');
+  assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().revision),'0.6');
   if(process.env.REQUIRE_WASM==='1')assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().materialBackend),'Rust/WASM');
+  await p.waitForFunction(()=>window.BallisticsLab.snapshot().armAsset!=='loading',null,{timeout:30000});
+  assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().armAsset),'CC0 rig loaded');
+  await p.locator('#weapon').click();await p.waitForTimeout(300);
+  assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().mode),'weapon');
   if(!mobile)await p.locator('#view canvas').screenshot({path:'ballistics-lab-rifle.png'});
+  await p.locator('#range').click();
   assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().loaded),false);
   await p.locator('#cycle').click();
   await p.waitForFunction(()=>window.BallisticsLab.snapshot().loaded);
