@@ -1,7 +1,7 @@
 import {makeResampler} from './literal-core.mjs?v=0.5.0';
 export async function startLiteral(audio,callbacks){
  let stream=null,worker=null,source=null,node=null,gain=null,closed=false,ready=false,busy=false,finals=[],latest=null;
- let id=0,clip=[],length=0,silence=0,voiced=0,pre=[],noise=.004,nextPartial=9600,active=false,lastWasActive=false;
+ let id=0,clip=[],length=0,silence=0,voiced=0,pre=[],noise=.004,nextPartial=9600,active=false,lastWasActive=false,gap=0;
  const close=()=>{if(closed)return;closed=true;worker?.terminate();stream?.getTracks().forEach(t=>t.stop());try{source?.disconnect();node?.disconnect();gain?.disconnect();}catch{}};
  const fail=message=>{if(closed)return;close();callbacks.error(message);};
  const pack=()=>{const x=new Float32Array(length);let p=0;for(const a of clip){x.set(a,p);p+=a.length;}return x;};
@@ -22,7 +22,7 @@ export async function startLiteral(audio,callbacks){
   node.onaudioprocess=e=>{if(closed||!ready)return;
    const a=resample(e.inputBuffer.getChannelData(0));let sum=0;for(const v of a)sum+=v*v;const rms=Math.sqrt(sum/Math.max(1,a.length));
    const sound=rms>Math.max(.006,noise*3.2);if(!active&&!sound)noise=noise*.98+rms*.02;
-   if(!active){if(!sound){pre.push(a);if(pre.length>Math.ceil(audio.sampleRate/1024*.16))pre.shift();return;}id++;active=true;clip=pre;pre=[];length=clip.reduce((n,b)=>n+b.length,0);if(!lastWasActive)callbacks.speech();lastWasActive=true;callbacks.begin(id);}
+   if(!active){if(!sound){pre.push(a);if(pre.length>Math.ceil(audio.sampleRate/1024*.16))pre.shift();if(lastWasActive){gap+=a.length;if(gap>=4800){lastWasActive=false;gap=0;callbacks.quiet();}}return;}gap=0;id++;active=true;clip=pre;pre=[];length=clip.reduce((n,b)=>n+b.length,0);if(!lastWasActive)callbacks.speech();lastWasActive=true;callbacks.begin(id);}
    clip.push(a);length+=a.length;if(sound){voiced+=a.length;silence=0;}else silence+=a.length;
    if(silence>=4800){finish();lastWasActive=false;callbacks.quiet();return;}
    if(length>=64000){finish();return;}

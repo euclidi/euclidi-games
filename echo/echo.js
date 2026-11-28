@@ -1,4 +1,4 @@
-import {startLiteral} from './literal-capture.mjs?v=0.5.0';
+import {startLiteral} from './literal-capture.mjs?v=0.5.1';
 'use strict';
 (()=>{
  const $=id=>document.getElementById(id),prompt=$('prompt'),output=$('output'),transcript=$('transcript'),tail=$('tail'),theme=$('theme'),modeButton=$('mode');
