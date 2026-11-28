@@ -112,7 +112,8 @@ export const getTheme=id=>THEMES.find(t=>t.id===id)||THEMES[0];
 export const rainbow=['#f45f6b','#ffac55','#f5dd66','#65d59a','#69a8ef','#ba83e6'];
 export function mix(a,b,t){let n=x=>parseInt(x.slice(1),16);let A=n(a),B=n(b);return '#'+[16,8,0].map(s=>Math.round((A>>s&255)*(1-t)+(B>>s&255)*t).toString(16).padStart(2,'0')).join('')}
 export function glyph(c,name,x,y,size,col,detail,dir=3,frame=0){let rows=patterns[name]||patterns.star,step=size/8;for(let v=0;v<8;v++)for(let u=0;u<8;u++){if(rows[v][u]!== '#')continue;let X=dir===1?7-u:u;let color=(v===0||u===0)?mix(col,'#ffffff',.26):v>=6?mix(col,'#000000',.23):col;if(detail&&(v===3||v===4)&&(u===2||u===5)&&name!=='ring')color=detail;c.fillStyle=color;c.fillRect(Math.round(x+X*step),Math.round(y+v*step+(frame&&v>=6?1:0)),Math.ceil(step),Math.ceil(step));}}
-export function enemyColor(t,i){let col=i===0?mix(t.hero,'#ff4545',.65):i===1?mix(t.accent,'#f794e9',.65):i===2?mix(t.wall,'#63e9ef',.7):mix(t.hero,'#ff9a46',.55);return t.id==='classic'?col:readable(col,mix(t.bg,t.wall,.07),4)}
+const CHASER_COLORS={"420":["#73b45a","#bcdb6b","#dcaa73","#a2cdd0"],"newyear":["#ffdb67","#aa8ef9","#85e4f4","#f49375"],"mlk":["#cfae72","#bccfdf","#dfd9b9","#8bb5a0"],"lunar":["#e64d42","#64c6a7","#f5c851","#fa9f65"],"valentine":["#e84e79","#ffadd0","#b38be7","#ee7463"],"carnival":["#9465e8","#53c88c","#ffd45e","#ef7bb5"],"stpatrick":["#70d55f","#eac252","#79b6d8","#aa9a66"],"holi":["#f36bae","#ffb842","#52dfcf","#a991f8"],"ramadan":["#69b9d6","#f5d17b","#ae9ce6","#85bfae"],"eid":["#65c7a2","#f5cd73","#adcfe8","#ed9cbd"],"spring":["#f4a6b9","#b3c7f5","#f8d973","#8fdfac"],"earth":["#58c58b","#4d9fe7","#e1bc77","#c5e5c5"],"cincodemayo":["#e95e49","#65b85f","#ebce61","#c17cd5"],"memorial":["#bccedc","#dc9f9a","#efdcb4","#86a3d4"],"pride":["#e46b8c","#efc356","#6ed0a2","#9a87f5"],"juneteenth":["#e95759","#7ea3e5","#f5deb0","#72c2aa"],"july4":["#e85b64","#83a8f8","#ebdebc","#e7af65"],"labor":["#d69b52","#82a7c2","#c3c8be","#e26956"],"midautumn":["#efd28c","#dd95a6","#b2a7e4","#7bc2ba"],"halloween":["#e5d6b7","#a779d1","#ef8a35","#8dce6e"],"diwali":["#efaf49","#ec7e62","#d9c563","#c28bdc"],"daydead":["#f0bb46","#e4d8cf","#e966a2","#62d2bb"],"veterans":["#a5bd9b","#bbc9da","#dec68d","#d88f81"],"thanksgiving":["#df8f42","#c07b63","#f1c16e","#aabf72"],"hanukkah":["#83acdf","#ebdfb7","#adc6e3","#cba965"],"christmas":["#e95658","#53bc77","#b2dff0","#e3c360"],"kwanzaa":["#e36259","#8dc46a","#ecbf65","#e0a28a"],"winter":["#9ed1ea","#e0eff7","#aca5e6","#7bbacb"],"steam":["#be945b","#dbc280","#8fa5a9","#a66d51"],"cyber":["#67e4ee","#f763bc","#a1e875","#ae86fc"],"psy":["#f17bd5","#c8f578","#82c8f9","#ffb15f"],"vapor":["#c19be8","#f59dc5","#7ed7e3","#f1bb9b"],"ocean":["#85d5eb","#d785c9","#79d0a3","#e4c67b"],"space":["#a0a5ee","#edb46f","#81d3c9","#a7c7ed"],"gothic":["#dfd3c0","#a68ac3","#d0818f","#9cb8a0"],"candy":["#ed8cac","#ecc67c","#9bcbf3","#a1dfb5"],"western":["#d4bb87","#b77e57","#a9b9b5","#dda65a"],"forest":["#83bc76","#cc9964","#dcbce9","#8da9b9"],"noir":["#d6d5cb","#9cacc7","#c3a17e","#a8aaa8"],"dragon":["#a7d367","#e0b6e8","#8daed9","#e3a85b"],"ninja":["#e8b065","#6b9dcd","#ad8ad2","#d98776"],"witch":["#bd87d9","#e5a9ca","#9fb9e5","#dfd49a"],"tiny":["#f2dbcf","#bdd6e8","#e9c099","#c3ddb3"],"alien":["#8bd65c","#83b9be","#e2c975","#bc94dd"],"plumber":["#bb794e","#60b96d","#e6d2a0","#e96f59"],"speed":["#db6059","#88c8d9","#d7bd65","#94a4d8"]};
+export function enemyColor(t,i){if(t.id==='classic')return ['#ff0000','#ffb8ff','#00ffff','#ffb851'][i%4];let col=CHASER_COLORS[t.id]?.[i%4]||t.hero;return readable(col,t.bg,4)}
 export function mazeArt(c,t,rows){
  c.fillStyle=t.bg;c.fillRect(0,0,224,248);
  const wall=(x,y)=>x>=0&&x<28&&y>=0&&y<31&&rows[y][x]==='#';
@@ -176,17 +177,37 @@ function ghostBody(c,col,f,name='ghost'){let styles={lantern:[0,4,10,12,12,12,12
  if(name==='robot'||name==='alien'){line(c,7,0,2,2,col);px(c,6,0,col);px(c,9,0,col)}
  if(name==='jelly'){for(let x=3;x<=12;x+=3)line(c,x+(f?1:0),13,1,2,col)}
 }
-export function drawEnemy(c,t,id,d,f,profile){c.clearRect(0,0,16,16);let col=id===7?profile.color:id===4?'#2121ff':id===6?'#ffffff':enemyColor(t,id%4);
- if(id!==5)ghostBody(c,col,f,id<4?(t.roster?.[id]||t.enemy):'ghost');
- if(id===4||id===6){let ink=id===4?t.accent:'#ff3333';line(c,4,6,2,2,ink);line(c,10,6,2,2,ink);for(let x=3;x<13;x++)px(c,x,10+((x>>1)&1),ink);return}
- if(id!==5&&id!==7){let name=t.roster?.[id]||t.enemy,pattern=patterns[name],dark=mix(col,t.bg,.62),light=mix(col,'#ffffff',.48);
- // small native-resolution crest, identity-specific lower hem and shoulder details
- for(let j=0;j<4;j++)for(let x=0;x<6;x++)if(pattern?.[j][x+1]==='#')px(c,x+5,j+1,light);
- if(id===0)points(c,[[2,3],[3,2],[12,2],[13,3]],light);
- if(id===1)line(c,3,11,10,1,dark);
- if(id===2)points(c,[[1,6],[2,7],[13,7],[14,6],[3,12],[12,12]],light);
- if(id===3)points(c,[[4,11],[5,12],[7,11],[8,12],[10,11],[11,12]],dark);
+const CREATURES=new Set(['rabbit','cat','alien','dragon','skull','robot','mushroom','bat','jelly','fish','turkey','ninja','cap','helmet','pumpkin','eye','mask']);
+function themedChaser(c,t,id,d,f){let name=t.roster[id],col=enemyColor(t,id),palette=ITEM_COLORS[name]||[col,mix(col,'#ffffff',.45),mix(col,t.accent,.45)],shade=mix(col,t.bg,.55),lit=mix(col,'#ffffff',.37),art=bonusArt[name];
+ // Native hand-drawn silhouettes are reused only as shape foundations, never enlarged.
+ let dense=art?.flatMap(row=>row.split('')).filter(ch=>ch!=='.').length||0;
+ if(dense>=62&&name!=='mask'&&name!=='ninja'&&name!=='cap'){
+ let top=art.findIndex(row=>/[^.]/.test(row)),bottom=art.findLastIndex(row=>/[^.]/.test(row)),off=Math.floor((16-(bottom-top+1))/2)-top;
+ for(let y=0;y<14;y++)for(let x=0;x<14;x++){let v=art[y][x];if(v==='.'){continue}let X=d===1?14-x:x+1,Y=y+off;let color=v==='H'?lit:v==='S'?mix(col,t.accent,.45):v==='D'?shade:col;
+ if(name==='bat'&&f&&((x<3)||(x>10)))Y+=1;if(name==='jelly'&&y>bottom-4&&f)X+=x%2?1:-1;if(name==='fish'&&f&&x>10)Y+=1;
+ px(c,X,Y,color)}
+ // Chaser features are two tiny coherent eyes or sensor lights instead of floating white circles.
+ if(CREATURES.has(name)){let eyeY=name==='rabbit'||name==='cat'?7:name==='mushroom'?6:name==='robot'?6:name==='fish'?6:6,eyeInk=name==='robot'||name==='alien'||name==='helmet'?'#d8f9f2':mix(t.bg,'#000000',.7),shift=d===1?-1:d===3?1:0;
+ if(name==='fish'){let x=d===1?11:4;px(c,x,eyeY,'#fff');px(c,x+(d===1?-1:1),eyeY,eyeInk)}else if(name==='eye'){line(c,5+shift,6,6,3,shade);line(c,7+shift,6,2,2,lit)}else{line(c,4+shift,eyeY,2,2,eyeInk);line(c,10+shift,eyeY,2,2,eyeInk);if(name==='robot'||name==='helmet')line(c,5,9,6,1,shade)}}
+ // A two-frame gait/pulse is visible even in symbolic pursuers.
+ if(f&&['coin','clock','dial','gear','star','heart','sun','orb'].includes(name)){px(c,7,1,lit);px(c,8,1,lit)}
+ }else{
+ ghostBody(c,col,f,name);let pattern=patterns[name];for(let y=0;y<4;y++)for(let x=0;x<6;x++)if(pattern?.[y][x+1]==='#')px(c,5+x,1+y,lit);
+ if(name==='crown')points(c,[[3,0],[5,1],[7,0],[9,1],[11,0]],lit);
+ if(name==='moon')line(c,3,3,2,6,shade);
+ if(name==='flower'||name==='clover'||name==='leaf')line(c,7,0,2,3,lit);
+ if(name==='hat'||name==='cap')line(c,2,3,12,1,shade);
+ if(name==='ninja')line(c,3,3,10,2,shade);
+ if(name==='mask')line(c,3,4,10,4,shade);
+ if(name==='ribbon')points(c,[[1,2],[2,1],[3,2],[12,2],[13,1],[14,2]],lit);
+ let shift=d===1?-1:d===3?1:0,dy=d===0?-1:d===2?1:0;for(let x of [5+shift,10+shift]){line(c,x-1,5,3,4,'#f6f6ed');px(c,x+shift,6+dy,shade);px(c,x+shift,7+dy,shade)}
  }
+}
+export function drawEnemy(c,t,id,d,f,profile){c.clearRect(0,0,16,16);
+ if(id<4&&t.id!=='classic'){themedChaser(c,t,id,d,f);return}
+ let col=id===7?profile.color:id===4?'#2121ff':id===6?'#ffffff':enemyColor(t,id%4);
+ if(id!==5)ghostBody(c,col,f,'ghost');
+ if(id===4||id===6){let ink=id===4?t.accent:'#ff3333';line(c,4,6,2,2,ink);line(c,10,6,2,2,ink);for(let x=3;x<13;x++)px(c,x,10+((x>>1)&1),ink);return}
  let dx=[0,-1,0,1][d],dy=[-1,0,1,0][d],shift=d===1?-1:d===3?1:0;
  for(let x of [4+shift,10+shift]){for(let y=4;y<10;y++)for(let u=x-1;u<=x+2;u++)if(!((y===4||y===9)&&(u===x-1||u===x+2)))px(c,u,y,'#fff');line(c,x+dx,6+dy,2,2,id===7?profile.pupil:'#2121ff')}
 }
