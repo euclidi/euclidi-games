@@ -1,7 +1,7 @@
-# Ragdoll Box v0.3
+# Ragdoll Box v0.4
 
 [Play development build](https://euclidi.github.io/euclidi-games/ragdoll-box/)
 
-Tap or click to impart a physical impulse. Hold and drag to grab, release while moving to throw. Reset with the top control or R.
+Tap or click to impart a physical impulse. Hold and drag to grab, release while moving to throw. Tap an empty point in the chamber to request walking there. The mannequin also wanders autonomously. Reset with the top control or R.
 
-The 0.3 build fixes spontaneous damage and intact skin blending, sharpens rendering and adds portrait/landscape layouts. The 0.2 build added local tetrahedral XPBD volume constraints and compact-kernel 3D liquid density constraints. See [SPEC](SPEC.md) and [STATUS](STATUS.md) for the approved target and implementation limits. Public deployment and real-device runtime remain unverified.
+The 0.4 build adds active balance, walking, recovery, and mass-aware interaction. The 0.3 build fixed spontaneous damage and intact skin blending, sharpens rendering and adds portrait/landscape layouts. The 0.2 build added local tetrahedral XPBD volume constraints and compact-kernel 3D liquid density constraints. See [SPEC](SPEC.md) and [STATUS](STATUS.md) for the approved target and implementation limits. Public deployment and real-device runtime remain unverified.
