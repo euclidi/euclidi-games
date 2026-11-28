@@ -1,8 +1,8 @@
 # Ballistics Lab
 
-Development 0.4 — industrial research laboratory and fictional material physics sandbox. No combat or real ammunition calibration.
+Development 0.5 — industrial research laboratory and fictional material physics sandbox. No combat or real ammunition calibration.
 
-[Development route](https://euclidi.github.io/euclidi-games/ballistics-lab/) (Pages deployment not verified). WASD or touch pad to move, drag to look, Space/Fire to launch a virtual pellet, R/Cycle to reset the fictional rifle, I to inspect. Inspect to move, rotate or replace specimens and select visual modes. Replay captures recent material frames; one short recording can be saved locally.
+[Development route](https://euclidi.github.io/euclidi-games/ballistics-lab/) (Pages deployment not verified). WASD or touch pad to move, drag to look, Space/Fire to launch a virtual pellet, R/Load to reload the fictional rifle, I to inspect. Inspect to move, rotate or replace specimens and select visual modes. Replay captures recent material frames; one short recording can be saved locally.
 
 Serve the repository root over HTTP (e.g. python3 -m http.server). Requires WebGL2, ES modules, a module Worker and network access for pinned Three.js and Rapier dependencies. Run node ballistics-lab/test.mjs for material tests.
 
@@ -14,3 +14,5 @@ Browser smoke: install Playwright and Chromium, serve repository root at port 87
 Optional Rust/WASM relaxation build: `rustup target add wasm32-unknown-unknown`, `cargo build --release --target wasm32-unknown-unknown --manifest-path ballistics-lab/wasm/Cargo.toml`, copy the generated `gel_relaxation.wasm` to `ballistics-lab/wasm/gel_relaxation.wasm`, then run `node ballistics-lab/test-wasm.mjs`. The worker identifies the active backend; JS fallback is explicit. CI is configured to compile and test the module and publish only after actual browser capture. Results not yet verified.
 
 0.4: sculpted original cosmetic rifle, rounded interpolated gel surface and continuous damage-volume display. Visual displacement is exaggerated; no real ballistic accuracy is claimed. New browser verification is pending.
+
+0.5: begin empty, reload before each shot, direct drag placement in inspection, optional tool panel, less exaggerated gel motion and persistent cosmetic dents. No calibrated cavity model.

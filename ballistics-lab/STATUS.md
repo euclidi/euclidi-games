@@ -1,4 +1,4 @@
-# Status — 2026-11-28 — development 0.4
+# Status — 2026-11-28 — development 0.5
 
 Source implementation commits: material d3a1bff12c9c3b092df30455f88c8e66efbf003f, worker 8462f9506aae5d091bdf77be417955b7991b4bf9, material test b586c05b56c2de8f9c3e905582ea50de6c4986f2, range 35e52ddfe8ab09949596265d23557bc2bb6a40d3.
 
@@ -23,3 +23,8 @@ Publication workflow c3a1444 builds Rust/WASM, runs reference and parity tests, 
 ## Revision 0.4 — owner playtest response
 
 0.3 was successfully compiled, browser-tested, registered with actual gameplay cover and deployed at fd38512b57fc9613353e1e9cb44fc51010f61133 (Actions 46160632051 and 46160915993). Owner reported primitive rifle model and unconvincing gel response. Shared asset tree inventory (352 entries) contains WRAD arms and 1911/AK47 art, but no documented bolt-action rifle model. This revision replaces the box-built rifle silhouette with original curved, textured cosmetic geometry, adds a rounded finer gel mesh with trilinear displacement interpolation, optical material revision and continuously sampled 3D damage visualization in place of natural-view dots. Displacement presentation is deliberately exaggerated by a fixed visual factor; the fictional material equations, impact mechanics and WASM kernel are unchanged, not a calibrated penetration model. No rigged hands, externally authored rifle asset, or dynamic rigid/soft coupling yet. JS module syntax parsed; new browser/shader/render verification and deployment are pending. Smoke captures an additional actual rifle screenshot. Publication remains conditional on successful browser checks.
+
+
+## Revision 0.5 — sandbox feedback
+
+Start empty; each fictional shot requires a deliberate reload action with visible viewmodel motion. Added cosmetic sight geometry and exterior details, firmer visual response and damage-driven residual surface dents. This is a fictional visual dent, not a simulated penetration channel, true cavity, or calibrated real gel. Core relaxation kernel remains unchanged. Inspection controls collapse into optional tools and specimen placement can be dragged directly. Browser smoke now checks loading and shot gating. Source syntax parsed; runtime and visual quality pending. No sourced high-quality rifle or rigged hands yet; no functional internal mechanism.
