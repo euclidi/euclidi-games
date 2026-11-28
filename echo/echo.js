@@ -4,31 +4,31 @@
  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition, Audio=window.AudioContext||window.webkitAudioContext;
  const timeline=createTimeline(), reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let enabled=false,mode='native',recognition=null,worker=null,stream=null,processor=null,input=null,silentGain=null,audio=null,frame=0,restart=0,failures=0,base='',session=[],speaking=false,epoch=0,tailTimer=0;
- let lastText='', lastTone=0, pending=0, autoSpeech=false, deferredQuiet=false;
+ let lastTone=0,pending=0,autoSpeech=false;
  const now=()=>performance.now(), join=(a,b)=>[a.trim(),b.trim()].filter(Boolean).join(' ');
  function message(text,retry=true){prompt.replaceChildren(document.createTextNode(text+' '));const c=document.createElement('span');c.id='promptCursor';c.textContent='_';c.setAttribute('aria-hidden','true');prompt.append(c);prompt.disabled=!retry;prompt.hidden=false;output.hidden=true;}
  function ready(){prompt.hidden=true;output.hidden=false;}
  function updateMode(){language.textContent=mode==='native'?'language: device · switch to auto':'language: auto · local model';language.setAttribute('aria-label',mode==='native'?'Enable automatic language detection (model download)':'Switch to device language');if(!enabled)message(mode==='auto'?'tap to enable multilingual microphone':Recognition?'tap to enable microphone':'speech unavailable — switch to auto',mode==='auto'||!!Recognition);}
  function tone(kind){try{if(!audio||audio.state!=='running'||now()-lastTone<24)return;lastTone=now();const t=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.setValueAtTime(kind==='erase'?410:520,t);o.frequency.exponentialRampToValueAtTime(180,t+.052);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.022,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.055);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.06);o.onended=()=>{o.disconnect();g.disconnect();};}catch{}}
- function paint(event){clearTimeout(tailTimer);tail.replaceChildren();transcript.textContent=event.value;lastText=event.value;
+ function paint(event){clearTimeout(tailTimer);tail.replaceChildren();transcript.textContent=event.value;
    if(!reduced.matches&&event.glyph){const glyph=document.createElement('span');glyph.textContent=event.glyph;
     if(event.kind==='type'){transcript.textContent=event.value.slice(0,-event.glyph.length);glyph.className='new-glyph';transcript.append(glyph);}
     else{glyph.className='fade-glyph';tail.append(glyph);tailTimer=setTimeout(()=>tail.replaceChildren(),90);}
    }
-   if(event.kind==='erase')tone(event.kind);
+   if(event.kind==='erase'){base=event.value;session=[];if(recognition)recognition.floor=recognition.resultCount||0;tone(event.kind);}
    output.dataset.phase=event.kind==='erase'?'erase':'write';output.scrollTop=output.scrollHeight;
  }
- function loop(time){if(!enabled)return;const e=timeline.step(time);if(e)paint(e);else output.dataset.phase=timeline.snapshot().phase;frame=requestAnimationFrame(loop);}
+ function loop(time){if(!enabled)return;const e=timeline.step(time);if(e)paint(e);else{const phase=timeline.snapshot().phase;if(output.dataset.phase!==phase)output.dataset.phase=phase;}frame=requestAnimationFrame(loop);}
  function beginSpeech(){if(!enabled)return;if(timeline.snapshot().phase==='erase'){base=timeline.snapshot().shown;session=[];if(recognition)recognition.floor=recognition.resultCount||0;}speaking=true;timeline.speak(now());}
  function quiet(){speaking=false;timeline.quiet(now());}
  function setText(value){timeline.set(value,now());if(!speaking)timeline.quiet(now());}
- function stop(text){enabled=false;epoch++;clearTimeout(restart);clearTimeout(tailTimer);cancelAnimationFrame(frame);const r=recognition;recognition=null;try{r?.abort();}catch{}worker?.terminate();worker=null;stream?.getTracks().forEach(t=>t.stop());stream=null;try{processor?.disconnect();input?.disconnect();silentGain?.disconnect();}catch{}processor=input=silentGain=null;audio?.close().catch(()=>{});audio=null;timeline.clear();transcript.textContent='';tail.replaceChildren();lastText=base='';session=[];speaking=autoSpeech=deferredQuiet=false;pending=0;if(text)message(text);language.disabled=false;}
+ function stop(text){enabled=false;epoch++;clearTimeout(restart);clearTimeout(tailTimer);cancelAnimationFrame(frame);const r=recognition;recognition=null;try{r?.abort();}catch{}worker?.terminate();worker=null;stream?.getTracks().forEach(t=>t.stop());stream=null;try{processor?.disconnect();input?.disconnect();silentGain?.disconnect();}catch{}processor=input=silentGain=null;audio?.close().catch(()=>{});audio=null;timeline.clear();transcript.textContent='';tail.replaceChildren();base='';session=[];speaking=autoSpeech=false;pending=0;if(text)message(text);language.disabled=false;}
  function native(){if(!enabled||recognition)return;const r=new Recognition();recognition=r;session=[];r.floor=0;r.resultCount=0;r.continuous=true;r.interimResults=true;r.lang=navigator.language||'en-US';
  r.onstart=()=>{if(recognition===r)ready();};
  r.onspeechstart=()=>{if(recognition===r){failures=0;beginSpeech();}};
  r.onspeechend=()=>{if(recognition===r)quiet();};
- r.onresult=e=>{if(recognition!==r||!enabled)return;failures=0;r.resultCount=e.results.length;
-  if(timeline.snapshot().phase==='erase'){base=timeline.snapshot().shown;session=[];r.floor=e.resultIndex;beginSpeech();}
+ r.onresult=e=>{if(recognition!==r||!enabled)return;failures=0;if(timeline.snapshot().phase==='erase'){beginSpeech();r.floor=e.resultIndex;}
+  r.resultCount=e.results.length;
   session.length=e.results.length;for(let i=Math.max(r.floor,e.resultIndex);i<e.results.length;i++)session[i]=e.results[i][0].transcript;
   const phrase=session.slice(r.floor).filter(Boolean).join(' ');setText(join(base,phrase));};
  r.onerror=e=>{if(recognition!==r||e.error==='aborted'||e.error==='no-speech')return;stop(({'not-allowed':'microphone denied','service-not-allowed':'speech service denied','audio-capture':'microphone unavailable','network':'speech service unavailable','language-not-supported':'device language unsupported'}[e.error]||'recognition failed')+' — tap to retry');};
@@ -36,7 +36,7 @@
  try{r.start();}catch{stop('microphone could not start — tap to retry');}}
  async function automatic(id){
   try{if(!navigator.mediaDevices?.getUserMedia||!Audio||!window.Worker)throw Error('automatic recognition unavailable');
-   message('loading multilingual model…',false);stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}});if(id!==epoch){stream.getTracks().forEach(t=>t.stop());return;}
+   message('loading multilingual model…',false);const acquired=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}});if(id!==epoch){acquired.getTracks().forEach(t=>t.stop());return;}stream=acquired;
    worker=new Worker('./whisper-worker.js?v=0.2.0',{type:'module'});let loaded=false,busy=false,queued=[],speechFrames=[],pre=[],voiced=0,silence=0,age=0;
    const maxQueued=4;
    const dispatch=()=>{if(busy||!loaded||!queued.length||id!==epoch)return;busy=true;const samples=queued.shift();worker.postMessage({type:'transcribe',samples},[samples.buffer]);};
