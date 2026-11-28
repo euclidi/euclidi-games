@@ -1,7 +1,8 @@
 # Roadmap
 
-- Replace deformation cages with tetrahedral XPBD, volume constraints and robust coupling.
-- Implement authored anatomical skin and titanium bones, calibrated joint limits.
-- Add true topology-aware material tearing and skeleton fracture.
-- Upgrade particle approximation to bounded 3D PBF and fluid surface/contact transfer.
-- Test browser initialization, physical stability and mobile performance; tune low-resolution lighting and audio.
+- Replace local tetrahedral proxies with a connected anatomical volumetric mesh, robust inter-region constraints and bidirectional coupling.
+- Calibrate material and joint response and improve anatomical geometry and internal metallic components.
+- Implement topology-aware material separation and structural failure beyond joint boundaries.
+- Reconstruct continuous liquid surfaces; improve contact, conservation and transfer.
+- Verify actual browser boot, touch interactions, frame times, stability, and lighting on mobile and desktop.
+- Vendor or bundle pinned dependencies for more reliable loading.
