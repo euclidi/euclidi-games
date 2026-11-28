@@ -15,6 +15,22 @@
       800
     ]
   },
+  "ballistics lab": {
+    "file": "covers/ballistics-lab-gameplay.webp",
+    "kind": "gameplay",
+    "original_size": [
+      1280,
+      800
+    ],
+    "route": "./ballistics-lab/",
+    "selector": "#view canvas",
+    "sha256": "9526f59b11317c36d2dfad1192384e9cc686669b2c0c7d84a1bd56a8498225d5",
+    "source": "f1357d113c8e978c3e742a6671da1d0b5771b43a",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
   "brick breaker": {
     "file": "covers/brick-breaker-gameplay.webp",
     "kind": "gameplay",
