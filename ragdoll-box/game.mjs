@@ -135,8 +135,8 @@ function reset(){
 }
 function splatter(p,n=10,vel=V()){
  n=Math.min(n,reserve,480-drops.length);reserve-=n;
- for(let i=0;i<n;i++){const dir=V(Math.random()-.5,Math.random()-.25,Math.random()-.5).normalize(),r=.011+Math.random()*.018;const x=p.pos.clone().addScaledVector(dir,p.rx*.85);
- drops.push({x,v:vel.clone().multiplyScalar(.55).addScaledVector(dir,.5+Math.random()*2.2),r,stuck:false,wall:null});}
+ for(let i=0;i<n;i++){const dir=V(Math.random()-.5,Math.random()-.25,Math.random()-.5).normalize(),r=.017+Math.random()*.01;const x=p.pos.clone().addScaledVector(dir,p.rx*1.1);
+ drops.push({x,v:vel.clone().multiplyScalar(.55).addScaledVector(dir,.5+Math.random()*2.2),r,wall:null,attached:null,lambda:0});}
 }
 function components(){
  for(const p of parts)p.comp=p.index;
@@ -210,20 +210,59 @@ function updateSkin(){
  geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();
  for(const p of parts){p.bone.position.copy(p.pos);p.bone.quaternion.copy(p.q);}
 }
-function stepFluid(){
- // Spatial-hash density relaxation for a bounded set of 3D droplets.
- const hash=new Map(),cell=.08,key=(x,y,z)=>x+','+y+','+z,ci=x=>Math.floor(x/cell);
- for(const d of drops){if(!d.stuck){d.v.y-=9.81*DT;d.v.multiplyScalar(.996);d.x.addScaledVector(d.v,DT);}
- const k=key(ci(d.x.x),ci(d.x.y),ci(d.x.z));if(!hash.has(k))hash.set(k,[]);hash.get(k).push(d);}
- for(const d of drops){const ix=ci(d.x.x),iy=ci(d.x.y),iz=ci(d.x.z);for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++)for(const e of hash.get(key(ix+x,iy+y,iz+z))||[]){if(e===d)continue;const v=d.x.clone().sub(e.x),l=v.length(),r=(d.r+e.r)*.87;if(l>1e-6&&l<r&&!d.stuck){d.x.addScaledVector(v,(r-l)/l*.26);d.v.lerp(e.v,.016);}}}
- for(const d of drops){if(d.stuck)continue;
-  if(d.x.y<d.r*.45){d.x.y=d.r*.45;d.v.y=Math.abs(d.v.y)*.06;d.v.x*=.78;d.v.z*=.78;if(d.v.length()<.11){d.stuck=true;d.wall='floor';}}
-  for(const k of ['x','z']){const lim=(k==='x'?W:D)/2-d.r;if(Math.abs(d.x[k])>lim){d.x[k]=Math.sign(d.x[k])*lim;d.v[k]*=-.13;if(Math.random()<.035){d.stuck=true;d.wall=k;}}}
-  if(d.x.y>H-d.r){d.x.y=H-d.r;d.v.y*=-.1;}
-  for(const p of parts){if(d.x.distanceToSquared(p.pos)>Math.pow(p.len*.6+p.rx+.05,2))continue;const axis=V(0,1,0).applyQuaternion(p.q),rel=d.x.clone().sub(p.pos),c=p.pos.clone().addScaledVector(axis,clamp(rel.dot(axis),-p.len*.5,p.len*.5)),n=d.x.clone().sub(c),l=n.length(),r=Math.min(p.rx,p.rz)*.83+d.r;if(l>1e-5&&l<r){n.multiplyScalar(1/l);d.x.addScaledVector(n,r-l);const bv=cv(p.body.linvel());d.v.lerp(bv,.45);d.v.addScaledVector(n,.12);}}
+// Dimensionless compact density kernel and its gradient; fixed support radius in 3D.
+const FH=.075, FRHO=2.85;
+function fluidKernel(r){if(r>=FH)return 0;const q=1-(r/FH)**2;return q*q*q;}
+function fluidGradient(d,r){if(r>=FH||r<1e-7)return V();const q=1-(r/FH)**2;return d.clone().multiplyScalar(-6*q*q/(FH*FH*FRHO));}
+function fluidNeighbors(){
+ const hash=new Map(),key=(x,y,z)=>x+','+y+','+z,ci=x=>Math.floor(x/FH);
+ for(const d of drops){const k=key(ci(d.x.x),ci(d.x.y),ci(d.x.z));if(!hash.has(k))hash.set(k,[]);hash.get(k).push(d);}
+ for(const d of drops){const ix=ci(d.x.x),iy=ci(d.x.y),iz=ci(d.x.z);d.near=[];for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(let c=-1;c<=1;c++)for(const e of hash.get(key(ix+a,iy+b,iz+c))||[])if(e!==d&&d.x.distanceToSquared(e.x)<FH*FH)d.near.push(e);}
+}
+function fluidContact(d){
+ const floor=d.r*.34;if(d.x.y<floor){d.x.y=floor;d.wall='floor';}
+ for(const k of ['x','z']){const lim=(k==='x'?W:D)/2-d.r;if(Math.abs(d.x[k])>lim){d.x[k]=Math.sign(d.x[k])*lim;d.wall=k;}}
+ if(d.x.y>H-d.r){d.x.y=H-d.r;d.wall=null;}
+ for(const p of parts){
+  if(d.x.distanceToSquared(p.pos)>(p.len*.62+p.rx+.1)**2)continue;
+  const local=d.x.clone().sub(p.pos).applyQuaternion(p.q.clone().invert()),cy=clamp(local.y,-p.len*.5,p.len*.5),rad=V(local.x,local.y-cy,local.z);
+  const rx=Math.max(.016,p.rx+d.r),rz=Math.max(.016,p.rz+d.r),ry=Math.min(rx,rz);
+  const n=Math.sqrt((rad.x/rx)**2+(rad.y/ry)**2+(rad.z/rz)**2);
+  if(n>1e-6&&n<1){
+   rad.multiplyScalar(1/n);rad.y+=cy;const contact=rad.applyQuaternion(p.q).add(p.pos);
+   d.x.copy(contact);d.hit=p;d.wall=null;
+  }
  }
 }
-function renderFluid(){const obj=new THREE.Object3D();fluidMesh.count=drops.length;for(let i=0;i<drops.length;i++){const d=drops[i];obj.position.copy(d.x);const r=d.r;obj.scale.set(d.wall==='x'?r*.42:r,d.wall==='floor'?r*.36:r,d.wall==='z'?r*.42:r);obj.updateMatrix();fluidMesh.setMatrixAt(i,obj.matrix);}fluidMesh.instanceMatrix.needsUpdate=true;}
+function stepFluid(){
+ for(const d of drops){
+  d.old=d.x.clone();d.hit=null;
+  if(d.attached){const p=d.attached;d.x.copy(d.local).applyQuaternion(p.q).add(p.pos);d.v.copy(p.body.linvel());if(d.v.length()>2.4||Math.random()<.002){d.attached=null;d.wall=null;}else continue;}
+  d.v.y-=9.81*DT;d.v.multiplyScalar(.995);d.x.addScaledVector(d.v,DT);d.wall=null;
+ }
+ fluidNeighbors();
+ for(let iter=0;iter<3;iter++){
+  for(const d of drops){if(d.attached){d.lambda=0;continue;}let density=1,den=0;const g=V();
+   for(const e of d.near){const diff=d.x.clone().sub(e.x),r=diff.length();density+=fluidKernel(r);const grad=fluidGradient(diff,r);g.add(grad);if(!e.attached)den+=grad.lengthSq();}
+   const C=Math.max(0,density/FRHO-1);d.lambda=-C/(den+g.lengthSq()+55);
+  }
+  for(const d of drops){d.dp=V();if(d.attached)continue;for(const e of d.near){const diff=d.x.clone().sub(e.x),r=diff.length(),grad=fluidGradient(diff,r),repulse=-.00012*(fluidKernel(r)/.72)**4;d.dp.addScaledVector(grad,d.lambda+(e.lambda||0)+repulse);}
+   if(d.dp.length()>.012)d.dp.setLength(.012);
+  }
+  for(const d of drops){if(d.attached)continue;d.x.add(d.dp);fluidContact(d);}
+ }
+ for(const d of drops){
+  if(d.attached)continue;
+  d.v.copy(d.x).sub(d.old).multiplyScalar(1/DT);
+  if(d.wall==='floor'){d.v.y=Math.max(0,d.v.y)*.12;d.v.x*=.82;d.v.z*=.82;}else if(d.wall){d.v[d.wall]*=.15;d.v.y*=.91;}
+  if(d.hit){const p=d.hit,bv=cv(p.body.linvel());d.v.lerp(bv,.46);if(d.v.clone().sub(bv).length()<.95&&Math.random()<.045){d.attached=p;d.local=d.x.clone().sub(p.pos).applyQuaternion(p.q.clone().invert());}}
+  if(d.v.length()>13)d.v.setLength(13);
+ }
+ // XSPH-style viscosity with a separate velocity buffer.
+ for(const d of drops){d.dv=V();if(d.attached)continue;for(const e of d.near)d.dv.addScaledVector(e.v.clone().sub(d.v),.036*fluidKernel(d.x.distanceTo(e.x))/FRHO);}
+ for(const d of drops)if(!d.attached)d.v.add(d.dv);
+}
+function renderFluid(){const obj=new THREE.Object3D();fluidMesh.count=drops.length;for(let i=0;i<drops.length;i++){const d=drops[i];obj.position.copy(d.x);const r=d.r;obj.scale.set(d.wall==='x'?r*.4:d.wall==='floor'?r*1.35:r,d.wall==='floor'?r*.25:r,d.wall==='z'?r*.4:d.wall==='floor'?r*1.35:r);obj.updateMatrix();fluidMesh.setMatrixAt(i,obj.matrix);}fluidMesh.instanceMatrix.needsUpdate=true;}
 function rayXY(e){const r=renderer.domElement.getBoundingClientRect();return V((e.clientX-r.left)/r.width*W-W/2,H-(e.clientY-r.top)/r.height*H,0);}
 function pick(e){
  const r=renderer.domElement.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},camera);
