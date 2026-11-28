@@ -7,3 +7,6 @@ Paced animated transcription and correction, adaptive reverse grapheme deletion,
 
 ## v0.3 revision
 Owner requested automatic language switching. Explicit language-token classification per clip replaces implicit default-English generation; independently decode each clip in its detected language, default auto mode, shorter speech boundaries and unobtrusive detected-language feedback. No guarantee of word-level code switching. Preserve original animation and native fallback.
+
+## v0.4 — English refinement (owner supersedes multilingual direction)
+English-only en-US continuous browser recognition, interim results enabled, no language switch or model download. Prioritize short presentation latency over artificial typing: bounded catch-up across frames, local corrections, monotonic result ledger with stale-final rejection after erasure. Preserve three-second silence, reverse animation, audio, themes and catalog navigation. No hard-coded correction of example words or claims of phoneme-level accuracy. Acoustic recognition is delegated to the browser service.

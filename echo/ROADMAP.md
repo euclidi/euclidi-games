@@ -7,3 +7,6 @@ Owner playtest smoothness, Spanish/English and other languages, first-load downl
 
 ## v0.3
 Verify real alternating multilingual audio on physical devices, especially without pauses, compare latency and accuracy; tune boundary/queue limits or evaluate dedicated code-switch-trained recognizer if needed. Synthetic checks do not certify recognition.
+
+## v0.4
+English-only playtest, compare spoken words with interim and final results, measure actual speech-to-text latency and word error rate using recorded consented samples if available. If browser accuracy remains insufficient, evaluate dedicated English streaming ASR rather than hard-coded substitutions. Old multilingual work is archived in source and not active.
