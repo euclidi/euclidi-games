@@ -103,3 +103,9 @@ Compare maze geometry, glyphs, sprites and ghost skirt/death frames against auth
 ## Revision 1.7.1
 
 Removed the unrelated shooter entry and implementation from PAC-MAN. Original maze, Ghost Mode and first-person mode remain intact.
+
+## Revision 1.8.1 — theme quality audit corrections
+
+All 47 packs retained. Four distinct pursuer silhouettes per non-classic pack; 18 hand-authored 16-pixel player masks for the 11 aesthetic worlds and seven franchise homages; themed wall ornaments and exterior, motion-controlled atmosphere, HUD and intermission card, joystick materials, maze previews, controller navigation, cached first-person wall materials. Original synthetic audio uses 18 genre profiles with event-specific pitches, envelopes and siren speeds. Original classic rendering and gameplay core retained.
+
+Validation: 27 existing regression tests passed in JS evaluation; 828/828 themed event samples finite and distinct within their own packs; 0/46 packs failed the sampled 3:1 wall/player/pellet/enemy contrast check. New regression tests added to test.mjs. These are source and numerical checks, not actual browser/device or listening tests. Holiday sprites and many materials remain procedural; dedicated full-screen individual menus, high-detail first-person props, hand-crafted art for every holiday and actual device performance remain outstanding. No official franchise assets or music included.
