@@ -4,3 +4,6 @@ Approved 2026-11-28. Native HTML, CSS, JavaScript, Web Speech API and Web Audio 
 
 ## v0.2 revision, owner-requested
 Paced animated transcription and correction, adaptive reverse grapheme deletion, stable reading layout and softer sound; three-second silence retained. Automatic spoken-language detection is available via optional local multilingual Whisper Tiny/Transformers.js worker, without translation, preserving native mode for low-latency speech. No scores or menus. Minimal language switch added to avoid forcing a large download or slower local inference on mobile.
+
+## v0.3 revision
+Owner requested automatic language switching. Explicit language-token classification per clip replaces implicit default-English generation; independently decode each clip in its detected language, default auto mode, shorter speech boundaries and unobtrusive detected-language feedback. No guarantee of word-level code switching. Preserve original animation and native fallback.

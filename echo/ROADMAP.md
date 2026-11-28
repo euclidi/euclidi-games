@@ -4,3 +4,6 @@ Initial v0.1.0 scope is implemented. Priorities: (1) publish a development route
 
 ## v0.2
 Owner playtest smoothness, Spanish/English and other languages, first-load download and mobile inference speed; tune VAD and timing from observed behavior. Live browser smoke and actual multilingual model run remain outstanding.
+
+## v0.3
+Verify real alternating multilingual audio on physical devices, especially without pauses, compare latency and accuracy; tune boundary/queue limits or evaluate dedicated code-switch-trained recognizer if needed. Synthetic checks do not certify recognition.
