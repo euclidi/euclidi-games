@@ -1,6 +1,9 @@
 
 const stage=document.querySelector('#stage'), status=document.querySelector('#status');
-const W=5.4,H=3.2,D=1.44,DT=1/120;
+let W=5.4,H=3.2;const D=1.44,DT=1/120;
+let simAge=0,damageWindow=0,roomObjects=[];
+const activeDamage=()=>simAge>1.5&&damageWindow>0;
+function chamberDimensions(){const a=stage.clientWidth/Math.max(1,stage.clientHeight);return a<.93?[3.25,Math.min(5.2,3.25/Math.max(.59,a))]:[5.4,3.2];}
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 let THREE,R,renderer,scene,camera,world,events,skin,geo,fluidMesh,boneMat,parts=[],joints=[],grabs=new Map(),drops=[],reserve=0,acc=0,last=0,ac=null,frameCount=0,breaks=0;
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
@@ -33,19 +36,24 @@ function sound(energy,metal=false,wet=false){
 function lightAndRoom(){
  scene=new THREE.Scene();scene.background=new THREE.Color(0x171718);
  camera=new THREE.OrthographicCamera(-W/2,W/2,H/2,-H/2,.1,30);camera.position.set(0,H/2,8);camera.lookAt(0,H/2,0);
- renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(.76);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.14;stage.prepend(renderer.domElement);
+ renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(2.25,Math.max(1,window.devicePixelRatio*.94)));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.14;stage.prepend(renderer.domElement);
  const key=new THREE.DirectionalLight(0xfff7ed,3.0);key.position.set(-2,5,3);key.target.position.set(0,1,0);key.castShadow=true;key.shadow.mapSize.set(1024,1024);Object.assign(key.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:.1,far:13});key.shadow.normalBias=.012;key.shadow.bias=-.00025;key.shadow.radius=3;scene.add(key,key.target,new THREE.HemisphereLight(0xb9c3cb,0x343235,.95));const rim=new THREE.DirectionalLight(0xdfe7ee,1.35);rim.position.set(2,3,-3);scene.add(rim);
  const es=new THREE.Scene();es.background=new THREE.Color(0x353536);for(const [x,y,z,sx,sy] of [[-3,3,0,3,3],[2,2,3,2,4],[0,5,-2,5,1]]){const o=new THREE.Mesh(new THREE.PlaneGeometry(sx,sy),new THREE.MeshBasicMaterial({color:0xffffff}));o.position.set(x,y,z);o.lookAt(0,1,0);es.add(o);}
  const pm=new THREE.PMREMGenerator(renderer);env=pm.fromScene(es,.06);scene.environment=env.texture;pm.dispose();
+ boneMat=new THREE.MeshStandardMaterial({color:0xd8dce1,metalness:1,roughness:.2,envMapIntensity:1.2});
+ buildRoom();
+}
+function buildRoom(){
+ for(const o of roomObjects){scene.remove(o);o.geometry.dispose();}for(const m of new Set(roomObjects.map(o=>o.material)))m.dispose();roomObjects=[];
+ camera.left=-W/2;camera.right=W/2;camera.top=H/2;camera.bottom=-H/2;camera.position.set(0,H/2,8);camera.lookAt(0,H/2,0);camera.updateProjectionMatrix();
  const wall=new THREE.MeshStandardMaterial({color:0x252628,roughness:.89,metalness:.03});
  const floor=new THREE.MeshStandardMaterial({color:0x303033,roughness:.73,metalness:.09});
- const box=(x,y,z,sx,sy,sz,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.receiveShadow=true;scene.add(o);return o;};
+ const box=(x,y,z,sx,sy,sz,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.receiveShadow=true;scene.add(o);roomObjects.push(o);return o;};
  box(0,H/2,-D/2-.06,W,H,.12,wall);box(0,-.035,0,W,.07,D,floor);box(0,H+.04,0,W,.08,D,wall);box(-W/2-.035,H/2,0,.07,H,D,wall);box(W/2+.035,H/2,0,.07,H,D,wall);
- boneMat=new THREE.MeshStandardMaterial({color:0xd8dce1,metalness:1,roughness:.2,envMapIntensity:1.2});
 }
 function resize(){
- const w=stage.clientWidth-4,h=stage.clientHeight-4;if(w<1||h<1)return;
- const cw=Math.floor(Math.min(w,h*W/H)),ch=Math.floor(cw*H/W);renderer.setSize(cw,ch,true);
+ const w=stage.clientWidth-2,h=stage.clientHeight-2;if(w<1||h<1)return;
+ const cw=Math.floor(Math.min(w,h*W/H)),ch=Math.floor(cw*H/W);renderer.setPixelRatio(Math.min(2.25,Math.max(1,window.devicePixelRatio*.94)));renderer.setSize(cw,ch,true);
 }
 function segDistance(p,a,b){const ab=b.clone().sub(a);return p.distanceTo(a.clone().addScaledVector(ab,clamp(p.clone().sub(a).dot(ab)/ab.lengthSq(),0,1)));}
 function smin(a,b,k){const h=clamp(.5+.5*(b-a)/k,0,1);return b*(1-h)+a*h-k*h*(1-h);}
@@ -96,10 +104,10 @@ function buildSkin(){
 }
 const dirs=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
 function makePart(p,i){
- p.av=V(...p.a);p.bv=V(...p.b);p.center=p.av.clone().lerp(p.bv,.5);p.axis=p.bv.clone().sub(p.av).normalize();p.len=p.av.distanceTo(p.bv);p.rot=Q().setFromUnitVectors(V(0,1,0),p.axis);p.inv=p.rot.clone().invert();p.index=i;p.stress=0;p.leak=0;p.comp=i;
- const desc=R.RigidBodyDesc.dynamic().setTranslation(p.center.x,p.center.y+.32,p.center.z).setRotation(p.rot).setLinearDamping(.16).setAngularDamping(.48).setCcdEnabled(true);
+ p.av=V(...p.a);p.bv=V(...p.b);p.center=p.av.clone().lerp(p.bv,.5);p.axis=p.bv.clone().sub(p.av).normalize();p.len=p.av.distanceTo(p.bv);p.rot=Q().setFromUnitVectors(V(0,1,0),p.axis);p.inv=p.rot.clone().invert();p.index=i;p.stress=0;p.leak=0;p.comp=0;
+ const desc=R.RigidBodyDesc.dynamic().setTranslation(p.center.x,p.center.y+.08,p.center.z).setRotation(p.rot).setLinearDamping(.32).setAngularDamping(1.15).setCcdEnabled(true);
  p.body=world.createRigidBody(desc);
- const co=R.ColliderDesc.capsule(Math.max(.006,p.len*.48),Math.min(p.rx,p.rz)*.79).setMass(p.m).setFriction(.72).setRestitution(.08).setActiveEvents(R.ActiveEvents.CONTACT_FORCE_EVENTS).setContactForceEventThreshold(70);
+ const co=R.ColliderDesc.capsule(Math.max(.006,p.len*.38),Math.min(p.rx,p.rz)*.68).setMass(p.m).setFriction(.72).setRestitution(.08).setActiveEvents(R.ActiveEvents.CONTACT_FORCE_EVENTS).setContactForceEventThreshold(70);
  p.collider=world.createCollider(co,p.body);
  p.bone=new THREE.Group();const shaft=new THREE.Mesh(new THREE.CylinderGeometry(p.rx*.29,p.rx*.34,p.len,10),boneMat);shaft.castShadow=true;p.bone.add(shaft);
  for(const s of [-1,1]){const end=new THREE.Mesh(new THREE.SphereGeometry(p.rx*.39,12,8),boneMat);end.position.y=s*p.len/2;p.bone.add(end);}
@@ -117,7 +125,8 @@ function makePart(p,i){
 }
 function boundary(x,y,z,sx,sy,sz){world.createCollider(R.ColliderDesc.cuboid(sx,sy,sz).setTranslation(x,y,z).setFriction(.85).setRestitution(.09));}
 function reset(){
- grabs.clear();acc=0;breaks=0;drops=[];reserve=480;
+ grabs.clear();acc=0;simAge=0;damageWindow=0;breaks=0;drops=[];reserve=480;
+ const [nw,nh]=chamberDimensions();if(nw!==W||nh!==H){W=nw;H=nh;buildRoom();resize();}
  if(skin){scene.remove(skin);geo.dispose();skin.material.dispose();}
  for(const p of parts){scene.remove(p.bone);p.bone.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material!==boneMat)o.material.dispose();});}
  if(fluidMesh){scene.remove(fluidMesh);fluidMesh.geometry.dispose();fluidMesh.material.dispose();}
@@ -127,11 +136,11 @@ function reset(){
  parts=data();parts.forEach(makePart);joints=[];
  for(const p of parts){if(!p.parent)continue;const parent=parts.find(a=>a.n===p.parent),anchor=p.av.clone();const a=anchor.clone().sub(parent.center).applyQuaternion(parent.inv),b=anchor.clone().sub(p.center).applyQuaternion(p.inv);
   const j=world.createImpulseJoint(R.JointData.spherical(a,b),parent.body,p.body,true);j.setContactsEnabled(false);
-  joints.push({j,a:parent.index,b:p.index,la:a,lb:b,stress:0,broken:false,limit:p.hinge?2.18:p.n==='neck'?.88:2.35,base:parent.rot.clone().invert().multiply(p.rot)});
+  joints.push({j,a:parent.index,b:p.index,la:a,lb:b,stress:0,broken:false,limit:p.hinge?2.18:p.n==='neck'?.95:2.5,base:parent.rot.clone().invert().multiply(p.rot)});
  }
  buildSkin();
  fluidMesh=new THREE.InstancedMesh(new THREE.SphereGeometry(1,9,6),new THREE.MeshStandardMaterial({color:0xff00a8,roughness:.26,metalness:.05,envMapIntensity:.7}),480);fluidMesh.count=0;fluidMesh.frustumCulled=false;scene.add(fluidMesh);
- parts[0].body.applyImpulse({x:1.1,y:0,z:.22},true);
+ parts[0].body.applyImpulse({x:.28,y:0,z:.05},true);
 }
 function splatter(p,n=10,vel=V()){
  n=Math.min(n,reserve,480-drops.length);reserve-=n;
@@ -155,10 +164,10 @@ function updateJoints(){
  const a=parts[j.a],b=parts[j.b],qa=Q().copy(a.body.rotation()),qb=Q().copy(b.body.rotation());
  const rel=qa.clone().invert().multiply(qb).multiply(j.base.clone().invert());if(rel.w<0){rel.x*=-1;rel.y*=-1;rel.z*=-1;rel.w*=-1;}
  const angle=2*Math.acos(clamp(rel.w,-1,1)),axis=V(rel.x,rel.y,rel.z);
- if(angle>j.limit&&axis.lengthSq()>.00001){axis.normalize().applyQuaternion(qa);const t=axis.multiplyScalar(clamp((angle-j.limit)*.55,0,.22));a.body.applyTorqueImpulse(t,true);b.body.applyTorqueImpulse(t.clone().negate(),true);}
+ if(angle>j.limit&&axis.lengthSq()>.00001){axis.normalize().applyQuaternion(qa);const t=axis.multiplyScalar(clamp((angle-j.limit)*.035,0,Math.min(.04,b.m*.012)));a.body.applyTorqueImpulse(t,true);b.body.applyTorqueImpulse(t.clone().negate(),true);}
  const av=cv(a.body.linvel()),bv=cv(b.body.linvel()),diff=av.distanceTo(bv);
- j.stress=Math.max(0,j.stress-DT*4)+DT*Math.max(0,diff-5)*5+DT*Math.max(0,angle-j.limit)*4;
- if(j.stress>15||a.stress+b.stress>90)breakJoint(j);
+ j.stress=activeDamage()?Math.max(0,j.stress-DT*8)+DT*Math.max(0,diff-8)*3+DT*Math.max(0,angle-j.limit)*1.5:0;
+ if(activeDamage()&&((j.stress>22&&diff>7)||a.stress+b.stress>160))breakJoint(j);
  }
 }
 function signedVolume(a,b,c,d){return b.clone().sub(a).dot(c.clone().sub(a).cross(d.clone().sub(a)))/6;}
@@ -192,7 +201,7 @@ function stepSoft(p){
   }
   for(let i=0;i<7;i++){
    const n=p.nodes[i],before=n.x.clone();projectRoom(n);
-   if(iter===0&&i<6){const c=n.x.clone().sub(before);if(c.lengthSq()>1e-8){c.multiplyScalar(p.m*.75);if(c.length()>.5)c.setLength(.5);p.body.applyImpulseAtPoint(c,n.x,true);}}
+   if(iter===0&&i<6){const c=n.x.clone().sub(before);if(c.lengthSq()>1e-8){c.multiplyScalar(p.m*.75);if(c.length()>.075)c.setLength(.075);p.body.applyImpulseAtPoint(c,n.x,true);}}
   }
  }
  let v=0,rv=0;for(const t of p.tets){v+=Math.abs(signedVolume(...t.ids.map(i=>p.nodes[i].x)));rv+=Math.abs(t.v);}p.volumeRatio=v/rv;
@@ -273,25 +282,27 @@ function pointer(){
  const c=renderer.domElement;
  c.addEventListener('pointerdown',e=>{e.preventDefault();try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(_){}const hit=pick(e);if(!hit)return;c.setPointerCapture(e.pointerId);const {p,point}=hit,t=rayXY(e);t.z=point.z;grabs.set(e.pointerId,{part:p,local:point.clone().sub(p.pos).applyQuaternion(p.q.clone().invert()),target:t,last:t.clone(),velocity:V(),time:performance.now(),active:false,moved:0});});
  c.addEventListener('pointermove',e=>{const g=grabs.get(e.pointerId);if(!g)return;e.preventDefault();const p=rayXY(e);p.z=g.target.z;const now=performance.now(),dt=Math.max(.012,(now-(g.moveTime||g.time))/1000);g.moveTime=now;g.moved+=p.distanceTo(g.target);g.velocity.lerp(p.clone().sub(g.target).multiplyScalar(1/dt),.6);g.target.copy(p);if(g.moved>.035)g.active=true;});
- const end=(e,cancel=false)=>{const g=grabs.get(e.pointerId);if(!g)return;grabs.delete(e.pointerId);if(cancel)return;const p=g.part,pt=g.local.clone().applyQuaternion(p.q).add(p.pos);if(!g.active&&performance.now()-g.time<220){const impulse=V((p.pos.x-pt.x)*9,(p.pos.y-pt.y)*6,-.65).normalize().multiplyScalar(Math.min(13,p.m*1.5));p.body.applyImpulseAtPoint(impulse,pt,true);for(const n of p.nodes)n.x.addScaledVector(impulse,-.002);p.stress+=3;sound(13);}else if(performance.now()-(g.moveTime||g.time)<100){const v=g.velocity.clone();if(v.length()>12)v.setLength(12);p.body.applyImpulseAtPoint(v.multiplyScalar(p.m*.34),pt,true);}};
+ const end=(e,cancel=false)=>{const g=grabs.get(e.pointerId);if(!g)return;grabs.delete(e.pointerId);if(cancel)return;const p=g.part,pt=g.local.clone().applyQuaternion(p.q).add(p.pos);if(!g.active&&performance.now()-g.time<220){const impulse=V((p.pos.x-pt.x)*9,(p.pos.y-pt.y)*6,-.65).normalize().multiplyScalar(Math.min(13,p.m*1.5));p.body.applyImpulseAtPoint(impulse,pt,true);for(const n of p.nodes)n.x.addScaledVector(impulse,-.002);damageWindow=Math.max(damageWindow,.45);p.stress+=activeDamage()?1:0;sound(13);}else if(performance.now()-(g.moveTime||g.time)<100){const v=g.velocity.clone();if(v.length()>12)v.setLength(12);if(v.length()>5)damageWindow=2.5;p.body.applyImpulseAtPoint(v.multiplyScalar(p.m*.34),pt,true);}};
  c.addEventListener('pointerup',e=>end(e));c.addEventListener('pointercancel',e=>end(e,true));c.addEventListener('lostpointercapture',e=>end(e,true));
  document.querySelector('#reset').onclick=reset;document.querySelector('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){status.textContent='Fullscreen unavailable in this browser.';status.hidden=false;setTimeout(()=>status.hidden=true,1800);}};
  window.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r')reset();});new ResizeObserver(resize).observe(stage);
 }
 function tick(){
+ simAge+=DT;damageWindow=Math.max(0,damageWindow-DT);
  for(const g of grabs.values()){if(performance.now()-g.time>135)g.active=true;if(!g.active)continue;
  const p=g.part,pt=g.local.clone().applyQuaternion(Q().copy(p.body.rotation())).add(cv(p.body.translation())),dv=g.target.clone().sub(pt).multiplyScalar(24).sub(cv(p.body.linvel()).multiplyScalar(.85));if(dv.length()>18)dv.setLength(18);p.body.applyImpulseAtPoint(dv.multiplyScalar(p.m*DT*7),pt,true);
- p.stress+=Math.max(0,g.target.distanceTo(pt)-.22)*DT*4;
+ if(g.velocity.length()>5||g.target.distanceTo(pt)>.4)damageWindow=2.5;
+ if(activeDamage())p.stress+=Math.max(0,g.target.distanceTo(pt)-.3)*DT*5;
  }
  // Soft depth restraint, not a 2D body lock.
  for(const p of parts){const z=p.body.translation().z;p.body.applyImpulse({x:0,y:0,z:-z*p.m*DT*3.5},true);}
  world.step(events);
- events.drainContactForceEvents(e=>{const f=e.totalForceMagnitude(),p=parts.find(p=>p.collider.handle===e.collider1()||p.collider.handle===e.collider2());if(!p||!Number.isFinite(f))return;const impulse=f*DT;if(impulse>5){p.stress+=Math.min(12,(impulse-5)*.33);if(impulse>12&&Math.random()<.15)sound(impulse,p.bone.visible);if(p.stress>32&&p.leak===0){p.leak=16;splatter(p,12,cv(p.body.linvel()));}}});
+ events.drainContactForceEvents(e=>{const f=e.totalForceMagnitude(),p=parts.find(p=>p.collider.handle===e.collider1()||p.collider.handle===e.collider2());if(!p||!Number.isFinite(f))return;const impulse=f*DT;if(impulse>5){if(impulse>12&&Math.random()<.15)sound(impulse,p.bone.visible);if(activeDamage()&&impulse>18){p.stress+=Math.min(10,(impulse-18)*.16);if(p.stress>55&&p.leak===0){p.leak=16;splatter(p,12,cv(p.body.linvel()));}}}});
  updateJoints();for(const p of parts)stepSoft(p);if(drops.length)stepFluid();
 }
 function loop(t){requestAnimationFrame(loop);if(!last)last=t;acc+=Math.min(.045,(t-last)/1000);last=t;let count=0;while(acc>=DT&&count<5){tick();acc-=DT;count++;}if(count===5)acc=0;updateSkin();renderFluid();renderer.render(scene,camera);frameCount++;}
 async function boot(){
- try{[THREE,R]=await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js'),import('https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.17.3/+esm')]);R=R.default||R;await R.init();lightAndRoom();reset();pointer();resize();status.hidden=true;requestAnimationFrame(loop);window.ragdollBox={get metrics(){return{parts:parts.length,vertices:rest.length,joints:joints.length,breaks,droplets:drops.length,reserve,frames:frameCount,tetrahedra:parts.reduce((n,p)=>n+p.tets.length,0),meanVolumeRatio:parts.reduce((n,p)=>n+p.volumeRatio,0)/parts.length}},reset};}
+ try{[THREE,R]=await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js'),import('https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.17.3/+esm')]);R=R.default||R;await R.init();lightAndRoom();reset();pointer();resize();status.hidden=true;requestAnimationFrame(loop);window.ragdollBox={get metrics(){return{parts:parts.length,vertices:rest.length,joints:joints.length,breaks,droplets:drops.length,reserve,frames:frameCount,simAge,damageWindow,chamber:[W,H,D],pixelRatio:renderer.getPixelRatio(),tetrahedra:parts.reduce((n,p)=>n+p.tets.length,0),meanVolumeRatio:parts.reduce((n,p)=>n+p.volumeRatio,0)/parts.length}},reset};}
  catch(e){console.error(e);status.textContent='Simulation failed to initialize. Check WebGL and your connection, then reload.';status.hidden=false;}
 }
 boot();
