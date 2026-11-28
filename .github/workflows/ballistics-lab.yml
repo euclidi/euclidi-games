@@ -1,0 +1,40 @@
+name: Ballistics Lab browser verification
+on:
+  push:
+    branches: [main]
+    paths: ['ballistics-lab/**', '.github/workflows/ballistics-lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Material tests
+        run: node ballistics-lab/test.mjs
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Browser smoke
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/ballistics-http.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" 2>/dev/null || true' EXIT
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8765/ballistics-lab/ >/dev/null && break; sleep 1; done
+          node ballistics-lab/smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: ballistics-lab-real-browser-frames
+          path: |
+            ballistics-lab-gameplay.png
+            ballistics-lab-mobile.png
+          if-no-files-found: error
