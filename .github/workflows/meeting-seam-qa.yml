@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/meeting-seam-qa.yml'
+      - 'meeting-seam/game.mjs'
+      - 'meeting-seam/core.mjs'
+      - 'meeting-seam/index.html'
   workflow_run:
     workflows: ['Meeting Seam asset bake']
     types: [completed]

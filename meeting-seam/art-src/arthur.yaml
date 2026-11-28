@@ -80,7 +80,7 @@ bones:
   scarf_2:    {parent: scarf_1, pos: [0, -0.12, 0], rot: "[-0.05 + 0.20*scarf + scarf_wave*sin(p - 2.4), 0, 0]"}
   scarf_3:    {parent: scarf_2, pos: [0, -0.12, 0], rot: "[-0.10*scarf + scarf_wave*sin(p - 3.6), 0, 0]"}
   scarf_tip:  {parent: scarf_3, pos: [0, -0.12, 0]}
-  swordgrip:  {parent: wrist_R, rot: "[sword_pitch, 0, 0]"}   # lets a windup cock the blade back
+  swordgrip:  {parent: wrist_R, inherit_rot: false, inherit_scale: false, rot: "[sword_pitch, 0, 0]"}   # lets a windup cock the blade back
   # side view: the smear arc turned into the profile plane (vertical slashes read; flat ones are edge-on)
   fxspace:    {parent: root, pos: "[-0.20, smear_y, smear_z]", rot: "[0, 0, pi/2]"}   # x: sword side
 
@@ -224,6 +224,7 @@ parts:
 
 sockets:
   lamp: {bone: head, offset: [0, 0.213, 0.27]}
+  pick_tip: {bone: swordgrip, offset: [0, 0.40, 0.45]}
 
 animations:
   idle:
@@ -236,7 +237,7 @@ animations:
       foot_R: [0.13, 0, -0.07]
       hand_L: [0.33, 0.09, 0.10]
       hand_R: [0.28, 0.10, 0.10]
-      sword_pitch: -0.35
+      sword_pitch: 0.95
   walk:
     frames: 24
     ms: 45
@@ -250,7 +251,7 @@ animations:
       pitch_foot_R: "0.5*pos(sin(p))"
       hand_L: "[0.30, 0.12, 0.06-0.12*cos(p)]"
       hand_R: "[0.28, 0.15, 0.10+0.08*cos(p)]"
-      sword_pitch: -0.45
+      sword_pitch: 1.05
   mine:
     frames: 24
     ms: 44
@@ -261,9 +262,9 @@ animations:
       head_pitch: "0.07+0.06*pos(-sin(p))"
       foot_L: [0.13, 0, 0.17]
       foot_R: [0.13, 0, -0.16]
-      hand_L: "[0.22, 0.24+0.16*sin(p), 0.30-0.12*sin(p)]"
-      hand_R: "[0.24, 0.26+0.28*sin(p), 0.24-0.21*sin(p)]"
-      sword_pitch: "-0.35-0.95*sin(p)"
+      hand_L: "[0.25, 0.37+0.32*sin(p), 0.28-0.24*sin(p)]"
+      hand_R: "[0.24, 0.47+0.35*sin(p), 0.22-0.28*sin(p)]"
+      sword_pitch: "0.35-1.25*sin(p)"
   work:
     frames: 8
     ms: 100

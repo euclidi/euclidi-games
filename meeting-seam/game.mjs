@@ -7,7 +7,8 @@ cv.width=800*S;cv.height=340*S;for(const ctx of [wg,ag,as,c]){ctx.scale(S,S);ctx
 let g=wg, silhouette=null;
 const art=createArt();
 const baked={miners:[null,null],props:{},status:'loading'};
-async function loadAtlas(name){let [meta,img]=await Promise.all([fetch('./assets/'+name+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(name+' metadata unavailable');return r.json()}),new Promise((resolve,reject)=>{let img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src='./assets/'+name+'.png'})]);if(!meta.spritekiln||!meta.frames)throw Error(name+' invalid atlas');return {meta,img}}
+const ASSET_REV='0.5.1';
+async function loadAtlas(name){let [meta,img]=await Promise.all([fetch('./assets/'+name+'.json?v='+ASSET_REV,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(name+' metadata unavailable');return r.json()}),new Promise((resolve,reject)=>{let img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src='./assets/'+name+'.png?v='+ASSET_REV})]);if(!meta.spritekiln||!meta.frames)throw Error(name+' invalid atlas');return {meta,img}}
 function frameOf(atlas,clip,dir,time,ratio){let k=atlas.meta.spritekiln,anim=k.animations[clip]||k.animations.idle,mirrored=!anim.directions[dir]&&!!k.mirrors?.[dir],v=anim.directions[dir]||anim.directions[k.mirrors?.[dir]]||Object.values(anim.directions)[0];if(!v?.frames?.length)return null;let n=v.frames.length,total=v.durations.reduce((a,b)=>a+b,0),t=((time%total)+total)%total,index=0;if(ratio!==undefined)index=Math.min(n-1,Math.floor(Math.max(0,ratio)*n));else while(index<n-1&&t>=v.durations[index])t-=v.durations[index++];return {r:atlas.meta.frames[v.frames[index]].frame,p:k.pivot,mirror:mirrored,lamp:v.sockets?.lamp?.[index]}}
 function bakedPerson(a,i){const atlas=baked.miners[i];if(!atlas)return null;let d=a.moving?a.dir:a.d,clip=a.moving?'walk':a.job==='mine'?'mine':['support','rail','lamp','push'].includes(a.job)?'work':'idle',duration=i===0?1.05:.28,v=frameOf(atlas,clip,d>0?'e':'w',clip==='walk'?a.travel*1080/32:m.time*1000,clip==='mine'?Math.min(.999,a.phase/duration):undefined);if(!v)return null;let scale=.73,x=a.x,y=m.F,sign=v.mirror?-1:1;g.save();g.translate(Math.round(x*2)/2,y);g.scale(sign,1);g.drawImage(atlas.img,v.r.x,v.r.y,v.r.w,v.r.h,-v.p.x*scale,-v.p.y*scale,v.r.w*scale,v.r.h*scale);g.restore();let aim=clip==='mine'&&a.data?Math.atan2(a.data.y-(y-54),Math.max(12,Math.abs(a.data.x-x))):clip==='work'?.24:0;return v.lamp?[x+v.lamp[0]*scale*sign,y+v.lamp[1]*scale,d,aim]:[x+d*10,y-54,d,aim]}
 function cropProp(atlas){let v=frameOf(atlas,'idle','e',0);let out=document.createElement('canvas');out.width=v.r.w;out.height=v.r.h;let t=out.getContext('2d',{willReadFrequently:true});t.drawImage(atlas.img,v.r.x,v.r.y,v.r.w,v.r.h,0,0,v.r.w,v.r.h);let p=t.getImageData(0,0,out.width,out.height).data,L=out.width,R=-1,T=out.height,B=-1;for(let y=0;y<out.height;y++)for(let x=0;x<out.width;x++)if(p[(y*out.width+x)*4+3]>60){L=Math.min(L,x);R=Math.max(R,x);T=Math.min(T,y);B=Math.max(B,y)}if(R<L)throw Error('empty sprite');let c=document.createElement('canvas');c.width=R-L+1;c.height=B-T+1;c.getContext('2d').drawImage(out,L,T,c.width,c.height,0,0,c.width,c.height);return c}
@@ -69,8 +70,8 @@ function props(){
    }
  }
  for(let a of m.miners){let x=a.cart,img=a.d>0?propArt('cart',art.cart):propArt('barrow',art.barrow);g.save();g.translate(Math.round(x),F-(a.d>0?4:0));g.scale(a.d,1);
-   sprite(img,-23,-22,46,22);
-   for(let i=0;i<Math.ceil(a.load*2);i++){let sz=2+Math.pow(hash(i,44),1.5)*6;rockSprite(i%3,-13+hash(i,8)*26,-18-Math.floor(i/7)*3-hash(i,6)*3,sz,sz*.7,hash(i,17)*2,!!(i%2))}
+   let h=a.d>0?Math.min(30,46*img.height/img.width):22;sprite(img,-23,-h,46,h);
+   for(let i=0;i<Math.ceil(a.load*2);i++){let sz=2+Math.pow(hash(i,44),1.5)*6;rockSprite(i%3,-13+hash(i,8)*26,-h+4-Math.floor(i/7)*3-hash(i,6)*3,sz,sz*.7,hash(i,17)*2,!!(i%2))}
    g.restore()}
  for(let p of m.chips)rockSprite(p.mat,p.x,p.y,Math.max(1,p.s*2),Math.max(1,p.s*1.35),p.angle||0,p.vx<0);
 

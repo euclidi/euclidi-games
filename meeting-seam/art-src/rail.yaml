@@ -2,7 +2,7 @@ spritekiln: 1
 name: rail
 kind: prop
 size: 128
-directions: 1
+directions: 1 # longitudinal axis presented to the profile camera
 palette: [gothic.yaml, props-palette.yaml]
 camera: {pitch: 24, scale: 0.012, center: [0, 0.12, 0]}
 materials:
@@ -20,15 +20,15 @@ parts:
   sleepers:
     material: wood
     prims:
-      - box: {c: [0, 0.04, 0.24], half: [0.36, 0.04, 0.08], round: 0.01}
-      - box: {c: [0, 0.04, -0.24], half: [0.36, 0.04, 0.08], round: 0.01}
+      - box: {c: [0.24, 0.04, 0], half: [0.08, 0.04, 0.36], round: 0.01}
+      - box: {c: [-0.24, 0.04, 0], half: [0.08, 0.04, 0.36], round: 0.01}
   rails:
     material: steel
     prims:
-      - box: {c: [0.24, 0.11, 0], half: [0.035, 0.035, 0.49], round: 0.008}
-      - box: {c: [-0.24, 0.11, 0], half: [0.035, 0.035, 0.49], round: 0.008}
-      - box: {c: [0.24, 0.075, 0], half: [0.05, 0.015, 0.49]}
-      - box: {c: [-0.24, 0.075, 0], half: [0.05, 0.015, 0.49]}
+      - box: {c: [0, 0.11, 0.24], half: [0.49, 0.035, 0.035], round: 0.008}
+      - box: {c: [0, 0.11, -0.24], half: [0.49, 0.035, 0.035], round: 0.008}
+      - box: {c: [0, 0.075, 0.24], half: [0.49, 0.015, 0.05]}
+      - box: {c: [0, 0.075, -0.24], half: [0.49, 0.015, 0.05]}
 animations:
   idle:
     frames: 1

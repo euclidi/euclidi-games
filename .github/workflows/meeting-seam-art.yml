@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'meeting-seam/**'
+      - 'meeting-seam/art-src/**'
       - '.github/workflows/meeting-seam-art.yml'
 permissions:
   contents: write
@@ -44,6 +44,8 @@ jobs:
               im=Image.open(p/(name+'.png'))
               assert d['spritekiln']['frame_size']==128
               assert all(a in d['spritekiln']['animations'] for a in ('idle','walk','mine','work'))
+              if name == 'arthur':
+                  assert all('pick_tip' in v['sockets'] for v in d['spritekiln']['animations']['mine']['directions'].values())
               assert im.width>=128 and im.height>=128 and im.mode=='RGBA'
           for name in ('cart','barrow','fixture','rock','timber','steelpost','rail'):
               p=Path('meeting-seam/assets')
