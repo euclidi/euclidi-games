@@ -254,5 +254,22 @@
       1280,
       800
     ]
+  },
+  "echo": {
+    "file": "covers/echo-gameplay.webp",
+    "kind": "gameplay",
+    "original_size": [
+      1280,
+      800
+    ],
+    "route": "./echo/",
+    "selector": "body",
+    "sha256": "f4158e53f0df9305c1d6dba9ce04a1de93e60ea2432756447d6fbc99299f28eb",
+    "source": "010b264d3e0d78cde11839d2c0c003e3b14da2f4",
+    "viewport": [
+      1280,
+      800
+    ],
+    "note": "Actual Chromium rendering with simulated SpeechRecognition input and embedded existing logo; no microphone recording."
   }
 }
