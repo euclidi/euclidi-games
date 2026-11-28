@@ -1,7 +1,16 @@
-# Ragdoll Box — development build 0.2
+# Ragdoll Box — development build 0.3
+
+## v0.3 — playtest corrections
+- Intact skin components initialized as a single connected component; blend weights now operate before any breakage.
+- Initial drop reduced; joint torque and soft-contact feedback capped, collider proxies narrowed, damping increased.
+- Failure and leakage require recent player interaction and sufficient stress, with 1.5 s startup protection. Ordinary unattended settling cannot activate damage. This deliberate gameplay safeguard is not a material calibration.
+- Rendering uses antialiasing and 94% of device pixel ratio, capped at 2.25, instead of fixed 0.76. No added blur filter.
+- Portrait and landscape chamber proportions adapt at initialization/reset. Rotation preserves the ongoing simulation and refits the existing chamber until reset. Safe areas and large touch controls are supported.
+- Static checks passed: syntax, initial/idle damage guard, active interaction gate, 4 representative viewport fit calculations (98–99% of available stage area). Integrated landing, tearing and actual device quality have not been verified.
+
 
 ## Implemented in source
-- Three.js r160.1 orthographic chamber; reduced-resolution framebuffer (0.76 scale), directional shadows, finer procedural fused surface, reflective material.
+- Three.js r160.1 orthographic chamber; DPR-aware antialiased framebuffer (0.94 × device DPR, capped at 2.25), directional shadows, finer procedural fused surface, reflective material.
 - Rapier 0.17.3 WASM skeleton with 17 rigid segments and approximate angular resistance.
 - 17 local octahedral soft volumes, each subdivided into 8 tetrahedra: 119 total nodes, 136 signed-volume constraints, compliant XPBD distance constraints, local skin deformation and limited wall-to-skeleton feedback.
 - Finite 480-particle 3D liquid with compact kernel density constraints, 3 solver iterations, approximate XSPH viscosity, wall/floor contacts and moving-body adhesion/release.
