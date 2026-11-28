@@ -1,3 +1,4 @@
+import {getTheme,enemyColor,mix} from './themes.js?v=180';
 // Local grid-raycast renderer: same maze geometry, per-column depth, bitmap sprite billboards.
 export const FP_W=480,FP_H=360;
 export const TAU=Math.PI*2,ANGLE=[-Math.PI/2,Math.PI,Math.PI/2,0];
@@ -47,12 +48,13 @@ export function createFirstPerson(canvas,rows){
  const wallHeight=1.65,eye=.73;
  function reset(){angle=null;lastActor=null;lastPhase=null;lastTurn=-1;kick=hold=0}
  function render(run,view,camera,pass,ox=0,oy=0,reverse=false){
+ const theme=getTheme(document.body.dataset.mazeTheme),custom=theme.id!=='classic',rgb=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),floor=rgb(mix(theme.bg,theme.wall,.26)),wall=rgb(theme.wall),accent=rgb(theme.accent);
   const {w:W,h:H,frame,depth}=pass,s=run.s,cs=Math.cos(camera.angle),sn=Math.sin(camera.angle),plane=Math.tan(41*Math.PI/180),focal=W/(2*plane),pixels=frame.data,horizon=camera.horizon??H/2;
   for(let y=0;y<H;y++){let down=y+.5>=horizon,dist=(down?camera.eye:wallHeight-camera.eye)*focal/Math.max(.5,Math.abs(y+.5-horizon)),lx=camera.x+dist*(cs+sn*plane),ly=camera.y+dist*(sn-cs*plane),sx=-2*dist*sn*plane/W,sy=2*dist*cs*plane/W,l=shade(dist),base=down?42:25;
-   for(let x=0;x<W;x++){let u=frac(lx),v=frac(ly),joint=u<.028||v<.028||u>.972||v>.972,bevel=u<.05||v<.05,checker=(Math.floor(lx)+Math.floor(ly))&1,detail=joint?.34:bevel?1.27:1,center=1-.16*Math.abs(2*x/W-1),light=(base+checker*8)*l*detail*center,k=(y*W+x)*4;pixels[k]=light*.65;pixels[k+1]=light*.81;pixels[k+2]=light*(down?1.17:1.52);pixels[k+3]=255;lx+=sx;ly+=sy}
+   for(let x=0;x<W;x++){let u=frac(lx),v=frac(ly),joint=u<.028||v<.028||u>.972||v>.972,bevel=u<.05||v<.05,checker=(Math.floor(lx)+Math.floor(ly))&1,detail=joint?.34:bevel?1.27:1,center=1-.16*Math.abs(2*x/W-1),light=(base+checker*8)*l*detail*center,k=(y*W+x)*4;pixels[k]=light*.65;pixels[k+1]=light*.81;pixels[k+2]=light*(down?1.17:1.52);if(custom){let pattern=theme.style==='checker'?checker*.33:theme.style==='wave'?Math.sin((u+v)*12)*.10:0,lv=(.45+checker*.15+pattern)*l*detail*center;for(let q=0;q<3;q++)pixels[k+q]=floor[q]*lv*(down?1:.66)}pixels[k+3]=255;lx+=sx;ly+=sy}
   }
   for(let x=0;x<W;x++){let lateral=(2*(x+.5)/W-1)*plane,hit=castRay(rows,camera.x,camera.y,cs-sn*lateral,sn+cs*lateral),d=hit.depth;depth[x]=d;let top=horizon-(wallHeight-camera.eye)*focal/d,bottom=horizon+camera.eye*focal/d,span=bottom-top,tx=clamp(Math.floor(hit.u*64),0,63),light=shade(d)*(hit.side===1?.68:1);
-   for(let y=Math.max(0,Math.floor(top));y<Math.min(H,Math.ceil(bottom));y++){let ty=clamp(Math.floor((y+.5-top)/span*64),0,63),rgb=WALL[ty*64+tx],ao=.70+.30*Math.min(1,Math.min(ty,63-ty)/10),k=(y*W+x)*4,l=light*ao;pixels[k]=rgb[0]*l;pixels[k+1]=rgb[1]*l;pixels[k+2]=rgb[2]*l}
+   for(let y=Math.max(0,Math.floor(top));y<Math.min(H,Math.ceil(bottom));y++){let ty=clamp(Math.floor((y+.5-top)/span*64),0,63),rgb=WALL[ty*64+tx],ao=.70+.30*Math.min(1,Math.min(ty,63-ty)/10),k=(y*W+x)*4,l=light*ao;pixels[k]=rgb[0]*l;pixels[k+1]=rgb[1]*l;pixels[k+2]=rgb[2]*l;if(custom){let border=tx<2||tx>61||ty<2||ty>61,feature=theme.style==='circuit'?tx%16===2||ty%20===5:theme.style==='brick'||theme.style==='stone'?ty%16<2||(tx+(ty>>4)*9)%32<2:theme.style==='metal'?ty%24<3||tx%30<2:theme.style==='rainbow'?ty%12<4:theme.style==='wave'?Math.abs(Math.sin(tx*.15+ty*.3))>.92:(tx+ty)%20<3;let base=border||feature?accent:wall,lv=l*(border?.83:feature?.70:.39+rgb[2]/255*.40);for(let q=0;q<3;q++)pixels[k+q]=base[q]*lv}}
   }
   if(reverse){for(let y=0;y<H;y++)for(let x=0;x<W/2;x++){let i=(y*W+x)*4,j=(y*W+W-1-x)*4;for(let k=0;k<3;k++){let v=pixels[i+k];pixels[i+k]=pixels[j+k];pixels[j+k]=v}}}ctx.putImageData(frame,ox,oy);
   const list=[],actor=s.ghostRole===null?s.player:s.ghosts[s.ghostRole];
@@ -83,7 +85,7 @@ export function createFirstPerson(canvas,rows){
   if(status){ctx.fillStyle='#000d';ctx.fillRect(0,H/2-10,W,20);view.word(ctx,status,Math.round((W-status.length*8)/2),H/2-4,status==='VULNERABLE'?'#8dbaff':'#ffff00')}
   if(view.map){let z=3,ox=W-28*z-7,oy=H-31*z-7;ctx.fillStyle='#070914';ctx.fillRect(ox-4,oy-4,28*z+8,31*z+8);ctx.fillStyle='#303e79';ctx.fillRect(ox-3,oy-3,28*z+6,1);
    for(let y=0;y<31;y++)for(let x=0;x<28;x++){if(tileSolid(rows,x,y)){ctx.fillStyle='#314aa1';ctx.fillRect(ox+x*z,oy+y*z,z,z)}else if(s.pellets.has(y*28+x)){ctx.fillStyle='#ad8a76';ctx.fillRect(ox+x*z+1,oy+y*z+1,1,1)}}
-   let markers=mapActors(run,view.customColor);for(let entry of markers.sort((a,b)=>Number(a.controlled)-Number(b.controlled))){let [x,y]=run.position(entry.actor),mx=Math.round(ox+(wrappedX(x)+.5)*z),my=Math.round(oy+(y+.5)*z);ctx.fillStyle='#080912';ctx.fillRect(mx-3,my-3,6,6);ctx.fillStyle=entry.color;ctx.fillRect(mx-2,my-2,4,4);if(entry.controlled){ctx.fillStyle='#fff';ctx.fillRect(mx-1,my-1,2,2);ctx.fillRect(mx+Math.round(Math.cos(angle)*4)-1,my+Math.round(Math.sin(angle)*4)-1,2,2)}}
+   let markers=mapActors(run,view.customColor);let theme=getTheme(document.body.dataset.mazeTheme);if(theme.id!=='classic'){markers[0].color=theme.hero;for(let i=1;i<markers.length;i++)if(run.s.ghosts[i-1].state==='normal'&&!(markers[i].controlled&&view.customColor))markers[i].color=enemyColor(theme,i-1)}for(let entry of markers.sort((a,b)=>Number(a.controlled)-Number(b.controlled))){let [x,y]=run.position(entry.actor),mx=Math.round(ox+(wrappedX(x)+.5)*z),my=Math.round(oy+(y+.5)*z);ctx.fillStyle='#080912';ctx.fillRect(mx-3,my-3,6,6);ctx.fillStyle=entry.color;ctx.fillRect(mx-2,my-2,4,4);if(entry.controlled){ctx.fillStyle='#fff';ctx.fillRect(mx-1,my-1,2,2);ctx.fillRect(mx+Math.round(Math.cos(angle)*4)-1,my+Math.round(Math.sin(angle)*4)-1,2,2)}}
   }
   if(kick>.04){ctx.globalAlpha=kick*.55;ctx.fillStyle='#c2c8d3';for(let i=0;i<3;i++){ctx.fillRect(10+i*8,H-34+i*5,14,1);ctx.fillRect(W-24-i*8,H-34+i*5,14,1)}ctx.globalAlpha=1}
   ctx.fillStyle='#000a';ctx.fillRect(4,H-16,view.map?W-110:W-8,12);view.word(ctx,'LEFT RIGHT TURN',8,H-13,'#ccc');
