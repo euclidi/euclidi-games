@@ -61,9 +61,9 @@ function resize(){
 
 let rest=[],bindings=[],originalIndex=[],triOwners=[],mannequinAsset=null;
 async function loadMannequin(){
- const response=await fetch(new URL('./mannequin-hm08.json',import.meta.url));if(!response.ok)throw Error('MakeHuman mesh unavailable: '+response.status);
+ const response=await fetch(new URL('./mannequin-hm08.json?v=0.5',import.meta.url));if(!response.ok)throw Error('MakeHuman mesh unavailable: '+response.status);
  const a=await response.json();
- if(a.source!=='MakeHuman hm08'||a.positions.length!==13380*3||a.indices.length!==26756*3||a.weights.length!==a.positions.length)throw Error('Invalid MakeHuman asset');
+ if(a.source!=='MakeHuman hm08'||a.positions.length!==13380*3||a.indices.length!==26756*3||a.influences.length!==13380*8)throw Error('Invalid MakeHuman asset');
  mannequinAsset=a;
 }
 function buildSkin(){
@@ -71,8 +71,8 @@ function buildSkin(){
  const verts=[];for(let i=0;i<asset.positions.length;i+=3)verts.push(V(asset.positions[i],asset.positions[i+1],asset.positions[i+2]));
  rest=verts;originalIndex=asset.indices.slice();
  bindings=verts.map((v,i)=>{
-  const a=asset.weights[i*3],b=asset.weights[i*3+1],w=asset.weights[i*3+2];
-  return {a,b,w,la:v.clone().sub(parts[a].center).applyQuaternion(parts[a].inv),lb:v.clone().sub(parts[b].center).applyQuaternion(parts[b].inv)};
+  const list=[];for(let k=0;k<4;k++){const j=asset.influences[i*8+k*2],w=asset.influences[i*8+k*2+1];if(w>0)list.push({j,w,local:v.clone().sub(parts[j].center).applyQuaternion(parts[j].inv)});}
+  return {a:list[0].j,list};
  });
  triOwners=[];for(let i=0;i<originalIndex.length;i+=3){const counts={};for(let j=0;j<3;j++){const a=bindings[originalIndex[i+j]].a;counts[a]=(counts[a]||0)+1;}triOwners.push(+Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0]);}
  geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(asset.positions),3).setUsage(THREE.DynamicDrawUsage));geo.setIndex(originalIndex);geo.computeVertexNormals();geo.boundingSphere=new THREE.Sphere(V(0,H/2,0),Math.hypot(W/2,H/2,D/2)+.5);
@@ -191,7 +191,7 @@ function deform(p,l,out){
 }
 function updateSkin(){
  const a=geo.attributes.position.array,u=V(),v=V();
- for(let i=0;i<bindings.length;i++){const b=bindings[i],p=parts[b.a],q=parts[b.b];deform(p,b.la,u);if(b.w<1&&p.comp===q.comp){deform(q,b.lb,v);u.lerp(v,1-b.w);}a[i*3]=u.x;a[i*3+1]=u.y;a[i*3+2]=u.z;}
+ for(let i=0;i<bindings.length;i++){const b=bindings[i],comp=parts[b.a].comp;let weight=0;u.set(0,0,0);for(const f of b.list){const p=parts[f.j];if(p.comp!==comp)continue;deform(p,f.local,v);u.addScaledVector(v,f.w);weight+=f.w;}u.multiplyScalar(1/Math.max(1e-6,weight));a[i*3]=u.x;a[i*3+1]=u.y;a[i*3+2]=u.z;}
  geo.attributes.position.needsUpdate=true;geo.computeVertexNormals();
  for(const p of parts){p.bone.position.copy(p.pos);p.bone.quaternion.copy(p.q);}
 }
