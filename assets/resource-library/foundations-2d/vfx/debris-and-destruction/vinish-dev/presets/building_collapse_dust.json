@@ -1,0 +1,18 @@
+{
+ "id": "building_collapse_dust",
+ "title": "Collapse Dust Cloud",
+ "columns": 8,
+ "rows": 8,
+ "frames": 64,
+ "fps": 30,
+ "loop": false,
+ "blending": "normal",
+ "alpha": "straight (colour bled under transparent pixels)",
+ "order": "row-major from the top-left cell",
+ "note": "One-shot: a building comes down: a huge wall of grey-brown dust rolls out along the ground and climbs, then hangs and thins.",
+ "sheets": {
+  "2048": "building_collapse_dust_sheet_2048.png",
+  "1024": "building_collapse_dust_sheet_1024.png",
+  "512": "building_collapse_dust_sheet_512.png"
+ }
+}

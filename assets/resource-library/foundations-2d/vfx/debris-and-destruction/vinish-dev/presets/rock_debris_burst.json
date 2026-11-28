@@ -1,0 +1,18 @@
+{
+ "id": "rock_debris_burst",
+ "title": "Rock Debris Burst",
+ "columns": 8,
+ "rows": 8,
+ "frames": 64,
+ "fps": 30,
+ "loop": false,
+ "blending": "normal",
+ "alpha": "straight (colour bled under transparent pixels)",
+ "order": "row-major from the top-left cell",
+ "note": "One-shot: a boulder or rock wall is smashed: chunky grey rocks of many sizes burst out and fall, in a cloud of grey dust.",
+ "sheets": {
+  "2048": "rock_debris_burst_sheet_2048.png",
+  "1024": "rock_debris_burst_sheet_1024.png",
+  "512": "rock_debris_burst_sheet_512.png"
+ }
+}

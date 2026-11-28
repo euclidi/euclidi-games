@@ -1,0 +1,1194 @@
+{
+  "record_version": 1,
+  "title": "Vinish Debris and Destruction Sprite Sheets",
+  "source_urls": [
+    "https://vinish.dev/free-vfx/debris-and-destruction"
+  ],
+  "publisher": "vinish.dev",
+  "license_ids": [
+    "CC-BY-4.0"
+  ],
+  "license_urls": [
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "license_verified": true,
+  "redistribution_allowed": true,
+  "license_evidence_path": "acquisition/evidence/source-review.md#mining-coverage",
+  "attribution_texts": [
+    "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits."
+  ],
+  "source_ids": [
+    "mining-vinish-vfx-wood_splinters-512",
+    "mining-vinish-vfx-wood_splinters-1024",
+    "mining-vinish-vfx-wood_splinters-2048",
+    "mining-vinish-vfx-wood_splinters-preset",
+    "mining-vinish-vfx-rock_debris_burst-512",
+    "mining-vinish-vfx-rock_debris_burst-1024",
+    "mining-vinish-vfx-rock_debris_burst-2048",
+    "mining-vinish-vfx-rock_debris_burst-preset",
+    "mining-vinish-vfx-glass_shatter-512",
+    "mining-vinish-vfx-glass_shatter-1024",
+    "mining-vinish-vfx-glass_shatter-2048",
+    "mining-vinish-vfx-glass_shatter-preset",
+    "mining-vinish-vfx-brick_crumble-512",
+    "mining-vinish-vfx-brick_crumble-1024",
+    "mining-vinish-vfx-brick_crumble-2048",
+    "mining-vinish-vfx-brick_crumble-preset",
+    "mining-vinish-vfx-building_collapse_dust-512",
+    "mining-vinish-vfx-building_collapse_dust-1024",
+    "mining-vinish-vfx-building_collapse_dust-2048",
+    "mining-vinish-vfx-building_collapse_dust-preset",
+    "mining-vinish-vfx-metal_scrap_burst-512",
+    "mining-vinish-vfx-metal_scrap_burst-1024",
+    "mining-vinish-vfx-metal_scrap_burst-2048",
+    "mining-vinish-vfx-metal_scrap_burst-preset",
+    "mining-vinish-vfx-dirt_clod_burst-512",
+    "mining-vinish-vfx-dirt_clod_burst-1024",
+    "mining-vinish-vfx-dirt_clod_burst-2048",
+    "mining-vinish-vfx-dirt_clod_burst-preset",
+    "mining-vinish-vfx-falling_rubble_loop-512",
+    "mining-vinish-vfx-falling_rubble_loop-1024",
+    "mining-vinish-vfx-falling_rubble_loop-2048",
+    "mining-vinish-vfx-falling_rubble_loop-preset"
+  ],
+  "files": [
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/brick_crumble_sheet_1024.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/brick_crumble_sheet_1024.png",
+      "bytes": 767586,
+      "sha256": "41b828dbd2386df6b2c0c2bbef8585d646aecde3017f2856ec72a18e1192fb59",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/brick_crumble_sheet_1024.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/brick_crumble_sheet_1024.png.source.json",
+      "bytes": 359,
+      "sha256": "309927c7786ce6d677519d7cb0fb33d0453723d73f2c53ef4911e83e99d860af",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/brick_crumble_sheet_2048.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/brick_crumble_sheet_2048.png",
+      "bytes": 2067629,
+      "sha256": "8a2804a13faf7125df9331a14ecdf6027d627be2ef9652a616091c740074fccc",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/brick_crumble_sheet_2048.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/brick_crumble_sheet_2048.png.source.json",
+      "bytes": 360,
+      "sha256": "a9dcdf29dc0ef31e511978303a73fd0650e4257f4f4b0d03fb514177d6e37ae2",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/brick_crumble_sheet_512.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/brick_crumble_sheet_512.png",
+      "bytes": 276712,
+      "sha256": "3900936e8b0333fd85e2e8df77186126ca69951743451c054bf9bde97b2dea5d",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/brick_crumble_sheet_512.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/brick_crumble_sheet_512.png.source.json",
+      "bytes": 358,
+      "sha256": "c673b42148b58e9a06bedbdd009803439eaae7399c33b33381073f25a906c850",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/building_collapse_dust_sheet_1024.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/building_collapse_dust_sheet_1024.png",
+      "bytes": 688955,
+      "sha256": "39f817e459d3ea86f404c0686972869bec15774622f2102663c36b7298a4d700",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/building_collapse_dust_sheet_1024.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/building_collapse_dust_sheet_1024.png.source.json",
+      "bytes": 368,
+      "sha256": "084a0b8f1be03f4f70766ea73b1c5e9dd1ca0790aec9c86e2f38c387e61fe752",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/building_collapse_dust_sheet_2048.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/building_collapse_dust_sheet_2048.png",
+      "bytes": 1833558,
+      "sha256": "5c06bec280719ec3543ac18e13343a29cabb4b2a89723f1347c7309bbacb82ae",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/building_collapse_dust_sheet_2048.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/building_collapse_dust_sheet_2048.png.source.json",
+      "bytes": 369,
+      "sha256": "3c3555d1c7a5793cfa4af1332b332d06fa79f4f6ac281a09f84addfe2e8f311e",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/building_collapse_dust_sheet_512.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/building_collapse_dust_sheet_512.png",
+      "bytes": 242046,
+      "sha256": "09a831e9ceb1af1d309d08476abba6241113c86d3c60b00e7d0e0efd525eb474",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/building_collapse_dust_sheet_512.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/building_collapse_dust_sheet_512.png.source.json",
+      "bytes": 367,
+      "sha256": "c3480c93c86c5ff4011eb1d877326a4b47f7ddb2e5a45551617aac1d0770242a",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/dirt_clod_burst_sheet_1024.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/dirt_clod_burst_sheet_1024.png",
+      "bytes": 587712,
+      "sha256": "699dbd18fcc6982698bb922b3e981391113eaa14b47f8eee3cbe912f48f436de",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/dirt_clod_burst_sheet_1024.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/dirt_clod_burst_sheet_1024.png.source.json",
+      "bytes": 361,
+      "sha256": "29317062c90189eb0ab2e162e242675243517ca8a020e3fb823bd867646cefcc",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/dirt_clod_burst_sheet_2048.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/dirt_clod_burst_sheet_2048.png",
+      "bytes": 1560057,
+      "sha256": "c0ec2807ae6f759bfecb529d11d6c86c7a6a32e157bb963fdeee7a1c49e0dbac",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/dirt_clod_burst_sheet_2048.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/dirt_clod_burst_sheet_2048.png.source.json",
+      "bytes": 362,
+      "sha256": "560c469e804b4c9de56b9df57adadbcc25d3dc05771c18b7edb409311ad85aa6",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/dirt_clod_burst_sheet_512.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/dirt_clod_burst_sheet_512.png",
+      "bytes": 214980,
+      "sha256": "18cbd78efb6a085f651891cbe2e4a07412d6c660091a9f65a73fa0ba7efcf043",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/dirt_clod_burst_sheet_512.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/dirt_clod_burst_sheet_512.png.source.json",
+      "bytes": 360,
+      "sha256": "0f3d92a7cbd51dbd47d7b01eb443d55af2641438234c3c14b517ee4a54a1cb99",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/falling_rubble_loop_sheet_1024.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/falling_rubble_loop_sheet_1024.png",
+      "bytes": 770892,
+      "sha256": "62579c1aabda1cbfec37bd37af5e76e4a72f75b1ead24cdc5f28a310e34c9831",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/falling_rubble_loop_sheet_1024.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/falling_rubble_loop_sheet_1024.png.source.json",
+      "bytes": 365,
+      "sha256": "8a243c796d1e6b613ffe0cc4c72144a8a2ca4171903f7f5961c5d4918b6b434e",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/falling_rubble_loop_sheet_2048.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/falling_rubble_loop_sheet_2048.png",
+      "bytes": 2057478,
+      "sha256": "56346b07c57ae63aaa6bcef4a910fc8b23eaf46b0343e79ffaa06e315871f0c6",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/falling_rubble_loop_sheet_2048.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/falling_rubble_loop_sheet_2048.png.source.json",
+      "bytes": 366,
+      "sha256": "491daf302dd282a404c8cdddf595b068fa32e7d229245771faaaad7261439636",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/falling_rubble_loop_sheet_512.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/falling_rubble_loop_sheet_512.png",
+      "bytes": 283417,
+      "sha256": "09bb74079935c77ade4d414a8b7e9f7dac78dbe8448141636aee1f0461de9274",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/falling_rubble_loop_sheet_512.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/falling_rubble_loop_sheet_512.png.source.json",
+      "bytes": 364,
+      "sha256": "f7b3e886258aef4fc7d1455d9d50a74fb12e96afec306a65c6d9290808bade07",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/glass_shatter_sheet_1024.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/glass_shatter_sheet_1024.png",
+      "bytes": 538985,
+      "sha256": "84c32991fbf851afb802ed88105c4dc8d888e32163560a1ede08b05fa46b7c1a",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/glass_shatter_sheet_1024.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/glass_shatter_sheet_1024.png.source.json",
+      "bytes": 359,
+      "sha256": "9859706357dee24fd1b2d609c1c24cc47c686c4e756e4f4c2db2cc90a88337b7",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/glass_shatter_sheet_2048.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/glass_shatter_sheet_2048.png",
+      "bytes": 1417962,
+      "sha256": "66cd17a73af167f91966d5f2b631c4a9267e542fa6672acdc367bd5d694f920b",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/glass_shatter_sheet_2048.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/glass_shatter_sheet_2048.png.source.json",
+      "bytes": 360,
+      "sha256": "d7714abb7669c84784c0216c7c6676457279e636da95ad6df99510a11e504081",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/glass_shatter_sheet_512.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/glass_shatter_sheet_512.png",
+      "bytes": 193526,
+      "sha256": "e6808ba22cb7f2645dae36d92ee848e11dcc663a7b6043e5c7ee343acf6cb97c",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/glass_shatter_sheet_512.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/glass_shatter_sheet_512.png.source.json",
+      "bytes": 358,
+      "sha256": "1ff1438f64140d721972c8d2611a0e7a68d78c0328bc5a6937237679c915a760",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/metal_scrap_burst_sheet_1024.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/metal_scrap_burst_sheet_1024.png",
+      "bytes": 781393,
+      "sha256": "48d1a9d7d66d05103091f296e1f696fb3529a14f95bc9e3ee8d4bac7ae38532f",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/metal_scrap_burst_sheet_1024.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/metal_scrap_burst_sheet_1024.png.source.json",
+      "bytes": 363,
+      "sha256": "e978d9feb8f8d7730ec65455859a5e07964ae2c6768c72bd672a821b3611e2f5",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/metal_scrap_burst_sheet_2048.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/metal_scrap_burst_sheet_2048.png",
+      "bytes": 2190269,
+      "sha256": "84d3c621ef23a2d00b420c2077ebcfd62fe7db522bf1cca46e66ea4a11b28516",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/metal_scrap_burst_sheet_2048.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/metal_scrap_burst_sheet_2048.png.source.json",
+      "bytes": 364,
+      "sha256": "0a8a12eeea3f32ff422bef7874c50a457a5ded4e8bc73edba9957543af43cbb4",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/metal_scrap_burst_sheet_512.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/metal_scrap_burst_sheet_512.png",
+      "bytes": 278054,
+      "sha256": "1652149a5c8f9efff3e7d294a5c827f41afa58a5382aad94cd5678126392bfd8",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/metal_scrap_burst_sheet_512.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/metal_scrap_burst_sheet_512.png.source.json",
+      "bytes": 362,
+      "sha256": "d4cdcd723095faed2cb9b372952310bb68cba4b32b05ba66aac4e945f777d121",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/brick_crumble.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/brick_crumble.json",
+      "bytes": 513,
+      "sha256": "56d81fe141d1a8802210d2be2400abf6508b30cc1b96297128a3b0b02e7baeb7",
+      "format": "json",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/brick_crumble.json.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/brick_crumble.json.source.json",
+      "bytes": 346,
+      "sha256": "fc5619607afb6d0faa8f33547d5c6ab12090b8921f85d799f008d55b124ae7a4",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/building_collapse_dust.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/building_collapse_dust.json",
+      "bytes": 572,
+      "sha256": "dfbc0a7aaa0b508f06aaf522e841b7e1e15198dfd548e300b09a5191849a772f",
+      "format": "json",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/building_collapse_dust.json.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/building_collapse_dust.json.source.json",
+      "bytes": 355,
+      "sha256": "3da717f2e4589b4a26ce1cb0b09d6b5299113401416941abe106a4a8e27dc34b",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/dirt_clod_burst.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/dirt_clod_burst.json",
+      "bytes": 547,
+      "sha256": "0da64bfec1763d2dd11a37367fad73af8785549e9130336ead79a23ba48cab9e",
+      "format": "json",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/dirt_clod_burst.json.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/dirt_clod_burst.json.source.json",
+      "bytes": 348,
+      "sha256": "a1c1343a386df2a9b1034c4344142564b234783bd8ad7bb3f38606fdbfd50ec9",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/falling_rubble_loop.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/falling_rubble_loop.json",
+      "bytes": 555,
+      "sha256": "31971ca86b53088d81f181e661e44680097a608b26fc20616ca5a08a3ee91088",
+      "format": "json",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/falling_rubble_loop.json.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/falling_rubble_loop.json.source.json",
+      "bytes": 352,
+      "sha256": "fa10fdf7e943561c285c2bb58c9cf3da5724890a96c13c06274d5fd463f071b2",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/glass_shatter.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/glass_shatter.json",
+      "bytes": 526,
+      "sha256": "2f58d23be9b22da1d651c282f1a4f5d10ba7bd2e82ebb4b85cea036d0d685847",
+      "format": "json",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/glass_shatter.json.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/glass_shatter.json.source.json",
+      "bytes": 346,
+      "sha256": "bf7e89d6e2524eef235cbdc7d71129d597b6f9f2025647df379b9d91e0ce6bd8",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/metal_scrap_burst.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/metal_scrap_burst.json",
+      "bytes": 537,
+      "sha256": "74801409fd7c6c3c194019885fd1bf3115b5cae7c88ed924fef1f6a82a698f82",
+      "format": "json",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/metal_scrap_burst.json.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/metal_scrap_burst.json.source.json",
+      "bytes": 350,
+      "sha256": "a5b72cc8e1f9a4117e5b2708575c69974a2ed3a5b45edf8e34893ccd9ef0ac47",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/rock_debris_burst.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/rock_debris_burst.json",
+      "bytes": 547,
+      "sha256": "4e19c69696db64b747631540eea2025f2c2b4cf8b89750ced8130826151a8cb7",
+      "format": "json",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/rock_debris_burst.json.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/rock_debris_burst.json.source.json",
+      "bytes": 350,
+      "sha256": "b78e41ed845d013d1fd4b572f9907803ccc1410cc286d130c4b108a1e4555385",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/wood_splinters.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/wood_splinters.json",
+      "bytes": 519,
+      "sha256": "cec6481a4497f805cbe6c2a21641fcad939eb7b685efafce69c36cb15110c88e",
+      "format": "json",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/wood_splinters.json.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/wood_splinters.json.source.json",
+      "bytes": 347,
+      "sha256": "35084af9636075f9dc61a77a6df6982c2d86262b63e713598f34a721cf132f7f",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/README.md",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/README.md",
+      "bytes": 957,
+      "sha256": "b58dfc8dd9359198d4dea2125458866936d0576ee90838715bc8e0eb533eee2d",
+      "format": "md",
+      "role": "local-use-and-license-notes"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/rock_debris_burst_sheet_1024.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/rock_debris_burst_sheet_1024.png",
+      "bytes": 687793,
+      "sha256": "e6636dfe8a13d7309ee65b6af63823064d46d77bb76e5475179315bb3429730b",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/rock_debris_burst_sheet_1024.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/rock_debris_burst_sheet_1024.png.source.json",
+      "bytes": 363,
+      "sha256": "f380a78870e3c84f08603536af3554cf6277b3ca13a70f359476f04ed614d6a1",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/rock_debris_burst_sheet_2048.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/rock_debris_burst_sheet_2048.png",
+      "bytes": 1865051,
+      "sha256": "a6b233dec309a720fc8d6fbda1a00708cb43adf8291e801eebf54bbabe69e060",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/rock_debris_burst_sheet_2048.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/rock_debris_burst_sheet_2048.png.source.json",
+      "bytes": 364,
+      "sha256": "6e8e3110458a22e787dddef1433639bd1ed2fe90f5e9c168acfee5260731139f",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/rock_debris_burst_sheet_512.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/rock_debris_burst_sheet_512.png",
+      "bytes": 247561,
+      "sha256": "85786582980d5d1d7a3836d9e6d187855f23b7ceb3c4a7190adbfdb5e012d241",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/rock_debris_burst_sheet_512.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/rock_debris_burst_sheet_512.png.source.json",
+      "bytes": 362,
+      "sha256": "6382cdb712c31da589484e16129f6ad639eae6e465d9f172cb70617ad7df4c5b",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/wood_splinters_sheet_1024.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/wood_splinters_sheet_1024.png",
+      "bytes": 559045,
+      "sha256": "55afc0e549a7958e0bcb20f40af97ce33ca585eec963625de93dea78b29f9532",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/wood_splinters_sheet_1024.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/wood_splinters_sheet_1024.png.source.json",
+      "bytes": 360,
+      "sha256": "9beaafaf341740cf0ac4908dcc9f81698ae9c52501f36512ee2f4019fd6b1378",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/wood_splinters_sheet_2048.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/wood_splinters_sheet_2048.png",
+      "bytes": 1590182,
+      "sha256": "30ee7944a61768d6d737cfdda9e4191448f0c1c4d03e37cb012b07936d66c071",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/wood_splinters_sheet_2048.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/wood_splinters_sheet_2048.png.source.json",
+      "bytes": 361,
+      "sha256": "baac0df741b4a2c98e647d8a062762e20a092fdc5ea3ce00b995879ebe1297a9",
+      "format": "json",
+      "role": "download-receipt"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/wood_splinters_sheet_512.png",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/wood_splinters_sheet_512.png",
+      "bytes": 200981,
+      "sha256": "5cf1401b6ceb9caa17ecd0b8c19f5bb5b3dfed520da03697701e5dce2c22e742",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/debris-and-destruction/vinish-dev/wood_splinters_sheet_512.png.source.json",
+      "path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/wood_splinters_sheet_512.png.source.json",
+      "bytes": 359,
+      "sha256": "4184bfc5ce8bad377045018ce8f7082d41493e1d2c4f65a15dfe418344086098",
+      "format": "json",
+      "role": "download-receipt"
+    }
+  ],
+  "file_count": 65,
+  "bytes_total": 21918585,
+  "note": "SHA-256 is recorded for each included archive, download receipt, extracted file, and local source note. Original archives are retained beside safe extractions where the publisher distributed a ZIP.",
+  "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+  "license_id": "CC-BY-4.0",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+  "sources": [
+    {
+      "id": "mining-vinish-vfx-wood_splinters-512",
+      "title": "Wood Splinters sprite sheet 512px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/wood_splinters_sheet_512.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "5cf1401b6ceb9caa17ecd0b8c19f5bb5b3dfed520da03697701e5dce2c22e742",
+      "bytes": 200981,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/wood_splinters_sheet_512.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 512px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-wood_splinters-1024",
+      "title": "Wood Splinters sprite sheet 1024px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/wood_splinters_sheet_1024.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "55afc0e549a7958e0bcb20f40af97ce33ca585eec963625de93dea78b29f9532",
+      "bytes": 559045,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/wood_splinters_sheet_1024.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 1024px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-wood_splinters-2048",
+      "title": "Wood Splinters sprite sheet 2048px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/wood_splinters_sheet_2048.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "30ee7944a61768d6d737cfdda9e4191448f0c1c4d03e37cb012b07936d66c071",
+      "bytes": 1590182,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/wood_splinters_sheet_2048.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 2048px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-wood_splinters-preset",
+      "title": "Wood Splinters VFX preset metadata",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/wood_splinters.json",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "cec6481a4497f805cbe6c2a21641fcad939eb7b685efafce69c36cb15110c88e",
+      "bytes": 519,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/wood_splinters.json",
+      "formats": [
+        "json"
+      ],
+      "coverage": "Publisher JSON timing/loop/blending preset associated with the original sprite sheet."
+    },
+    {
+      "id": "mining-vinish-vfx-rock_debris_burst-512",
+      "title": "Rock Debris Burst sprite sheet 512px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/rock_debris_burst_sheet_512.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "85786582980d5d1d7a3836d9e6d187855f23b7ceb3c4a7190adbfdb5e012d241",
+      "bytes": 247561,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/rock_debris_burst_sheet_512.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 512px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-rock_debris_burst-1024",
+      "title": "Rock Debris Burst sprite sheet 1024px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/rock_debris_burst_sheet_1024.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "e6636dfe8a13d7309ee65b6af63823064d46d77bb76e5475179315bb3429730b",
+      "bytes": 687793,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/rock_debris_burst_sheet_1024.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 1024px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-rock_debris_burst-2048",
+      "title": "Rock Debris Burst sprite sheet 2048px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/rock_debris_burst_sheet_2048.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "a6b233dec309a720fc8d6fbda1a00708cb43adf8291e801eebf54bbabe69e060",
+      "bytes": 1865051,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/rock_debris_burst_sheet_2048.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 2048px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-rock_debris_burst-preset",
+      "title": "Rock Debris Burst VFX preset metadata",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/rock_debris_burst.json",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "4e19c69696db64b747631540eea2025f2c2b4cf8b89750ced8130826151a8cb7",
+      "bytes": 547,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/rock_debris_burst.json",
+      "formats": [
+        "json"
+      ],
+      "coverage": "Publisher JSON timing/loop/blending preset associated with the original sprite sheet."
+    },
+    {
+      "id": "mining-vinish-vfx-glass_shatter-512",
+      "title": "Glass Shatter sprite sheet 512px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/glass_shatter_sheet_512.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "e6808ba22cb7f2645dae36d92ee848e11dcc663a7b6043e5c7ee343acf6cb97c",
+      "bytes": 193526,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/glass_shatter_sheet_512.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 512px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-glass_shatter-1024",
+      "title": "Glass Shatter sprite sheet 1024px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/glass_shatter_sheet_1024.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "84c32991fbf851afb802ed88105c4dc8d888e32163560a1ede08b05fa46b7c1a",
+      "bytes": 538985,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/glass_shatter_sheet_1024.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 1024px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-glass_shatter-2048",
+      "title": "Glass Shatter sprite sheet 2048px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/glass_shatter_sheet_2048.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "66cd17a73af167f91966d5f2b631c4a9267e542fa6672acdc367bd5d694f920b",
+      "bytes": 1417962,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/glass_shatter_sheet_2048.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 2048px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-glass_shatter-preset",
+      "title": "Glass Shatter VFX preset metadata",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/glass_shatter.json",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "2f58d23be9b22da1d651c282f1a4f5d10ba7bd2e82ebb4b85cea036d0d685847",
+      "bytes": 526,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/glass_shatter.json",
+      "formats": [
+        "json"
+      ],
+      "coverage": "Publisher JSON timing/loop/blending preset associated with the original sprite sheet."
+    },
+    {
+      "id": "mining-vinish-vfx-brick_crumble-512",
+      "title": "Brick Wall Crumble sprite sheet 512px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/brick_crumble_sheet_512.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "3900936e8b0333fd85e2e8df77186126ca69951743451c054bf9bde97b2dea5d",
+      "bytes": 276712,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/brick_crumble_sheet_512.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 512px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-brick_crumble-1024",
+      "title": "Brick Wall Crumble sprite sheet 1024px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/brick_crumble_sheet_1024.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "41b828dbd2386df6b2c0c2bbef8585d646aecde3017f2856ec72a18e1192fb59",
+      "bytes": 767586,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/brick_crumble_sheet_1024.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 1024px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-brick_crumble-2048",
+      "title": "Brick Wall Crumble sprite sheet 2048px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/brick_crumble_sheet_2048.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "8a2804a13faf7125df9331a14ecdf6027d627be2ef9652a616091c740074fccc",
+      "bytes": 2067629,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/brick_crumble_sheet_2048.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 2048px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-brick_crumble-preset",
+      "title": "Brick Wall Crumble VFX preset metadata",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/brick_crumble.json",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "56d81fe141d1a8802210d2be2400abf6508b30cc1b96297128a3b0b02e7baeb7",
+      "bytes": 513,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/brick_crumble.json",
+      "formats": [
+        "json"
+      ],
+      "coverage": "Publisher JSON timing/loop/blending preset associated with the original sprite sheet."
+    },
+    {
+      "id": "mining-vinish-vfx-building_collapse_dust-512",
+      "title": "Collapse Dust Cloud sprite sheet 512px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/building_collapse_dust_sheet_512.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "09a831e9ceb1af1d309d08476abba6241113c86d3c60b00e7d0e0efd525eb474",
+      "bytes": 242046,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/building_collapse_dust_sheet_512.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 512px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-building_collapse_dust-1024",
+      "title": "Collapse Dust Cloud sprite sheet 1024px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/building_collapse_dust_sheet_1024.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "39f817e459d3ea86f404c0686972869bec15774622f2102663c36b7298a4d700",
+      "bytes": 688955,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/building_collapse_dust_sheet_1024.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 1024px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-building_collapse_dust-2048",
+      "title": "Collapse Dust Cloud sprite sheet 2048px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/building_collapse_dust_sheet_2048.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "5c06bec280719ec3543ac18e13343a29cabb4b2a89723f1347c7309bbacb82ae",
+      "bytes": 1833558,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/building_collapse_dust_sheet_2048.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 2048px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-building_collapse_dust-preset",
+      "title": "Collapse Dust Cloud VFX preset metadata",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/building_collapse_dust.json",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "dfbc0a7aaa0b508f06aaf522e841b7e1e15198dfd548e300b09a5191849a772f",
+      "bytes": 572,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/building_collapse_dust.json",
+      "formats": [
+        "json"
+      ],
+      "coverage": "Publisher JSON timing/loop/blending preset associated with the original sprite sheet."
+    },
+    {
+      "id": "mining-vinish-vfx-metal_scrap_burst-512",
+      "title": "Metal Scrap Burst sprite sheet 512px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/metal_scrap_burst_sheet_512.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "1652149a5c8f9efff3e7d294a5c827f41afa58a5382aad94cd5678126392bfd8",
+      "bytes": 278054,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/metal_scrap_burst_sheet_512.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 512px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-metal_scrap_burst-1024",
+      "title": "Metal Scrap Burst sprite sheet 1024px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/metal_scrap_burst_sheet_1024.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "48d1a9d7d66d05103091f296e1f696fb3529a14f95bc9e3ee8d4bac7ae38532f",
+      "bytes": 781393,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/metal_scrap_burst_sheet_1024.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 1024px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-metal_scrap_burst-2048",
+      "title": "Metal Scrap Burst sprite sheet 2048px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/metal_scrap_burst_sheet_2048.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "84d3c621ef23a2d00b420c2077ebcfd62fe7db522bf1cca46e66ea4a11b28516",
+      "bytes": 2190269,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/metal_scrap_burst_sheet_2048.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 2048px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-metal_scrap_burst-preset",
+      "title": "Metal Scrap Burst VFX preset metadata",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/metal_scrap_burst.json",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "74801409fd7c6c3c194019885fd1bf3115b5cae7c88ed924fef1f6a82a698f82",
+      "bytes": 537,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/metal_scrap_burst.json",
+      "formats": [
+        "json"
+      ],
+      "coverage": "Publisher JSON timing/loop/blending preset associated with the original sprite sheet."
+    },
+    {
+      "id": "mining-vinish-vfx-dirt_clod_burst-512",
+      "title": "Dirt Clod Burst sprite sheet 512px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/dirt_clod_burst_sheet_512.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "18cbd78efb6a085f651891cbe2e4a07412d6c660091a9f65a73fa0ba7efcf043",
+      "bytes": 214980,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/dirt_clod_burst_sheet_512.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 512px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-dirt_clod_burst-1024",
+      "title": "Dirt Clod Burst sprite sheet 1024px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/dirt_clod_burst_sheet_1024.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "699dbd18fcc6982698bb922b3e981391113eaa14b47f8eee3cbe912f48f436de",
+      "bytes": 587712,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/dirt_clod_burst_sheet_1024.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 1024px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-dirt_clod_burst-2048",
+      "title": "Dirt Clod Burst sprite sheet 2048px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/dirt_clod_burst_sheet_2048.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "c0ec2807ae6f759bfecb529d11d6c86c7a6a32e157bb963fdeee7a1c49e0dbac",
+      "bytes": 1560057,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/dirt_clod_burst_sheet_2048.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 2048px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-dirt_clod_burst-preset",
+      "title": "Dirt Clod Burst VFX preset metadata",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/dirt_clod_burst.json",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "0da64bfec1763d2dd11a37367fad73af8785549e9130336ead79a23ba48cab9e",
+      "bytes": 547,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/dirt_clod_burst.json",
+      "formats": [
+        "json"
+      ],
+      "coverage": "Publisher JSON timing/loop/blending preset associated with the original sprite sheet."
+    },
+    {
+      "id": "mining-vinish-vfx-falling_rubble_loop-512",
+      "title": "Falling Rubble Loop sprite sheet 512px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/falling_rubble_loop_sheet_512.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "09bb74079935c77ade4d414a8b7e9f7dac78dbe8448141636aee1f0461de9274",
+      "bytes": 283417,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/falling_rubble_loop_sheet_512.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 512px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-falling_rubble_loop-1024",
+      "title": "Falling Rubble Loop sprite sheet 1024px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/falling_rubble_loop_sheet_1024.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "62579c1aabda1cbfec37bd37af5e76e4a72f75b1ead24cdc5f28a310e34c9831",
+      "bytes": 770892,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/falling_rubble_loop_sheet_1024.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 1024px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-falling_rubble_loop-2048",
+      "title": "Falling Rubble Loop sprite sheet 2048px",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/falling_rubble_loop_sheet_2048.png",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "56346b07c57ae63aaa6bcef4a910fc8b23eaf46b0343e79ffaa06e315871f0c6",
+      "bytes": 2057478,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/falling_rubble_loop_sheet_2048.png",
+      "formats": [
+        "png"
+      ],
+      "coverage": "Original transparent 8x8 sheet, 64 frames at 30 fps; publisher resolution 2048px. Contains visual animation only, not particle forces or rigid-body physics."
+    },
+    {
+      "id": "mining-vinish-vfx-falling_rubble_loop-preset",
+      "title": "Falling Rubble Loop VFX preset metadata",
+      "publisher": "vinish.dev",
+      "source_url": "https://vinish.dev/free-vfx/debris-and-destruction",
+      "download_url": "https://vinish-vfx.pages.dev/debris-and-destruction/falling_rubble_loop.json",
+      "license_id": "CC-BY-4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0. State any changes in downstream game credits.",
+      "sha256": "31971ca86b53088d81f181e661e44680097a608b26fc20616ca5a08a3ee91088",
+      "bytes": 555,
+      "local_path": "foundations-2d/vfx/debris-and-destruction/vinish-dev/presets/falling_rubble_loop.json",
+      "formats": [
+        "json"
+      ],
+      "coverage": "Publisher JSON timing/loop/blending preset associated with the original sprite sheet."
+    }
+  ]
+}
