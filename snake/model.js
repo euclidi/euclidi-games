@@ -23,23 +23,65 @@ function createGame(cfg, seed=123456, saved=null) {
     let n=cfg.habitat==="arcade"?Number(cfg.obstacles):Number(cfg.obstacles)+5;
     for(let i=0;i<n*5&&s.rocks.length<n;i++){let x=(2+Math.floor(rand()*26))*C,y=(2+Math.floor(rand()*16))*C,w=(1+Math.floor(rand()*2))*C,h=C;if(x<255&&x+w>55&&y<210&&y+h>110)continue;if(s.rocks.some(r=>x<r.x+r.w+16&&x+w+16>r.x&&y<r.y+r.h+16&&y+h+16>r.y))continue;s.rocks.push({x,y,w,h})}
     if(cfg.habitat!=="arcade")for(let i=0;i<110;i++){let x=8+rand()*464,y=8+rand()*304;if(!solid(x,y,5))s.plants.push({x,y,v:Math.floor(rand()*4),size:3+rand()*8})}
-    for(let i=0;i<260;i++)s.trail.push({x:s.head.x-i*2,y:s.head.y,a:0});
-    for(let i=0;i<14;i++)s.body.push({x:s.head.x-i*6,y:s.head.y});
+    for(let i=0;i<260;i++)s.trail.push({x:cfg.boundary==="wrap"?wrap(s.head.x-i*2,W):s.head.x-i*2,y:s.head.y,a:0});
+    for(let i=0;i<17;i++)s.body.push({x:s.head.x-i*5,y:s.head.y});
     s.prevCells=s.cells.map(p=>({...p}));
     for(let i=0;i<(classic&&cfg.food==="pellets"?1:classic?3:7);i++)newFood();
   }
   if(!saved)seedWorld();
+  // Backward-compatible transient animation state; saved games retain world and score.
+  for(const f of s.food){f.phase=f.phase||0;f.z=f.z||0;f.motion=f.motion||0;f.v=f.v||0;}
+  s.capture=s.capture||null;
   // Populate local grass clusters without changing existing rock or prey spawn decisions.
   if(!saved&&cfg.habitat==="grassland"){const origins=s.plants.slice();for(let i=0;i<origins.length;i+=2){let p=origins[i];for(let k=0;k<3;k++){let a=rand()*TAU,d=5+rand()*15,x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d;if(x>4&&x<W-4&&y>4&&y<H-4&&!solid(x,y,4))s.plants.push({x,y,v:Math.floor(rand()*4),size:4+rand()*9,bx:0,by:0})}}}
   let grassClock=0;
   function emit(e){s.event=e}
   function die(reason){s.dead=reason;emit("death")}
-  function eat(i){let f=s.food[i];if(!f)return;s.food.splice(i,1);const prey=f.type!=="pellet",amount=prey?2:1;s.score+=prey?25:10;s.caught++;s.hunger=clamp(s.hunger+(prey?30:12),0,100);s.bolus.push({age:0,size:prey?1:.35});if(classic)s.pending+=amount;else s.goal+=amount*12;if(cfg.growth==="instant"&&!classic)s.length=s.goal;emit(prey?"prey":"eat");newFood()}
+  function eat(i){let f=s.food[i];if(!f)return;s.food.splice(i,1);s.capture={x:f.x,y:f.y,type:f.type,age:0,a:f.a||0};const prey=f.type!=="pellet",amount=prey?2:1;s.score+=prey?25:10;s.caught++;s.hunger=clamp(s.hunger+(prey?30:12),0,100);s.bolus.push({age:0,size:prey?1:.35});if(classic)s.pending+=amount;else s.goal+=amount*12;if(cfg.growth==="instant"&&!classic)s.length=s.goal;emit(prey?"prey":"eat");newFood()}
   function steer(x,y){if(Math.hypot(x,y)<.15)return;if(classic){let d=Math.abs(x)>Math.abs(y)?{x:Math.sign(x),y:0}:{x:0,y:Math.sign(y)},last=s.queue.at(-1)||s.dir;if(d.x===-last.x&&d.y===-last.y||d.x===last.x&&d.y===last.y)return;if(s.queue.length<2)s.queue.push(d)}else{s.target=Math.atan2(y,x)}}
   function preyStep(dt){
-    for(const f of s.food){if(f.type==="pellet")continue;f.t-=dt;const d=distance(f,s.head), fear=d<(cfg.difficulty==="hard"?120:cfg.difficulty==="easy"?55:85);f.panic=fear?1:Math.max(0,f.panic-dt);if(fear){let a=Math.atan2(f.y-s.head.y,f.x-s.head.x);let cover=s.plants.filter(p=>distance(p,f)<48&&distance(p,s.head)>d).sort((a,b)=>distance(a,f)-distance(b,f))[0];if(cover)a=Math.atan2(cover.y-f.y,cover.x-f.x);f.a+=delta(a,f.a)*Math.min(1,dt*8)}else if(f.t<=0){f.a+= (rand()-.5)*2.8;f.t=.6+rand()*2.6}let speed=(fear?53:13)*(cfg.difficulty==="easy"?.75:cfg.difficulty==="hard"?1.25:1);
-      if(classic){f.frame+=dt;if(f.frame< (fear?.22:.65))continue;f.frame=0;let x=f.x+(Math.abs(Math.cos(f.a))>Math.abs(Math.sin(f.a))?Math.sign(Math.cos(f.a))*C:0),y=f.y+(Math.abs(Math.cos(f.a))<=Math.abs(Math.sin(f.a))?Math.sign(Math.sin(f.a))*C:0);if(x>=8&&x<W&&y>=8&&y<H&&!solid(x,y,4)&&!s.food.some(q=>q!==f&&q.x===x&&q.y===y)){f.x=x;f.y=y}else f.a+=Math.PI*.7;continue}
-      let x=f.x+Math.cos(f.a)*speed*dt,y=f.y+Math.sin(f.a)*speed*dt;if(x<8||x>W-8||y<8||y>H-8||solid(x,y,4)){f.a+=Math.PI*.7+rand();continue}f.x=x;f.y=y;f.frame+=dt*speed/8;
+    const difficulty=cfg.difficulty==="easy"?.75:cfg.difficulty==="hard"?1.25:1;
+    for(const f of s.food){
+      if(f.type==="pellet")continue;
+      f.t-=dt;const d=distance(f,s.head),fear=d<(cfg.difficulty==="hard"?120:cfg.difficulty==="easy"?55:85);
+      f.panic=fear?1:Math.max(0,(f.panic||0)-dt*1.6);
+      let desired=f.a;
+      if(fear){
+        const away=Math.atan2(f.y-s.head.y,f.x-s.head.x);
+        let best=null,bestScore=0;
+        for(const p of s.plants){const pd=distance(p,f);if(pd>45||pd<8||distance(p,s.head)<d+10)continue;const a=Math.atan2(p.y-f.y,p.x-f.x),score=(45-pd)*Math.max(0,Math.cos(delta(a,away)));if(score>bestScore){best=p;bestScore=score}}
+        desired=best?away+delta(Math.atan2(best.y-f.y,best.x-f.x),away)*.32:away;
+      }else if(f.t<=0){desired=f.a+(rand()-.5)*2.8;f.t=.8+rand()*2.4}
+      if(classic){
+        f.a+=delta(desired,f.a)*Math.min(1,dt*8);
+        f.frame+=dt;if(f.frame<(fear?.22:.65))continue;f.frame=0;
+        let x=f.x+(Math.abs(Math.cos(f.a))>Math.abs(Math.sin(f.a))?Math.sign(Math.cos(f.a))*C:0),y=f.y+(Math.abs(Math.cos(f.a))<=Math.abs(Math.sin(f.a))?Math.sign(Math.sin(f.a))*C:0);
+        if(x>=8&&x<W&&y>=8&&y<H&&!solid(x,y,4)&&!s.food.some(q=>q!==f&&q.x===x&&q.y===y)){f.x=x;f.y=y}else f.a+=Math.PI*.7;continue
+      }
+      const frog=f.type==="frog",lizard=f.type==="lizard";
+      f.phase=(f.phase||0)+dt;
+      if(frog){
+        const cycle=fear?.49:1.65;
+        if(f.phase>=cycle)f.phase=0;
+        const hop=clamp((f.phase-.08)/.29,0,1);
+        f.z=Math.sin(hop*Math.PI)*8;
+        f.motion=hop>0&&hop<1?1:0;
+      }else{f.z=0;f.motion=fear?1:(lizard?(Math.sin(f.phase*3.4)>.18?1:.10):(Math.sin(f.phase*2.8)>.05?.75:.12))}
+      const speed=(frog?(fear?76:39):lizard?(fear?68:20):(fear?62:23))*difficulty*f.motion;
+      const turn=frog&&f.z>1?1.2:lizard?9:12;
+      // Probe the next position, steering along an escape heading rather than bouncing in place.
+      let chosen=desired,best=-Infinity;
+      for(const offset of [0,.55,-.55,1.1,-1.1,1.8,-1.8,Math.PI]){
+        const a=desired+offset,x=f.x+Math.cos(a)*12,y=f.y+Math.sin(a)*12;
+        if(x<8||x>W-8||y<8||y>H-8||solid(x,y,4))continue;
+        const merit=-Math.abs(offset)+(fear?Math.cos(delta(a,Math.atan2(f.y-s.head.y,f.x-s.head.x)))*.75:0);
+        if(merit>best){best=merit;chosen=a}
+      }
+      f.a+=clamp(delta(chosen,f.a),-turn*dt,turn*dt);
+      f.v=(f.v||0)+(speed-(f.v||0))*Math.min(1,dt*18);
+      let x=f.x+Math.cos(f.a)*f.v*dt,y=f.y+Math.sin(f.a)*f.v*dt;
+      if(x<8||x>W-8||y<8||y>H-8||solid(x,y,4)){f.v=0;f.a+=clamp(delta(chosen,f.a),-dt*10,dt*10);continue}
+      f.x=x;f.y=y;f.frame=(f.frame||0)+dt*f.v/3.8;
     }
   }
   function gridStep(){
@@ -62,17 +104,27 @@ function createGame(cfg, seed=123456, saved=null) {
     let first=s.trail[0],dist=distance(h,first);if(dist>150){s.trail.unshift({x:h.x,y:h.y,a:h.a,break:true})}else if(dist>=1.6)s.trail.unshift({x:h.x,y:h.y,a:h.a});
     while(s.trail.length>Math.ceil(s.goal/1.5)+160)s.trail.pop();
     if(cfg.growth==="biological")s.length=Math.min(s.goal,s.length+dt*4.5);
-    const count=Math.min(150,Math.floor(s.length/5)+1),body=[{x:h.x,y:h.y}];let idx=0,along=0,last={x:h.x,y:h.y},want=5;
-    for(let i=0;i<s.trail.length&&body.length<count;i++){let p=s.trail[i],d=distance(p,last);if(d>150){along=want;last=p;continue}while(d>0&&along+d>=want&&body.length<count){let t=(want-along)/d,px=last.x+(p.x-last.x)*t,py=last.y+(p.y-last.y)*t,w=cfg.reduced?0:Math.sin(s.age*7-body.length*.42)*Math.min(2.5,body.length*.22);let a=Math.atan2(p.y-last.y,p.x-last.x);body.push({x:px+Math.sin(a)*w,y:py-Math.cos(a)*w});want+=5}along+=d;last=p}
-    // Project adjacent points to the nominal spacing; a continuous arc-length guide provides propulsion.
-    for(let iter=0;iter<3;iter++)for(let i=1;i<body.length;i++){let a=body[i-1],b=body[i],d=distance(a,b);if(d>.01&&d<20){let q=(d-5)/d;b.x-=(b.x-a.x)*q*.72;b.y-=(b.y-a.y)*q*.72}}
+    const count=Math.min(150,Math.floor(s.length/5)+1),body=[{x:h.x,y:h.y}];let along=0,last={x:h.x,y:h.y},want=5;
+    const axis=(d,m)=>cfg.boundary==="wrap"?(d>m/2?d-m:d< -m/2?d+m:d):d;
+    const place=(x,y)=>cfg.boundary==="wrap"?{x:wrap(x,W),y:wrap(y,H)}:{x,y};
+    for(let i=0;i<s.trail.length&&body.length<count;i++){
+      let p=s.trail[i],dx=axis(p.x-last.x,W),dy=axis(p.y-last.y,H),d=Math.hypot(dx,dy);
+      if(d>150){last=p;continue}
+      while(d>0&&along+d>=want&&body.length<count){
+        let t=(want-along)/d,px=last.x+dx*t,py=last.y+dy*t;
+        const w=cfg.reduced?0:Math.sin(s.age*8-body.length*.52)*Math.min(2.8,body.length*.29),a=Math.atan2(dy,dx);
+        body.push(place(px+Math.sin(a)*w,py-Math.cos(a)*w));want+=5;
+      }
+      along+=d;last=p;
+    }
+    for(let iter=0;iter<3;iter++)for(let i=1;i<body.length;i++){let a=body[i-1],b=body[i],dx=axis(b.x-a.x,W),dy=axis(b.y-a.y,H),d=Math.hypot(dx,dy);if(d>.01&&d<20){let q=(d-5)/d*.72;body[i]=place(b.x-dx*q,b.y-dy*q)}}
     s.body=body;
-    if(body.slice(7).some(p=>distance(p,h)<9)){die("Self collision");return}
+    if(body.slice(7).some(p=>Math.hypot(axis(p.x-h.x,W),axis(p.y-h.y,H))<9)){die("Self collision");return}
     if(body.slice(2).some(p=>solid(p.x,p.y,2))){s.health-=dt*14;if(s.health<=0){die("Body injury");return}}
     const fi=s.food.findIndex(f=>distance(f,h)<(f.type==="pellet"?8:10));if(fi>=0)eat(fi);
     if(cfg.mode!=="classic"){s.hunger=Math.max(0,s.hunger-dt*(cfg.difficulty==="hard"?2.1:cfg.difficulty==="easy"?.65:1.15));if(s.hunger===0){s.health-=dt*5;if(s.health<=0)die("Starvation")}}
   }
-  function step(dt){if(s.dead)return;s.age+=dt;s.bolus=s.bolus.filter(b=>(b.age+=dt)<15);preyStep(dt);if(classic){s.acc+=dt;let period=gridPeriod();while(s.acc>=period&&!s.dead){s.acc-=period;gridStep()}if(!s.dead){let fi=s.food.findIndex(f=>Math.floor(f.x/C)===s.cells[0].x&&Math.floor(f.y/C)===s.cells[0].y);if(fi>=0)eat(fi)}}else{organicStep(dt);grassClock+=dt;if(grassClock>=1/30){if(cfg.habitat==="grassland"||cfg.habitat==="wetlands")s.grassContact=bendGrass(s.plants,s.body,s.food,grassClock);grassClock=0}}}
+  function step(dt){if(s.dead)return;s.age+=dt;if(s.capture){s.capture.age+=dt;if(s.capture.age>.48)s.capture=null;}s.bolus=s.bolus.filter(b=>(b.age+=dt)<15);preyStep(dt);if(classic){s.acc+=dt;let period=gridPeriod();while(s.acc>=period&&!s.dead){s.acc-=period;gridStep()}if(!s.dead){let fi=s.food.findIndex(f=>Math.floor(f.x/C)===s.cells[0].x&&Math.floor(f.y/C)===s.cells[0].y);if(fi>=0)eat(fi)}}else{organicStep(dt);grassClock+=dt;if(grassClock>=1/30){if(cfg.habitat==="grassland"||cfg.habitat==="wetlands")s.grassContact=bendGrass(s.plants,s.body,s.food,grassClock);grassClock=0}}}
   function gridPeriod(){return Math.max(.065,16/(Number(cfg.speed)+Math.min(85,s.score*.11)))}
   function visualBody(){if(!classic)return s.body;let t=clamp(s.acc/gridPeriod(),0,1);return s.cells.map((p,i)=>{let old=s.prevCells[i]||p,dx=p.x-old.x,dy=p.y-old.y;if(Math.abs(dx)>1||Math.abs(dy)>1)return{x:p.x*C+8,y:p.y*C+8};return{x:(old.x+dx*t)*C+8,y:(old.y+dy*t)*C+8}})}
   return {s,cfg,classic,step,steer,visualBody,gridPeriod,consume:()=>{let e=s.event;s.event="";return e},serialize:()=>JSON.parse(JSON.stringify(s))};
