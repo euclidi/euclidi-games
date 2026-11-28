@@ -1,0 +1,405 @@
+{
+  "record_version": 1,
+  "title": "Dust and Debris Particles Pack",
+  "source_urls": [
+    "https://bobkingg.itch.io/dust-debris-particles"
+  ],
+  "publisher": "bobkingg",
+  "license_ids": [
+    "CC0-1.0"
+  ],
+  "license_urls": [
+    "https://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "license_verified": true,
+  "redistribution_allowed": true,
+  "license_evidence_path": "acquisition/evidence/source-review.md#mining-coverage",
+  "attribution_texts": [
+    "No attribution required under CC0."
+  ],
+  "source_ids": [
+    "mining-bobkingg-dust-debris"
+  ],
+  "files": [
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/LICENSE-CC0.txt",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/LICENSE-CC0.txt",
+      "bytes": 367,
+      "sha256": "a335eca717bc42f74295a4a02be0fc62615d53b6f214df27fc3c45ffc311b0c5",
+      "format": "txt",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/footstep_dust_01.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/footstep_dust_01.png",
+      "bytes": 360,
+      "sha256": "6406cf6469e5f4a8140daa3d979e293fa8fb1b32cafa3f8d7701f5b6657c2e06",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/footstep_dust_02.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/footstep_dust_02.png",
+      "bytes": 380,
+      "sha256": "02d5bb4ec07b95ad4cb53c202e49c8dae92a30daca724f461fe03502ac12301e",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/footstep_dust_03.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/footstep_dust_03.png",
+      "bytes": 260,
+      "sha256": "b14b50cd72ad787a7e88e5f2120b8db2db92369af2b7bbd531d3079a3e9f3536",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/footstep_dust_04.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/footstep_dust_04.png",
+      "bytes": 292,
+      "sha256": "a170944103872b685b16724f360997c7702900e0711e9fd1a1a4213b633d6621",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/footstep_dust_05.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/footstep_dust_05.png",
+      "bytes": 410,
+      "sha256": "cffcf8f19da9d7ef5320695ef4c6eca5f6d0002e3d9841d43aabfc146de8b433",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/footstep_dust_06.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/footstep_dust_06.png",
+      "bytes": 341,
+      "sha256": "a996dc8521c801833c1fd98f689b2890d4a6a3983c1d13f3a7c2c67f87ce1d3b",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/footstep_dust_07.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/footstep_dust_07.png",
+      "bytes": 395,
+      "sha256": "4fae5a27b60d02ca4feb821574b3e02bd3399d594073972208d4a7f14a4a77f8",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/footstep_dust_08.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/footstep_dust_08.png",
+      "bytes": 320,
+      "sha256": "0e6690e691f77ab2b755d16d8442750e4ed802cf3dc4db861fe0fd52dd8ba421",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/landing_poof_01.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/landing_poof_01.png",
+      "bytes": 632,
+      "sha256": "b9a87617315684657cdffade3522d761f7a2fa54f99d0f2c567854ca31b8c8d2",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/landing_poof_02.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/landing_poof_02.png",
+      "bytes": 651,
+      "sha256": "193344da8ef065a162f8fbc27328325be612847a8e2e2978919dc99e0c09ee1e",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/landing_poof_03.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/landing_poof_03.png",
+      "bytes": 534,
+      "sha256": "a53b42417eb9368daf952e9236a3e88a0aa6789182551d5fb5faa97ac4ea1e86",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/landing_poof_04.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/landing_poof_04.png",
+      "bytes": 538,
+      "sha256": "bacb858c9fcdf4af1a82cec9e921321014fe72c5bc5fbfe303eabcbcb17c8556",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/landing_poof_05.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/landing_poof_05.png",
+      "bytes": 573,
+      "sha256": "a63411dc9e1c915375b03b92744aa01a3d788df507e99f92eef33780373a80dd",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/landing_poof_06.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/landing_poof_06.png",
+      "bytes": 537,
+      "sha256": "25b04524a4ab22e4d042320ae2559be447fb2d169fc73ab1acfd781a949d2ba8",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/landing_poof_07.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/landing_poof_07.png",
+      "bytes": 608,
+      "sha256": "0d49366a54a9dfbc3fc7dc32fb87c9112aa3446bd9f72c998f2611856ad70d4a",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/landing_poof_08.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/landing_poof_08.png",
+      "bytes": 591,
+      "sha256": "aaf21b3b50fdaf8f04a05751315a824bb1e8e2fed038e1852fd189b8be0d0089",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/pebble_burst_01.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/pebble_burst_01.png",
+      "bytes": 284,
+      "sha256": "6fa231c9887564f4c9033eb97e5a2c80fc9d8958f352a58bda4a22d00655205b",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/pebble_burst_02.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/pebble_burst_02.png",
+      "bytes": 266,
+      "sha256": "45fabdd779854ba6d9554ba8baa264266cd56cba42da1ca7a2466a9ba29fd707",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/pebble_burst_03.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/pebble_burst_03.png",
+      "bytes": 282,
+      "sha256": "ea770a6d74c5682f230502f6740182f658bc371770d493379ec0bdf146988f23",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/pebble_burst_04.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/pebble_burst_04.png",
+      "bytes": 276,
+      "sha256": "182131852b8eb9ff4ed430a6ef981cdea89d57c544ffe610fa726cfae8306bcd",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/pebble_burst_05.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/pebble_burst_05.png",
+      "bytes": 258,
+      "sha256": "019e8f2e30d552c885c26b2c077f3aed9354c487dc7775540b9eb4d2e817a383",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/pebble_burst_06.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/pebble_burst_06.png",
+      "bytes": 284,
+      "sha256": "3461dfca6b109ae3a41bd0f0f4fd9eb1c02db378a247c6b9c345b22e14cb80e5",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/pebble_burst_07.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/pebble_burst_07.png",
+      "bytes": 280,
+      "sha256": "c2bf25c2239f7dfdddf49a54a73c80e67be32aa24de50fcb573ff5c41c6db8e5",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/pebble_burst_08.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/pebble_burst_08.png",
+      "bytes": 281,
+      "sha256": "ffcb0f03065b2c78dd6ffc966f05257dbd33e686c1eb0888f6c7858a374b0c71",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/rubble_chunk_01.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/rubble_chunk_01.png",
+      "bytes": 413,
+      "sha256": "598a2b3a49c02dd47e03c8794e06aea563eacd7c186e0f393048ac287eac2d8f",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/rubble_chunk_02.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/rubble_chunk_02.png",
+      "bytes": 408,
+      "sha256": "a35cc6f875bfef842d96a482eee12927c4b343460f5e8271ecbb2be1050dc08f",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/rubble_chunk_03.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/rubble_chunk_03.png",
+      "bytes": 450,
+      "sha256": "293ad3fb5c50a9e19851ef39f5f4b49a4dadc48fcf6c9f920a2a8c6b7096ab1c",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/rubble_chunk_04.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/rubble_chunk_04.png",
+      "bytes": 414,
+      "sha256": "66519a950441e188dae02d36216581f8cd996640f30958e994414fc957651ec9",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/rubble_chunk_05.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/rubble_chunk_05.png",
+      "bytes": 381,
+      "sha256": "77275e22700dee2f5152c76b7f8920f254cbe94555c82ea7a6e15be69d3185f2",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/rubble_chunk_06.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/rubble_chunk_06.png",
+      "bytes": 402,
+      "sha256": "155413b435359ca7f9c4004e6ee1e8ecb7ef857f869156f3c43a93ca3c4825c7",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/rubble_chunk_07.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/rubble_chunk_07.png",
+      "bytes": 426,
+      "sha256": "e28ad1d452e1dd33b586f14cdd9c44adf3fa6a06f4534700829901e2a8cfdc58",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/rubble_chunk_08.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/rubble_chunk_08.png",
+      "bytes": 354,
+      "sha256": "6ec652aa962f16c3f5a0626be985a0f47deb1b7859fbc3bc5f047738ca51ba73",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/sand_gust_01.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/sand_gust_01.png",
+      "bytes": 249,
+      "sha256": "5c9c625c131c0f4b4a260e9857379420b6c2dd51cd753cf95c66780b35091c1a",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/sand_gust_02.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/sand_gust_02.png",
+      "bytes": 241,
+      "sha256": "f02be21476f9f1a74d98b28c99c9b5e846f532967fc5b939ce45401b8e9d5b55",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/sand_gust_03.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/sand_gust_03.png",
+      "bytes": 233,
+      "sha256": "1dc43d75eb4b4ce7e40c9316a9ac89bee74dc67cf51b9f2c5d2a11e9745b35af",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/sand_gust_04.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/sand_gust_04.png",
+      "bytes": 267,
+      "sha256": "1ccea40c0df3a93bf5a7e52ac55e7791459a6c507af792e75690c7cd91737ae0",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/sand_gust_05.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/sand_gust_05.png",
+      "bytes": 263,
+      "sha256": "45733a39500a8d91bde53f307932b969ac688f483fc57c2e0c1a18ae05c7dc71",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/sand_gust_06.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/sand_gust_06.png",
+      "bytes": 247,
+      "sha256": "c59f3cb2cac868207d7fc394b36a474ab2a022484d5cbbdcf5ab320fc3cd1a92",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/sand_gust_07.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/sand_gust_07.png",
+      "bytes": 246,
+      "sha256": "bf4a57b513b1f70b33497b0cb4917f2809c77ff81dc744f107df0e41aea8c3c0",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/sand_gust_08.png",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/particles/sand_gust_08.png",
+      "bytes": 246,
+      "sha256": "9f2b9c7a19a072b6b53eab8d8cdc8a0eb66ee03ee8298753fdddb05dece6fbb4",
+      "format": "png",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/README.txt",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles-extracted/README.txt",
+      "bytes": 1096,
+      "sha256": "a68ddce068774b6c85063c398e5969b7dffacdd3ffd2698d2545a49be9f73724",
+      "format": "txt",
+      "role": "downloaded-source-asset"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles.zip",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles.zip",
+      "bytes": 21476,
+      "sha256": "4aaa6dc17ba684a56a51973525e5d4a34acff23ca5622f325af57903cb52b44e",
+      "format": "zip",
+      "role": "original-source-archive"
+    },
+    {
+      "file": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles.zip.source.json",
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles.zip.source.json",
+      "bytes": 682,
+      "sha256": "3e7979569cc5cefe24da569d940c589d038d5141878ef30de643ee0aae8b87eb",
+      "format": "json",
+      "role": "download-receipt"
+    }
+  ],
+  "file_count": 44,
+  "bytes_total": 38494,
+  "note": "SHA-256 is recorded for each included archive, download receipt, extracted file, and local source note. Original archives are retained beside safe extractions where the publisher distributed a ZIP.",
+  "source_url": "https://bobkingg.itch.io/dust-debris-particles",
+  "license_id": "CC0-1.0",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution_text": "No attribution required under CC0.",
+  "sources": [
+    {
+      "id": "mining-bobkingg-dust-debris",
+      "title": "Dust & Debris Particles Pack",
+      "publisher": "bobkingg",
+      "source_url": "https://bobkingg.itch.io/dust-debris-particles",
+      "license_id": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "license_verified": true,
+      "redistribution_allowed": true,
+      "attribution_text": "No attribution required under CC0.",
+      "sha256": "4aaa6dc17ba684a56a51973525e5d4a34acff23ca5622f325af57903cb52b44e",
+      "bytes": 21476,
+      "local_path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles.zip",
+      "formats": [
+        "zip"
+      ],
+      "coverage": "32 transparent PNG sprites: footstep dust, landing dust, rubble chunks, sand gusts and pebble bursts. Pixel-art style alternative to the animated higher-resolution destruction sheets."
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+EUCLIDI GAMES — CODEX EXECUTION DIRECTIVE
+Revision 2 | 2026-11-28 | Replaces the execution instructions in Revision 1
+Repository: https://github.com/euclidi/euclidi-games
+Destination: assets/resource-library/
+
+MISSION
+Acquire actual reusable free assets and commit them to the shared library.
+Do not wait for every source to resolve. Kinetic∆ gameplay development continues
+independently with its existing assets. This task is asset acquisition only;
+do not modify Kinetic∆ gameplay, unrelated projects, the catalog, or deployment.
+Do not create another plan, resolver framework, or exhaustive research report
+instead of downloading useful assets. Reuse the current acquisition scripts and
+any valid local downloads; repair a resolver only when that repair produces
+actual downloads. If the previous task is still running, apply this directive
+as a change of priorities, not a second competing write process.
+
+AUTHORIZED OPERATIONS
+Network access to public asset publishers and their legitimate CDNs; HTTP GET
+and HEAD, ordinary official free-download flows; read/write repository workspace;
+install necessary trusted archive/conversion utilities; create and update source
+records, indexes and checksums; commit and push verified batches. Use a dedicated
+asset acquisition branch, not kinetic-development. No purchases, credentials
+extraction, bypassing gates, arbitrary installer execution, or license violations.
+If an approval is required by the environment, request only that specific approval.
+Do not assume permission to overwrite unrelated work or force push.
+
+START HERE — DELIVER ACTUAL FILES FIRST
+1. Read AGENTS.md and the resource-library README, existing manifests and hashes.
+   Inspect git status, local acquisition logs/cache and origin/main. Preserve
+   useful work from the running task. The last observed remote baseline was
+   285 shared-library files / 259,404,900 bytes; recalculate before beginning.
+2. Run the fast lane below first, prioritizing sources already proven to work
+   by your existing scripts. Resolve 1-3 packs concurrently, with modest provider
+   rate limits. Download into a temporary staging directory; inspect the exact
+   free-edition license and archive, extract useful GLB/glTF and dependencies or
+   retain a single verified archive, record source and hash, then commit.
+3. After the first useful batch, continue the queue. Do not wait for a global
+   license audit, visual approval, all URLs, all animation gaps, or a game build.
+   Asset intake and final game art selection are separate. An imported model is
+   not automatically approved for final visual direction. Do not claim imported
+   or visually verified if you only validated the downloaded files.
+4. Per source: try the known resolver first. At most two ordinary transient
+   retries (honor Retry-After); spend at most roughly 5 minutes resolving a
+   difficult page in this pass. This cap is for troubleshooting, not large valid
+   downloads already transferring. If blocked, record URL, exact error, and
+   alternative; move immediately to the next ready source. Do not repeatedly
+   rewrite generic resolvers or use paid/unauthorized copies. Revisit blocked
+   items only after ready batches have been committed.
+5. Commit each validated batch of useful new assets with records. Push the branch
+   and open/update one asset-only PR against main (or merge via approved normal
+   repository workflow if authorized). Verify actual files and hashes on remote;
+   report branch, commit SHA and PR/merge status. Do not falsely call branch-only
+   files available on main. If network/auth blocks push, preserve local commits
+   and report exact blocker; continue local acquisition if useful.
+
+ACQUISITION LANES — IN ORDER OF VALUE, NOT SERIAL GATES
+FAST: resolve ordinary free pack download or official API; intake immediately.
+CONDITIONAL: exact source is known, but free edition/download/license or rig
+compatibility needs verification. Do not block FAST.
+DISCOVERY: find a bounded number of candidate assets for a named gap. A catalog
+or search page is NOT an archive. No requirement to process every catalog item.
+BACKLOG: retained v1 leads for future passes; no blanket download requirement.
+All URLs labeled PAGE are source pages, not direct binary URLs. No guessed CDN
+URLs. The original file mixed these types and over-constrained the critical path.
+
+FAST LANE — NAMED PUBLISHER PAGES (reviewed 2026-11-28)
+Priority | source | destination relative to resource-library | acquisition rule
+F01 | https://kaylousberg.itch.io/kaykit-character-animations | foundations-3d/fps-and-archery/kaykit/animation-completion | Official PAGE lists free CC0 FBX/glTF animation sets. Download FREE only; add missing clips/sets (especially simulation, tools, movement, ranged). Existing 1.1 subsets must be deduplicated. No paid Blend source.
+F02 | https://kaylousberg.itch.io/kaykit-adventurers | foundations-3d/fps-and-archery/kaykit/adventurers-full | Official PAGE identifies 5 free rigged characters and accessories, CC0. Download free edition; add missing characters/gear only. Preserve existing Ranger paths.
+F03 | https://kaylousberg.itch.io/rpg-tools-bits | foundations-3d/kaykit/rpg-tools-bits | Official PAGE describes CC0 tools in glTF/FBX/OBJ. Acquire actual free archive; workshop/tool props.
+F04 | https://kaylousberg.itch.io/resource-bits | foundations-3d/kaykit/resource-bits | Official PAGE describes CC0 resource models. Acquire actual free archive; trade/crafting resources.
+F05 | https://quaternius.com/packs/medievalvillagemegakit.html | foundations-3d/quaternius/medieval-village-megakit | Official PAGE describes modular architecture, CC0. Follow official download to FREE edition; do not assume paid collision/source-engine extras included. Highest value town pack.
+F06 | https://quaternius.com/packs/fantasypropsmegakit.html | foundations-3d/quaternius/fantasy-props-megakit | Official PAGE describes medieval market/interior/tools/potions/weapons props. Acquire actual free edition; retain its license and inspect contents. Paid source/pro extras excluded.
+F07 | https://quaternius.com/packs/modularcharacteroutfitsfantasy.html | foundations-3d/quaternius/modular-character-outfits-fantasy | Official PAGE confirms CC0 and free subset; acquire subset only. Compatible with Quaternius Universal Base Characters; not automatically compatible with KayKit.
+F08 | https://quaternius.com/packs/medievalvillage.html | foundations-3d/quaternius/medieval-village | Alternative simpler town pack if F05 fails. Do not block F05 or mirror redundant geometry.
+F09 | https://kenney.nl/assets/fantasy-town-kit | foundations-3d/kenney/fantasy-town-kit | Official named pack PAGE. Use existing successful Kenney resolver; confirm exact free archive and license. If F05 fills same gap, still retain this independent style family if space permits.
+F10 | https://kenney.nl/assets/retro-fantasy-kit | foundations-3d/kenney/retro-fantasy-kit | Separate reusable retro style family. Do not mix blindly with stylized Kinetic assets.
+F11 | https://kenney.nl/assets/foley-sounds | foundations-audio/kenney | Named audio pack candidate. Resolve through working official resolver; confirm page/archive/CC0, avoid duplicate audio. If unavailable, continue.
+F12 | https://kenney.nl/assets/modular-cave-kit | foundations-3d/kenney/modular-cave-kit | Named cave pack candidate; verify free edition and archive through working resolver.
+
+OFFICIAL API FAST LANE — no manual page-by-page catalog crawling
+F13 ambientCG: https://docs.ambientcg.com/api/v3/assets/ (API docs)
+    https://ambientcg.com/api/v3/assets (metadata endpoint)
+    Existing v2 resolver may also use https://docs.ambientcg.com/api/v2/full_json/
+    https://ambientcg.com/api/v2/full_json (metadata endpoint)
+    Use documented parameters and metadata download links. Follow legitimate
+    redirects. Choose 1K material ZIPs: dirt/mud, grass, stone masonry, timber,
+    plaster, thatch, leather, cloth, iron, gravel; 1-2 good sets each. Store at
+    foundations-materials/ambientcg/<asset-id>/, keep channel names and license.
+    Prefer already-acquired validated materials; fix metadata only if absent.
+F14 Poly Haven: https://polyhaven.com/our-api (official documentation)
+    https://api.polyhaven.com/assets (list metadata)
+    https://api.polyhaven.com/files/<asset-id> (resolve actual file variants)
+    Follow API usage terms; use a descriptive User-Agent. Select a small bounded
+    batch of 1K PBR materials, a few 1K HDR environments (clear/overcast/dusk),
+    and useful props not duplicating ambientCG or existing files. Download only
+    selected URLs returned by the API, with dependencies. Store under
+    foundations-materials/polyhaven or foundations-3d/polyhaven. No full-site mirror.
+    Verify license at https://polyhaven.com/license and https://docs.ambientcg.com/license/.
+
+CONDITIONAL LANE — target gaps without holding up commits
+- Foley: prioritize actual footsteps (dirt/stone/wood/grass), cloth, bow draw,
+  release, impact, pottery break, wind, rain, market and wildlife. Reuse existing
+  Kenney RPG/impact audio first. For OpenGameArt specific packs and Freesound,
+  verify exact per-file CC0 or CC BY license and redistribution; skip login-gated
+  downloads if access unavailable. Acquire a bounded useful set; do not crawl
+  all sound effects. Existing verified local downloads come first.
+- Rare projectiles: check the props pack before searching; missing game-art
+  meshes for sling, bolas, javelin, knife, chakram, boomerang, containers. Search
+  original author pages and compatible free packs. No real equipment fabrication
+  specifications needed. If not found after bounded search, mark GAP rather than
+  delay the town, UI, character, economy or general physics work. No random
+  substitutes presented as completed coverage; custom art is a separate task.
+- Terrain/vegetation: prioritize native plants, crop growth stages, additional
+  trees, water edges, birds and small wildlife. Existing nature/animal packs
+  already cover much of this. Keep new coherent families distinct.
+- UI/VFX: item icons, fantasy interface borders, particles and flipbooks; prefer
+  a complete CC0 pack over many isolated files. Verify author and license.
+- Broader future-game expansion: prioritize one coherent pack per missing family
+  (industrial, aircraft, watercraft, rail, sports, retro, sci-fi, city interiors,
+  pixel RPG/farm, animals). Retained v1 candidates below are leads only.
+
+MINIMUM INTAKE VALIDATION (per batch, not a gate for unrelated packs)
+- Verify exact free edition and explicit public redistribution rights. Prefer
+  CC0. CC BY acceptable with correct attribution/change notices; OFL fonts with
+  reserved names/license terms. Skip unclear, NC, ND, game-use-only, editorial,
+  ripped, unauthorized or restricted standalone redistribution. Do not infer
+  artwork license from repository code license. No paid editions.
+- Confirm nonempty actual binary; validate ZIP CRC/safe extraction paths and
+  SHA-256. Support legitimate .7z using trusted extraction tooling; reject
+  archive traversal, suspicious executables or decompression bombs. Verify
+  textures/GLTF buffer references and basic file/mesh integrity where feasible.
+- Store source license, author, exact resolved URL, publisher page, edition,
+  timestamp, hash, size, file inventory, category, style family, import status.
+  Keep original archive OR curated extracted subset (not both large duplicates).
+- Preserve rig, UVs, animation, texture dependencies. No destructive format
+  conversions or merges of distinct art families. Existing source-record and
+  SHA256SUMS conventions take precedence over inventing a new metadata system.
+- Avoid Git blobs >=100 MiB; review large packs and repo/Pages limits. Stage
+  curated subset or mark STORAGE_LIMIT if needed, never upload a broken LFS
+  pointer as runtime asset. Do not change Pages/deployment configuration here.
+- If actual engine import can be tested quickly, test representative asset;
+  otherwise mark DOWNLOADED + LICENSE_VERIFIED + STRUCTURE_VERIFIED, with
+  IMPORT_PENDING. Do not let Babylon import or final art review block archival
+  intake of licensed, structurally sound source files.
+
+TRACKING — ACTUAL DELIVERABLES
+Use a small machine-readable intake ledger with entries and statuses:
+QUEUED, DOWNLOADED, LICENSE_VERIFIED, STRUCTURE_VERIFIED, COMMITTED, PUSHED,
+MERGED, DUPLICATE, BLOCKED_NETWORK, BLOCKED_LICENSE, STORAGE_LIMIT, GAP,
+IMPORT_PENDING, IMPORT_VERIFIED. A source can have multiple relevant statuses.
+Count verified new bytes/files/packs separately from metadata/scripts. Don't
+count one URL as one downloaded pack. Report actual main vs branch counts.
+After each meaningful batch, report: new asset files, MB, pack names, committed
+SHA, blocker (if any), next batch. Use a simple before/after table or bar chart.
+Completion for this run: process the named fast lane, acquire a substantial
+number of actual valid files wherever available, address conditional gaps to
+reasonable depth, and push the validated additions. If a source fails, report
+it without holding all other work hostage. Never claim all possible future
+scope is covered. No need for user approval between legally eligible batches.
+
+KINETIC∆ INDEPENDENCE CONTRACT
+The existing shared library already provides bow/crossbow/arrow models, Ranger,
+movement and ranged animation subsets, humanoid rigs, castle/nature/food props,
+animals, audio and materials. Kinetic∆ can continue building and validating
+movement, camera, projectile handling, skill progression, physics, NPC/economy,
+controls and save systems. New sources improve visual variety and dependent
+features; they are NOT a prerequisite for all gameplay. Keep acquisition on
+its own branch so it does not collide with kinetic-development. Once assets
+reach main, Kinetic∆ can selectively integrate appropriate packs. Do not deploy
+an incomplete game or substitute unrelated art to claim completion.
+
+APPENDIX — REVISION 1 CANDIDATE BACKLOG
+The following original rows are retained for expanded coverage. They are NOT
+all verified source pages, NOT direct download URLs, and NOT required to finish
+before any commit. Prefer corrected canonical F01-F14 links above. Entries
+marked discovery/verify are leads. Research only a bounded selection per gap.
+
+A01 | P0 | CC0 | foundations-3d/quaternius/medieval-village-megakit | https://quaternius.itch.io/medieval-village-megakit | Primary town candidate: modular interior/exterior walls, roofs, doors, stairs and village architecture. Free standard edition only; check texture and GLTF format. Build a coherent street, interior and courtyard benchmark before mass placement.
+A02 | P0 | CC0 | foundations-3d/quaternius/fantasy-props-megakit | https://quaternius.itch.io/fantasy-props-megakit | Market, potions, furnishings, utensils, tools, containers, weapons and food. Prefer to fill medieval dressing gaps instead of modern furniture kit. If archive too large for Git, extract selected models with source license and hash; do not assume paid editions are free.
+A03 | P0 | CC0 | foundations-3d/quaternius/modular-character-outfits-fantasy | https://quaternius.itch.io/modular-character-outfits-fantasy | Modular clothing compatible with Universal Base Characters; outfit variety for citizens, trades, hunters and recruits. Check skinning, rig compatibility and clipping before use.
+A04 | P0 | CC0 (Kenney policy) | foundations-3d/kenney/fantasy-town-kit | https://kenney.nl/assets/fantasy-town-kit | Alternative medieval town exterior kit; compare against A01, don't mix without style audit.
+A05 | P0 | CC0 | foundations-3d/fps-and-archery/kaykit/adventurers-full | https://kaylousberg.itch.io/kaykit-adventurers | Obtain missing free standard characters and equipment only, preserve the existing Ranger and identical files. Alternative coherent stylized character family.
+A06 | P0 | CC0 | foundations-3d/fps-and-archery/kaykit/animation-completion | https://kaylousberg.itch.io/kaykit-character-animations | Audit existing partial 1.1 animation subsets and add missing free clips. Prioritize pick-up, idle, locomotion, jumping, crouch, tools, combat and ranged transitions. Do not assume every requested animation exists.
+A07 | P0 | CC0 | foundations-3d/kaykit/rpg-tools-bits | https://kaylousberg.itch.io/rpg-tools-bits | Crafting/gathering tools and workshop items; match to KayKit animation family only after retarget audit.
+A08 | P0 | CC0 | foundations-3d/kaykit/resource-bits | https://kaylousberg.itch.io/resource-bits | Wood, stone, ore, textiles, fuel, resource items for economy and crafting.
+A09 | P1 | CC0 | foundations-3d/kaykit/dungeon-pack | https://kaylousberg.itch.io/kaykit-dungeon-pack | Modular dungeon/interiors/props; select free standard, not paid extras.
+A10 | P1 | Verify exact free pack license | foundations-3d/kaykit/furniture-bits | https://kaylousberg.itch.io/furniture-bits | Life-simulation furnishings; select period-appropriate items, no modern props in Kinetic∆.
+A11 | P1 | CC0 | foundations-3d/kaykit/medieval-hexagon | https://kaylousberg.itch.io/kaykit-medieval-hexagon | Regional maps and distant settlements; hex scale not suitable for automatic first-person reuse.
+A12 | P1 | Verify legacy edition | foundations-3d/kaykit/medieval-builder | https://kaylousberg.itch.io/kaykit-medieval-builder-pack | Alternative settlement assets; legacy pack, use only if it covers a gap not covered by A01/A04.
+A13 | P1 | CC0 (Kenney policy) | foundations-3d/kenney/modular-cave-kit | https://kenney.nl/assets/modular-cave-kit | Caves, underground passages, mines and later region expansion.
+A14 | P1 | CC0 | foundations-3d/opengameart/medieval-weapon-pack | https://opengameart.org/content/medieval-weapon-pack | Candidate in-game weapon meshes; check actual model list, scale and format, not real-world functional designs.
+A15 | P1 | CC0 candidate | foundations-3d/opengameart/medieval-spear | https://opengameart.org/content/medieval-spear | Candidate spear/javelin game model. Confirm exact submission license and import.
+A16 | P1 | CC0 | foundations-3d/opengameart/potion-bottle | https://opengameart.org/content/potion-bottle-0 | Candidate bottle visual; verify it is 3D and meets mesh/UV needs; otherwise use as UI/reference.
+A17 | P1 | CC0 collection; per-item verify | foundations-3d/opengameart/medieval-props | https://opengameart.org/content/3d-assets-cc0 | Specific missing props (bottles, pottery, knives, furniture, containers). Follow links to original item pages; no blanket bulk import.
+A18 | P1 | Per-item CC0 verification | foundations-3d/opengameart/weapon-gapfill | https://opengameart.org/content/cc0-3d-weapons | Inspect game-art models for missing thrown projectiles and accessory meshes. Do not treat index as a verified pack.
+A19 | P1 | CC0 | foundations-3d/quaternius/animated-fish | https://quaternius.itch.io/lowpoly-animated-fish | Fishing, waterways, aquatic life; swimming clips only, other behavior must be implemented.
+A20 | P1 | CC0 | foundations-3d/quaternius/animated-easy-enemies | https://quaternius.itch.io/animated-easy-enemies | Animated small animals/creatures including frogs, snakes, spiders, rats and wasps; verify suitability for wildlife style.
+A21 | P1 | CC0 | foundations-3d/quaternius/animated-monsters | https://quaternius.itch.io/lowpoly-animated-monsters | Optional future fantasy creature encounters; not a change to current game scope.
+A22 | P1 | CC0 | foundations-3d/quaternius/animated-animals-extra | https://quaternius.itch.io/lowpoly-animated-animals | Compare species and animations against existing 12 animals; add missing species only.
+A23 | P1 | CC0 per marked object | foundations-3d/smithsonian/selected-props | https://3d.si.edu/collections/openaccesshighlights | Historic and natural object scans as visual references or decimated props; verify individual rights, cultural considerations, topology and file size. Not ready-made game assets.
+A24 | P1 | CC0 policy | foundations-3d/polyhaven/selected-props | https://polyhaven.com/models | Weathered crates, barrels, furniture, rocks, vegetation, tools and props selected for realistic/grounded projects. High-res source only as needed. Separate from stylized family.
+B01 | P0 | CC0 | foundations-materials/polyhaven | https://polyhaven.com/textures | Expand with timber beams, wood bark, rough plaster, stone blocks, brick, roof tiles, packed earth, mud, grass, gravel, sand, leather, cloth, rust, metal, ceramics. Skip existing plank/concrete/cobblestone. Prefer 1K PBR. Select 1–3 coherent variants per surface.
+B02 | P0 | CC0 | foundations-materials/ambientcg | https://ambientcg.com/ | Alternate and gap-fill PBR terrain/architecture/materials, including fabric, paper, rope, glass, foliage, wood, stone, wet and dry surfaces. Use license https://docs.ambientcg.com/license/ and official API docs https://docs.ambientcg.com/ if automating; no blanket mirror.
+B03 | P0 | CC0 | foundations-materials/polyhaven/hdri | https://polyhaven.com/hdris | Overcast, sunny, dusk, forest, rural outdoor, indoor workshop lighting. 1K–2K sky/lighting probes; avoid giant HDRIs in browser bundles.
+B04 | P1 | CC0 | foundations-materials/kenney/retro-textures-fantasy | https://kenney.nl/assets/retro-textures-fantasy | Separate low-resolution fantasy texture grammar for PS1/retro games; not default Kinetic∆ look.
+B05 | P1 | Per-item verify | foundations-materials/opengameart/retro | https://opengameart.org/content/cc0-textures-0 | Retro surfaces, decals, water and terrain textures; verify individual submissions.
+B06 | P1 | CC0 | foundations-vfx/retro-flipbooks | https://cs5475.itch.io/free-retro-3d-effects | Compact fire, smoke and explosion flipbooks for retro projects. Source discloses AI-assisted code/text; inspect art and license, do not mix with stylized realism automatically.
+B07 | P1 | Per-item CC0 | foundations-vfx/opengameart | https://opengameart.org/content/cc0-resources | Look for particle masks, smoke, water splashes, dust, spark trails, embers, frost, energy, droplets, breakage. Existing Kenney particle pack first; use individual source URLs and licenses for new files.
+B08 | P3 | Discovery only | foundations-vfx/ | https://tmhsdigital.github.io/Free-Game-Dev-Assets/?cat=shaders-vfx | Effect/texture/shader source index. Check each asset and library license, obtain original source only.
+C01 | P0 | CC0 | foundations-audio/opengameart/medieval-weapon-textures | https://opengameart.org/content/medieval-sound-effects-weapon-textures | Bow handling, nocking and equipment foley; audition and check source files.
+C02 | P0 | CC0 | foundations-audio/opengameart/medieval-weapon-impacts | https://opengameart.org/content/medieval-sound-effects-weapon-impacts | Medieval impact variations, surface/armor response; use in-game audio only.
+C03 | P0 | CC0 | foundations-audio/opengameart/various-sfx | https://opengameart.org/content/various-sound-effects-0 | Small rock impacts, footsteps and other foley.
+C04 | P0 | CC0 | foundations-audio/opengameart/sound-effects-pack | https://opengameart.org/content/sound-effects-pack | Extra movement and impact sounds; dedup against Kenney.
+C05 | P0 | Mixed; CC0 individual files only or properly attributed CC BY | foundations-audio/freesound | https://freesound.org/ | Targeted foley: bow creak, arrow flight, wood/metal/stone hits, bottle breakage, footsteps on dirt/wood/stone, cloth, doors, market ambience, animals, wind, rain, fire, water, creaking wood, workshop and cooking. Filter by license; retain per-file author and URL. FAQ https://freesound.org/help/faq/. No whole-site mirroring, respect account/API terms.
+C06 | P1 | CC0 | foundations-audio/opengameart/50-rpg-sfx | https://opengameart.org/content/50-rpg-sound-effects | Supplemental inventory, RPG interactions, fantasy effects and footsteps.
+C07 | P1 | CC0 collection; verify each | foundations-audio/opengameart/fantasy-music | https://opengameart.org/content/cc0-fantasy-music-sounds | Medieval town, exploration, tavern, ambient and combat tracks. Check composition AND recording rights; no copyrighted song covers or ambiguous uploads.
+C08 | P2 | CC0 | foundations-audio/opengameart/subspace-retro | https://opengameart.org/content/512-sound-effects-8-bit-style | Juhani Junkala retro audio library for arcade/8-bit projects; verify original pack license before import.
+C09 | P2 | CC0 collection; verify individual | foundations-audio/opengameart/cc0-sfx | https://opengameart.org/content/cc0-sound-effects | Broad reusable ambience, UI, creature, vehicle, science fiction and effects library. Selected assets only.
+C10 | P2 | CC0 collection; verify individual | foundations-audio/opengameart/cc0-library | https://opengameart.org/content/cc0-sounds-library | Additional foley, doors, impacts and interaction sounds. Dedup C09.
+C11 | P2 | CC0 (Kenney policy) | foundations-audio/kenney | https://kenney.nl/assets | Filter Audio. Fill missing packs rather than downloading existing digital/impact/UI/RPG/sci-fi/interface/jingles twice. License https://kenney.nl/support.
+C12 | P3 | Discovery only | foundations-audio/ | https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/audio/ | Locate additional audio publishers with exact license and original source links. Do not assume all entries allow raw redistribution.
+D01 | P2 | CC0 | foundations-3d/quaternius/modular-sci-fi-megakit | https://quaternius.itch.io/modular-sci-fi-megakit | Space stations, modular sci-fi corridors, machinery, doors and interiors.
+D02 | P2 | CC0 | foundations-3d/quaternius/scifi-essentials | https://quaternius.itch.io/sci-fi-essentials-kit | Matching sci-fi props and characters/enemies; inspect rig and animation.
+D03 | P2 | CC0 | foundations-3d/quaternius/ultimate-platformer | https://quaternius.itch.io/ultimate-platformer-pack | 3D platformer environments, characters, obstacles and moving elements.
+D04 | P2 | CC0 | foundations-3d/kaykit/platformer | https://kaylousberg.itch.io/kaykit-platformer | Alternate coherent 3D platformer art and mechanics objects.
+D05 | P2 | Per-pack verify; free tiers only | foundations-3d/quaternius/ | https://quaternius.itch.io/ | Publisher catalog: search new nature, farms, creatures, city, props, rigs and modular packs; inspect each exact edition for licensing. Existing base characters, animation libraries and animals should not be duplicated.
+D06 | P2 | Per-pack verify; free tiers only | foundations-3d/kaykit/ | https://kaylousberg.itch.io/ | Find Forest Nature, Fantasy Weapons Bits, Skeletons, City Builder Bits, Restaurant Bits, Space Base Bits, Prototype Bits and other relevant free packs. Names are search targets, not claimed verified downloads. Do NOT buy Complete KayKit bundle; select free editions on original pages.
+D07 | P2 | CC0 (Kenney policy) | foundations-3d/kenney/ | https://kenney.nl/assets | Official catalog; fill categories not included in the existing 19 GLB packs, such as additional modular architecture, retro 3D, boats, aircraft, vehicles, sports, machinery, industry, space and nature where available. Download only verified missing packs.
+D08 | P2 | Per-file verify | foundations-3d/retro/ | https://github.com/Miziziziz/Retro3DGraphicsCollection | Retro PS1-like 3D art collection. Commercial use is not sufficient for raw mirror: inspect original per-file redistribution permissions. Useful for separate retro art grammar.
+D09 | P2 | CC0 | foundations-3d/zuujis | https://github.com/zuujis-cc0 | Aircraft and other 3D/2D asset repositories; inspect each repository/license and selected assets.
+D10 | P3 | Per-model CC0 or CC BY with attribution | foundations-3d/sketchfab | https://sketchfab.com/ | Targeted rare model discovery. Filter downloadable CC0/CC BY; inspect author/provenance and license of each model, avoid editorial/noncommercial/ripped IP. Not a general asset mirror.
+D11 | P3 | Per-item verify | foundations-3d/opengameart/ | https://opengameart.org/content/cc0-assets-3d-low-poly | Alternate coherent low-poly environment and model kits, dedup source records.
+D12 | P3 | Discovery only | foundations-3d/ | https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/3d/ | Wide 3D source directory for future scope. Follow original sources and licenses; commercial-use label alone is insufficient for public redistribution.
+E01 | P2 | CC0 | foundations-2d/pixel-boy/ninja-adventure | https://pixel-boy.itch.io/ninja-adventure-asset-pack | Coherent top-down pixel RPG characters, environments, UI, effects, music and audio. Official project reference https://github.com/pixel-boy/NinjaAdventure; separate code licensing from art.
+E02 | P2 | CC0 | foundations-2d/0x72/dungeon-tileset | https://0x72.itch.io/16x16-dungeon-tileset | Dungeon tile/sprite family for future 2D projects.
+E03 | P2 | CC0 | foundations-2d/opengameart/medieval-rts | https://opengameart.org/content/medieval-rts-120 | Kenney 2D medieval RTS structures, units and terrain; verify not already present in map packs.
+E04 | P2 | CC0 | foundations-2d/opengameart/isometric-town | https://opengameart.org/node/128672 | Isometric town tile art; separate projection/pixel grid from existing isometric miniature sets.
+E05 | P2 | CC0 | foundations-2d/opengameart/sketch-town | https://opengameart.org/content/sketch-town | Sketch-style isometric city assets; separate art family.
+E06 | P2 | CC0 per item | foundations-2d/opengameart/tiles | https://opengameart.org/content/cc0-tiles-tilesets | Terrain, forest, interiors, RPG, platformers, city, farms, cave and retro graphics.
+E07 | P2 | CC0 per item | foundations-2d/opengameart/isometric | https://opengameart.org/content/cc0-isometric | Isometric and 2.5D assets; verify perspective, footprint and ownership.
+E08 | P2 | CC0 per item | foundations-2d/opengameart/pixel | https://opengameart.org/content/cc0-2d | Top-down/side-view arcade and RPG sprites, monsters, props, maps and items. Separate 8-bit, 16-bit and high-res styles.
+E09 | P2 | CC0 per item | foundations-2d/opengameart/icons | https://opengameart.org/content/cc0-artwork | Item icons, potion icons, fantasy inventory and decorative art. Keep sprite atlas metadata.
+E10 | P2 | CC0 per item | foundations-2d/opengameart/painted | https://opengameart.org/content/cc0-painted-assets | Painted UI, props and portraits for projects with compatible direction.
+E11 | P2 | CC0 (Kenney policy) | foundations-2d/kenney | https://kenney.nl/assets | Filter 2D, pixel, isometric, UI; acquire missing tilesets and sprite packs only. Target farming crops/seasons, city life, sports, racing, arcade, vehicles, underwater and puzzle graphics.
+E12 | P3 | Discovery only | foundations-2d/ | https://tmhsdigital.github.io/Free-Game-Dev-Assets/category/2d/ | Find source-verified packs for missing genres, including Pixel-Boy, retro tiles and sprites.
+E13 | P3 | CC0 discovery filter; verify per item | foundations-2d/itch-cc0 | https://itch.io/game-assets/assets-cc0/free/tag-cc0 | Free licensed packs across genres. Check individual page, included license, provenance, pay-what-you-want option and separate source files.
+F01 | P1 | CC BY 3.0 | foundations-ui/game-icons | https://game-icons.net/ | Selected inventory, skill, status, faction, action and equipment icons; author attribution and changes required. SVG source and rasterized PNG game-ready versions; no vector art substitutes for world models.
+F02 | P2 | CC0 (Kenney policy) | foundations-ui/kenney | https://kenney.nl/assets | Additional UI, pixel fonts, input icons, menu frames and HUD assets; skip existing controls, cursor, board and pixel-adventure packs. Use project-specific design, not generic default UI.
+F03 | P3 | Per-font OFL/other open license | foundations-ui/fonts | https://fonts.google.com/ | Discovery only; choose fonts only if relevant, retain each exact license and font name restrictions. Avoid reusing decorative fonts in catalog contrary to approved typography. Verify redistribution and file source.
+F04 | P2 | CC0 | foundations-3d/quaternius/animation-library-completion | https://quaternius.itch.io/universal-animation-library | Compare current free editions and missing motion clips to existing v1/v2. Do not redownload identical libraries or claim compatibility with KayKit automatically.
+F05 | P3 | CC0 subset or CC BY; individual verification | foundations-3d/animation/kinemiq | https://kinemiq.itch.io/free-game-animations | Candidate motion library. Most relevant CC0 animations may duplicate Quaternius. Import only novel clips with explicit redistribution permission and original provenance.
+F06 | P3 | CC0 subset | foundations-3d/animation/kinemiq-open | https://github.com/Kinemiq/free-game-animations | Open subset mostly derived from existing animation library. Dedup by clip/source identity and retarget only if needed.
+G01 | discovery | https://github.com/TMHSDigital/Free-Game-Dev-Assets | Broad structured catalog; use its original source links and license fields as leads, not conclusive permissions.
+G02 | discovery | https://github.com/ervin-macic/asset-commons | Agent-readable asset directory; avoid bulk rehosting until exact source licenses verified.
+G03 | discovery | https://assethoard.com/free-game-assets/cc0 | CC0-filtered source discovery, verify original asset page.
+G04 | discovery | https://opengameart.org/ | Original submissions and collections; mixed licenses, not every asset is CC0.
+G05 | discovery | https://kenney.nl/assets | Original free asset catalog, not the optional paid convenience bundle.
+G06 | license | https://kenney.nl/support | Kenney public-domain policy for asset pages.
+G07 | license | https://polyhaven.com/license | Poly Haven asset CC0 policy; API terms are separate.
+G08 | automation | https://polyhaven.com/our-api | Official API and usage rules; consult before batch acquisition. Avoid aggressive scraping/bulk mirror.
+G09 | license | https://docs.ambientcg.com/license/ | ambientCG official asset license.
+G10 | license | https://docs.ambientcg.com/ | ambientCG API and documentation.
+G11 | license | https://freesound.org/help/faq/ | Per-file sound licenses; commercial and public redistribution distinction.
+G12 | license | https://www.si.edu/openaccess/faq | Smithsonian marked CC0 assets and limitations.
+G13 | license | https://creativecommons.org/publicdomain/zero/1.0/ | CC0 public-domain dedication.
+G14 | license | https://creativecommons.org/licenses/by/4.0/ | CC BY 4.0 attribution rules; exact asset version may differ.
+G15 | discovery | https://github.com/Miziziziz/Retro3DGraphicsCollection | Retro model provenance leads; not site-wide permission to mirror everything.
+G16 | discovery | https://3dvalley.com/library | Additional searchable catalog. Prefer original author source and validate claims.
+G17 | discovery | https://itch.io/game-assets/assets-cc0/free/tag-cc0 | Search by genre, art style and format. Verify exact file rights.

@@ -1,0 +1,53 @@
+{
+  "record_version": 1,
+  "title": "Poly Haven Bar Chair Round 01",
+  "publisher": "Dairon Sanchez / Poly Haven",
+  "source_url": "https://polyhaven.com/a/bar_chair_round_01",
+  "license_id": "CC0-1.0",
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "license_verified": true,
+  "redistribution_allowed": true,
+  "attribution_text": "Bar Chair Round 01 by Dairon Sanchez / Poly Haven; CC0-1.0. Attribution is optional.",
+  "license_evidence_path": "acquisition/evidence/source-review.md#new-manifest-review",
+  "source_set_bytes": 2812333,
+  "file_count": 5,
+  "files": [
+    {
+      "file": "foundations-3d/polyhaven/bar-chair-round-01/bar_chair_round_01.bin",
+      "path": "foundations-3d/polyhaven/bar-chair-round-01/bar_chair_round_01.bin",
+      "bytes": 1017152,
+      "sha256": "2bda85d89beb91097998b25293f10e72686b972aecffd2c14d1b5412cc1da276",
+      "format": "bin"
+    },
+    {
+      "file": "foundations-3d/polyhaven/bar-chair-round-01/bar_chair_round_01_1k.gltf",
+      "path": "foundations-3d/polyhaven/bar-chair-round-01/bar_chair_round_01_1k.gltf",
+      "bytes": 2833,
+      "sha256": "6a8f92123245268cbb69fc96f305ee710b32a7a06761b143d3049eaabfcbdd32",
+      "format": "gltf"
+    },
+    {
+      "file": "foundations-3d/polyhaven/bar-chair-round-01/textures/bar_chair_round_01_arm_1k.jpg",
+      "path": "foundations-3d/polyhaven/bar-chair-round-01/textures/bar_chair_round_01_arm_1k.jpg",
+      "bytes": 751149,
+      "sha256": "9f34b279bdd1527ec19fc3a3bb0ce374f0c0ba2dc05dfbd58f561bc317bd36c7",
+      "format": "jpg"
+    },
+    {
+      "file": "foundations-3d/polyhaven/bar-chair-round-01/textures/bar_chair_round_01_diff_1k.jpg",
+      "path": "foundations-3d/polyhaven/bar-chair-round-01/textures/bar_chair_round_01_diff_1k.jpg",
+      "bytes": 599006,
+      "sha256": "1b3912fe1102b4082d7421aeb2e2717d3ebe914d261700f8710c0fdb7d7463bb",
+      "format": "jpg"
+    },
+    {
+      "file": "foundations-3d/polyhaven/bar-chair-round-01/textures/bar_chair_round_01_nor_gl_1k.jpg",
+      "path": "foundations-3d/polyhaven/bar-chair-round-01/textures/bar_chair_round_01_nor_gl_1k.jpg",
+      "bytes": 442193,
+      "sha256": "91e4310863002228003d100be83e0524832e532d05f27ef8ed62675b116f0bd1",
+      "format": "jpg"
+    }
+  ],
+  "note": "The GLTF scene references the retained binary buffer and three 1K JPG texture maps. The bytes field in sources.json refers to the binary buffer; source_set_bytes records the complete five-file scene."
+}

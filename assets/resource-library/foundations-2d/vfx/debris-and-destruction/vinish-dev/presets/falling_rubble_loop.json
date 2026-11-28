@@ -1,0 +1,18 @@
+{
+ "id": "falling_rubble_loop",
+ "title": "Falling Rubble Loop",
+ "columns": 8,
+ "rows": 8,
+ "frames": 64,
+ "fps": 30,
+ "loop": true,
+ "blending": "normal",
+ "alpha": "straight (colour bled under transparent pixels)",
+ "order": "row-major from the top-left cell",
+ "note": "Seamless loop: small stones and trickles of dust falling from a crumbling ceiling or cliff edge at the top of the frame.",
+ "sheets": {
+  "2048": "falling_rubble_loop_sheet_2048.png",
+  "1024": "falling_rubble_loop_sheet_1024.png",
+  "512": "falling_rubble_loop_sheet_512.png"
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "source_id": "d-assets-fa93dee66e3c",
+  "title": "weapons_and_tools",
+  "publisher": "Beast Pixels",
+  "source_url": "https://beast-pixels.itch.io/weapons-and-tools",
+  "source_path": "D:/Assets/2d/weapons/melee_swords_blades/weapons_and_tools.zip",
+  "license_id": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_verified": true,
+  "redistribution_allowed": true,
+  "license_evidence_path": "foundations-2d/weapons/weapons-and-tools/weapons_and_tools.zip#weapons_and_tools/LICENSE.txt",
+  "attribution_text": "Weapons and Tools by Beast Pixels (https://beast-pixels.itch.io/weapons-and-tools), licensed CC BY 4.0. Assets are redistributed unchanged.",
+  "files": [
+    {
+      "path": "foundations-2d/weapons/weapons-and-tools/weapons_and_tools.zip",
+      "bytes": 94823,
+      "sha256": "fa93dee66e3c0436659dfaf22807601a991eb2aa0c9bd8cc671c8b0254000003",
+      "format": "zip"
+    }
+  ],
+  "verification_method": "Embedded exact license file read; D inventory and repo-copy SHA-256 match; ZIP CRC test passed.",
+  "acquisition_date": "2026-11-28"
+}

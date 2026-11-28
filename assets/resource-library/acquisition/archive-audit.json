@@ -1,0 +1,3230 @@
+{
+  "retrieved": "2026-11-28",
+  "archive_count": 143,
+  "archives": [
+    {
+      "path": "foundations-2d/creatures/1bit-fantasy-creatures/1bit_fantasy_creatures.zip",
+      "bytes": 42255,
+      "sha256": "ad4d0ca738c4013140a89139a1ff7e9d1c3fe42e979c6bdeabddffb1e9be7c92",
+      "entry_count": 74,
+      "uncompressed_bytes": 28608,
+      "formats": {
+        ".png": 68,
+        ".txt": 1,
+        "[no-extension]": 5
+      },
+      "license_files": [
+        "1bit_fantasy_creatures/LICENSE.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/illustration/free-fantasy-stock-art/FreeFantasyStockArtV3.zip",
+      "bytes": 2214493,
+      "sha256": "09141b75171fed8d90a4835a306ded636c7d9c7705b929ce65c0924880d900a4",
+      "entry_count": 74,
+      "uncompressed_bytes": 2518043,
+      "formats": {
+        ".png": 73,
+        ".txt": 1
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/kenney/1-bit-platformer-pack.zip",
+      "bytes": 402959,
+      "sha256": "ecd514634e68f00d0cb22369d069fbffc7861b9c0408e87e2ef2bc5174e3cbe5",
+      "entry_count": 815,
+      "uncompressed_bytes": 271618,
+      "formats": {
+        ".png": 806,
+        ".txt": 2,
+        ".url": 3,
+        "[no-extension]": 4
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/kenney/new-platformer-pack.zip",
+      "bytes": 3276507,
+      "sha256": "553b907f3f0e505ab65f56f245ccaff3123c8fe3f3a0dfce9373b996bfc18cc2",
+      "entry_count": 1353,
+      "uncompressed_bytes": 4048473,
+      "formats": {
+        ".ogg": 10,
+        ".png": 879,
+        ".svg": 433,
+        ".txt": 1,
+        ".url": 2,
+        ".xml": 8,
+        "[no-extension]": 20
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/kenney/particle-pack.zip",
+      "bytes": 15001764,
+      "sha256": "b631d4b07f7002549fdcf155f01141ad482f79f3440e4e301eed49ce5f1d8958",
+      "entry_count": 200,
+      "uncompressed_bytes": 15222316,
+      "formats": {
+        ".png": 193,
+        ".txt": 1,
+        ".unitypackage": 1,
+        "[no-extension]": 5
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/kenney/pixel-platformer.zip",
+      "bytes": 260312,
+      "sha256": "d01a196dbe3cc964e00d83ba3b987df62f332dc9260c9f941b4fbcc9047130f4",
+      "entry_count": 258,
+      "uncompressed_bytes": 242025,
+      "formats": {
+        ".c3p": 1,
+        ".png": 240,
+        ".tmx": 2,
+        ".tsx": 2,
+        ".txt": 5,
+        ".url": 2,
+        "[no-extension]": 6
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/kenney/roguelike-characters.zip",
+      "bytes": 63243,
+      "sha256": "05c4c0af7326584cfffbbb196571eb9e102981d2033e90e225c5ba8da8771284",
+      "entry_count": 9,
+      "uncompressed_bytes": 63617,
+      "formats": {
+        ".png": 4,
+        ".txt": 2,
+        ".url": 2,
+        "[no-extension]": 1
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/kenney-isometric/isometric-miniature-dungeon.zip",
+      "bytes": 14211485,
+      "sha256": "187a0888451317fe47caac5f26e984bb79c5ddce9b8630926f0f5d9c0247d343",
+      "entry_count": 758,
+      "uncompressed_bytes": 14114135,
+      "formats": {
+        ".png": 747,
+        ".txt": 1,
+        ".url": 3,
+        ".zip": 2,
+        "[no-extension]": 5
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/kenney-isometric/isometric-miniature-farm.zip",
+      "bytes": 10135825,
+      "sha256": "6dd0db7d26cb2999fd4a7a28e25b4727e61dafaf1662cac364eb97172a027268",
+      "entry_count": 466,
+      "uncompressed_bytes": 10069835,
+      "formats": {
+        ".png": 459,
+        ".txt": 1,
+        ".url": 1,
+        ".zip": 2,
+        "[no-extension]": 3
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/kenney-isometric/isometric-miniature-library.zip",
+      "bytes": 5819017,
+      "sha256": "e8ac573b289e04d06ae2feb174c526aeb6456c0655663cc4b3820942c8bd128f",
+      "entry_count": 300,
+      "uncompressed_bytes": 5786415,
+      "formats": {
+        ".png": 291,
+        ".txt": 1,
+        ".url": 3,
+        ".zip": 2,
+        "[no-extension]": 3
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/kenney-isometric/isometric-miniature-prototype.zip",
+      "bytes": 3538637,
+      "sha256": "8f35b991d0bad7ebad586c74522a8285cd33b2ef68b78429b0c9d254d22757a5",
+      "entry_count": 662,
+      "uncompressed_bytes": 3472310,
+      "formats": {
+        ".png": 651,
+        ".txt": 1,
+        ".url": 3,
+        ".zip": 2,
+        "[no-extension]": 5
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/kenney-map-arcade/map-pack.zip",
+      "bytes": 2347889,
+      "sha256": "6298e198de4e05e0d573bdca0c58198b6375bb0fed45f29d4f0ecf84abf49c49",
+      "entry_count": 202,
+      "uncompressed_bytes": 3064441,
+      "formats": {
+        ".png": 194,
+        ".svg": 1,
+        ".swf": 1,
+        ".txt": 1,
+        ".xml": 1,
+        "[no-extension]": 4
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/kenney-map-arcade/roguelike-rpg-pack.zip",
+      "bytes": 715373,
+      "sha256": "8e7d2378f8f794245645f6d7dc7aeeb246791410a7e512293c594b46a5a9524b",
+      "entry_count": 13,
+      "uncompressed_bytes": 725661,
+      "formats": {
+        ".png": 5,
+        ".tmx": 2,
+        ".txt": 2,
+        ".url": 2,
+        "[no-extension]": 2
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/kenney-map-arcade/space-shooter-redux.zip",
+      "bytes": 1108777,
+      "sha256": "0edbe0ab5cda6c44901d8c42f150268fdfa0c8d48492098669f37e9c296929b5",
+      "entry_count": 327,
+      "uncompressed_bytes": 1545744,
+      "formats": {
+        ".ogg": 7,
+        ".png": 301,
+        ".svg": 1,
+        ".swf": 1,
+        ".ttf": 2,
+        ".txt": 1,
+        ".xml": 1,
+        "[no-extension]": 13
+      },
+      "license_files": [
+        "license.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/kenney-map-arcade/top-down-shooter.zip",
+      "bytes": 2626248,
+      "sha256": "433a2aa4fd6b617cd143528bf12622811ebe9c56fe1975bb664461b58cd2f2f5",
+      "entry_count": 615,
+      "uncompressed_bytes": 3602382,
+      "formats": {
+        ".db": 8,
+        ".png": 587,
+        ".svg": 2,
+        ".swf": 2,
+        ".txt": 1,
+        ".xml": 1,
+        "[no-extension]": 14
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/kenney-tiny/tiny-battle.zip",
+      "bytes": 131452,
+      "sha256": "7751ec7d9a07e57baa9fa1174d6f78fcd779a050377227afee77993c73cb5f9e",
+      "entry_count": 211,
+      "uncompressed_bytes": 111005,
+      "formats": {
+        ".png": 202,
+        ".tmx": 1,
+        ".tsx": 1,
+        ".txt": 2,
+        ".url": 2,
+        "[no-extension]": 3
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/kenney-tiny/tiny-dungeon.zip",
+      "bytes": 98530,
+      "sha256": "c109438ab06f65fd80f9b2686a4cf9c7c11dc64444b47333ec71d602f8bb5fc7",
+      "entry_count": 145,
+      "uncompressed_bytes": 84748,
+      "formats": {
+        ".png": 136,
+        ".tmx": 1,
+        ".tsx": 1,
+        ".txt": 2,
+        ".url": 2,
+        "[no-extension]": 3
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/kenney-tiny/tiny-farm.zip",
+      "bytes": 191128,
+      "sha256": "a06f75f312c27eff15a2288475612e6f6699411be7259d408323cd15a790decc",
+      "entry_count": 143,
+      "uncompressed_bytes": 172234,
+      "formats": {
+        ".png": 136,
+        ".txt": 2,
+        ".url": 3,
+        "[no-extension]": 2
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/kenney-tiny/tiny-town.zip",
+      "bytes": 182243,
+      "sha256": "9768692dccff1d706408a5aedd6ca4f6cd1409506cbc84cb2f862919764be977",
+      "entry_count": 143,
+      "uncompressed_bytes": 163379,
+      "formats": {
+        ".png": 136,
+        ".txt": 2,
+        ".url": 3,
+        "[no-extension]": 2
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/mining/cheese-miner/dirt-cave-pack.zip",
+      "bytes": 784282,
+      "sha256": "0fc93df7a35eb10e51feb11b8d989325d117933f8999e7b6ece4d6ef1755c8ba",
+      "entry_count": 77,
+      "uncompressed_bytes": 2985141,
+      "formats": {
+        ".anim": 5,
+        ".fbx": 9,
+        ".import": 9,
+        ".material": 10,
+        ".meshlib": 1,
+        ".png": 18,
+        ".tres": 1,
+        ".tscn": 12,
+        "[no-extension]": 12
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/mining/opengameart-mineral-icons/mineral-7soul1_20210112.zip",
+      "bytes": 7313,
+      "sha256": "aae8f5acecbd36aa728cb28c23b7d7c7994b0e2d1175597fea8a192ab5f329e0",
+      "entry_count": 9,
+      "uncompressed_bytes": 5766,
+      "formats": {
+        ".png": 7,
+        ".txt": 1,
+        "[no-extension]": 1
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/mining/opengameart-mineral-icons/mineral-dcss_20201230.zip",
+      "bytes": 9049,
+      "sha256": "1a05e2962ee423073289b7d298572f9b0be30b2c5efc206ecf7f2eb02c397b24",
+      "entry_count": 10,
+      "uncompressed_bytes": 15041,
+      "formats": {
+        ".png": 6,
+        ".txt": 1,
+        ".xcf": 1,
+        "[no-extension]": 2
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/mining/opengameart-mineral-icons/mineral-ocal-scalable_20210112.zip",
+      "bytes": 5671608,
+      "sha256": "0d141bc1adfac3b1c3b51b48b9cf74d6f4820560eb76f65325abcf2fe38b94b9",
+      "entry_count": 9,
+      "uncompressed_bytes": 14765699,
+      "formats": {
+        ".svg": 7,
+        ".txt": 1,
+        "[no-extension]": 1
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/mining/opengameart-mineral-icons/mineral-ocal_20210112.zip",
+      "bytes": 1180399,
+      "sha256": "a842ff62027fd655ad430350796d748ad9093f6836a6069c2873941853ac6118",
+      "entry_count": 15,
+      "uncompressed_bytes": 1203580,
+      "formats": {
+        ".jpg": 1,
+        ".png": 10,
+        ".txt": 1,
+        "[no-extension]": 3
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/mining/opengameart-mineral-icons/mineral-thekingphoenix_20210112.zip",
+      "bytes": 5874,
+      "sha256": "622f57eaee16a6e1f316e5d16ab5b98c0c72065700b7ebdb5c9afd32fb69f874",
+      "entry_count": 9,
+      "uncompressed_bytes": 4334,
+      "formats": {
+        ".png": 7,
+        ".txt": 1,
+        "[no-extension]": 1
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/mining/opengameart-tool-icons/tool-7soul1_20201222.zip",
+      "bytes": 8552,
+      "sha256": "4dfdd64ca9eda3cb81c37b7649fb4d5d31113934dd1436feaf338a4a007fd7fe",
+      "entry_count": 12,
+      "uncompressed_bytes": 6761,
+      "formats": {
+        ".png": 9,
+        ".txt": 1,
+        "[no-extension]": 2
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/mining/opengameart-tool-icons/tool-antumdeluge.zip",
+      "bytes": 2817,
+      "sha256": "2d42e1f8e2f091e9a4d3455a6bd6a1746871f53982897e189dc092a09c6e1afa",
+      "entry_count": 4,
+      "uncompressed_bytes": 2161,
+      "formats": {
+        ".png": 2,
+        ".txt": 1,
+        "[no-extension]": 1
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/mining/opengameart-tool-icons/tool-dcss_20201226.zip",
+      "bytes": 6062,
+      "sha256": "f0aa53b723cdae3b26bf8f4341b29acd8e2fc5c36873ce65b22e92d783094102",
+      "entry_count": 8,
+      "uncompressed_bytes": 11527,
+      "formats": {
+        ".png": 4,
+        ".txt": 1,
+        ".xcf": 1,
+        "[no-extension]": 2
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/mining/opengameart-tool-icons/tool-facadegaikan.zip",
+      "bytes": 22611,
+      "sha256": "492086823b5a9fd44dd1465465e39920198b060ba924f4a0c59e4524076233ba",
+      "entry_count": 26,
+      "uncompressed_bytes": 18376,
+      "formats": {
+        ".png": 22,
+        ".txt": 1,
+        "[no-extension]": 3
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/mining/opengameart-tool-icons/tool-fleurman_20201226.zip",
+      "bytes": 7159,
+      "sha256": "ad0df170307a056544f6ad2dac423bc9ab28ec993c096ca6f9d26b7c717c005a",
+      "entry_count": 10,
+      "uncompressed_bytes": 5579,
+      "formats": {
+        ".png": 7,
+        ".txt": 1,
+        "[no-extension]": 2
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/mining/opengameart-tool-icons/tool-ocal-scalable_20230225.zip",
+      "bytes": 149588,
+      "sha256": "c7b2a37a44c9e3e8011bf4325c5afef013cf34599ba5cc8384bbc100962ded46",
+      "entry_count": 18,
+      "uncompressed_bytes": 672336,
+      "formats": {
+        ".svg": 16,
+        ".txt": 1,
+        "[no-extension]": 1
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/mining/opengameart-tool-icons/tool-ocal_20230225.zip",
+      "bytes": 33406,
+      "sha256": "dc5e13999c0d419f82b0addfd35ca3dfdceb1831160a86e44f057cf4737ee8f7",
+      "entry_count": 21,
+      "uncompressed_bytes": 30529,
+      "formats": {
+        ".bz2": 1,
+        ".png": 18,
+        ".txt": 1,
+        "[no-extension]": 1
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/mining/opengameart-tool-icons/tool-thekingphoenix.zip",
+      "bytes": 5982,
+      "sha256": "9f93d9095994dcf3945ba63e88d4c1e430117226b8bf6019bffa8e1e88b74ba1",
+      "entry_count": 10,
+      "uncompressed_bytes": 4324,
+      "formats": {
+        ".png": 8,
+        ".txt": 1,
+        "[no-extension]": 1
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/mining/opengameart-tool-icons/tool-wikimedia_20240710.zip",
+      "bytes": 46746,
+      "sha256": "fae8f9dd187fc1e560f99aa7d98489fdf96f8fc8958847abaa249567ce1f0f3d",
+      "entry_count": 8,
+      "uncompressed_bytes": 56400,
+      "formats": {
+        ".png": 3,
+        ".svg": 1,
+        ".txt": 1,
+        "[no-extension]": 3
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/mining/opengameart-tool-icons/tool-yd.zip",
+      "bytes": 4335,
+      "sha256": "5a1e2b0e105b617e309877b6b146a7b1c697b94080b616361a708d9ae24afba7",
+      "entry_count": 7,
+      "uncompressed_bytes": 3218,
+      "formats": {
+        ".png": 5,
+        ".txt": 1,
+        "[no-extension]": 1
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/mining/polyyai-crystal-ore-sprites/crystal-and-ore-sprites-25-pack.zip",
+      "bytes": 72977194,
+      "sha256": "62a7316e3254c1d5522d60b95a8c2e5e929556618189ec1f28122618e565f9c4",
+      "entry_count": 902,
+      "uncompressed_bytes": 73491462,
+      "formats": {
+        ".png": 900,
+        ".txt": 2
+      },
+      "license_files": [
+        "crystal_and_ore_sprites_25_pack/LICENSE.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/opengameart/asset-pack-8-ball-pool/SMS-Pool-Asset-Pack-FREE.zip",
+      "bytes": 21002,
+      "sha256": "0af9aa175aa10f3c87378c7fecf6937d3dca741df174ed1d1b53ed560fd1280b",
+      "entry_count": 13,
+      "uncompressed_bytes": 19643,
+      "formats": {
+        ".png": 13
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/pixel-frog/pixel-adventure.zip",
+      "bytes": 209186,
+      "sha256": "efafdfc8ed44f2b0ade27c0246e11a2474ce3a793b4f8e16dbe7403824f6e77b",
+      "entry_count": 211,
+      "uncompressed_bytes": 185720,
+      "formats": {
+        ".png": 175,
+        "[no-extension]": 36
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [
+        "foundations-2d/pixel-frog/LICENSE-CC0.txt",
+        "foundations-2d/pixel-frog/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/vfx/bobkingg-dust-debris/dust-debris-particles.zip",
+      "bytes": 21476,
+      "sha256": "4aaa6dc17ba684a56a51973525e5d4a34acff23ca5622f325af57903cb52b44e",
+      "entry_count": 42,
+      "uncompressed_bytes": 16336,
+      "formats": {
+        ".png": 40,
+        ".txt": 2
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/vfx/pvfx-foundry/PVFX-Foundry-1.2.0.zip",
+      "bytes": 29630787,
+      "sha256": "d9a76984f2db41a82738fcbe761a4dc933f15fef7b01473976b464bb721438ef",
+      "entry_count": 6909,
+      "uncompressed_bytes": 45436716,
+      "formats": {
+        ".0": 2,
+        ".json": 2813,
+        ".md": 8,
+        ".png": 1472,
+        ".sha256": 2,
+        ".txt": 4,
+        "[no-extension]": 2608
+      },
+      "license_files": [
+        "LICENSE.txt",
+        "legacy/0.10.0/LICENSE.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-2d/weapons/weapons-and-tools/weapons_and_tools.zip",
+      "bytes": 94823,
+      "sha256": "fa93dee66e3c0436659dfaf22807601a991eb2aa0c9bd8cc671c8b0254000003",
+      "entry_count": 11,
+      "uncompressed_bytes": 97413,
+      "formats": {
+        ".ase": 3,
+        ".png": 7,
+        ".txt": 1
+      },
+      "license_files": [
+        "weapons_and_tools/LICENSE.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/fps-and-archery/kaykit/adventurers-full/adventurers.zip",
+      "bytes": 13024345,
+      "sha256": "abe48f4763fba0896bab486ee9e6d08ca6b5b3884b9601f235c8847ae94dc479",
+      "entry_count": 266,
+      "uncompressed_bytes": 23027118,
+      "formats": {
+        ".0_free": 1,
+        ".bin": 31,
+        ".fbx": 70,
+        ".glb": 8,
+        ".gltf": 31,
+        ".mtl": 31,
+        ".obj": 31,
+        ".png": 44,
+        ".txt": 1,
+        ".url": 3,
+        "[no-extension]": 15
+      },
+      "license_files": [
+        "KayKit_Adventurers_2.0_FREE/License.txt"
+      ],
+      "adjacent_license_evidence": [
+        "foundations-3d/fps-and-archery/kaykit/License.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/fps-and-archery/kaykit/animation-completion/character-animations.zip",
+      "bytes": 14858957,
+      "sha256": "65882f31f905ad2e953819648a59287cdeab8f623908d5ef701971d3758be20f",
+      "entry_count": 48,
+      "uncompressed_bytes": 42942585,
+      "formats": {
+        ".1": 1,
+        ".fbx": 16,
+        ".glb": 16,
+        ".png": 1,
+        ".txt": 1,
+        ".url": 3,
+        "[no-extension]": 10
+      },
+      "license_files": [
+        "KayKit_Character_Animations_1.1/License.txt"
+      ],
+      "adjacent_license_evidence": [
+        "foundations-3d/fps-and-archery/kaykit/License.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kaykit/dungeon-pack/dungeon-pack.zip",
+      "bytes": 32868755,
+      "sha256": "6acb859d1aefae074f937d1e6f13656a7312b2bdb6d9f1232ebdade8d93d6a1c",
+      "entry_count": 1311,
+      "uncompressed_bytes": 51591995,
+      "formats": {
+        ".1_free": 1,
+        ".bin": 211,
+        ".fbx": 422,
+        ".gltf": 211,
+        ".mtl": 216,
+        ".obj": 216,
+        ".png": 23,
+        ".txt": 1,
+        ".url": 3,
+        "[no-extension]": 7
+      },
+      "license_files": [
+        "KayKit_Dungeon_Pack_1.1_FREE/License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kaykit/medieval-hexagon/medieval-hexagon.zip",
+      "bytes": 35251508,
+      "sha256": "4fbb374c45732c88522bd3439e9415bf568c683236ede336b4e61d161155ba12",
+      "entry_count": 1545,
+      "uncompressed_bytes": 64737317,
+      "formats": {
+        ".0_free": 1,
+        ".bin": 221,
+        ".fbx": 442,
+        ".gltf": 221,
+        ".jpg": 5,
+        ".mtl": 263,
+        ".obj": 263,
+        ".pdf": 1,
+        ".png": 53,
+        ".txt": 1,
+        ".url": 3,
+        "[no-extension]": 71
+      },
+      "license_files": [
+        "KayKit_Medieval_Hexagon_Pack_1.0_FREE/License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kaykit/resource-bits/resource-bits.zip",
+      "bytes": 8520574,
+      "sha256": "7056f1310896a4612a67703fd6d5af389fcccdeb46df0a89e2322aa8e3bcfcf7",
+      "entry_count": 473,
+      "uncompressed_bytes": 17618275,
+      "formats": {
+        ".0_free": 1,
+        ".bin": 76,
+        ".fbx": 152,
+        ".gltf": 76,
+        ".mtl": 76,
+        ".obj": 76,
+        ".png": 6,
+        ".txt": 1,
+        ".url": 3,
+        "[no-extension]": 6
+      },
+      "license_files": [
+        "KayKit_ResourceBits_1.0_FREE/License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kaykit/rpg-tools-bits/rpg-tools-bits.zip",
+      "bytes": 3885168,
+      "sha256": "a17c2a54df93d525e90d960baf3c68638defb4f424e204ceead6ea1f89e9c7dd",
+      "entry_count": 346,
+      "uncompressed_bytes": 7064764,
+      "formats": {
+        ".0_free": 1,
+        ".bin": 49,
+        ".fbx": 98,
+        ".gltf": 49,
+        ".mtl": 59,
+        ".obj": 59,
+        ".png": 21,
+        ".txt": 1,
+        ".url": 3,
+        "[no-extension]": 6
+      },
+      "license_files": [
+        "KayKit_RPGToolsBits_1.0_FREE/License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney/fantasy-town-kit/fantasy-town-kit.zip",
+      "bytes": 3854691,
+      "sha256": "1a7530c09f4d2fa2cdee259876f089334f8b1f27fa86a0c4f54ef86cdd8676ef",
+      "entry_count": 856,
+      "uncompressed_bytes": 10647704,
+      "formats": {
+        ".fbx": 167,
+        ".glb": 167,
+        ".html": 1,
+        ".mtl": 167,
+        ".obj": 167,
+        ".png": 174,
+        ".txt": 1,
+        ".url": 3,
+        "[no-extension]": 9
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney/furniture-kit/furniture-kit.zip",
+      "bytes": 5130729,
+      "sha256": "e67652d0932cee41683f74711c03d3e192a2af9979ef8e6b237711f5482d46b0",
+      "entry_count": 1557,
+      "uncompressed_bytes": 17671416,
+      "formats": {
+        ".dae": 140,
+        ".fbx": 140,
+        ".glb": 140,
+        ".mtl": 140,
+        ".obj": 140,
+        ".png": 702,
+        ".stl": 140,
+        ".txt": 1,
+        ".url": 3,
+        "[no-extension]": 11
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney/modular-cave-kit/modular-cave-kit.zip",
+      "bytes": 7025078,
+      "sha256": "48f37a6d4f241124cd7da17da1c6d4ed1bf1820bb149dcb233fbd5ebdd8ba996",
+      "entry_count": 223,
+      "uncompressed_bytes": 17468800,
+      "formats": {
+        ".fbx": 40,
+        ".glb": 40,
+        ".html": 1,
+        ".mtl": 40,
+        ".obj": 40,
+        ".png": 49,
+        ".txt": 1,
+        ".url": 3,
+        "[no-extension]": 9
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney/retro-fantasy-kit/retro-fantasy-kit.zip",
+      "bytes": 2024232,
+      "sha256": "d3462b453018d0d150406d85af3c4ae1322ceef8f1754c4eb4e6355adfeaab0f",
+      "entry_count": 570,
+      "uncompressed_bytes": 5607892,
+      "formats": {
+        ".fbx": 105,
+        ".glb": 105,
+        ".html": 1,
+        ".mtl": 105,
+        ".obj": 105,
+        ".png": 137,
+        ".txt": 1,
+        ".url": 3,
+        "[no-extension]": 8
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-animated-humanoids/animated-characters-1.zip",
+      "bytes": 581441,
+      "sha256": "ec3787de70fa2200256848d74201b10f6b6c3126594e9857bf989753312c2b84",
+      "entry_count": 20,
+      "uncompressed_bytes": 2241633,
+      "formats": {
+        ".fbx": 4,
+        ".png": 5,
+        ".svg": 4,
+        ".txt": 1,
+        ".url": 2,
+        "[no-extension]": 4
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-animated-humanoids/animated-characters-2.zip",
+      "bytes": 718027,
+      "sha256": "fdadced07a0454c9b7f0b46507be6144a072b4d03b4ffa37f225893c76c62845",
+      "entry_count": 21,
+      "uncompressed_bytes": 2388233,
+      "formats": {
+        ".fbx": 4,
+        ".png": 6,
+        ".svg": 4,
+        ".txt": 1,
+        ".url": 2,
+        "[no-extension]": 4
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-animated-humanoids/animated-characters-3.zip",
+      "bytes": 706472,
+      "sha256": "1d03f1fb001f3cf629425b69c898df58261a316616220ea25b58bd35298e6882",
+      "entry_count": 15,
+      "uncompressed_bytes": 2269099,
+      "formats": {
+        ".fbx": 4,
+        ".png": 5,
+        ".txt": 1,
+        ".url": 2,
+        "[no-extension]": 3
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-full/packs/blaster-kit.zip",
+      "bytes": 571692,
+      "sha256": "fdc76d0f82c189468a65a4fa4ea4fcb55cb3abedefc670762ca7ff8676d0665e",
+      "entry_count": 40,
+      "uncompressed_bytes": 1674272,
+      "formats": {
+        ".glb": 40
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney-full/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-full/packs/blocky-characters.zip",
+      "bytes": 541428,
+      "sha256": "560636e121b0e45b43477e118bd176bc103fb1cb1bf40d94cea816ba41d336e5",
+      "entry_count": 18,
+      "uncompressed_bytes": 2310152,
+      "formats": {
+        ".glb": 18
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney-full/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-full/packs/car-kit.zip",
+      "bytes": 1686870,
+      "sha256": "97061d7560d67b486584e2603c041a823b72e50dd09e2422bf33caa5d9644de1",
+      "entry_count": 50,
+      "uncompressed_bytes": 6245544,
+      "formats": {
+        ".glb": 50
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney-full/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-full/packs/castle-kit.zip",
+      "bytes": 927694,
+      "sha256": "ea6b18fe4370ef4470d23891b8b3656396cd38c68c9fd3459623613b4cd85270",
+      "entry_count": 76,
+      "uncompressed_bytes": 2653880,
+      "formats": {
+        ".glb": 76
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney-full/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-full/packs/city-kit-commercial.zip",
+      "bytes": 904173,
+      "sha256": "9608f8740b02c2fe3469a1973db137013af4800616581ddb5d8f99b071fdd7f7",
+      "entry_count": 41,
+      "uncompressed_bytes": 4192244,
+      "formats": {
+        ".glb": 41
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney-full/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-full/packs/city-kit-roads.zip",
+      "bytes": 1317229,
+      "sha256": "2c1bac0eddea24510e09a5ffb6192bc0c7930b79c4e3f9e66cbd04f0b9cdc8d6",
+      "entry_count": 95,
+      "uncompressed_bytes": 2657536,
+      "formats": {
+        ".glb": 95
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney-full/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-full/packs/city-kit-suburban.zip",
+      "bytes": 930760,
+      "sha256": "95ddd80bd69c11a622be5bac8c1def4fc172a29f69d547d7f14044b9c1d11420",
+      "entry_count": 40,
+      "uncompressed_bytes": 3082288,
+      "formats": {
+        ".glb": 40
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney-full/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-full/packs/cube-pets.zip",
+      "bytes": 766649,
+      "sha256": "a53be102a17f6a08235a37cbcbd17cc55accebf63a0a0a11d7559e033a5b5863",
+      "entry_count": 24,
+      "uncompressed_bytes": 3584108,
+      "formats": {
+        ".glb": 24
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney-full/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-full/packs/food-kit.zip",
+      "bytes": 2935785,
+      "sha256": "dfff9c6072d127d9d01f48a2df45b8687c48c152cc08f95b67ef84a6093a3805",
+      "entry_count": 200,
+      "uncompressed_bytes": 5503128,
+      "formats": {
+        ".glb": 200
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney-full/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-full/packs/furniture-kit.zip",
+      "bytes": 503702,
+      "sha256": "6a86f4228e9764bca13c9f40c8b63ef57a507a9f1e88141305ed0d5f23d22035",
+      "entry_count": 140,
+      "uncompressed_bytes": 1960832,
+      "formats": {
+        ".glb": 140
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney-full/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-full/packs/graveyard-kit.zip",
+      "bytes": 1552309,
+      "sha256": "1fcf5dc875932df93815efcc32d520139c2057473039275228bf607fba71b981",
+      "entry_count": 91,
+      "uncompressed_bytes": 4339764,
+      "formats": {
+        ".glb": 91
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney-full/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-full/packs/mini-characters.zip",
+      "bytes": 759750,
+      "sha256": "c7a3bde685d8ef7017a5cdf3fbaa3557f59186079cad438b9d3150f375843a21",
+      "entry_count": 26,
+      "uncompressed_bytes": 3617048,
+      "formats": {
+        ".glb": 26
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney-full/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-full/packs/mini-dungeon.zip",
+      "bytes": 433377,
+      "sha256": "2f99c38b7934cb02fb1977fbf96d653ded30f9f2e32c149aa467fa3a43c6a1c4",
+      "entry_count": 30,
+      "uncompressed_bytes": 1218528,
+      "formats": {
+        ".glb": 30
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney-full/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-full/packs/nature-kit.zip",
+      "bytes": 961468,
+      "sha256": "7c636ad21c09251bde4a6cfcbb8712a003470fc3fa0b8982bf35b1de77244593",
+      "entry_count": 329,
+      "uncompressed_bytes": 3034372,
+      "formats": {
+        ".glb": 329
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney-full/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-full/packs/pirate-kit.zip",
+      "bytes": 1177057,
+      "sha256": "c6770af354903226572f712209a7cfbbef0d82088c54052555168aa16f894289",
+      "entry_count": 72,
+      "uncompressed_bytes": 3736360,
+      "formats": {
+        ".glb": 72
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney-full/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-full/packs/platformer-kit.zip",
+      "bytes": 2163273,
+      "sha256": "08b6438c9c2a93a028fe51f78d052c16a689f04ca1f808992d5f05a2311a50f9",
+      "entry_count": 153,
+      "uncompressed_bytes": 4911304,
+      "formats": {
+        ".glb": 153
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney-full/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-full/packs/prototype-kit.zip",
+      "bytes": 1602570,
+      "sha256": "61f502803cecf855bd8c659b5b04c0191aee6020e8d58003e3ad35047e65a0bc",
+      "entry_count": 145,
+      "uncompressed_bytes": 3132988,
+      "formats": {
+        ".glb": 145
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney-full/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-full/packs/space-kit.zip",
+      "bytes": 525027,
+      "sha256": "e334c5a537aa9bb2fa8c1f54f59d2978d9f5e87d6cb6f23d170d6da2777603e8",
+      "entry_count": 153,
+      "uncompressed_bytes": 2015564,
+      "formats": {
+        ".glb": 153
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney-full/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/kenney-full/packs/tower-defense-kit.zip",
+      "bytes": 2970438,
+      "sha256": "15ec4ed7d271cf575ced785c167a7d047fd0a4ec94fb6247c169e5b57a91d61c",
+      "entry_count": 160,
+      "uncompressed_bytes": 7644448,
+      "formats": {
+        ".glb": 160
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [
+        "foundations-3d/kenney-full/LICENSE-CC0.txt"
+      ],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/mining/deepvein-mine-kit/deepvein-mine-kit-full.zip",
+      "bytes": 73018995,
+      "sha256": "44c943e05f57ac60b0f449bf3e2aa7f32356054cb20a78890ad1fdf75ceeaeed",
+      "entry_count": 545,
+      "uncompressed_bytes": 85719396,
+      "formats": {
+        ".blend": 2,
+        ".fbx": 110,
+        ".gd": 4,
+        ".glb": 330,
+        ".godot": 1,
+        ".json": 2,
+        ".md": 1,
+        ".png": 59,
+        ".py": 2,
+        ".tscn": 15,
+        ".txt": 2,
+        ".uid": 4,
+        "[no-extension]": 13
+      },
+      "license_files": [
+        "deepvein_mine_kit/LICENSE.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/mining/opengameart-free-mine-assets/free_mine_assets.zip",
+      "bytes": 15879070,
+      "sha256": "526057cfbfa67933f7fe9173c730212b479a3fb3feb5a71f33ace377f0e4fcb5",
+      "entry_count": 10,
+      "uncompressed_bytes": 27552425,
+      "formats": {
+        ".blend": 2,
+        ".png": 7,
+        "[no-extension]": 1
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/opengameart/billiards-pack/billiards_pack.zip",
+      "bytes": 11236815,
+      "sha256": "a2fe9a6429d01848d4d106d347c36116599d8612a680a7578b0b37510610c063",
+      "entry_count": 146,
+      "uncompressed_bytes": 28649969,
+      "formats": {
+        ".blend": 39,
+        ".mtl": 39,
+        ".obj": 39,
+        ".png": 11,
+        "[no-extension]": 18
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/opengameart/medieval-spear/spear_PL-Ryba.zip",
+      "bytes": 91413,
+      "sha256": "bd426311600dc2b538e1d0d73cbe55d8150419de9c85a8e0df612200b839515b",
+      "entry_count": 1,
+      "uncompressed_bytes": 582880,
+      "formats": {
+        ".blend": 1
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-3d/opengameart/pool-table-low-poly/Pool-table.zip",
+      "bytes": 83688,
+      "sha256": "90b061b7efeef1e75bd13c1637d6620eb969bd5d53d60400e7c918f1bc2bfe1e",
+      "entry_count": 2,
+      "uncompressed_bytes": 470232,
+      "formats": {
+        ".blend": 1,
+        ".txt": 1
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-audio/kenney/digital-audio.zip",
+      "bytes": 990367,
+      "sha256": "24e6ce28b76a6d8c89cff4d331e0965ff5c3de8a73c612028e9d363cc64e4f06",
+      "entry_count": 68,
+      "uncompressed_bytes": 1064630,
+      "formats": {
+        ".ini": 1,
+        ".ogg": 63,
+        ".txt": 1,
+        ".url": 2,
+        "[no-extension]": 1
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-audio/kenney/impact-sounds.zip",
+      "bytes": 800850,
+      "sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "entry_count": 134,
+      "uncompressed_bytes": 1035004,
+      "formats": {
+        ".ogg": 130,
+        ".txt": 1,
+        ".url": 2,
+        "[no-extension]": 1
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-audio/kenney/interface-sounds.zip",
+      "bytes": 834536,
+      "sha256": "f2193d072726d6758a5f7871b2dcc54dcce0d5c35c6f0a62f92549b327c81232",
+      "entry_count": 104,
+      "uncompressed_bytes": 961273,
+      "formats": {
+        ".ogg": 100,
+        ".txt": 1,
+        ".url": 2,
+        "[no-extension]": 1
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-audio/kenney/music-jingles.zip",
+      "bytes": 1239525,
+      "sha256": "b729ba57959bd58793d2c5cafa348aaf2655d354f3da35ec4729e03ec77197b8",
+      "entry_count": 95,
+      "uncompressed_bytes": 1433222,
+      "formats": {
+        ".ogg": 86,
+        ".txt": 1,
+        ".url": 2,
+        "[no-extension]": 6
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-audio/kenney/rpg-audio.zip",
+      "bytes": 964837,
+      "sha256": "6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b",
+      "entry_count": 56,
+      "uncompressed_bytes": 1049217,
+      "formats": {
+        ".ogg": 52,
+        ".txt": 1,
+        ".url": 2,
+        "[no-extension]": 1
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-audio/kenney/sci-fi-sounds.zip",
+      "bytes": 5875104,
+      "sha256": "119340f351a5098ad814f78719438c0da355a9ce8a4c8a3af6a8d48aa3d49e04",
+      "entry_count": 78,
+      "uncompressed_bytes": 6009542,
+      "formats": {
+        ".ini": 1,
+        ".ogg": 73,
+        ".txt": 1,
+        ".url": 2,
+        "[no-extension]": 1
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-audio/kenney/ui-audio.zip",
+      "bytes": 411949,
+      "sha256": "946fc23a63d535d693eb31b2eabb80c8c28d6351e2186b344ceb71b2cb1d5eb6",
+      "entry_count": 56,
+      "uncompressed_bytes": 487437,
+      "formats": {
+        ".ogg": 52,
+        ".txt": 1,
+        ".url": 2,
+        "[no-extension]": 1
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-audio/mining/donnyko-crafting-mining-sfx/crafting-mining-sampler.zip",
+      "bytes": 2251402,
+      "sha256": "ea639899a6e00483e74ae6f425a04374e560bcf2bf6b625c21e25090152b082a",
+      "entry_count": 28,
+      "uncompressed_bytes": 2450955,
+      "formats": {
+        ".csv": 2,
+        ".md": 1,
+        ".txt": 1,
+        ".wav": 24
+      },
+      "license_files": [
+        "Crafting_Mining_Sampler/LICENSE.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/2d/characters/brawler_martial_arts_platformer/Animated Prototype Character.zip",
+      "bytes": 25327017,
+      "sha256": "238b01454ab665e15edd790582f44871100e47cdb35c2e360019b24f389268a6",
+      "entry_count": 233,
+      "uncompressed_bytes": 27255170,
+      "formats": {
+        ".png": 223,
+        ".txt": 1,
+        ".url": 4,
+        "[no-extension]": 5
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/2d/creatures_monsters/fantasy_goblins_mythic/hexanys_monster_menagerie_0.3.0.zip",
+      "bytes": 88857,
+      "sha256": "28665c7dd098e27195c794ff954d54b8bb82d45a616e7517e135a6fc913e0ab5",
+      "entry_count": 141,
+      "uncompressed_bytes": 62475,
+      "formats": {
+        ".png": 132,
+        ".txt": 4,
+        "[no-extension]": 5
+      },
+      "license_files": [
+        "Hexany's Monster Menagerie/LICENSE.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/2d/environments/tilesets_dungeon_roguelike/1bitpack_kenney_1.2.zip",
+      "bytes": 657579,
+      "sha256": "129a0e74e1dc9091a769d5118be5c88780484c7a3771ee33ac9ef0df02583a9a",
+      "entry_count": 26,
+      "uncompressed_bytes": 670503,
+      "formats": {
+        ".png": 14,
+        ".tmx": 4,
+        ".tsx": 1,
+        ".txt": 2,
+        ".url": 3,
+        "[no-extension]": 2
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/2d/environments/tilesets_dungeon_roguelike/hexanys_roguelike_tiles_0.3.0.zip",
+      "bytes": 44298,
+      "sha256": "2e0a692effab830420908e964658e51d98f4ae8ea7cee812b3852d91aee40fae",
+      "entry_count": 18,
+      "uncompressed_bytes": 46469,
+      "formats": {
+        ".0": 1,
+        ".png": 11,
+        ".txt": 4,
+        "[no-extension]": 2
+      },
+      "license_files": [
+        "hexanys_roguelike_tiles_0.3.0/LICENSE.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/2d/environments/tilesets_isometric/Isometric Miniature Bases (1.0).zip",
+      "bytes": 6217413,
+      "sha256": "95021c94dd902599d54b17d8f03bbb4ba56ed956609576b04c487ee7d6198ac7",
+      "entry_count": 332,
+      "uncompressed_bytes": 6168477,
+      "formats": {
+        ".png": 323,
+        ".txt": 1,
+        ".url": 3,
+        ".zip": 2,
+        "[no-extension]": 3
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/2d/textures/pbr/kenney_prototypeTextures.zip",
+      "bytes": 438977,
+      "sha256": "a1d3e0ea60194b3fc3cc95b9d296af6551e879eef8a9497c914cc85705326cb6",
+      "entry_count": 117,
+      "uncompressed_bytes": 756869,
+      "formats": {
+        ".png": 80,
+        ".svg": 13,
+        ".swf": 13,
+        ".txt": 1,
+        ".url": 2,
+        "[no-extension]": 8
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/2d/textures/pbr/pattern-pack-2.zip",
+      "bytes": 774267,
+      "sha256": "2e02ffdb51cff6190b7ef56efcbb24d5d7c3db61a2ea299c30f810366081d7f8",
+      "entry_count": 203,
+      "uncompressed_bytes": 867765,
+      "formats": {
+        ".png": 125,
+        ".svg": 60,
+        ".txt": 1,
+        ".url": 2,
+        ".xml": 4,
+        "[no-extension]": 11
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/2d/ui/buttons_knobs_cursors/kenney_inputPromptsPixel16×.zip",
+      "bytes": 327346,
+      "sha256": "b0b41fc4d2681698a6002914daabf2a1a69050fde87d2bf96de7f43b025b7df6",
+      "entry_count": 825,
+      "uncompressed_bytes": 211123,
+      "formats": {
+        ".png": 819,
+        ".txt": 2,
+        ".url": 2,
+        "[no-extension]": 2
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/2d/ui/buttons_knobs_cursors/vector-keyboard-controls.zip",
+      "bytes": 2947861,
+      "sha256": "71f847e79c15e1d1828e6407540b0a366f907bf508a5f9964bac9dcfd6aa4dcf",
+      "entry_count": 2073,
+      "uncompressed_bytes": 2882138,
+      "formats": {
+        ".png": 1358,
+        ".svg": 680,
+        ".txt": 1,
+        "[no-extension]": 34
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/2d/ui/cards_tarot_tabletop/Card Asset.zip",
+      "bytes": 15244169,
+      "sha256": "5c046e308ed5b9734109ee8d9c5c062e69123fb8431bf3e78f5f3bfeced96cb9",
+      "entry_count": 283,
+      "uncompressed_bytes": 15359929,
+      "formats": {
+        ".fla": 4,
+        ".png": 243,
+        ".txt": 1,
+        "[no-extension]": 35
+      },
+      "license_files": [
+        "Card Asset/LICENSE.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/2d/ui/cards_tarot_tabletop/kenney_boardgameinfo.zip",
+      "bytes": 2327891,
+      "sha256": "9dae04e4031ba8c4b42e119e9007ce9b3ea8d584a48b0c612506334efe7e3c9b",
+      "entry_count": 879,
+      "uncompressed_bytes": 3153092,
+      "formats": {
+        ".png": 577,
+        ".svg": 288,
+        ".txt": 1,
+        ".url": 2,
+        "[no-extension]": 11
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/2d/ui/cards_tarot_tabletop/SBS - 2D Chess Pack.zip",
+      "bytes": 20431847,
+      "sha256": "fb01679ab25986ffe3a32da3841bcff0a693f87ffec638fce96323a55f1fbd32",
+      "entry_count": 133,
+      "uncompressed_bytes": 20576616,
+      "formats": {
+        ".png": 82,
+        ".tmx": 2,
+        ".tsx": 24,
+        ".txt": 1,
+        "[no-extension]": 24
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/2d/ui/cards_tarot_tabletop/vector-chess-pieces.zip",
+      "bytes": 289871,
+      "sha256": "9c04083f4c22360a26a1a0ef1228ead53cc755fe1afaea1ed8ad18878b63ae4f",
+      "entry_count": 195,
+      "uncompressed_bytes": 465101,
+      "formats": {
+        ".png": 126,
+        ".svg": 63,
+        ".txt": 1,
+        "[no-extension]": 5
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/2d/ui/crosshairs/kenney_crosshairPack.zip",
+      "bytes": 1354672,
+      "sha256": "917ecd9b4ae3cf532396b984f319d1493df0f0c8998ad611d6a2a43a31ba2621",
+      "entry_count": 1220,
+      "uncompressed_bytes": 1256993,
+      "formats": {
+        ".png": 1205,
+        ".svg": 1,
+        ".swf": 1,
+        ".txt": 2,
+        ".url": 2,
+        "[no-extension]": 9
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/2d/ui/hud_bars/kenney_fantasy-ui-borders.zip",
+      "bytes": 358780,
+      "sha256": "59532da3bd61195a425585455b40baa6cbf1eda8227c42adcef31a535a737769",
+      "entry_count": 302,
+      "uncompressed_bytes": 425905,
+      "formats": {
+        ".png": 282,
+        ".svg": 1,
+        ".txt": 1,
+        ".url": 2,
+        "[no-extension]": 16
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/2d/ui/icons/vector-emojis.zip",
+      "bytes": 1818956,
+      "sha256": "ac0e619b86e011ca1a380caa52f1b62f6d8efc83a65da12fbe0f98520c823e70",
+      "entry_count": 679,
+      "uncompressed_bytes": 2082845,
+      "formats": {
+        ".png": 448,
+        ".svg": 224,
+        ".txt": 1,
+        "[no-extension]": 6
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/2d/ui/icons/vector-ranks.zip",
+      "bytes": 4519708,
+      "sha256": "0da610232d8e7ff24328e8b96738b128f30fb828c63ae1faf70ca24ad6273143",
+      "entry_count": 1878,
+      "uncompressed_bytes": 5690022,
+      "formats": {
+        ".png": 950,
+        ".svg": 838,
+        ".txt": 1,
+        "[no-extension]": 89
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/2d/ui/icons_skills_rpg/rpg icon collection v1.2.1.zip",
+      "bytes": 118081,
+      "sha256": "77ee315d05bd2304fc991cf836595e1ceea4f1d16699bfdf1defb25c264fbbca",
+      "entry_count": 103,
+      "uncompressed_bytes": 101346,
+      "formats": {
+        ".png": 101,
+        ".txt": 1,
+        "[no-extension]": 1
+      },
+      "license_files": [
+        "license.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/2d/weapons/firearms_modern_scifi/Robot Warfare Asset Pack 24-11-21.zip",
+      "bytes": 136849,
+      "sha256": "e34f6b79571919eaf8900f9e7b993b53393685d3851d002e051672029139582e",
+      "entry_count": 56,
+      "uncompressed_bytes": 164710,
+      "formats": {
+        ".png": 45,
+        ".txt": 4,
+        "[no-extension]": 7
+      },
+      "license_files": [
+        "Robot Warfare Asset Pack 22-11-24/License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/characters/fps_arms_viewmodels/GhostHands.zip",
+      "bytes": 4323858,
+      "sha256": "c99865016ef48500815fd10229bf0f9791b586ce3c254ba7c19c1249df92907a",
+      "entry_count": 6,
+      "uncompressed_bytes": 6309498,
+      "formats": {
+        ".blend": 1,
+        ".fbx": 1,
+        ".txt": 2,
+        ".unitypackage": 1,
+        "[no-extension]": 1
+      },
+      "license_files": [
+        "GhostHands/License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/characters/fps_arms_viewmodels/WRAD_ARMS.zip",
+      "bytes": 2012410,
+      "sha256": "d5f91fdc9bd6465dc59b54265ca2aefe2dc881c00b6c7a9c76bd0b80fa498093",
+      "entry_count": 9,
+      "uncompressed_bytes": 2217007,
+      "formats": {
+        ".blend": 1,
+        ".fbx": 1,
+        ".glb": 1,
+        ".mtl": 1,
+        ".obj": 1,
+        ".png": 2,
+        ".txt": 2
+      },
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/clothing_accessories/charms_accessories/Make-up Assets.zip",
+      "bytes": 3518601,
+      "sha256": "451f75e6328dbc3c67812fd05975c009fd8a105a65fbef7d34a3a6035e8b290b",
+      "entry_count": 220,
+      "uncompressed_bytes": 6632575,
+      "formats": {
+        ".fbx": 96,
+        ".glb": 92,
+        ".ini": 9,
+        ".txt": 1,
+        ".url": 4,
+        "[no-extension]": 18
+      },
+      "license_files": [
+        "Make-up Assets/License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/environments/office_cafe_interiors/office_pack.zip",
+      "bytes": 20132622,
+      "sha256": "e5927bbe3379c5da94379a9f007a6999cdcced5fc08d6efdb0928a10bb6d0615",
+      "entry_count": 35,
+      "uncompressed_bytes": 58057178,
+      "formats": {
+        ".glb": 28,
+        ".md": 1,
+        ".png": 3,
+        ".txt": 1,
+        "[no-extension]": 2
+      },
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/environments/prototyping_graybox/Free 3D Modular Game Assets For Prototyping.zip",
+      "bytes": 681956,
+      "sha256": "fc22015d5ec0860955c0e4969bed4c57c1b0912690f16a563c7413b1fd4bcbde",
+      "entry_count": 95,
+      "uncompressed_bytes": 2920927,
+      "formats": {
+        ".fbx": 81,
+        ".png": 1,
+        ".txt": 1,
+        ".url": 4,
+        "[no-extension]": 8
+      },
+      "license_files": [
+        "Free 3D Modular Game Assets For Prototyping/License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/environments/scifi_modular_orbital/Modular SciFi MegaKit[Standard].zip",
+      "bytes": 48559316,
+      "sha256": "6fae60cf5189e44dff0bd91097f094a765acc6d57d64a85a0cc0dd56e03035e3",
+      "entry_count": 1195,
+      "uncompressed_bytes": 64822507,
+      "formats": {
+        ".bin": 190,
+        ".fbx": 378,
+        ".gltf": 190,
+        ".mtl": 191,
+        ".obj": 191,
+        ".png": 24,
+        ".txt": 1,
+        "[no-extension]": 30
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/environments/urban_houses_diner_gas_metro/kenney_cityKitRoads_1.1.zip",
+      "bytes": 2442919,
+      "sha256": "1d9774097021b8cbc04b3f803789bd4f9bf9095a7847a7f89426345c71701008",
+      "entry_count": 751,
+      "uncompressed_bytes": 7593460,
+      "formats": {
+        ".dae": 67,
+        ".fbx": 67,
+        ".glb": 67,
+        ".mtl": 67,
+        ".obj": 67,
+        ".png": 337,
+        ".stl": 67,
+        ".txt": 1,
+        ".url": 3,
+        "[no-extension]": 8
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/food_consumables/fruits_veggies_cooking/Cooking Assets.zip",
+      "bytes": 14677599,
+      "sha256": "69a5e695087bd6ce0d30f9a9c11fc7d6e333206cebed90c37d086f82f424487d",
+      "entry_count": 1002,
+      "uncompressed_bytes": 27790405,
+      "formats": {
+        ".fbx": 467,
+        ".glb": 465,
+        ".ini": 19,
+        ".txt": 1,
+        ".url": 4,
+        "[no-extension]": 46
+      },
+      "license_files": [
+        "Cooking Assets/License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/props_items/hospital_lab_interrogation/Lab Assets.zip",
+      "bytes": 9074994,
+      "sha256": "5202bc6759e19c43f513b848e5cf2e28136f71a0eb9355f50b0c0ac4873dd515",
+      "entry_count": 598,
+      "uncompressed_bytes": 16795024,
+      "formats": {
+        ".fbx": 277,
+        ".glb": 279,
+        ".ini": 2,
+        ".png": 1,
+        ".txt": 1,
+        ".url": 4,
+        "[no-extension]": 34
+      },
+      "license_files": [
+        "Lab Assets/License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/props_items/retro_consoles_cassettes_gameboys/Cassettes.zip",
+      "bytes": 4731782,
+      "sha256": "53b024add787d9075617ccefc7a56863f2d37e2830b832fc2685fd342ad642cb",
+      "entry_count": 31,
+      "uncompressed_bytes": 22229908,
+      "formats": {
+        ".mtl": 9,
+        ".obj": 9,
+        ".png": 3,
+        ".txt": 1,
+        ".vox": 9
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/props_items/retro_consoles_cassettes_gameboys/GameConsoles.zip",
+      "bytes": 663991,
+      "sha256": "9d2f37805100b309fd864c4ec0bd6f0bbe7cb0f7033e5317762c1ee6c30ae30d",
+      "entry_count": 49,
+      "uncompressed_bytes": 2571041,
+      "formats": {
+        ".mtl": 10,
+        ".obj": 10,
+        ".png": 4,
+        ".txt": 1,
+        ".vox": 7,
+        "[no-extension]": 17
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/vehicles/bikes_motorcycles_skates/kenney_mini-skate.zip",
+      "bytes": 765848,
+      "sha256": "bfd96bc6aeb070d0b4d29e7fdadbd4e32372e27670b35c0671f4d9907d7841e1",
+      "entry_count": 121,
+      "uncompressed_bytes": 2762366,
+      "formats": {
+        ".fbx": 20,
+        ".glb": 20,
+        ".html": 1,
+        ".mtl": 20,
+        ".obj": 20,
+        ".png": 27,
+        ".txt": 1,
+        ".url": 3,
+        "[no-extension]": 9
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/vehicles/cars_psx_retro/Tofu Car [fbx].zip",
+      "bytes": 207932,
+      "sha256": "d3195fe43d17a911f416e367b473265e82245cb54c25ab9200eeb126af73cb09",
+      "entry_count": 2,
+      "uncompressed_bytes": 245485,
+      "formats": {
+        ".fbx": 1,
+        ".txt": 1
+      },
+      "license_files": [
+        "LICENSE.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/vehicles/traffic-road-assets/Traffic Road Assets.zip",
+      "bytes": 53757444,
+      "sha256": "8401078c95231677c07e1eb1639f8d2f0e222f62f9c1463c3999bdb2a0814237",
+      "entry_count": 319,
+      "uncompressed_bytes": 193002791,
+      "formats": {
+        ".fbx": 132,
+        ".glb": 132,
+        ".png": 15,
+        ".txt": 1,
+        ".url": 4,
+        "[no-extension]": 35
+      },
+      "license_files": [
+        "Traffic Road Assets/License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/vfx/combat_slashes_particles/BattleFXFree.zip",
+      "bytes": 1009313,
+      "sha256": "ab59a829ff06e2e71935975d563d009d3999beddde27a6b2dcf08800e54c9b84",
+      "entry_count": 47,
+      "uncompressed_bytes": 1763760,
+      "formats": {
+        ".gd": 7,
+        ".gdshader": 11,
+        ".hdr": 1,
+        ".import": 3,
+        ".obj": 1,
+        ".png": 1,
+        ".tscn": 6,
+        ".txt": 1,
+        "[no-extension]": 16
+      },
+      "license_files": [
+        "BattleFXFree/assets/BinbunVFX_Vol2/BattleFX/license.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/vfx/combat_slashes_particles/HitFXFree.zip",
+      "bytes": 40460,
+      "sha256": "65ddccb28c77c53d1e196e6fc86cff58e60811e2ce1783875332aef7581f584b",
+      "entry_count": 36,
+      "uncompressed_bytes": 150634,
+      "formats": {
+        ".gd": 3,
+        ".gdshader": 10,
+        ".gdshaderinc": 1,
+        ".tscn": 7,
+        ".txt": 1,
+        "[no-extension]": 14
+      },
+      "license_files": [
+        "HitFXFree/assets/BinbunVFX_Vol2/StylizedHitFX/license.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/vfx/combat_slashes_particles/StatusFXFree.zip",
+      "bytes": 1668788,
+      "sha256": "7abc724ad9e1ae6c56508485526058d15ead0a914b7bb23eb2762df5f07e657e",
+      "entry_count": 55,
+      "uncompressed_bytes": 3664420,
+      "formats": {
+        ".anim": 1,
+        ".gd": 4,
+        ".gdshader": 11,
+        ".glb": 1,
+        ".hdr": 1,
+        ".import": 2,
+        ".tres": 1,
+        ".tscn": 4,
+        ".txt": 1,
+        ".uid": 15,
+        "[no-extension]": 14
+      },
+      "license_files": [
+        "StatusFXFree/assets/BinbunVFX_Vol2/StatusFX/license.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/vfx/elemental_magic/DarkMagicFXFree.zip",
+      "bytes": 1004974,
+      "sha256": "1678751904004828b7e8dc5ea46aa9237872699cecc5b8b8ca8bf76aebb1390f",
+      "entry_count": 42,
+      "uncompressed_bytes": 1765498,
+      "formats": {
+        ".gd": 5,
+        ".gdshader": 14,
+        ".hdr": 1,
+        ".import": 2,
+        ".obj": 1,
+        ".tscn": 5,
+        ".txt": 1,
+        "[no-extension]": 13
+      },
+      "license_files": [
+        "DarkMagicFXFree/assets/BinbunVFX_Vol2/DarkMagicFX/license.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/vfx/elemental_magic/ElectricFXFree.zip",
+      "bytes": 2108594,
+      "sha256": "f3e642ab22e0e97298ec63c34afd6d20cc07729874546ba6e24c01bd0d353ab1",
+      "entry_count": 36,
+      "uncompressed_bytes": 2675819,
+      "formats": {
+        ".gd": 6,
+        ".gdshader": 8,
+        ".hdr": 1,
+        ".import": 2,
+        ".png": 1,
+        ".tscn": 5,
+        ".txt": 1,
+        "[no-extension]": 12
+      },
+      "license_files": [
+        "ElectricFXFree/assets/BinbunVFX_Vol2/ElectricFX/license.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/vfx/elemental_magic/ElementalMagicFXFree.zip",
+      "bytes": 938922,
+      "sha256": "8c1c8f33b89b8b9333024af796a6dfecdb2dbdcf0f7352df89da0e24081b69f3",
+      "entry_count": 42,
+      "uncompressed_bytes": 1503785,
+      "formats": {
+        ".gd": 6,
+        ".gdshader": 8,
+        ".hdr": 1,
+        ".import": 2,
+        ".png": 1,
+        ".tscn": 5,
+        ".txt": 1,
+        ".uid": 4,
+        "[no-extension]": 14
+      },
+      "license_files": [
+        "ElementalMagicFXFree/assets/BinbunVFX_Vol2/ElementalMagicFX/license.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/vfx/explosions_fire/ExplosionFXFree.zip",
+      "bytes": 999784,
+      "sha256": "96e9b75b83a327aca4ee747deb2d7dc1190a157b53c942838952c8926e6c0980",
+      "entry_count": 36,
+      "uncompressed_bytes": 1774679,
+      "formats": {
+        ".gd": 4,
+        ".gdshader": 10,
+        ".hdr": 1,
+        ".import": 2,
+        ".obj": 1,
+        ".tscn": 4,
+        ".txt": 1,
+        "[no-extension]": 13
+      },
+      "license_files": [
+        "ExplosionFXFree/assets/BinbunVFX_Vol2/ExplosionFX/license.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/3d/vfx/explosions_fire/FlameFXFree.zip",
+      "bytes": 987865,
+      "sha256": "ecac4ed63cb7827a10c2038ce51a2793a341066450e0a3c6b485fdcaa7258153",
+      "entry_count": 28,
+      "uncompressed_bytes": 1708017,
+      "formats": {
+        ".gd": 3,
+        ".gdshader": 5,
+        ".hdr": 1,
+        ".import": 2,
+        ".obj": 1,
+        ".tres": 1,
+        ".tscn": 2,
+        ".txt": 1,
+        "[no-extension]": 12
+      },
+      "license_files": [
+        "FlameFXFree/assets/BinbunVFX_Vol2/FlameFX/license.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-from-d-assets/fonts/pixel_bitmap/HomeVideo_Font_0_9.zip",
+      "bytes": 225013,
+      "sha256": "358a1feb447f72eee86cdc65cb2c1fb82555802809185ed9d113e85719088600",
+      "entry_count": 13,
+      "uncompressed_bytes": 689588,
+      "formats": {
+        ".otf": 2,
+        ".otf)": 1,
+        ".ttf": 2,
+        ".ttf)": 1,
+        ".txt": 1,
+        ".url": 1,
+        ".woff": 2,
+        ".woff)": 1,
+        ".woff2": 2
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-materials/ambientcg/Fabric034_1K-JPG.zip",
+      "bytes": 8219829,
+      "sha256": "10ce98f31a2fd336d2bcb82731d35502932f38da42446980bc91a08166d5fb53",
+      "entry_count": 10,
+      "uncompressed_bytes": 8217871,
+      "formats": {
+        ".blend": 1,
+        ".jpg": 5,
+        ".mtlx": 1,
+        ".png": 1,
+        ".tres": 1,
+        ".usdc": 1
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-materials/ambientcg/Grass004_1K-JPG.zip",
+      "bytes": 11003149,
+      "sha256": "4b63495f459db8481f4d5144e4e9069345c81cf898cc71f2216f5dd3bb344469",
+      "entry_count": 11,
+      "uncompressed_bytes": 11000979,
+      "formats": {
+        ".blend": 1,
+        ".jpg": 6,
+        ".mtlx": 1,
+        ".png": 1,
+        ".tres": 1,
+        ".usdc": 1
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-materials/ambientcg/Ground054_1K-JPG.zip",
+      "bytes": 8674949,
+      "sha256": "b325ec2f167dce95a0fabc61a2104641288cf20915419578c3efdb46200c563e",
+      "entry_count": 11,
+      "uncompressed_bytes": 8672929,
+      "formats": {
+        ".blend": 1,
+        ".jpg": 6,
+        ".mtlx": 1,
+        ".png": 1,
+        ".tres": 1,
+        ".usdc": 1
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-materials/ambientcg/Leather002_1K-JPG.zip",
+      "bytes": 7033418,
+      "sha256": "b89254019445720ae96b1db684ddd0fe48264ceae4a39249178b9cfb1b6557c6",
+      "entry_count": 10,
+      "uncompressed_bytes": 7031616,
+      "formats": {
+        ".blend": 1,
+        ".jpg": 5,
+        ".mtlx": 1,
+        ".png": 1,
+        ".tres": 1,
+        ".usdc": 1
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-materials/ambientcg/Leather007_1K-JPG.zip",
+      "bytes": 7124812,
+      "sha256": "51cfcbdae2fb83ad3e339f79783a69850f5186a38552096e5a2b3d02845e5581",
+      "entry_count": 10,
+      "uncompressed_bytes": 7122954,
+      "formats": {
+        ".blend": 1,
+        ".jpg": 5,
+        ".mtlx": 1,
+        ".png": 1,
+        ".tres": 1,
+        ".usdc": 1
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-materials/ambientcg/Rock035_1K-JPG.zip",
+      "bytes": 9547643,
+      "sha256": "c5e4dbd7d5555734498834c1e09b799ef3d1f00c61fe08c0d953b93a8fb1bb95",
+      "entry_count": 11,
+      "uncompressed_bytes": 9545709,
+      "formats": {
+        ".blend": 1,
+        ".jpg": 6,
+        ".mtlx": 1,
+        ".png": 1,
+        ".tres": 1,
+        ".usdc": 1
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-materials/ambientcg/Wood051_1K-JPG.zip",
+      "bytes": 6712631,
+      "sha256": "debf3d60f69a09c30613dc95a94da49c8116160ab8a29f77ac8e32cc33f1a1c3",
+      "entry_count": 10,
+      "uncompressed_bytes": 6710789,
+      "formats": {
+        ".blend": 1,
+        ".jpg": 5,
+        ".mtlx": 1,
+        ".png": 1,
+        ".tres": 1,
+        ".usdc": 1
+      },
+      "license_files": [],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-materials/kenney/retro-textures-fantasy/retro-textures-fantasy.zip",
+      "bytes": 1203276,
+      "sha256": "46f30f2411dafa011f8e52e32d80be197f8ccfe1164818e664358ae6c78a38b9",
+      "entry_count": 123,
+      "uncompressed_bytes": 1183470,
+      "formats": {
+        ".png": 119,
+        ".txt": 1,
+        ".url": 2,
+        "[no-extension]": 1
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-materials/kenney-prototype-grids.zip",
+      "bytes": 224735,
+      "sha256": "cc716ea3ed70548c619861e5d228898a77f84d4089873e654b857d30bd2f0169",
+      "entry_count": 79,
+      "uncompressed_bytes": 511026,
+      "formats": {
+        ".png": 78,
+        ".txt": 1
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-ui/fonts/x-typewriter/XTypewriter_Font_0_96.zip",
+      "bytes": 1104558,
+      "sha256": "9d05354885185e7aaaeab283d3ca747637e2a15d27cb868bccfbf5d915590c4f",
+      "entry_count": 13,
+      "uncompressed_bytes": 1858725,
+      "formats": {
+        ".otf": 2,
+        ".otf)": 1,
+        ".ttf": 2,
+        ".ttf)": 1,
+        ".txt": 1,
+        ".url": 1,
+        ".woff": 2,
+        ".woff)": 1,
+        ".woff2": 2
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-ui/kenney/board-game-icons.zip",
+      "bytes": 1039954,
+      "sha256": "05f4358381d8b16b303b2f056393b76ce3f6a58228599e88caa2eab11d4c2946",
+      "entry_count": 780,
+      "uncompressed_bytes": 1227074,
+      "formats": {
+        ".png": 513,
+        ".svg": 256,
+        ".swf": 1,
+        ".txt": 2,
+        ".url": 2,
+        "[no-extension]": 6
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-ui/kenney-controls/cursor-pack.zip",
+      "bytes": 746901,
+      "sha256": "baa87634f3cfd294b0c83e70222053aab2f56d19f78eca4067b9b38a555269cc",
+      "entry_count": 1106,
+      "uncompressed_bytes": 816586,
+      "formats": {
+        ".png": 729,
+        ".svg": 364,
+        ".txt": 1,
+        ".url": 2,
+        "[no-extension]": 10
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-ui/kenney-controls/input-prompts.zip",
+      "bytes": 5070075,
+      "sha256": "ac2fcf599080b0f3ba2d174c9474db6df1a0e96ff0662580e2da79a122ab78a1",
+      "entry_count": 4752,
+      "uncompressed_bytes": 5960296,
+      "formats": {
+        ".html": 1,
+        ".otf": 17,
+        ".png": 3056,
+        ".svg": 1504,
+        ".ttf": 17,
+        ".txt": 35,
+        ".url": 3,
+        ".xml": 34,
+        "[no-extension]": 85
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-ui/kenney-controls/mobile-controls.zip",
+      "bytes": 3146863,
+      "sha256": "7331c648651858fb3186a8c76e0e360e4d3ea71cfec9b502eb5cbb04a02e192b",
+      "entry_count": 1482,
+      "uncompressed_bytes": 3402668,
+      "formats": {
+        ".png": 948,
+        ".svg": 462,
+        ".txt": 1,
+        ".url": 2,
+        ".xml": 22,
+        "[no-extension]": 47
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    },
+    {
+      "path": "foundations-ui/kenney-controls/ui-pack-pixel-adventure.zip",
+      "bytes": 317032,
+      "sha256": "0b0ed4802ebcfff5e44e370f394baa1d751862a5a4a7612ac4ce84e85faa0627",
+      "entry_count": 533,
+      "uncompressed_bytes": 216004,
+      "formats": {
+        ".png": 514,
+        ".txt": 3,
+        ".url": 2,
+        "[no-extension]": 14
+      },
+      "license_files": [
+        "License.txt"
+      ],
+      "adjacent_license_evidence": [],
+      "executable_files": [],
+      "unsafe_paths": [],
+      "symlink_entries": [],
+      "crc_failure": null,
+      "status": "inspected"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "source_id": "d-assets-ad4d0ca738c4",
+  "title": "1bit_fantasy_creatures",
+  "publisher": "kcaze",
+  "source_url": "https://kz.itch.io/1-bit-fantasy-creatures",
+  "source_path": "D:/Assets/2d/creatures_monsters/fantasy_goblins_mythic/1bit_fantasy_creatures.zip",
+  "license_id": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_verified": true,
+  "redistribution_allowed": true,
+  "license_evidence_path": "foundations-2d/creatures/1bit-fantasy-creatures/1bit_fantasy_creatures.zip#1bit_fantasy_creatures/LICENSE.txt",
+  "attribution_text": "1 Bit Fantasy Creatures by kcaze (https://kz.itch.io/1-bit-fantasy-creatures), licensed CC BY 4.0. Assets are redistributed unchanged.",
+  "files": [
+    {
+      "path": "foundations-2d/creatures/1bit-fantasy-creatures/1bit_fantasy_creatures.zip",
+      "bytes": 42255,
+      "sha256": "ad4d0ca738c4013140a89139a1ff7e9d1c3fe42e979c6bdeabddffb1e9be7c92",
+      "format": "zip"
+    }
+  ],
+  "verification_method": "Embedded exact license file read; D inventory and repo-copy SHA-256 match; ZIP CRC test passed.",
+  "acquisition_date": "2026-11-28"
+}

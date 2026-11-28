@@ -1,0 +1,18 @@
+{
+ "id": "dirt_clod_burst",
+ "title": "Dirt Clod Burst",
+ "columns": 8,
+ "rows": 8,
+ "frames": 64,
+ "fps": 30,
+ "loop": false,
+ "blending": "normal",
+ "alpha": "straight (colour bled under transparent pixels)",
+ "order": "row-major from the top-left cell",
+ "note": "One-shot: something slams into soft ground: dark clods of earth are thrown up in a fan and rain back down, with a brown dust spray.",
+ "sheets": {
+  "2048": "dirt_clod_burst_sheet_2048.png",
+  "1024": "dirt_clod_burst_sheet_1024.png",
+  "512": "dirt_clod_burst_sheet_512.png"
+ }
+}

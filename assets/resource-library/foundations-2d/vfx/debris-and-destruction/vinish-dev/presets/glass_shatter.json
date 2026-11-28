@@ -1,0 +1,18 @@
+{
+ "id": "glass_shatter",
+ "title": "Glass Shatter",
+ "columns": 8,
+ "rows": 8,
+ "frames": 64,
+ "fps": 30,
+ "loop": false,
+ "blending": "normal",
+ "alpha": "straight (colour bled under transparent pixels)",
+ "order": "row-major from the top-left cell",
+ "note": "One-shot: a pane of glass is struck: cracks race out, then it breaks into sharp glinting shards that drop and fall away.",
+ "sheets": {
+  "2048": "glass_shatter_sheet_2048.png",
+  "1024": "glass_shatter_sheet_1024.png",
+  "512": "glass_shatter_sheet_512.png"
+ }
+}
