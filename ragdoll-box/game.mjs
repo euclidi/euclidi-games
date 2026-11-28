@@ -3,7 +3,7 @@ const stage=document.querySelector('#stage'), status=document.querySelector('#st
 let W=5.4,H=3.2;const D=1.44,DT=1/120;
 let simAge=0,damageWindow=0,roomObjects=[];
 const activeDamage=()=>simAge>1.5&&damageWindow>0;
-function chamberDimensions(){const a=stage.clientWidth/Math.max(1,stage.clientHeight);return a<.93?[3.25,Math.min(5.2,3.25/Math.max(.59,a))]:[5.4,3.2];}
+function chamberDimensions(){const a=stage.clientWidth/Math.max(1,stage.clientHeight);return a<.93?[3.25,Math.min(6.5,3.25/Math.max(.50,a))]:[Math.min(8.4,Math.max(5.4,3.2*a)),3.2];}
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 let THREE,R,renderer,scene,camera,world,events,skin,geo,fluidMesh,boneMat,parts=[],joints=[],grabs=new Map(),drops=[],reserve=0,acc=0,last=0,ac=null,frameCount=0,breaks=0;
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
@@ -99,7 +99,7 @@ function buildSkin(){
   return {a:a.i,b:b.i,w,la:v.clone().sub(parts[a.i].center).applyQuaternion(parts[a.i].inv),lb:v.clone().sub(parts[b.i].center).applyQuaternion(parts[b.i].inv)};
  });
  triOwners=[];for(let i=0;i<inds.length;i+=3){const counts={};for(let j=0;j<3;j++){const a=bindings[inds[i+j]].a;counts[a]=(counts[a]||0)+1;}triOwners.push(+Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0]);}
- geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(verts.flatMap(v=>[v.x,v.y,v.z])),3).setUsage(THREE.DynamicDrawUsage));geo.setIndex(inds);geo.computeVertexNormals();geo.boundingSphere=new THREE.Sphere(V(0,H/2,0),4);
+ geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(verts.flatMap(v=>[v.x,v.y,v.z])),3).setUsage(THREE.DynamicDrawUsage));geo.setIndex(inds);geo.computeVertexNormals();geo.boundingSphere=new THREE.Sphere(V(0,H/2,0),Math.hypot(W/2,H/2,D/2)+.5);
  skin=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x939393,roughness:.61,metalness:0,side:THREE.DoubleSide,envMapIntensity:.43}));skin.castShadow=true;skin.receiveShadow=true;skin.frustumCulled=false;scene.add(skin);
 }
 const dirs=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
@@ -291,7 +291,7 @@ function tick(){
  simAge+=DT;damageWindow=Math.max(0,damageWindow-DT);
  for(const g of grabs.values()){if(performance.now()-g.time>135)g.active=true;if(!g.active)continue;
  const p=g.part,pt=g.local.clone().applyQuaternion(Q().copy(p.body.rotation())).add(cv(p.body.translation())),dv=g.target.clone().sub(pt).multiplyScalar(24).sub(cv(p.body.linvel()).multiplyScalar(.85));if(dv.length()>18)dv.setLength(18);p.body.applyImpulseAtPoint(dv.multiplyScalar(p.m*DT*7),pt,true);
- if(g.velocity.length()>5||g.target.distanceTo(pt)>.4)damageWindow=2.5;
+ if((performance.now()-(g.moveTime||g.time)<130&&g.velocity.length()>5)||g.target.distanceTo(pt)>.4)damageWindow=2.5;
  if(activeDamage())p.stress+=Math.max(0,g.target.distanceTo(pt)-.3)*DT*5;
  }
  // Soft depth restraint, not a 2D body lock.
