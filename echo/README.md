@@ -1,4 +1,4 @@
-# ECHO — v0.6.0
+# ECHO — v0.7.0
 
 Minimal English voice-to-text experiment. [Play](https://euclidi.github.io/euclidi-games/echo/). Tap the central prompt, grant microphone access and speak naturally. English (US) continuous interim recognition streams hypotheses into the terminal; changes replace only the mistaken portion rather than replaying the entire phrase. The display catches up in a roughly 96–128 ms animation budget after receiving browser results. Actual speech-to-result latency and accuracy depend on the browser's recognition service. Three seconds of silence trigger reverse erasure with a quiet electronic sound; renewed speech interrupts erasure. The top-right control switches light/dark, and the logo returns to the catalog.
 
@@ -9,3 +9,18 @@ Tap the small bottom mode switch and enable the microphone. English Gruut phonem
 
 ## Bubbles effect
 Tap the effect control at the bottom to switch between Terminal and Bubbles without restarting the microphone. Bubbles grow around live recognized text, detach after a short pause and float upward. They burst automatically or when tapped; letters scatter and fade with a soft pop. Works with Words and experimental Literal recognition. Effect preference persists. No speech is saved.
+
+## Effects collection
+Choose a visual effect from the bottom selector without restarting recognition.
+- **Terminal:** Type, linger, erase.
+- **Bubbles:** Inflate, float, pop.
+- **Gravity:** Build a tower of letters, then drop it.
+- **Orbit:** Speech becomes rings of satellites.
+- **Fireworks:** Charge a phrase, launch and explode.
+- **Tide:** Words flow on a rolling wave.
+- **Constellation:** Connect letters into a star map.
+- **Snow:** Letters drift down and melt.
+- **Magnet:** Disturb a field of floating letters.
+- **Ribbon:** Weave speech into a winding strand.
+- **Bloom:** Grow a spiral of typographic petals.
+Touch/click the animated field to disturb letters. Magnet also responds to pointer position. Long phrases in new effects render the latest 240 graphemes. Effect preference persists.

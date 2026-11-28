@@ -16,3 +16,6 @@ Test literal mode on real audio: stretched vowel, repeated syllables, ordinary E
 
 ## v0.6
 Owner playtests bubble sizing, phrase separation, float/pop timing and multiple bubbles on mobile. Verify effect switching, theme and literal compatibility. Add additional effects only after direction chosen.
+
+## v0.7
+Owner playtest each effect on mobile, especially legibility, animation, interaction and sound; verify physical microphone, browser smoke and representative cover capture. Refine individual effects based on feedback.

@@ -16,3 +16,6 @@ Owner reports stretched vowels and repeated syllables lost by lexical ASR. Add o
 
 ## v0.6 — first alternate speech effect
 Owner requested bubbles that fill with words, float on phrase completion and pop into scattered letters. Preserve Terminal and both recognition paths. Add a small persistent effect toggle; CSS/DOM render with bounded animation objects and frame-time physics, automatic and touch/keyboard pop, subtle audio, theme-aware bubble materials. Default terminal retained. Bubble pause 0.85 s after final, 1.8 s if interim only; late-result grace 130 ms. No additional effects authorized yet.
+
+## v0.7 — speech effect collection
+Owner requested at least ten dynamic effects. Eleven experiences including Terminal and Bubbles, plus nine distinct formation/release motion systems. Native DOM/CSS and Web Audio, theme-aware visuals, persistent minimal selector, pointer interaction, bounded objects and reduced-motion adaptation. Recognition unchanged. Exact effect names and visual directions are implementation choices.
