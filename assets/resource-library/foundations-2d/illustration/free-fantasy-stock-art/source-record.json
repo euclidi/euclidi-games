@@ -1,0 +1,23 @@
+{
+  "source_id": "d-assets-09141b75171f",
+  "title": "FreeFantasyStockArtV3",
+  "publisher": "Daniel F. Walthall",
+  "source_url": "https://www.drivethrurpg.com/product/181517/Free-Fantasy-Stock-Art",
+  "source_path": "D:/Assets/2d/environments/battle_cgs_illustrations/FreeFantasyStockArtV3.zip",
+  "license_id": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "license_verified": true,
+  "redistribution_allowed": true,
+  "license_evidence_path": "foundations-2d/illustration/free-fantasy-stock-art/FreeFantasyStockArtV3.zip#readme_license.txt",
+  "attribution_text": "This work features art by Daniel F. Walthall, found at https://www.drivethrurpg.com/product/181517, available under CC BY 4.0. Assets are redistributed unchanged.",
+  "files": [
+    {
+      "path": "foundations-2d/illustration/free-fantasy-stock-art/FreeFantasyStockArtV3.zip",
+      "bytes": 2214493,
+      "sha256": "09141b75171fed8d90a4835a306ded636c7d9c7705b929ce65c0924880d900a4",
+      "format": "zip"
+    }
+  ],
+  "verification_method": "Embedded exact license file read; D inventory and repo-copy SHA-256 match; ZIP CRC test passed.",
+  "acquisition_date": "2026-11-28"
+}

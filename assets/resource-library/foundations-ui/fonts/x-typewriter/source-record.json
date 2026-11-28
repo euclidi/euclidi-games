@@ -1,0 +1,23 @@
+{
+  "source_id": "d-assets-9d0535488518",
+  "title": "XTypewriter_Font_0_96",
+  "publisher": "GGBotNet",
+  "source_url": "https://ggbot.net",
+  "source_path": "D:/Assets/fonts/pixel_bitmap/XTypewriter_Font_0_96.zip",
+  "license_id": "OFL-1.1",
+  "license_url": "https://openfontlicense.org/",
+  "license_verified": true,
+  "redistribution_allowed": true,
+  "license_evidence_path": "foundations-ui/fonts/x-typewriter/XTypewriter_Font_0_96.zip#License.txt",
+  "attribution_text": "X Typewriter by GGBotNet. SIL Open Font License 1.1; Reserved Font Name \"X Typewriter\". Keep the license; do not sell the font by itself or use the reserved name for a modified version.",
+  "files": [
+    {
+      "path": "foundations-ui/fonts/x-typewriter/XTypewriter_Font_0_96.zip",
+      "bytes": 1104558,
+      "sha256": "9d05354885185e7aaaeab283d3ca747637e2a15d27cb868bccfbf5d915590c4f",
+      "format": "zip"
+    }
+  ],
+  "verification_method": "Embedded exact license file read; D inventory and repo-copy SHA-256 match; ZIP CRC test passed.",
+  "acquisition_date": "2026-11-28"
+}
