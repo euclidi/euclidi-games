@@ -1,4 +1,10 @@
-# Ragdoll Box — development build 0.4
+# Ragdoll Box — development build 0.5
+
+## v0.5 — authored mannequin asset
+- Replace procedural isosurface with locally committed CC0 MakeHuman hm08 body mesh: 13,380 vertices, 26,756 triangles, zero nonmanifold edges by edge incidence. Helper geometry excluded; original body topology preserved and facial/central detail smoothed. Fitted to existing 17-part rig using MakeHuman anatomical landmarks, topology-smoothed retarget displacement and four custom skin influences per vertex. Original MakeHuman skin weights are NOT imported. Static mesh preview in catalog is rendered from imported geometry, not gameplay.
+- Static checks: finite positions, valid triangle indices, zero degenerate index triangles, valid joint indices and weights, maximum weight-sum error 0.000001. Rest retarget strain regularization reduced edges over 3x original length from 215 to 12 (out of 40,134 edges). Some localized residual distortion remains. Source parses after substituting import.meta for syntax-only testing. Browser motion, anatomical fidelity, and mobile performance have not been verified. Collision proxies and locomotion remain the existing approximations; true full-volume deformation/destruction still incomplete. The imported body is not guaranteed completely featureless yet.
+- Asset source: https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj (blob d26635e9326e3cca30778fd7b9c00062b03cce09), CC0. See THIRD_PARTY.md.
+
 
 ## v0.4 — active mannequin and interaction weight
 - Spawn in standing pose rather than dropping from above. Active rigid-body position and angular PD servos follow a procedural pose with two-bone leg IK, alternating steps, arm swing, turning, idle/wander periods, and ground-dependent recovery. No position teleporting. Balance releases during grabs, impacts and unsupported falls; locomotion stops when critical lower-body structural connections break.
