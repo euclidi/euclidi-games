@@ -1,5 +1,5 @@
 
-import {THEMES,getTheme,applyTextureArt,drawEnemy,drawPlayer,enemyColor,atmosphere,glyph,mix,mazeArt} from './themes.js?v=182';
+import {THEMES,getTheme,applyTextureArt,drawEnemy,drawPlayer,drawDot,drawPower,enemyColor,atmosphere,glyph,mix,mazeArt} from './themes.js?v=182';
 import * as Phaser from './bitmap-runtime.js?v=157';
 import {rows,engine,FRUIT_SITE} from './core.js?v=162';
 import {arcadeAudio as audio} from './arcade-audio.js?v=182';
@@ -208,8 +208,8 @@ const previews=new Map();
 function buildThemePreview(t){if(previews.has(t.id))return previews.get(t.id);let cv=document.createElement('canvas');cv.width=224;cv.height=288;let ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.fillStyle=t.bg;ctx.fillRect(0,0,224,288);
  if(t.id==='classic'&&scene?.classicThumb)ctx.drawImage(scene.classicThumb,0,24);else{
  let maze=document.createElement('canvas');maze.width=224;maze.height=248;let mc=maze.getContext('2d');mazeArt(mc,t,rows);ctx.drawImage(maze,0,24);
- for(let y=0;y<31;y++)for(let x=0;x<28;x++){if(rows[y][x]==='.') {ctx.fillStyle=t.accent;ctx.fillRect(x*8+3,y*8+27,2,2)}else if(rows[y][x]==='o'){ctx.fillStyle=t.hero;for(let j=0;j<8;j++)for(let i=0;i<8;i++)if((i-3.5)**2+(j-3.5)**2<14)ctx.fillRect(x*8+i,y*8+24+j,1,1)}}
- const sprite=document.createElement('canvas');sprite.width=sprite.height=16;const sc=sprite.getContext('2d');drawPlayer(sc,t,3,2);ctx.drawImage(sprite,104,200);for(let j=0;j<4;j++){drawEnemy(sc,t,j,3,0,ghostProfile);ctx.drawImage(sprite,80+j*16,128)}ctx.drawImage(sprite,16,272);drawPlayer(sc,t,3,0);ctx.drawImage(sprite,16,272);ctx.drawImage(sprite,32,272);
+ const dot=document.createElement('canvas'),power=document.createElement('canvas');dot.width=dot.height=2;power.width=power.height=8;drawDot(dot.getContext('2d'),t);drawPower(power.getContext('2d'),t);for(let y=0;y<31;y++)for(let x=0;x<28;x++){if(rows[y][x]==='.')ctx.drawImage(dot,x*8+3,y*8+27);else if(rows[y][x]==='o')ctx.drawImage(power,x*8,y*8+24)}
+ const sprite=document.createElement('canvas');sprite.width=sprite.height=16;const sc=sprite.getContext('2d');drawPlayer(sc,t,3,2);ctx.drawImage(sprite,104,200);for(let j=0;j<4;j++){drawEnemy(sc,t,j,3,0,ghostProfile);ctx.drawImage(sprite,80+j*16,128)}drawPlayer(sc,t,3,0);ctx.drawImage(sprite,16,272);ctx.drawImage(sprite,32,272);
  }word(ctx,'1UP',24,0,t.id==='classic'?'#fff':t.accent);word(ctx,'HIGH SCORE',72,0);word(ctx,'  000',8,8);word(ctx,'  000',88,8);previews.set(t.id,cv);return cv}
 function showCandidate(t,focus=false){candidate=t;let cv=$('theme-preview'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,224,288);ctx.drawImage(buildThemePreview(t),0,0);$('theme-name').textContent=t.name;$('theme-apply').disabled=t.id===theme.id;for(let b of themeList.querySelectorAll('button')){let selected=b.dataset.theme===t.id;b.setAttribute('aria-pressed',String(selected));if(selected&&focus){b.focus();b.scrollIntoView({block:'nearest'})}}}
 function renderThemeList(focus=false){const filters=$('theme-filters');filters.replaceChildren();for(let group of themeGroups){let b=document.createElement('button');b.textContent={Original:'CLASSIC',Calendar:'HOLIDAYS',Worlds:'WORLDS',Homages:'HOMAGES'}[group];b.setAttribute('aria-pressed',String(group===themeGroup));b.onclick=()=>{themeGroup=group;renderThemeList(true)};filters.append(b)}
