@@ -19,3 +19,6 @@ Owner requested bubbles that fill with words, float on phrase completion and pop
 
 ## v0.7 — speech effect collection
 Owner requested at least ten dynamic effects. Eleven experiences including Terminal and Bubbles, plus nine distinct formation/release motion systems. Native DOM/CSS and Web Audio, theme-aware visuals, persistent minimal selector, pointer interaction, bounded objects and reduced-motion adaptation. Recognition unchanged. Exact effect names and visual directions are implementation choices.
+
+## v0.8 — approved creative overhaul
+Replace v0.7 generic letter collection with ten miniature worlds plus Terminal: Living Bubbles, Terrarium, Liquid Language, Frost, Deep Sea, Contraption, Ink, Electrical Storm, Paper World, Culture. Use shared real PCM amplitude and autocorrelation pitch, bounded native raster renderer and independent scene simulation, touch interactions, release sounds, persistent menu, sample preview before microphone. Keep original English Words and experimental Literal recognition. No new backend or asset downloads for visuals. Stylized approximations rather than exact fluid/biology/electrical solvers.

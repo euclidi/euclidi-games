@@ -20,7 +20,7 @@ export async function startLiteral(audio,callbacks){
   source=audio.createMediaStreamSource(stream);node=audio.createScriptProcessor(1024,1,1);gain=audio.createGain();gain.gain.value=0;source.connect(node);node.connect(gain);gain.connect(audio.destination);
   const resample=makeResampler(audio.sampleRate);
   node.onaudioprocess=e=>{if(closed||!ready)return;
-   const a=resample(e.inputBuffer.getChannelData(0));let sum=0;for(const v of a)sum+=v*v;const rms=Math.sqrt(sum/Math.max(1,a.length));
+   const raw=e.inputBuffer.getChannelData(0);callbacks.audio?.(raw,audio.sampleRate);const a=resample(raw);let sum=0;for(const v of a)sum+=v*v;const rms=Math.sqrt(sum/Math.max(1,a.length));
    const sound=rms>Math.max(.006,noise*3.2);if(!active&&!sound)noise=noise*.98+rms*.02;
    if(!active){if(!sound){pre.push(a);if(pre.length>Math.ceil(audio.sampleRate/1024*.16))pre.shift();if(lastWasActive){gap+=a.length;if(gap>=4800){lastWasActive=false;gap=0;callbacks.quiet();}}return;}gap=0;id++;active=true;clip=pre;pre=[];length=clip.reduce((n,b)=>n+b.length,0);if(!lastWasActive)callbacks.speech();lastWasActive=true;callbacks.begin(id);}
    clip.push(a);length+=a.length;if(sound){voiced+=a.length;silence=0;}else silence+=a.length;

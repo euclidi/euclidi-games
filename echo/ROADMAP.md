@@ -19,3 +19,6 @@ Owner playtests bubble sizing, phrase separation, float/pop timing and multiple 
 
 ## v0.7
 Owner playtest each effect on mobile, especially legibility, animation, interaction and sound; verify physical microphone, browser smoke and representative cover capture. Refine individual effects based on feedback.
+
+## v0.8
+Owner playtest all worlds, real microphone signal availability in Words mode and Literal, visual/material quality, contrast and mobile frame rate. Verify actual browser smoke and deployment. Refine specific behaviors against feedback.
