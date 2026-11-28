@@ -1,0 +1,11 @@
+# Ballistics Lab
+
+Development 0.1 — industrial research laboratory and fictional material physics sandbox. No combat or real ammunition calibration.
+
+[Development route](https://euclidi.github.io/euclidi-games/ballistics-lab/) (Pages deployment not verified). WASD or touch pad to move, drag to look, Space/Fire to launch a virtual pellet, R/Cycle to reset the fictional rifle, I to inspect. Inspect to move, rotate or replace specimens and select visual modes. Replay captures recent material frames; one short recording can be saved locally.
+
+Serve the repository root over HTTP (e.g. python3 -m http.server). Requires WebGL2, ES modules, a module Worker and network access for pinned Three.js and Rapier dependencies. Run node ballistics-lab/test.mjs for material tests.
+
+[Specification](SPEC.md) · [Roadmap](ROADMAP.md) · [Status](STATUS.md)
+
+The game uses an original placeholder rifle and reuses the repository arcade-projectile module. Gel is a fictional lattice, not a validated ballistic material model. No real-world penetration, injury or cartridge predictions.
