@@ -1,4 +1,12 @@
-# Ragdoll Box — development build 0.3
+# Ragdoll Box — development build 0.4
+
+## v0.4 — active mannequin and interaction weight
+- Spawn in standing pose rather than dropping from above. Active rigid-body position and angular PD servos follow a procedural pose with two-bone leg IK, alternating steps, arm swing, turning, idle/wander periods, and ground-dependent recovery. No position teleporting. Balance releases during grabs, impacts and unsupported falls; locomotion stops when critical lower-body structural connections break.
+- Empty chamber tap sets walking destination; direct body tap strikes, hold and drag grabs, quick release throws, multitouch grabs remain supported. No shop, weapons or progression added.
+- Total configured mass 75.5 kg (166 lb), approximately 741 N gravity load; grab spring now uses contact-point velocity and a bounded 1200 N force, shared across simultaneous grips. Impact audio adds filtered noise to the original resonant tone.
+- Tests: JS syntax, total mass, angle wrapping, three reachable IK target lengths (both links preserve 0.42 m) passed. These are isolated source/math checks, not integrated standing or walking tests.
+- Limitation: controller uses ground-gated gravity compensation and pose-assist forces, not physically validated muscle actuation or fully friction-driven locomotion. Walking, standing, getting up and impact feel remain unverified in-browser; current live deployment availability is unverified. The original soft-body, fluid and destruction limitations remain.
+
 
 ## v0.3 — playtest corrections
 - Intact skin components initialized as a single connected component; blend weights now operate before any breakage.
