@@ -24,8 +24,8 @@
     ],
     "route": "./ballistics-lab/",
     "selector": "#view canvas",
-    "sha256": "9526f59b11317c36d2dfad1192384e9cc686669b2c0c7d84a1bd56a8498225d5",
-    "source": "f1357d113c8e978c3e742a6671da1d0b5771b43a",
+    "sha256": "7d05a2702a73bbe8b1d5a663e782ecc1afa99a152e1ff5fc29bbd6a32c506125",
+    "source": "3f497dd47533a7eeba8ab322e52e7824966969eb",
     "viewport": [
       1280,
       800
