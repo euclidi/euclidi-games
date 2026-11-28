@@ -1,1 +1,3 @@
-import assert from 'node:assert/strict';import {createMine} from './core.mjs';const m=createMine();for(let i=0;i<18000;i++)m.step(1/30);assert(m.removed>100);assert(m.miners.every(a=>a.earned>0));assert(m.posts.length>4);assert(m.credits>0);console.log('PASS mining progression');
+import assert from 'node:assert/strict';import {createMine} from './core.mjs';
+for(const seed of [2401,19,842]){const m=createMine(seed);let previous=m.miners[0].cart;
+for(let i=0;i<18000;i++){m.step(1/30);let a=m.miners[0];assert(m.onTrack(a.cart),'cart left rail at '+a.cart);assert(Math.abs(a.cart-previous)<1.2,'cart teleported');previous=a.cart;assert(m.chips.every(p=>Number.isFinite(p.x+p.y+p.angle)));}assert(m.removed>100);assert(m.miners.every(a=>a.earned>0),'haul stalled '+JSON.stringify(m.miners));assert(m.posts.length>4);assert(m.credits>0);console.log('PASS seed',seed,'excavated',m.removed,'delivered',m.miners.map(a=>a.earned));}

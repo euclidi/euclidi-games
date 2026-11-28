@@ -9,7 +9,7 @@ const art=createArt();
 const baked={miners:[null,null],props:{},status:'loading'};
 async function loadAtlas(name){let [meta,img]=await Promise.all([fetch('./assets/'+name+'.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(name+' metadata unavailable');return r.json()}),new Promise((resolve,reject)=>{let img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src='./assets/'+name+'.png'})]);if(!meta.spritekiln||!meta.frames)throw Error(name+' invalid atlas');return {meta,img}}
 function frameOf(atlas,clip,dir,time,ratio){let k=atlas.meta.spritekiln,anim=k.animations[clip]||k.animations.idle,mirrored=!anim.directions[dir]&&!!k.mirrors?.[dir],v=anim.directions[dir]||anim.directions[k.mirrors?.[dir]]||Object.values(anim.directions)[0];if(!v?.frames?.length)return null;let n=v.frames.length,total=v.durations.reduce((a,b)=>a+b,0),t=((time%total)+total)%total,index=0;if(ratio!==undefined)index=Math.min(n-1,Math.floor(Math.max(0,ratio)*n));else while(index<n-1&&t>=v.durations[index])t-=v.durations[index++];return {r:atlas.meta.frames[v.frames[index]].frame,p:k.pivot,mirror:mirrored,lamp:v.sockets?.lamp?.[index]}}
-function bakedPerson(a,i){const atlas=baked.miners[i];if(!atlas)return null;let d=a.moving?a.dir:a.d,clip=a.moving?'walk':a.job==='mine'?'mine':['support','rail','lamp','push'].includes(a.job)?'work':'idle',duration=i===0?1.05:.28,v=frameOf(atlas,clip,d>0?'e':'w',clip==='walk'?a.travel*1000/29:m.time*1000,clip==='mine'?Math.min(.999,a.phase/duration):undefined);if(!v)return null;let scale=.73,x=a.x,y=m.F,sign=v.mirror?-1:1;g.save();g.translate(Math.round(x*2)/2,y);g.scale(sign,1);g.drawImage(atlas.img,v.r.x,v.r.y,v.r.w,v.r.h,-v.p.x*scale,-v.p.y*scale,v.r.w*scale,v.r.h*scale);g.restore();return v.lamp?[x+v.lamp[0]*scale*sign,y+v.lamp[1]*scale,d]:[x+d*10,y-54,d]}
+function bakedPerson(a,i){const atlas=baked.miners[i];if(!atlas)return null;let d=a.moving?a.dir:a.d,clip=a.moving?'walk':a.job==='mine'?'mine':['support','rail','lamp','push'].includes(a.job)?'work':'idle',duration=i===0?1.05:.28,v=frameOf(atlas,clip,d>0?'e':'w',clip==='walk'?a.travel*1080/32:m.time*1000,clip==='mine'?Math.min(.999,a.phase/duration):undefined);if(!v)return null;let scale=.73,x=a.x,y=m.F,sign=v.mirror?-1:1;g.save();g.translate(Math.round(x*2)/2,y);g.scale(sign,1);g.drawImage(atlas.img,v.r.x,v.r.y,v.r.w,v.r.h,-v.p.x*scale,-v.p.y*scale,v.r.w*scale,v.r.h*scale);g.restore();let aim=clip==='mine'&&a.data?Math.atan2(a.data.y-(y-54),Math.max(12,Math.abs(a.data.x-x))):clip==='work'?.24:0;return v.lamp?[x+v.lamp[0]*scale*sign,y+v.lamp[1]*scale,d,aim]:[x+d*10,y-54,d,aim]}
 function cropProp(atlas){let v=frameOf(atlas,'idle','e',0);let out=document.createElement('canvas');out.width=v.r.w;out.height=v.r.h;let t=out.getContext('2d',{willReadFrequently:true});t.drawImage(atlas.img,v.r.x,v.r.y,v.r.w,v.r.h,0,0,v.r.w,v.r.h);let p=t.getImageData(0,0,out.width,out.height).data,L=out.width,R=-1,T=out.height,B=-1;for(let y=0;y<out.height;y++)for(let x=0;x<out.width;x++)if(p[(y*out.width+x)*4+3]>60){L=Math.min(L,x);R=Math.max(R,x);T=Math.min(T,y);B=Math.max(B,y)}if(R<L)throw Error('empty sprite');let c=document.createElement('canvas');c.width=R-L+1;c.height=B-T+1;c.getContext('2d').drawImage(out,L,T,c.width,c.height,0,0,c.width,c.height);return c}
 Promise.allSettled(['arthur','elias','cart','barrow','fixture','rock','timber','steelpost','rail'].map(async(name,i)=>{let a=await loadAtlas(name);if(i<2)baked.miners[i]=a;else baked.props[name]=cropProp(a)})).then(results=>{let n=results.filter(r=>r.status==='fulfilled').length;baked.status=n===results.length?'baked':n?'partial':'legacy';document.documentElement.dataset.assetMode=baked.status;const tag=document.querySelector('#asset-status');if(tag)tag.textContent=n===results.length?'3D-BAKED BITMAP ATLAS · 9/9':n?'BAKED ATLAS '+n+'/9 · LEGACY FALLBACK':'LEGACY ART · BAKED ATLASES NOT AVAILABLE';draw()});
 function propArt(name,legacy){return baked.props[name]||legacy}
@@ -21,8 +21,7 @@ function redraw(){const im=r.createImageData(m.W,m.H);for(let y=0;y<m.H;y++)for(
 let light=grain+facet+vein+fracture+(hash(x,y)-.5)*6;if(solid){if(!m.solid(x,y-2))light+=25;else if(!m.solid(x,y+2))light-=24;if(!m.solid(x-2,y))light+=13;if(!m.solid(x+2,y))light-=17;}else{light=light*.65-7;if(m.solid(x,y-3)||m.solid(x-3,y)||m.solid(x+3,y))light-=9}
 for(let j=0;j<3;j++)im.data[i+j]=solid?p[j]+light:Math.max(0,p[j]*.35+light);im.data[i+3]=255}r.putImageData(im,0,0);lastRev=m.revision}
 function blockedActor(x,y){let X=Math.round(x),Y=Math.round(y);return silhouette&&X>=0&&X<m.W&&Y>=0&&Y<m.H&&silhouette[(Y*m.W+X)*4+3]>100}
-function lamp(x,y,rad,d=0,own=false){l.save();l.beginPath();let a=d<0?Math.PI:0,span=d?.72:Math.PI;if(d)l.moveTo(x,y);for(let i=0;i<=96;i++){let ang=a-span+2*span*i/96,X=x,Y=y,dx=Math.cos(ang),dy=Math.sin(ang),inside=own&&blockedActor(x,y);for(let t=1;t<=rad;t+=1.5){let nx=x+dx*t,ny=y+dy*t;if(m.solid(nx,ny)){X=nx;Y=ny;break}let hit=blockedActor(nx,ny);if(!hit)inside=false;else if(!inside){X=nx;Y=ny;break}X=nx;Y=ny}if(!d&&i===0)l.moveTo(X,Y);else l.lineTo(X,Y)}l.closePath();l.clip();l.globalCompositeOperation='destination-out';let gr=l.createRadialGradient(x,y,0,x,y,rad);gr.addColorStop(0,'#000');gr.addColorStop(.32,'rgba(0,0,0,.94)');gr.addColorStop(.7,'rgba(0,0,0,.45)');gr.addColorStop(1,'rgba(0,0,0,0)');l.fillStyle=gr;l.fillRect(x-rad,y-rad,rad*2,rad*2);l.restore()}
-function actorLighting(lights){as.clearRect(0,0,m.W,m.H);as.drawImage(actors,0,0,m.W,m.H);as.globalCompositeOperation='source-atop';as.fillStyle='rgba(9,15,19,.42)';as.fillRect(0,0,m.W,m.H);as.globalCompositeOperation='source-over';for(const [x,y] of lights){let intensity=0;for(const fx of m.lamps){let fy=m.roof(fx)+16,dist=Math.hypot(fx-x,fy-y);if(dist>=83)continue;let clear=true;for(let t=3;t<dist;t+=3)if(m.solid(fx+(x-fx)*t/dist,fy+(y-fy)*t/dist)){clear=false;break}if(clear)intensity=Math.max(intensity,1-dist/83)}as.save();as.beginPath();as.rect(x-44,y-18,88,78);as.clip();as.globalAlpha=.20+intensity*.65;as.drawImage(actors,0,0,m.W,m.H);as.restore()}wg.drawImage(actorShade,0,0,m.W,m.H)}
+function lamp(x,y,rad,d=0,own=false,aim=0){l.save();l.beginPath();let a=d<0?Math.PI-aim:aim,span=d?.43:Math.PI;if(d)l.moveTo(x,y);for(let i=0;i<=96;i++){let ang=a-span+2*span*i/96,X=x,Y=y,dx=Math.cos(ang),dy=Math.sin(ang),inside=own&&blockedActor(x,y);for(let t=1;t<=rad;t+=1.5){let nx=x+dx*t,ny=y+dy*t;if(m.solid(nx,ny)){X=nx+dx*3;Y=ny+dy*3;break}let hit=blockedActor(nx,ny);if(!hit)inside=false;else if(!inside){X=nx;Y=ny;break}X=nx;Y=ny}if(!d&&i===0)l.moveTo(X,Y);else l.lineTo(X,Y)}l.closePath();l.clip();l.globalCompositeOperation='destination-out';let gr=l.createRadialGradient(x,y,0,x,y,rad);gr.addColorStop(0,'#000');gr.addColorStop(.16,'rgba(0,0,0,.98)');gr.addColorStop(.55,'rgba(0,0,0,.64)');gr.addColorStop(.82,'rgba(0,0,0,.18)');gr.addColorStop(1,'rgba(0,0,0,0)');l.fillStyle=gr;l.fillRect(x-rad,y-rad,rad*2,rad*2);l.restore()}
 function sprite(img,x,y,w=img.width,h=img.height){g.drawImage(img,Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
 function part(img,x,y,angle,ax,ay,w,h){g.save();g.translate(Math.round(x),Math.round(y));g.rotate(angle);sprite(img,-ax,-ay,w,h);g.restore()}
 function person(a,i){
@@ -51,19 +50,37 @@ function person(a,i){
  g.restore();return [x+d*10,F-54+crouch-bob,d]
 }
 function wallFixtures(){for(let x of m.lamps){let y=m.roof(x)+16;sprite(propArt('fixture',art.fixture),x-9,y-10,18,22)}}
+function rockSprite(mat,x,y,w,h,angle,flip){g.save();g.translate(x,y);g.rotate(angle);g.scale(flip?-1:1,1);let img=mat===0?propArt('rock',art.rocks[0]):art.rocks[mat%3];g.drawImage(img,-w/2,-h/2,w,h);g.restore()}
 function props(){
  let F=m.F;
  for(let p of m.posts){let y=m.roof(p.x),a=p.d>0?propArt('timber',art.timber):propArt('steelpost',art.steel);if(baked.props[p.d>0?'timber':'steelpost'])sprite(a,p.x-5,y,10,F-y);else for(let j=y;j<F;j+=12){let h=Math.min(12,F-j);g.drawImage(a,0,0,a.width,h,Math.round(p.x-5),Math.round(j),10,h)}g.save();g.translate(p.x,y);g.rotate(Math.PI/2);sprite(a,-3,-15,7,30);g.restore()}
- for(let p of m.piles)for(let i=0;i<Math.min(35,p.n*4);i++){let x=p.x+(hash(i,p.x|0)-.5)*25,y=F-3-hash(i,7)*Math.min(19,p.n*2);sprite(propArt('rock',art.rocks[i%3]),x-3,y-3,6+hash(i,9)*4,5+hash(i,10)*3)}
- for(let a of m.miners){let x=a.cart,img=a.d>0?propArt('cart',art.cart):propArt('barrow',art.barrow);g.save();g.translate(Math.round(x),F);g.scale(a.d,1);for(let i=0;i<a.load*2;i++)sprite(propArt('rock',art.rocks[i%3]),-15+hash(i,8)*25,-22-hash(i,6)*10,8,6);sprite(img,-23,-22,46,22);g.restore()}
- for(let p of m.chips)sprite(propArt('rock',art.rocks[p.mat%3]),p.x,p.y,Math.max(2,p.s*1.8),Math.max(2,p.s*1.4))
+ for(let p of m.piles){
+   if(p.n<=.05)continue;
+   const count=Math.min(62,Math.ceil(p.n*4)),width=8+Math.sqrt(p.n)*8,placed=[];
+   for(let i=0;i<count;i++){
+     let key=(p.seed||p.x|0)+i*23,sz=1.5+Math.pow(hash(key,9),1.9)*7.8,w=sz*(.8+hash(key,12)*.75),h=sz*(.55+hash(key,15)*.4),rx=w*.5,ry=h*.5;
+     let x=p.x+(hash(key,19)+hash(key,21)-1)*width*.58;
+     if(m.solid(x,F-3))continue;
+     let y=F-ry;
+     for(let q of placed){let dx=Math.abs(x-q.x),r=rx+q.rx;if(dx<r)y=Math.min(y,q.y-(ry+q.ry)*Math.sqrt(1-(dx/r)**2)*.79)}
+     if(y<F-25||m.solid(x,y))continue;
+     placed.push({x,y,rx,ry});
+     rockSprite(p.mat||0,x,y,w,h,(hash(key,27)-.5)*1.8,hash(key,28)>.5);
+   }
+ }
+ for(let a of m.miners){let x=a.cart,img=a.d>0?propArt('cart',art.cart):propArt('barrow',art.barrow);g.save();g.translate(Math.round(x),F-(a.d>0?4:0));g.scale(a.d,1);
+   sprite(img,-23,-22,46,22);
+   for(let i=0;i<Math.ceil(a.load*2);i++){let sz=2+Math.pow(hash(i,44),1.5)*6;rockSprite(i%3,-13+hash(i,8)*26,-18-Math.floor(i/7)*3-hash(i,6)*3,sz,sz*.7,hash(i,17)*2,!!(i%2))}
+   g.restore()}
+ for(let p of m.chips)rockSprite(p.mat,p.x,p.y,Math.max(1,p.s*2),Math.max(1,p.s*1.35),p.angle||0,p.vx<0);
+
 }
 function draw(){if(lastRev!==m.revision)redraw();g=wg;let F=m.F;g.drawImage(terrain,0,0);g.imageSmoothingEnabled=false;
-for(let i=0;i<m.rail.length;i++)if(m.rail[i]){sprite(m.rail[i]===2?propArt('rail',art.rail):art.sleepers,i*16,F-6,16,12)}
+for(let i=0;i<m.rail.length;i++)if(m.rail[i]){sprite(art.sleepers,i*16,F-4,16,8);if(m.rail[i]===2){box(g,i*16,F-7,16,2,'#34383a');box(g,i*16,F-7,16,1,'#85827a');box(g,i*16,F-4,16,2,'#474a49');box(g,i*16,F-4,16,1,'#a09b90')}}
 // Depth order: mounted fixtures and structure are behind all foreground actors.
 // Illumination is composited separately; it never redraws the fixture geometry.
 wallFixtures();props();
-ag.clearRect(0,0,m.W,m.H);g=ag;let lights=m.miners.map(person);g=wg;mg.clearRect(0,0,m.W,m.H);mg.drawImage(actors,0,0,m.W,m.H);silhouette=mg.getImageData(0,0,m.W,m.H).data;l.clearRect(0,0,m.W,m.H);box(l,0,0,m.W,m.H,'rgba(8,12,15,.69)');for(let x of m.lamps){let y=m.roof(x)+16;lamp(x,y,83)}for(let [x,y,d] of lights){lamp(x,y,135,d,true);lamp(x,y,24,0,true)}g.drawImage(shade,0,0);actorLighting(lights);
+ag.clearRect(0,0,m.W,m.H);g=ag;let lights=m.miners.map(person);g=wg;mg.clearRect(0,0,m.W,m.H);mg.drawImage(actors,0,0,m.W,m.H);silhouette=mg.getImageData(0,0,m.W,m.H).data;l.clearRect(0,0,m.W,m.H);box(l,0,0,m.W,m.H,'rgba(4,7,10,.88)');for(let x of m.lamps){let y=m.roof(x)+16;lamp(x,y,77)}for(let [x,y,d,aim=0] of lights){lamp(x,y,137,d,true,aim);lamp(x,y,11,0,true)}g.drawImage(actors,0,0,m.W,m.H);g.drawImage(shade,0,0);for(let [x,y] of lights){box(g,x-1,y-1,2,2,'#e4c890')}for(let x of m.lamps){box(g,x-1,m.roof(x)+14,2,3,'#c7a76e')}
 if(stress)for(let x=8;x<m.W-8;x+=8)if(m.open(x)){let v=m.span(x);box(g,x,m.roof(x),8,3,v>100?'#d16b55':v>75?'#d6b56a':'#79ad8c')}
 c.fillStyle='#111514';c.fillRect(0,0,800,340);c.imageSmoothingEnabled=false;views=[];
 function vp(dx,dw,x,z,label){let sw=dw/z,sh=340/z,sx=Math.max(0,Math.min(m.W-sw,x-sw/2)),sy=Math.max(0,Math.min(m.H-sh,F-sh*.77));c.drawImage(world,sx*S,sy*S,sw*S,sh*S,dx,0,dw,340);views.push({dx,dw,sx,sy,sw,sh,dh:340});box(c,dx+8,8,label.length*8+12,22,'#252923');c.fillStyle='#e3d7b9';c.font='12px monospace';c.fillText(label,dx+14,23)}
@@ -76,5 +93,5 @@ $('#up0').onclick=()=>m.upgrade(0);$('#up1').onclick=()=>m.upgrade(1);
 $('#sound').onclick=()=>{sound=!sound;try{if(sound){ac=ac||new AudioContext();ac.resume()}}catch(e){sound=false}$('#sound').textContent=sound?'Sound on':'Sound off'};
 function impact(){if(!sound||!ac)return;let n=Math.floor(ac.sampleRate*.11),b=ac.createBuffer(1,n,ac.sampleRate),v=b.getChannelData(0);for(let i=0;i<n;i++)v[i]=(Math.random()*2-1)*Math.exp(-i/n*6)*.12;let s=ac.createBufferSource();s.buffer=b;s.connect(ac.destination);s.start()}
 cv.addEventListener('pointerdown',e=>{e.preventDefault();let b=cv.getBoundingClientRect(),X=(e.clientX-b.left)*800/b.width,Y=(e.clientY-b.top)*340/b.height,v=views.find(v=>X>=v.dx&&X<v.dx+v.dw&&Y<v.dh);if(v){m.act(tool,v.sx+(X-v.dx)/v.dw*v.sw,v.sy+Y/v.dh*v.sh);draw();hud()}});
-window.meetingSeam={get state(){return m},get paused(){return paused},render:draw,art,baked,layerOrder:['terrain','rail','wallFixtures','props','actorMask','backgroundLighting','foregroundActors','overlay']};draw();hud();document.documentElement.dataset.gameReady='true';let last=performance.now(),acc=0,render=0,old=0;
+window.meetingSeam={get state(){return m},get paused(){return paused},render:draw,art,baked,layerOrder:['terrain','rail','wallFixtures','props','actorMask','foregroundActors','backgroundLighting','overlay']};draw();hud();document.documentElement.dataset.gameReady='true';let last=performance.now(),acc=0,render=0,old=0;
 function loop(now){let dt=Math.min(.08,(now-last)/1000);last=now;if(!paused){acc+=dt*rate;while(acc>=1/30){m.step(1/30);acc-=1/30}}if(now-render>40){draw();hud();if(m.removed!==old){impact();old=m.removed}render=now}requestAnimationFrame(loop)}requestAnimationFrame(loop);

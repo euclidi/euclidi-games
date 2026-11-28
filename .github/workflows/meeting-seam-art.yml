@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'meeting-seam/art-src/**'
+      - 'meeting-seam/**'
       - '.github/workflows/meeting-seam-art.yml'
 permissions:
   contents: write
@@ -21,6 +21,10 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install 'spritekiln[fast]'
+      - name: Check simulation and runtime syntax
+        run: |
+          node --check meeting-seam/game.mjs
+          node meeting-seam/test.mjs
       - name: Render model atlases
         run: |
           set -e

@@ -99,15 +99,12 @@ parts:
       - ellipsoid: {c: [0, 0.04, 0], r: [0.19, 0.13, 0.14]}
       - ellipsoid: {c: [0, 0.25, 0.0], r: [0.18, 0.16, 0.13]}
       - ellipsoid: {c: [0, 0.45, 0.0], r: [0.25, 0.16, 0.15]}
-  coat:            # short travel coat: open cone from the hip to mid-thigh
+  coat_hem:        # fitted waist, not a skirt over the moving thigh
     material: coat
-    space: coatbase
+    space: pelvis
     blend: 0.03
     prims:
-      - cone: {a: [0, 0.05, -0.01], b: [0, -0.32, -0.04], r: [0.20, 0.23]}
-    cut:
-      - cone: {a: [0, -0.10, 0.20], b: [0, -0.45, 0.30], r: [0.06, 0.16]}   # front opening
-      - box: {c: [0, -0.46, 0], half: [0.4, 0.16, 0.4]}   # side view: flat hem at mid-thigh (round reads as a sack)
+      - ellipsoid: {c: [0, 0.075, -0.005], r: [0.196, 0.075, 0.151]}
   belt:
     material: leather
     space: pelvis
@@ -241,30 +238,32 @@ animations:
       hand_R: [0.28, 0.10, 0.10]
       sword_pitch: -0.35
   walk:
-    frames: 12
-    ms: 90
+    frames: 24
+    ms: 45
     channels:
-      lean: 0.09
-      bob: "-0.035*cos(2*p)"
+      lean: 0.065
+      bob: "-0.018*cos(2*p)"
       twist: "0.07*cos(p)"
-      foot_L: "[0.13, 0.13*pos(-sin(p)), 0.05+0.28*cos(p)]"
-      foot_R: "[0.13, 0.13*pos(sin(p)), 0.05-0.28*cos(p)]"
+      foot_L: "[0.13, 0.09*pos(-sin(p)), 0.02+0.25*cos(p)]"
+      foot_R: "[0.13, 0.09*pos(sin(p)), 0.02-0.25*cos(p)]"
       pitch_foot_L: "0.5*pos(-sin(p))"
       pitch_foot_R: "0.5*pos(sin(p))"
       hand_L: "[0.30, 0.12, 0.06-0.12*cos(p)]"
       hand_R: "[0.28, 0.15, 0.10+0.08*cos(p)]"
       sword_pitch: -0.45
   mine:
-    frames: 12
-    ms: 87
+    frames: 24
+    ms: 44
     channels:
-      lean: "0.12-0.17*cos(p)"
-      bob: "-0.04-0.05*sin(p)"
+      lean: "0.08-0.13*cos(p)+0.19*pos(-sin(p))"
+      bob: "-0.035-0.035*pos(-sin(p))"
+      twist: "0.05*cos(p)"
+      head_pitch: "0.07+0.06*pos(-sin(p))"
       foot_L: [0.13, 0, 0.17]
       foot_R: [0.13, 0, -0.16]
-      hand_L: "[0.30, 0.32+0.24*cos(p), 0.28+0.15*sin(p)]"
-      hand_R: "[0.28, 0.32+0.37*cos(p), 0.29+0.24*sin(p)]"
-      sword_pitch: "-0.75+1.25*sin(p)"
+      hand_L: "[0.22, 0.24+0.16*sin(p), 0.30-0.12*sin(p)]"
+      hand_R: "[0.24, 0.26+0.28*sin(p), 0.24-0.21*sin(p)]"
+      sword_pitch: "-0.35-0.95*sin(p)"
   work:
     frames: 8
     ms: 100

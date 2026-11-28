@@ -10,3 +10,11 @@ Wall fixtures now render before the foreground miners, with illumination in a se
 
 ## 0.4 preview — offline 3D-to-pixel-art pipeline
 Nine model sources and a SpriteKiln baking workflow are committed. The runtime loads full-frame 128-pixel atlases, aligns actors using ground pivots and headlamp sockets, and renders at twice the previous backing resolution. Missing assets use a visible labeled legacy fallback. The core excavation simulation is unchanged. The model specifications, generated atlases, workflow execution, browser visuals and Pages deployment have not yet been verified; do not call the new art complete or approved.
+
+## 0.5 — motion, rubble, lighting and track revision
+- Shortened the coat to a fitted hip hem and authored a denser walk and pick sequence in the existing SpriteKiln sources; atlas rebuild required. This is an authored revision, not a physically simulated cloth solver or verified hand/tool contact rig.
+- Scheduled the excavation event during the swing, not at the reset to idle; aligned motion timing and headlamp aim to job and target. 
+- Introduced material-specific, gravity-settled chips and deterministic size-varied, supported piles. Pile contact is approximate rather than a full rigid-body solver.
+- Arthur's rail cart advances on occupied track only, waits for rail installation, changes operator side for return trips, and no longer teleports to base. Elias's wheelbarrow is intentionally off-rail. Wheels are drawn against the track surface.
+- Composited both workers and props into the occluded mine light pass; stronger darkness, narrower direction-aware lamps. 
+- Added deterministic three-seed cart/progression checks and repaired stale browser smoke layer assertion. Shared resource-library animation and material catalogs reviewed; their GLB rigs require retargeting to this distinct pixel-baking pipeline and were not blindly imported. Tests, rebake, Pages publication and visual playtest are not verified at time of source commit.
