@@ -1,4 +1,4 @@
-import {getTheme,enemyColor,mix} from './themes.js?v=182';
+import {getTheme,enemyColor,mix} from './themes.js?v=183';
 // Local grid-raycast renderer: same maze geometry, per-column depth, bitmap sprite billboards.
 export const FP_W=480,FP_H=360;
 export const TAU=Math.PI*2,ANGLE=[-Math.PI/2,Math.PI,Math.PI/2,0];
@@ -62,7 +62,7 @@ export function createFirstPerson(canvas,rows){
   function place(x,y,z,height,width,img,kind='sprite'){for(let offset of [-28,0,28]){let q=projectPoint(camera,wrappedX(x)+offset,y,z,height,width,W,H);if(q&&q.depth<32&&q.x+q.w>0&&q.x<W&&q.y+q.h>0&&q.y<H)list.push({...q,img,kind})}}
   // Accepted turns are conveyed by camera kick and sound, not persistent floor marks.
   for(let [k,v] of s.pellets){if(v==='o'&&view.blink&&(s.frame/12|0)%2!==0)continue;let large=v==='o';place(k%28+.5,(k/28|0)+.5,.035,large?.30:.12,large?.30:.12,view.texture(large?'power':'dot'))}
-  if(s.fruit>0&&s.phase==='play')place(14,17.5,.03,.65,.65,view.texture('fruit'+Math.min(5,s.level-1)));
+  if(s.fruit>0&&s.phase==='play')place(14,17.5,.03,.65,.65,view.texture('fruit'+(getTheme(typeof document==='undefined'?null:document.body?.dataset.mazeTheme).id==='classic'?Math.min(5,s.level-1):(s.level-1)%6)));
   if(s.phase!=='intermission'){let actors=[s.player,...s.ghosts];for(let i=0;i<actors.length;i++){let a=actors[i];if(a===actor||!view.actors[i]?.visible)continue;let [x,y]=run.position(a),key=view.actors[i].key;place(x+.5,y+.5,.04,1.02,1.02,view.texture(key),'actor')}}
   list.sort((a,b)=>b.depth-a.depth);for(let q of list){let im=q.img;if(!im)continue;let top=Math.max(0,q.y),bottom=Math.min(H,q.y+q.h);if(bottom<=top)continue;let sy=(top-q.y)/q.h*im.height,sh=(bottom-top)/q.h*im.height;ctx.globalAlpha=q.kind==='actor'?Math.max(.6,shade(q.depth)):Math.max(.44,shade(q.depth));for(let x of visibleColumns(depth,q)){let u=clamp(Math.floor((x+.5-q.x)/q.w*im.width),0,im.width-1);ctx.drawImage(im,u,sy,1,sh,ox+(reverse?W-1-x:x),oy+top,1,bottom-top)}}ctx.globalAlpha=1;
   // Mirror is a separate rear projection; flip its complete raster before compositing.
