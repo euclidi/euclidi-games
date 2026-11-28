@@ -13,3 +13,6 @@ English-only playtest, compare spoken words with interim and final results, meas
 
 ## v0.5
 Test literal mode on real audio: stretched vowel, repeated syllables, ordinary English, silence and sustained sounds; measure model warm-up, inference time and memory on Android. Compare to native words mode. Refine alignment and consider stronger phoneme models only if device budget allows.
+
+## v0.6
+Owner playtests bubble sizing, phrase separation, float/pop timing and multiple bubbles on mobile. Verify effect switching, theme and literal compatibility. Add additional effects only after direction chosen.

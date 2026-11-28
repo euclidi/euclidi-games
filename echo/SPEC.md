@@ -13,3 +13,6 @@ English-only en-US continuous browser recognition, interim results enabled, no l
 
 ## v0.5 — literal English vocalization experiment
 Owner reports stretched vowels and repeated syllables lost by lexical ASR. Add opt-in phoneme CTC path with acoustic duration-aware rendering, partial clip inference, local model and one unobtrusive mode control. Words mode remains default and unchanged. Phonetic spelling is approximate; no claim that arbitrary sounds or exact timing are recognized. This reuses the prior browser worker/Transformers architecture, with a different model; first-use download explicitly disclosed.
+
+## v0.6 — first alternate speech effect
+Owner requested bubbles that fill with words, float on phrase completion and pop into scattered letters. Preserve Terminal and both recognition paths. Add a small persistent effect toggle; CSS/DOM render with bounded animation objects and frame-time physics, automatic and touch/keyboard pop, subtle audio, theme-aware bubble materials. Default terminal retained. Bubble pause 0.85 s after final, 1.8 s if interim only; late-result grace 130 ms. No additional effects authorized yet.
