@@ -1,4 +1,4 @@
-# Status — 2026-11-28 — development 0.1
+# Status — 2026-11-28 — development 0.2
 
 Source implementation commits: material d3a1bff12c9c3b092df30455f88c8e66efbf003f, worker 8462f9506aae5d091bdf77be417955b7991b4bf9, material test b586c05b56c2de8f9c3e905582ea50de6c4986f2, range 35e52ddfe8ab09949596265d23557bc2bb6a40d3.
 
@@ -7,3 +7,7 @@ Implemented in source: 1,377-node volumetric fictional gel per block, worker fix
 Executed against fetched material source: 8/8 assertions passed (dimensions, deterministic repeat, damage, deformation, accumulation, bounded damage, finite recovery after 1,000 steps, reset). No browser smoke test executed yet; no FPS or visual measurements. Browser assets/CDNs cannot be reached from the local environment; physical model is fictional and uncalibrated.
 
 Outstanding: approved Rust/WASM kernel, full dynamic rigid/soft coupling, suitable rifle art and rig, sampled spatial audio, advanced material optics, replay placement persistence, actual browser testing, real screenshot, catalog registration and Pages verification. Original primitive geometry is a disclosed provisional implementation, not approved art. No fabricated cover or verified Play button.
+
+## Revision 0.2
+
+Range source 0df7bb059ad112c5fc3f8d402a65aa4148e14871 adds seeded original concrete/wood/floor textures, soft internal gel markers, recording and restoration of specimen poses and visibility, recording validation, reset consistency, keyboard focus handling and hidden range touch controls during inspection. Module syntax parsed successfully; 8/8 material assertions rerun successfully on unchanged solver. No browser execution, visual comparison or performance evidence available. Desktop 1280×800 and touch landscape 822×370 smoke tests committed at 16276d00593f9d476479cfc8149bab5328f2511d; isolated browser verification workflow c58e49eb8d139527e0df78269a4bdcae5f77450f added; execution/results unconfirmed. Genuine cover capture recipe d76fd9f5dbb950d8179c563edf74d1d47774e6e4 registered, but no actual screenshot or catalog entry has been published. Local Chromium exists, but network/DNS prevents accessing CDN dependencies and live Pages. No verified Play button. Rust/WASM, dynamic coupling and suitable rifle art remain outstanding; fictional surface-impact solver unchanged.
