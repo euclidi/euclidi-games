@@ -5,6 +5,7 @@ This library collects reusable, licensed building blocks. Most entries are sourc
 ## Browse by need
 
 - [Male and female ragdolls, archery, FPS arms, and arcade projectiles](foundations-3d/fps-and-archery/README.md)
+- [Modular weapon parts, attachments, bows, crossbows, and firearm sources](foundations-3d/weapon-library/README.md)
 - [3D characters, locomotion/combat animation, weapons, props, environments, and extraction tooling](foundations-3d/README.md)
 - [2D characters, platformer art, tiles, and particles](foundations-2d/README.md)
 - [Footsteps, impacts, interface, RPG, sci-fi, and music cues](foundations-audio/README.md)

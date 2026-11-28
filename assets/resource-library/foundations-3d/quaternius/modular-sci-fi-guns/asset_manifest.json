@@ -1,0 +1,1739 @@
+{
+  "schemaVersion": 1,
+  "pack": "Quaternius Sci-Fi Modular Gun Pack",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "licenseFile": "LICENSE-CC0-1.0.txt",
+  "sourcePage": "https://quaternius.com/packs/scifimodularguns.html",
+  "downloadMethod": "Pinned GitHub mirror because the official public Google Drive files were rate-limited at acquisition time.",
+  "mirror": {
+    "repository": "https://github.com/trebeljahr/quaternius-showcase",
+    "commit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+    "path": "public/glb/modular_sci_fi_guns_pack",
+    "mirrorLicenseEvidence": "LICENSES.md identifies this specific Quaternius pack as CC0-1.0 and links the official source page; the assets remain CC0-1.0."
+  },
+  "assetCount": 78,
+  "assembledFormCount": 20,
+  "componentCount": 58,
+  "assets": [
+    {
+      "id": "quaternius-ar-1",
+      "name": "AR_1.glb",
+      "path": "glb/AR_1.glb",
+      "bytes": 98500,
+      "sha256": "0370edb381d2f298efbc9ac7dd4ec11d22d3b0137bb135df1b89a2a284af9125",
+      "format": "glb",
+      "category": "assembled-form",
+      "tags": [
+        "assembled",
+        "sci-fi",
+        "rifle"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 98500,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/AR_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-ar-2",
+      "name": "AR_2.glb",
+      "path": "glb/AR_2.glb",
+      "bytes": 98232,
+      "sha256": "f83ac0b0d52f97c22c6615034ebf8dc8c2b9725989e2e998aa7b603c3abad2cd",
+      "format": "glb",
+      "category": "assembled-form",
+      "tags": [
+        "assembled",
+        "sci-fi",
+        "rifle"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 98232,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/AR_2.glb"
+      }
+    },
+    {
+      "id": "quaternius-ar-3",
+      "name": "AR_3.glb",
+      "path": "glb/AR_3.glb",
+      "bytes": 104100,
+      "sha256": "a233a442a21c7889f583002f8ea7213cbe3ae926ba30531a6f3b954bad463d1e",
+      "format": "glb",
+      "category": "assembled-form",
+      "tags": [
+        "assembled",
+        "sci-fi",
+        "rifle"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 104100,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/AR_3.glb"
+      }
+    },
+    {
+      "id": "quaternius-ar-4",
+      "name": "AR_4.glb",
+      "path": "glb/AR_4.glb",
+      "bytes": 195268,
+      "sha256": "d249dddf433609cccf01d1abe4f8f13d9eee4e1ba33a4bd9617598e6e6a0af60",
+      "format": "glb",
+      "category": "assembled-form",
+      "tags": [
+        "assembled",
+        "sci-fi",
+        "rifle"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 195268,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/AR_4.glb"
+      }
+    },
+    {
+      "id": "quaternius-ar-5",
+      "name": "AR_5.glb",
+      "path": "glb/AR_5.glb",
+      "bytes": 66012,
+      "sha256": "24eebc259c822daf760a230dbe1a08fdbc76e40a5f95ee5cc45768bef9276db7",
+      "format": "glb",
+      "category": "assembled-form",
+      "tags": [
+        "assembled",
+        "sci-fi",
+        "rifle"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 66012,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/AR_5.glb"
+      }
+    },
+    {
+      "id": "quaternius-ar-6",
+      "name": "AR_6.glb",
+      "path": "glb/AR_6.glb",
+      "bytes": 105456,
+      "sha256": "0bb077776559d354b41834595c9c92ddd93318c1a893718ccf53e93f7e0a35ac",
+      "format": "glb",
+      "category": "assembled-form",
+      "tags": [
+        "assembled",
+        "sci-fi",
+        "rifle"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 105456,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/AR_6.glb"
+      }
+    },
+    {
+      "id": "quaternius-barrel-ar-1",
+      "name": "Barrel_AR_1.glb",
+      "path": "glb/Barrel_AR_1.glb",
+      "bytes": 41576,
+      "sha256": "d31a8aed1067745a8ba7dfd962fd626a2aa9ca55a8f568baac812bcdef09876a",
+      "format": "glb",
+      "category": "barrel",
+      "tags": [
+        "component",
+        "sci-fi",
+        "barrel"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 41576,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Barrel_AR_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-barrel-ar-3",
+      "name": "Barrel_AR_3.glb",
+      "path": "glb/Barrel_AR_3.glb",
+      "bytes": 42724,
+      "sha256": "c2b2b838829b0efb8494cd4b008b47dc18a46910c52a65d1d9ba27d89c435ba7",
+      "format": "glb",
+      "category": "barrel",
+      "tags": [
+        "component",
+        "sci-fi",
+        "barrel"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 42724,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Barrel_AR_3.glb"
+      }
+    },
+    {
+      "id": "quaternius-barrel-grenade-1",
+      "name": "Barrel_Grenade_1.glb",
+      "path": "glb/Barrel_Grenade_1.glb",
+      "bytes": 31776,
+      "sha256": "0c3f2a0865141ebde4571c04beaf144a5592e7fcc4b5e88367b9e334e03af81f",
+      "format": "glb",
+      "category": "barrel",
+      "tags": [
+        "component",
+        "sci-fi",
+        "barrel"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 31776,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Barrel_Grenade_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-barrel-pistol-1",
+      "name": "Barrel_Pistol_1.glb",
+      "path": "glb/Barrel_Pistol_1.glb",
+      "bytes": 14260,
+      "sha256": "e002b1d5273e2d56f87aa20edb076342e19f36862ed5b62b0d2c6eba6cd5c8ce",
+      "format": "glb",
+      "category": "barrel",
+      "tags": [
+        "component",
+        "sci-fi",
+        "barrel"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 14260,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Barrel_Pistol_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-barrel-pistol-2",
+      "name": "Barrel_Pistol_2.glb",
+      "path": "glb/Barrel_Pistol_2.glb",
+      "bytes": 22456,
+      "sha256": "f66a8c8bf4f70452d403c51096978cfea7d37503c2ddcf7206e6d8a37978af16",
+      "format": "glb",
+      "category": "barrel",
+      "tags": [
+        "component",
+        "sci-fi",
+        "barrel"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 22456,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Barrel_Pistol_2.glb"
+      }
+    },
+    {
+      "id": "quaternius-barrel-single",
+      "name": "Barrel_Single.glb",
+      "path": "glb/Barrel_Single.glb",
+      "bytes": 10900,
+      "sha256": "8856c0cb810f0c4db632cbc5a46fb9a07a5b1f7cc85dcb22a61058ab2f44eb54",
+      "format": "glb",
+      "category": "barrel",
+      "tags": [
+        "component",
+        "sci-fi",
+        "barrel"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 10900,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Barrel_Single.glb"
+      }
+    },
+    {
+      "id": "quaternius-barrel-sniper-1",
+      "name": "Barrel_Sniper_1.glb",
+      "path": "glb/Barrel_Sniper_1.glb",
+      "bytes": 17660,
+      "sha256": "2b4b5bf422215b02cd3c7d56434c3a02120165233ed733f38d4b65423dd2e2a2",
+      "format": "glb",
+      "category": "barrel",
+      "tags": [
+        "component",
+        "sci-fi",
+        "barrel"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 17660,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Barrel_Sniper_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-barrel-sniper-2",
+      "name": "Barrel_Sniper_2.glb",
+      "path": "glb/Barrel_Sniper_2.glb",
+      "bytes": 14156,
+      "sha256": "589250686ddc2aec83d0560bda8dcb96e4091b04857ce75057c27ff27ae2ae0f",
+      "format": "glb",
+      "category": "barrel",
+      "tags": [
+        "component",
+        "sci-fi",
+        "barrel"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 14156,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Barrel_Sniper_2.glb"
+      }
+    },
+    {
+      "id": "quaternius-body-ar4",
+      "name": "Body_AR4.glb",
+      "path": "glb/Body_AR4.glb",
+      "bytes": 36940,
+      "sha256": "a9992fb8da78aaac32d9f5e6db6f6cc0cd33ac5c2ca55be29fbedc8bd6c190bb",
+      "format": "glb",
+      "category": "receiver-body",
+      "tags": [
+        "component",
+        "sci-fi",
+        "receiver-body"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 36940,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Body_AR4.glb"
+      }
+    },
+    {
+      "id": "quaternius-body-ar-1",
+      "name": "Body_AR_1.glb",
+      "path": "glb/Body_AR_1.glb",
+      "bytes": 13684,
+      "sha256": "15c8d383ad7c4c4a0c6f3fb636a2d430a5304f82ff2153a735337bae0480094b",
+      "format": "glb",
+      "category": "receiver-body",
+      "tags": [
+        "component",
+        "sci-fi",
+        "receiver-body"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 13684,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Body_AR_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-body-ar-3",
+      "name": "Body_AR_3.glb",
+      "path": "glb/Body_AR_3.glb",
+      "bytes": 25880,
+      "sha256": "bce9574a3cbcb4f91e1b1edf657039ff315327f200cc347bfbf2e3302ee59801",
+      "format": "glb",
+      "category": "receiver-body",
+      "tags": [
+        "component",
+        "sci-fi",
+        "receiver-body"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 25880,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Body_AR_3.glb"
+      }
+    },
+    {
+      "id": "quaternius-body-ar-5",
+      "name": "Body_AR_5.glb",
+      "path": "glb/Body_AR_5.glb",
+      "bytes": 21492,
+      "sha256": "34163f0748e9ca81efbfbe228b5925071ad8aaff3a26b39ab1c8c4015b830604",
+      "format": "glb",
+      "category": "receiver-body",
+      "tags": [
+        "component",
+        "sci-fi",
+        "receiver-body"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 21492,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Body_AR_5.glb"
+      }
+    },
+    {
+      "id": "quaternius-body-ar-6",
+      "name": "Body_AR_6.glb",
+      "path": "glb/Body_AR_6.glb",
+      "bytes": 29292,
+      "sha256": "2c96bc4449b423c8117eff5d8e4fc4d95baf9df54e3ef4eb7e26da90cefe47c4",
+      "format": "glb",
+      "category": "receiver-body",
+      "tags": [
+        "component",
+        "sci-fi",
+        "receiver-body"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 29292,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Body_AR_6.glb"
+      }
+    },
+    {
+      "id": "quaternius-body-crossbow-1",
+      "name": "Body_Crossbow_1.glb",
+      "path": "glb/Body_Crossbow_1.glb",
+      "bytes": 50960,
+      "sha256": "ae9341912b7009d4381f7512395f434f659382a32e9f8a199487fc205bb9af86",
+      "format": "glb",
+      "category": "receiver-body",
+      "tags": [
+        "component",
+        "sci-fi",
+        "receiver-body"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 50960,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Body_Crossbow_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-body-crossbow-2",
+      "name": "Body_Crossbow_2.glb",
+      "path": "glb/Body_Crossbow_2.glb",
+      "bytes": 57648,
+      "sha256": "0b22a63a70e60de900a395a11a37d2f2c7cd06f1afbd5775c7b1f81d1be654f4",
+      "format": "glb",
+      "category": "receiver-body",
+      "tags": [
+        "component",
+        "sci-fi",
+        "receiver-body"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 57648,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Body_Crossbow_2.glb"
+      }
+    },
+    {
+      "id": "quaternius-body-front-sniper-1",
+      "name": "Body_Front_Sniper_1.glb",
+      "path": "glb/Body_Front_Sniper_1.glb",
+      "bytes": 38872,
+      "sha256": "f4575d5153100cd3b2251d14682c009f0dd0dbbe19ecef8723a454895b6c16f6",
+      "format": "glb",
+      "category": "receiver-body",
+      "tags": [
+        "component",
+        "sci-fi",
+        "receiver-body"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 38872,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Body_Front_Sniper_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-body-front-sniper-3",
+      "name": "Body_Front_Sniper_3.glb",
+      "path": "glb/Body_Front_Sniper_3.glb",
+      "bytes": 26852,
+      "sha256": "940ff680a9da0a6eba49cd2c445e8196711be97b06864c93bfbd3d80ab20c61c",
+      "format": "glb",
+      "category": "receiver-body",
+      "tags": [
+        "component",
+        "sci-fi",
+        "receiver-body"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 26852,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Body_Front_Sniper_3.glb"
+      }
+    },
+    {
+      "id": "quaternius-body-grenade-1",
+      "name": "Body_Grenade_1.glb",
+      "path": "glb/Body_Grenade_1.glb",
+      "bytes": 15332,
+      "sha256": "1fd6050b5e299e826024e2045480a0892984f537a94fb08adf6b008cd29031e6",
+      "format": "glb",
+      "category": "receiver-body",
+      "tags": [
+        "component",
+        "sci-fi",
+        "receiver-body"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 15332,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Body_Grenade_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-body-grenade-2",
+      "name": "Body_Grenade_2.glb",
+      "path": "glb/Body_Grenade_2.glb",
+      "bytes": 22440,
+      "sha256": "381660a30e182477c47cf91fa33cd39c66904299085beaf50f01485333bd878f",
+      "format": "glb",
+      "category": "receiver-body",
+      "tags": [
+        "component",
+        "sci-fi",
+        "receiver-body"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 22440,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Body_Grenade_2.glb"
+      }
+    },
+    {
+      "id": "quaternius-body-grenade-3",
+      "name": "Body_Grenade_3.glb",
+      "path": "glb/Body_Grenade_3.glb",
+      "bytes": 39356,
+      "sha256": "a5f42031928ca69ffed1b404d3019c8ed91ac29c70a222fa973fa957ebde8f4e",
+      "format": "glb",
+      "category": "receiver-body",
+      "tags": [
+        "component",
+        "sci-fi",
+        "receiver-body"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 39356,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Body_Grenade_3.glb"
+      }
+    },
+    {
+      "id": "quaternius-body-pistol-1",
+      "name": "Body_Pistol_1.glb",
+      "path": "glb/Body_Pistol_1.glb",
+      "bytes": 9180,
+      "sha256": "f591cce5d89cc034265628566815394eb1a273f154631b0dc71ea79bf3e37971",
+      "format": "glb",
+      "category": "receiver-body",
+      "tags": [
+        "component",
+        "sci-fi",
+        "receiver-body"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 9180,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Body_Pistol_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-body-pistol-2",
+      "name": "Body_Pistol_2.glb",
+      "path": "glb/Body_Pistol_2.glb",
+      "bytes": 12852,
+      "sha256": "35815b7bc051cd339fd35d21e65efd285b3a4f2ef7e551be99950a738472ecf5",
+      "format": "glb",
+      "category": "receiver-body",
+      "tags": [
+        "component",
+        "sci-fi",
+        "receiver-body"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 12852,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Body_Pistol_2.glb"
+      }
+    },
+    {
+      "id": "quaternius-body-pistol-3",
+      "name": "Body_Pistol_3.glb",
+      "path": "glb/Body_Pistol_3.glb",
+      "bytes": 22728,
+      "sha256": "1da9fcb2a19d7377d2d01c5e82460a67a61acb555b8d2ace44104d0909db8c45",
+      "format": "glb",
+      "category": "receiver-body",
+      "tags": [
+        "component",
+        "sci-fi",
+        "receiver-body"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 22728,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Body_Pistol_3.glb"
+      }
+    },
+    {
+      "id": "quaternius-body-smg-1",
+      "name": "Body_SMG_1.glb",
+      "path": "glb/Body_SMG_1.glb",
+      "bytes": 21016,
+      "sha256": "0cb820776372495e8d1a2b5555d524de07a215237960c10e47d8d2bf01163f9f",
+      "format": "glb",
+      "category": "receiver-body",
+      "tags": [
+        "component",
+        "sci-fi",
+        "receiver-body"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 21016,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Body_SMG_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-body-smg-2",
+      "name": "Body_SMG_2.glb",
+      "path": "glb/Body_SMG_2.glb",
+      "bytes": 32348,
+      "sha256": "010d1bf3be3af2ddf32f9a0d2eff295b0f7bcd390038b4a022920fe229d8f3f1",
+      "format": "glb",
+      "category": "receiver-body",
+      "tags": [
+        "component",
+        "sci-fi",
+        "receiver-body"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 32348,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Body_SMG_2.glb"
+      }
+    },
+    {
+      "id": "quaternius-body-sniper-1",
+      "name": "Body_Sniper_1.glb",
+      "path": "glb/Body_Sniper_1.glb",
+      "bytes": 21828,
+      "sha256": "206ca517abb42027e4fa9f36c4ba98e0b9e049224bb6fd7b56b7c25e2c252091",
+      "format": "glb",
+      "category": "receiver-body",
+      "tags": [
+        "component",
+        "sci-fi",
+        "receiver-body"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 21828,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Body_Sniper_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-body-sniper-2",
+      "name": "Body_Sniper_2.glb",
+      "path": "glb/Body_Sniper_2.glb",
+      "bytes": 31236,
+      "sha256": "dd55a9230c7972c5b47bbf6141ae1cb201829289eec38bf3e6bfa1322af461c2",
+      "format": "glb",
+      "category": "receiver-body",
+      "tags": [
+        "component",
+        "sci-fi",
+        "receiver-body"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 31236,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Body_Sniper_2.glb"
+      }
+    },
+    {
+      "id": "quaternius-body-sniper-3",
+      "name": "Body_Sniper_3.glb",
+      "path": "glb/Body_Sniper_3.glb",
+      "bytes": 22480,
+      "sha256": "8280d5baa218d8cf220e0f6c5e5e2eec170a39ab17307857a37f6bc4b32e03b9",
+      "format": "glb",
+      "category": "receiver-body",
+      "tags": [
+        "component",
+        "sci-fi",
+        "receiver-body"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 22480,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Body_Sniper_3.glb"
+      }
+    },
+    {
+      "id": "quaternius-crossbow-1",
+      "name": "Crossbow_1.glb",
+      "path": "glb/Crossbow_1.glb",
+      "bytes": 109612,
+      "sha256": "6fbdd1834f9603c532a7d02b7e43fbd23277ea24bde1a7b18f83e673b1a7bbe9",
+      "format": "glb",
+      "category": "assembled-form",
+      "tags": [
+        "assembled",
+        "sci-fi",
+        "crossbow"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 109612,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Crossbow_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-crossbow-2",
+      "name": "Crossbow_2.glb",
+      "path": "glb/Crossbow_2.glb",
+      "bytes": 72872,
+      "sha256": "b2ae35cd1b06b5ebe0dcb08612f4ef91bc4791cedcf58a8024a3b5c7af11368d",
+      "format": "glb",
+      "category": "assembled-form",
+      "tags": [
+        "assembled",
+        "sci-fi",
+        "crossbow"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 72872,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Crossbow_2.glb"
+      }
+    },
+    {
+      "id": "quaternius-cylinder-pistol-1",
+      "name": "Cylinder_Pistol_1.glb",
+      "path": "glb/Cylinder_Pistol_1.glb",
+      "bytes": 24644,
+      "sha256": "9d5459bdf13d6446a9da888258e3baa7d11ac52ed16fac3c28954b37a7334ecb",
+      "format": "glb",
+      "category": "cylinder",
+      "tags": [
+        "component",
+        "sci-fi",
+        "cylinder"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 24644,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Cylinder_Pistol_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-grenade",
+      "name": "Grenade.glb",
+      "path": "glb/Grenade.glb",
+      "bytes": 31904,
+      "sha256": "711e73c8fed47646afff166d1c1fcf7722beb19e13b0a78581fe295d5d1338c6",
+      "format": "glb",
+      "category": "assembled-form",
+      "tags": [
+        "assembled",
+        "sci-fi",
+        "grenade-launcher-or-projectile"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 31904,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Grenade.glb"
+      }
+    },
+    {
+      "id": "quaternius-grenade-1",
+      "name": "Grenade_1.glb",
+      "path": "glb/Grenade_1.glb",
+      "bytes": 70832,
+      "sha256": "3d460d09020709590d2e29216285a95b997f13eb285fb227e9a0682dd7d4d80c",
+      "format": "glb",
+      "category": "assembled-form",
+      "tags": [
+        "assembled",
+        "sci-fi",
+        "grenade-launcher-or-projectile"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 70832,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Grenade_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-grenade-2",
+      "name": "Grenade_2.glb",
+      "path": "glb/Grenade_2.glb",
+      "bytes": 85696,
+      "sha256": "ad1206a8624a24b98874d383220362582a067dfcfa86baede7d609ff75bb581c",
+      "format": "glb",
+      "category": "assembled-form",
+      "tags": [
+        "assembled",
+        "sci-fi",
+        "grenade-launcher-or-projectile"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 85696,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Grenade_2.glb"
+      }
+    },
+    {
+      "id": "quaternius-grenade-3",
+      "name": "Grenade_3.glb",
+      "path": "glb/Grenade_3.glb",
+      "bytes": 96460,
+      "sha256": "6f4c4d2c4c27353a464d81b58a07d222ac7232aed298a6b8efc71022f92bf0f6",
+      "format": "glb",
+      "category": "assembled-form",
+      "tags": [
+        "assembled",
+        "sci-fi",
+        "grenade-launcher-or-projectile"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 96460,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Grenade_3.glb"
+      }
+    },
+    {
+      "id": "quaternius-grip-ar-1",
+      "name": "Grip_AR_1.glb",
+      "path": "glb/Grip_AR_1.glb",
+      "bytes": 29420,
+      "sha256": "bbfbd215c4e20ce7ab3693aa2aa418c8e4a769407f7c4ea965e907f8ebb4024c",
+      "format": "glb",
+      "category": "grip",
+      "tags": [
+        "component",
+        "sci-fi",
+        "grip"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 29420,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Grip_AR_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-grip-ar-6",
+      "name": "Grip_AR_6.glb",
+      "path": "glb/Grip_AR_6.glb",
+      "bytes": 60976,
+      "sha256": "e0e6e6f3b9798b6f4d490795dba053f5d9bcb0871aa64e28881974e7b5ad4e6a",
+      "format": "glb",
+      "category": "grip",
+      "tags": [
+        "component",
+        "sci-fi",
+        "grip"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 60976,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Grip_AR_6.glb"
+      }
+    },
+    {
+      "id": "quaternius-grip-grenade-1",
+      "name": "Grip_Grenade_1.glb",
+      "path": "glb/Grip_Grenade_1.glb",
+      "bytes": 14928,
+      "sha256": "9b0ad635758cfe96c555b28cbd4a9f0f99914ea008d1bedb8ce0797bb306089d",
+      "format": "glb",
+      "category": "grip",
+      "tags": [
+        "component",
+        "sci-fi",
+        "grip"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 14928,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Grip_Grenade_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-grip-grenade-2",
+      "name": "Grip_Grenade_2.glb",
+      "path": "glb/Grip_Grenade_2.glb",
+      "bytes": 40568,
+      "sha256": "ccd3c85b1e08c1bccba132bd40e5ce0afc94be9fd00c4863d52520ec6674f7eb",
+      "format": "glb",
+      "category": "grip",
+      "tags": [
+        "component",
+        "sci-fi",
+        "grip"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 40568,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Grip_Grenade_2.glb"
+      }
+    },
+    {
+      "id": "quaternius-grip-grenade-3",
+      "name": "Grip_Grenade_3.glb",
+      "path": "glb/Grip_Grenade_3.glb",
+      "bytes": 40232,
+      "sha256": "a1654ce91beb02dc8ac6e0a46a85b924d34aee69fff4c61c57cec3ab3d581de9",
+      "format": "glb",
+      "category": "grip",
+      "tags": [
+        "component",
+        "sci-fi",
+        "grip"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 40232,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Grip_Grenade_3.glb"
+      }
+    },
+    {
+      "id": "quaternius-grip-pistol-1",
+      "name": "Grip_Pistol_1.glb",
+      "path": "glb/Grip_Pistol_1.glb",
+      "bytes": 30644,
+      "sha256": "5f794d79647f893383d9e280953e4a198b19ab35333e0e442676b1916075420a",
+      "format": "glb",
+      "category": "grip",
+      "tags": [
+        "component",
+        "sci-fi",
+        "grip"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 30644,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Grip_Pistol_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-grip-pistol-2",
+      "name": "Grip_Pistol_2.glb",
+      "path": "glb/Grip_Pistol_2.glb",
+      "bytes": 19608,
+      "sha256": "b88bb46c55d16650c5381fb8ca7aaa7e9c4e6043d361aa5a5a0d11bc27b31aac",
+      "format": "glb",
+      "category": "grip",
+      "tags": [
+        "component",
+        "sci-fi",
+        "grip"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 19608,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Grip_Pistol_2.glb"
+      }
+    },
+    {
+      "id": "quaternius-grip-smg-1",
+      "name": "Grip_SMG_1.glb",
+      "path": "glb/Grip_SMG_1.glb",
+      "bytes": 31544,
+      "sha256": "ee80a4d2386a075874cc1d94abd7b4be8026583e3e32e3542dc05ae69cca2186",
+      "format": "glb",
+      "category": "grip",
+      "tags": [
+        "component",
+        "sci-fi",
+        "grip"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 31544,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Grip_SMG_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-grip-sniper-1",
+      "name": "Grip_Sniper_1.glb",
+      "path": "glb/Grip_Sniper_1.glb",
+      "bytes": 42112,
+      "sha256": "6536eafb4e622f2263f4f4ac356edfc56f527d263a0c5d15dd6972861e5be1e7",
+      "format": "glb",
+      "category": "grip",
+      "tags": [
+        "component",
+        "sci-fi",
+        "grip"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 42112,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Grip_Sniper_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-grip-sniper-2",
+      "name": "Grip_Sniper_2.glb",
+      "path": "glb/Grip_Sniper_2.glb",
+      "bytes": 26980,
+      "sha256": "5ae26766a432437573af300f22a731970ce2459856b09275dfb8a29137c80f11",
+      "format": "glb",
+      "category": "grip",
+      "tags": [
+        "component",
+        "sci-fi",
+        "grip"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 26980,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Grip_Sniper_2.glb"
+      }
+    },
+    {
+      "id": "quaternius-handguard-pistol-3",
+      "name": "Handguard_Pistol_3.glb",
+      "path": "glb/Handguard_Pistol_3.glb",
+      "bytes": 10244,
+      "sha256": "608f529a8f2f82b94878dc611af3fb518cb48213ca9c8856d12864588aeea130",
+      "format": "glb",
+      "category": "handguard",
+      "tags": [
+        "component",
+        "sci-fi",
+        "handguard"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 10244,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Handguard_Pistol_3.glb"
+      }
+    },
+    {
+      "id": "quaternius-magazine-ar",
+      "name": "Magazine_AR.glb",
+      "path": "glb/Magazine_AR.glb",
+      "bytes": 10324,
+      "sha256": "8c80c0cee72ee0053985f161250258e4f8323110d61ec38e87def7749a3d7efd",
+      "format": "glb",
+      "category": "magazine",
+      "tags": [
+        "component",
+        "sci-fi",
+        "magazine"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 10324,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Magazine_AR.glb"
+      }
+    },
+    {
+      "id": "quaternius-magazine-smg-1",
+      "name": "Magazine_SMG_1.glb",
+      "path": "glb/Magazine_SMG_1.glb",
+      "bytes": 9184,
+      "sha256": "80d7ec6373fec242e8da42958ab9767678e14b70c0d468f5bd52a62c764b21e1",
+      "format": "glb",
+      "category": "magazine",
+      "tags": [
+        "component",
+        "sci-fi",
+        "magazine"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 9184,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Magazine_SMG_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-magazine-sniper-1",
+      "name": "Magazine_Sniper_1.glb",
+      "path": "glb/Magazine_Sniper_1.glb",
+      "bytes": 8680,
+      "sha256": "6904095b52d17ab83df70367ccf62a2d23a913f9f4593f871fa72c5ae3c5e401",
+      "format": "glb",
+      "category": "magazine",
+      "tags": [
+        "component",
+        "sci-fi",
+        "magazine"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 8680,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Magazine_Sniper_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-pistol-1",
+      "name": "Pistol_1.glb",
+      "path": "glb/Pistol_1.glb",
+      "bytes": 71524,
+      "sha256": "1b0bdaba36a69f4c9821a10da5234c032283fca3d8ffec6445c7a6e352e3127a",
+      "format": "glb",
+      "category": "assembled-form",
+      "tags": [
+        "assembled",
+        "sci-fi",
+        "pistol"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 71524,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Pistol_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-pistol-2",
+      "name": "Pistol_2.glb",
+      "path": "glb/Pistol_2.glb",
+      "bytes": 55712,
+      "sha256": "c323f96420f3a3de3793f95af9efd307610a3fc253290e70d731175b94f97eb0",
+      "format": "glb",
+      "category": "assembled-form",
+      "tags": [
+        "assembled",
+        "sci-fi",
+        "pistol"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 55712,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Pistol_2.glb"
+      }
+    },
+    {
+      "id": "quaternius-pistol-3",
+      "name": "Pistol_3.glb",
+      "path": "glb/Pistol_3.glb",
+      "bytes": 88464,
+      "sha256": "5c6e3e7b4ab68452c3e90513a36391d77d21dba3f890d1800e8d9216ef2c357e",
+      "format": "glb",
+      "category": "assembled-form",
+      "tags": [
+        "assembled",
+        "sci-fi",
+        "pistol"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 88464,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Pistol_3.glb"
+      }
+    },
+    {
+      "id": "quaternius-scope-1",
+      "name": "Scope_1.glb",
+      "path": "glb/Scope_1.glb",
+      "bytes": 29752,
+      "sha256": "8c7b3d99b4b41f96026cfe37b5ebaf772e931935bbea93b1b7cd818e47210620",
+      "format": "glb",
+      "category": "scope",
+      "tags": [
+        "component",
+        "sci-fi",
+        "scope"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 29752,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Scope_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-scope-2",
+      "name": "Scope_2.glb",
+      "path": "glb/Scope_2.glb",
+      "bytes": 32252,
+      "sha256": "f002c6acfafdbdb2aaa80cd31a876882a180ab66b707ac57fbb424ed750d4bbd",
+      "format": "glb",
+      "category": "scope",
+      "tags": [
+        "component",
+        "sci-fi",
+        "scope"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 32252,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Scope_2.glb"
+      }
+    },
+    {
+      "id": "quaternius-sight-1",
+      "name": "Sight_1.glb",
+      "path": "glb/Sight_1.glb",
+      "bytes": 15732,
+      "sha256": "02e21bda9f25b8e9befe25e4fbd8074971e4a53b8581a2699d140ca3f33dfdf9",
+      "format": "glb",
+      "category": "sight",
+      "tags": [
+        "component",
+        "sci-fi",
+        "sight"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 15732,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Sight_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-sight-2",
+      "name": "Sight_2.glb",
+      "path": "glb/Sight_2.glb",
+      "bytes": 9988,
+      "sha256": "ecba12f53f84c0a17e162a239690dfdf6b95314df2093febd0db3d5ec59d730c",
+      "format": "glb",
+      "category": "sight",
+      "tags": [
+        "component",
+        "sci-fi",
+        "sight"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 9988,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Sight_2.glb"
+      }
+    },
+    {
+      "id": "quaternius-sight-3",
+      "name": "Sight_3.glb",
+      "path": "glb/Sight_3.glb",
+      "bytes": 11652,
+      "sha256": "ceaf29b322c48189ff77570fbf342782fc7673f829dca77bba701d8755cb952f",
+      "format": "glb",
+      "category": "sight",
+      "tags": [
+        "component",
+        "sci-fi",
+        "sight"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 11652,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Sight_3.glb"
+      }
+    },
+    {
+      "id": "quaternius-smg-1",
+      "name": "SMG_1.glb",
+      "path": "glb/SMG_1.glb",
+      "bytes": 83956,
+      "sha256": "4a92c6765ce2e7688afd962ec1b741c95ace183a90d448d7e094a342d62114f2",
+      "format": "glb",
+      "category": "assembled-form",
+      "tags": [
+        "assembled",
+        "sci-fi",
+        "submachine-gun"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 83956,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/SMG_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-smg-2",
+      "name": "SMG_2.glb",
+      "path": "glb/SMG_2.glb",
+      "bytes": 91088,
+      "sha256": "066a677cf1a4d053eefcd94830151cdbb18374a575288c5d972c098b79d7b295",
+      "format": "glb",
+      "category": "assembled-form",
+      "tags": [
+        "assembled",
+        "sci-fi",
+        "submachine-gun"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 91088,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/SMG_2.glb"
+      }
+    },
+    {
+      "id": "quaternius-sniper-1",
+      "name": "Sniper_1.glb",
+      "path": "glb/Sniper_1.glb",
+      "bytes": 125128,
+      "sha256": "f802c0ba8fbc02e87329883b8486ed50c1f7d12eb2b0e5604ffcf247e77dfcd5",
+      "format": "glb",
+      "category": "assembled-form",
+      "tags": [
+        "assembled",
+        "sci-fi",
+        "rifle",
+        "sniper"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 125128,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Sniper_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-sniper-2",
+      "name": "Sniper_2.glb",
+      "path": "glb/Sniper_2.glb",
+      "bytes": 84024,
+      "sha256": "2eb922524bdc5c236dc85a7a649ad1e6cf478d9bdfb06398ed80b02f65b7c685",
+      "format": "glb",
+      "category": "assembled-form",
+      "tags": [
+        "assembled",
+        "sci-fi",
+        "rifle",
+        "sniper"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 84024,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Sniper_2.glb"
+      }
+    },
+    {
+      "id": "quaternius-sniper-3",
+      "name": "Sniper_3.glb",
+      "path": "glb/Sniper_3.glb",
+      "bytes": 143004,
+      "sha256": "963ed4310d791f2035aecd241e6fd64444398e92c5ac4def6be1f4faff622f3e",
+      "format": "glb",
+      "category": "assembled-form",
+      "tags": [
+        "assembled",
+        "sci-fi",
+        "rifle",
+        "sniper"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 143004,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Sniper_3.glb"
+      }
+    },
+    {
+      "id": "quaternius-stock-2",
+      "name": "Stock_2.glb",
+      "path": "glb/Stock_2.glb",
+      "bytes": 39448,
+      "sha256": "467d2cc9bf9cee01b8885c7ba7bb8658d3b2d4a5000de5b977d764ad4448c385",
+      "format": "glb",
+      "category": "stock",
+      "tags": [
+        "component",
+        "sci-fi",
+        "stock"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 39448,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Stock_2.glb"
+      }
+    },
+    {
+      "id": "quaternius-stock-ar-1",
+      "name": "Stock_AR_1.glb",
+      "path": "glb/Stock_AR_1.glb",
+      "bytes": 25568,
+      "sha256": "bf00338afbe2a9fd4dbea2d9334bdfa5875de320e6ecc06c3afa6390e92fc8b7",
+      "format": "glb",
+      "category": "stock",
+      "tags": [
+        "component",
+        "sci-fi",
+        "stock"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 25568,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Stock_AR_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-stock-ar-4",
+      "name": "Stock_AR_4.glb",
+      "path": "glb/Stock_AR_4.glb",
+      "bytes": 18932,
+      "sha256": "6656c9168c54eef3af8116579aec466fe921c6c0469c2979e7b91f812f25b845",
+      "format": "glb",
+      "category": "stock",
+      "tags": [
+        "component",
+        "sci-fi",
+        "stock"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 18932,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Stock_AR_4.glb"
+      }
+    },
+    {
+      "id": "quaternius-stock-ar-6",
+      "name": "Stock_AR_6.glb",
+      "path": "glb/Stock_AR_6.glb",
+      "bytes": 10788,
+      "sha256": "d52bce87bfc211773302d238fba900c33b021e23fbdb33c8e25a2c42646484a5",
+      "format": "glb",
+      "category": "stock",
+      "tags": [
+        "component",
+        "sci-fi",
+        "stock"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 10788,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Stock_AR_6.glb"
+      }
+    },
+    {
+      "id": "quaternius-stock-grenade-1",
+      "name": "Stock_Grenade_1.glb",
+      "path": "glb/Stock_Grenade_1.glb",
+      "bytes": 20844,
+      "sha256": "6e5e7db09df7f47d74fe5adf451b609d32b6b72c8966b3c01aa7a4071fd391b4",
+      "format": "glb",
+      "category": "stock",
+      "tags": [
+        "component",
+        "sci-fi",
+        "stock"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 20844,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Stock_Grenade_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-stock-grenade-2",
+      "name": "Stock_Grenade_2.glb",
+      "path": "glb/Stock_Grenade_2.glb",
+      "bytes": 14892,
+      "sha256": "e44a21c35233d53c61955a1dbb9caf7a74c68af949413bd606fdb05b74457491",
+      "format": "glb",
+      "category": "stock",
+      "tags": [
+        "component",
+        "sci-fi",
+        "stock"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 14892,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Stock_Grenade_2.glb"
+      }
+    },
+    {
+      "id": "quaternius-stock-pistol-3",
+      "name": "Stock_Pistol_3.glb",
+      "path": "glb/Stock_Pistol_3.glb",
+      "bytes": 21416,
+      "sha256": "e8d09b9e36562c9fcfccc4cac463732c56320049cdc90ddc23fb7ea4e7bde716",
+      "format": "glb",
+      "category": "stock",
+      "tags": [
+        "component",
+        "sci-fi",
+        "stock"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 21416,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Stock_Pistol_3.glb"
+      }
+    },
+    {
+      "id": "quaternius-stock-smg-1",
+      "name": "Stock_SMG_1.glb",
+      "path": "glb/Stock_SMG_1.glb",
+      "bytes": 21648,
+      "sha256": "b20762c54309ee6962b1b92c9d4dde23bcbf304e97a16af4ea6a93224ce88ad6",
+      "format": "glb",
+      "category": "stock",
+      "tags": [
+        "component",
+        "sci-fi",
+        "stock"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 21648,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Stock_SMG_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-stock-sniper-1",
+      "name": "Stock_Sniper_1.glb",
+      "path": "glb/Stock_Sniper_1.glb",
+      "bytes": 13760,
+      "sha256": "12e5a0014e0f696c87b671e22151e9c64e3f2eb08b626eed085af326acdc1cfe",
+      "format": "glb",
+      "category": "stock",
+      "tags": [
+        "component",
+        "sci-fi",
+        "stock"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 13760,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Stock_Sniper_1.glb"
+      }
+    },
+    {
+      "id": "quaternius-stock-sniper-3",
+      "name": "Stock_Sniper_3.glb",
+      "path": "glb/Stock_Sniper_3.glb",
+      "bytes": 20640,
+      "sha256": "e305b553866a7afb916baad2d4d009340883d2e761c5e6137c64b25d2c18def2",
+      "format": "glb",
+      "category": "stock",
+      "tags": [
+        "component",
+        "sci-fi",
+        "stock"
+      ],
+      "glbVersion": 2,
+      "glbDeclaredBytes": 20640,
+      "source": {
+        "originalPackPage": "https://quaternius.com/packs/scifimodularguns.html",
+        "mirrorRepository": "https://github.com/trebeljahr/quaternius-showcase",
+        "mirrorCommit": "0128ca510d653bb04d6d1e4885bd8890b5050b4f",
+        "mirrorPath": "public/glb/modular_sci_fi_guns_pack/Stock_Sniper_3.glb"
+      }
+    }
+  ]
+}
