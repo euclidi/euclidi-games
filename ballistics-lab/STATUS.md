@@ -1,4 +1,4 @@
-# Status — 2026-11-28 — development 0.2
+# Status — 2026-11-28 — development 0.3
 
 Source implementation commits: material d3a1bff12c9c3b092df30455f88c8e66efbf003f, worker 8462f9506aae5d091bdf77be417955b7991b4bf9, material test b586c05b56c2de8f9c3e905582ea50de6c4986f2, range 35e52ddfe8ab09949596265d23557bc2bb6a40d3.
 
@@ -11,3 +11,10 @@ Outstanding: approved Rust/WASM kernel, full dynamic rigid/soft coupling, suitab
 ## Revision 0.2
 
 Range source 0df7bb059ad112c5fc3f8d402a65aa4148e14871 adds seeded original concrete/wood/floor textures, soft internal gel markers, recording and restoration of specimen poses and visibility, recording validation, reset consistency, keyboard focus handling and hidden range touch controls during inspection. Module syntax parsed successfully; 8/8 material assertions rerun successfully on unchanged solver. No browser execution, visual comparison or performance evidence available. Desktop 1280×800 and touch landscape 822×370 smoke tests committed at 16276d00593f9d476479cfc8149bab5328f2511d; isolated browser verification workflow c58e49eb8d139527e0df78269a4bdcae5f77450f added; execution/results unconfirmed. Genuine cover capture recipe d76fd9f5dbb950d8179c563edf74d1d47774e6e4 registered, but no actual screenshot or catalog entry has been published. Local Chromium exists, but network/DNS prevents accessing CDN dependencies and live Pages. No verified Play button. Rust/WASM, dynamic coupling and suitable rifle art remain outstanding; fictional surface-impact solver unchanged.
+
+
+## Revision 0.3
+
+Rust source for the generic fictional lattice relaxation, optional WASM bridge, worker integration and parity tests were committed (5165890, 931fb4c, b14bf5d, e86e125, 5965aff). UI and QA report the selected backend (2e4cdf0); smoke requires Rust/WASM when configured (3140144). JavaScript reference assertions rerun: 8/8 passed. Range JavaScript syntax parse passed. Rust compiler unavailable locally; compiled kernel, six WASM parity assertions, browser rendering, desktop/mobile smoke and FPS remain unverified. No successful workflow run was returned by the available PR-run query; push-run state is not observable through that query.
+
+Publication workflow c3a1444 builds Rust/WASM, runs reference and parity tests, captures actual desktop/mobile browser frames and, only after verification succeeds, publishes the compiled kernel and a genuine catalog screenshot using targeted script 5eaf289. It rejects stale runtime source. Workflow execution and publication are unconfirmed. Local DNS lookup of Pages failed; external page reader likewise could not access the route or catalog. No verified Play button. Rifle model/animation, dynamic Rapier coupling and advanced visual fidelity remain outstanding. Gel still uses fictional impulses, not a measured penetration solver.
