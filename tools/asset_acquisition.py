@@ -14,8 +14,11 @@ import json
 import os
 import re
 import shutil
+import ssl
+import subprocess
 import sys
 from http.cookiejar import CookieJar
+from html.parser import HTMLParser
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -27,6 +30,7 @@ from pathlib import Path, PurePosixPath
 REPO = Path(__file__).resolve().parents[1]
 LIBRARY = REPO / "assets" / "resource-library"
 USER_AGENT = "EuclidiAssetLibrary/1.0 (asset-acquisition; contact: euclidi-games)"
+WINDOWS_CURL_FALLBACK = os.name == "nt"
 
 
 def sha256_file(path: Path) -> str:
@@ -88,6 +92,66 @@ def resolve_oga(page_url: str) -> str:
     return candidates[0]
 
 
+def itch_upload_candidates(source: str) -> list[tuple[str, str]]:
+    class UploadParser(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.current = None
+            self.depth = 0
+            self.found = []
+
+        def handle_starttag(self, tag, attributes):
+            attrs = dict(attributes)
+            classes = set((attrs.get("class") or "").split())
+            if tag == "div" and "upload" in classes and self.current is None:
+                self.current = {"upload_id": None, "title": None}
+                self.depth = 1
+                return
+            if self.current is None:
+                return
+            if tag == "div":
+                self.depth += 1
+            if tag == "a" and attrs.get("data-upload_id"):
+                self.current["upload_id"] = attrs["data-upload_id"]
+            if tag in {"a", "strong"} and attrs.get("title"):
+                self.current["title"] = html.unescape(attrs["title"])
+
+        def handle_endtag(self, tag):
+            if self.current is None or tag != "div":
+                return
+            self.depth -= 1
+            if self.depth == 0:
+                if self.current["upload_id"] and self.current["title"]:
+                    self.found.append((self.current["upload_id"], self.current["title"]))
+                self.current = None
+
+    parser = UploadParser()
+    parser.feed(source)
+    if parser.found:
+        return parser.found
+
+    found = []
+    for anchor in re.finditer(r'<a\b([^>]*)>([\s\S]*?)</a>', source, re.I):
+        attributes, content = anchor.groups()
+        upload_id = re.search(r'\bdata-upload_id="(\d+)"', attributes, re.I)
+        css_class = re.search(r'\bclass="([^"]*)"', attributes, re.I)
+        title = re.search(r'<strong\b[^>]*\btitle="([^"]+)"', content, re.I)
+        if upload_id and css_class and "download_btn" in css_class.group(1).split() and title:
+            found.append((upload_id.group(1), title.group(1)))
+    if found:
+        return found
+
+    # itch.io's current free download page can put the sole upload ID on a
+    # generic "Download" button while listing the filename separately.
+    # Accept that shape only when the page has exactly one ID and one file
+    # title; multiple files without an explicit association stay ambiguous.
+    upload_ids = re.findall(r'\bdata-upload_id="(\d+)"', source, re.I)
+    file_titles = re.findall(r'<strong\b[^>]*\btitle="([^"]+\.(?:zip|7z|rar))"', source, re.I)
+    if len(upload_ids) == 1 and len(file_titles) == 1:
+        return [(upload_ids[0], file_titles[0])]
+    return []
+
+
 def resolve_itch(page_url: str) -> str:
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
 
@@ -101,17 +165,26 @@ def resolve_itch(page_url: str) -> str:
     text = page.decode("utf-8", "replace")
     if not re.search(r"Creative Commons Zero v1\.0 Universal|CC0\s*1\.0|CC0", text, re.I):
         raise ValueError("official itch.io page does not state CC0; use a manually verified record")
-    purchase_url = page_url.rstrip("/") + "/purchase"
-    purchase = read(purchase_url, headers={"Referer": page_url})
-    purchase_text = purchase.decode("utf-8", "replace")
-    csrf = re.search(r'<meta name="csrf_token" value="([^"]+)"', purchase_text)
-    if not csrf:
-        raise ValueError("itch.io purchase page did not provide a CSRF token")
-    body = urllib.parse.urlencode({"csrf_token": csrf.group(1), "reward_id": ""}).encode()
     origin = urllib.parse.urlsplit(page_url)
+    direct_download = re.search(r'class=["\'][^"\']*\bdirect_download\b', text, re.I)
+    if direct_download:
+        csrf = re.search(r'<meta name="csrf_token" value="([^"]+)"', text)
+        if not csrf:
+            raise ValueError("itch.io direct-download page did not provide a CSRF token")
+        referer = page_url
+        body = urllib.parse.urlencode({"csrf_token": csrf.group(1)}).encode()
+    else:
+        purchase_url = page_url.rstrip("/") + "/purchase"
+        purchase = read(purchase_url, headers={"Referer": page_url})
+        purchase_text = purchase.decode("utf-8", "replace")
+        csrf = re.search(r'<meta name="csrf_token" value="([^"]+)"', purchase_text)
+        if not csrf:
+            raise ValueError("itch.io purchase page did not provide a CSRF token")
+        referer = purchase_url
+        body = urllib.parse.urlencode({"csrf_token": csrf.group(1), "reward_id": ""}).encode()
     request = urllib.request.Request(
         page_url.rstrip("/") + "/download_url", data=body,
-        headers={"User-Agent": USER_AGENT, "Referer": purchase_url,
+        headers={"User-Agent": USER_AGENT, "Referer": referer,
                  "Origin": f"{origin.scheme}://{origin.netloc}",
                  "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
                  "X-Requested-With": "XMLHttpRequest"})
@@ -120,16 +193,21 @@ def resolve_itch(page_url: str) -> str:
     download_page = response_data.get("url")
     if not download_page:
         raise ValueError("itch.io returned no download page")
-    data = read(download_page, headers={"Referer": purchase_url})
+    data = read(download_page, headers={"Referer": referer})
     source = data.decode("utf-8", "replace")
-    found = re.findall(r'<a\b(?=[^>]*\bdata-upload_id="(\d+)")(?=[^>]*\bclass="[^"]*download_btn[^"]*")[^>]*>[\s\S]{0,1800}?<strong title="([^"]+)"', source, re.I)
-    if not found:
-        found = re.findall(r'<a\b(?=[^>]*\bdata-upload_id="(\d+)")(?=[^>]*\bclass="[^"]*download_btn[^"]*")[^>]*>[\s\S]{0,1800}?<strong title="([^"]+)"', source, re.I)
-    selected = next(((fid, name) for fid, name in found if "free" in name.lower() or "standard" in name.lower() or "asset pack" in name.lower()), None)
-    if selected is None and found:
+    found = itch_upload_candidates(source)
+    archive_candidates = [
+        candidate for candidate in found
+        if re.search(r"\.(?:zip|7z|rar)(?:$|\s)", candidate[1], re.I)
+    ]
+    selected = next((candidate for candidate in archive_candidates
+                     if any(word in candidate[1].lower() for word in ("free", "standard", "asset pack"))), None)
+    if selected is None and len(archive_candidates) == 1:
+        selected = archive_candidates[0]
+    if selected is None and not archive_candidates and len(found) == 1:
         selected = found[0]
     if selected is None:
-        raise ValueError("itch.io page has no downloadable archive")
+        raise ValueError("itch.io page has no unambiguous downloadable archive")
     fid, _ = selected
     csrf2 = re.search(r'<meta name="csrf_token" value="([^"]+)"', source)
     if not csrf2:
@@ -183,18 +261,16 @@ def resolve_download(record: dict) -> str:
         if not asset_match:
             raise ValueError("ambientCG item URL must identify one asset")
         asset_id = asset_match.group(1)
-        meta_url = f"https://ambientcg.com/api/v2/full_json?assetId={asset_id}&include=downloadData,licenseData&sortBy=latest"
+        meta_url = f"https://ambientcg.com/api/v3/assets?id={asset_id}&type=material&include=downloads"
         with urllib.request.urlopen(urllib.request.Request(meta_url, headers={"User-Agent": USER_AGENT}), timeout=45) as response:
             metadata = json.loads(response.read())
-        asset = metadata.get("foundAssets", [{}])[0]
-        license_name = str(asset.get("license", {}).get("name", ""))
-        if "CC0" not in license_name.upper() and "PUBLIC DOMAIN" not in license_name.upper():
-            raise ValueError(f"ambientCG item license not verified as CC0: {license_name!r}")
-        downloads = asset.get("downloadFolders", {})
-        for folder in downloads.values():
-            for item in folder.values() if isinstance(folder, dict) else []:
-                if isinstance(item, dict) and item.get("downloadLink") and "1K-JPG" in str(item.get("attribute", "")):
-                    return item["downloadLink"]
+        assets = metadata.get("assets", [])
+        asset = next((item for item in assets if item.get("id") == asset_id), None)
+        if not asset:
+            raise ValueError(f"ambientCG API returned no exact asset ID {asset_id}")
+        for item in asset.get("downloads", []):
+            if item.get("attributes") == "1K-JPG" and item.get("extension") == "zip" and item.get("url"):
+                return item["url"]
         raise ValueError("ambientCG item has no 1K-JPG download")
     if host.endswith("innerscene.com"):
         with urllib.request.urlopen(urllib.request.Request(page, headers={"User-Agent": USER_AGENT}), timeout=45) as response:
@@ -217,6 +293,84 @@ def persistent_download_url(url: str) -> str | None:
             (parsed.hostname or "").endswith("r2.cloudflarestorage.com")):
         return None
     return url
+
+
+def is_certificate_verification_error(error: urllib.error.URLError) -> bool:
+    reason = getattr(error, "reason", error)
+    while isinstance(reason, urllib.error.URLError):
+        reason = reason.reason
+    return isinstance(reason, ssl.SSLCertVerificationError)
+
+
+def curl_header_metadata(raw_headers: str) -> dict[str, str | None]:
+    """Read metadata from the last response block emitted by curl -I/-D."""
+    blocks = re.split(r"\r?\n\r?\n", raw_headers.strip())
+    for block in reversed(blocks):
+        lines = block.splitlines()
+        if not lines or not lines[0].startswith("HTTP/"):
+            continue
+        headers = {}
+        for line in lines[1:]:
+            if ":" in line:
+                key, value = line.split(":", 1)
+                headers[key.strip().lower()] = value.strip()
+        content_length = headers.get("content-length")
+        content_range = headers.get("content-range", "")
+        match = re.search(r"/(\d+)$", content_range)
+        if match:
+            content_length = match.group(1)
+        return {"etag": headers.get("etag"),
+                "last_modified": headers.get("last-modified"),
+                "content_length": content_length}
+    return {}
+
+
+def curl_head(url: str) -> dict[str, str | None]:
+    """Use Windows curl's verified Schannel trust store for metadata only."""
+    if not WINDOWS_CURL_FALLBACK:
+        return {}
+    try:
+        result = subprocess.run(
+            ["curl.exe", "--head", "--location", "--fail", "--silent", "--show-error",
+             "--user-agent", USER_AGENT, "--max-time", "45", url],
+            capture_output=True, text=True, check=False)
+    except OSError:
+        return {}
+    if result.returncode != 0:
+        return {}
+    return curl_header_metadata(result.stdout)
+
+
+def curl_download(url: str, partial: Path, offset: int) -> dict[str, str | None]:
+    """Download with Windows curl, retaining verified TLS and byte-range resume."""
+    if not WINDOWS_CURL_FALLBACK:
+        raise RuntimeError("verified curl fallback is available only on Windows")
+    header_path = partial.with_name(partial.name + ".curl-headers.tmp")
+
+    def run(resume: bool):
+        command = ["curl.exe", "--location", "--fail", "--silent", "--show-error",
+                   "--retry", "3", "--connect-timeout", "30", "--max-time", "900",
+                   "--user-agent", USER_AGENT, "--dump-header", str(header_path),
+                   "--output", str(partial)]
+        if resume:
+            command.extend(["--continue-at", "-"])
+        command.append(url)
+        return subprocess.run(command, capture_output=True, text=True, check=False)
+
+    try:
+        result = run(offset > 0)
+        # Some mirrors ignore Range requests. Retry once from byte zero rather
+        # than leaving a corrupt concatenation or losing the resumable state.
+        if result.returncode == 33 and offset > 0:
+            partial.unlink(missing_ok=True)
+            header_path.unlink(missing_ok=True)
+            result = run(False)
+        if result.returncode != 0:
+            detail = result.stderr.strip() or f"curl exit code {result.returncode}"
+            raise RuntimeError(f"verified curl download failed: {detail}")
+        return curl_header_metadata(header_path.read_text(encoding="iso-8859-1"))
+    finally:
+        header_path.unlink(missing_ok=True)
 
 
 def download_resumable(url: str, destination: Path, expected_sha256: str | None,
@@ -242,8 +396,10 @@ def download_resumable(url: str, destination: Path, expected_sha256: str | None,
                     remote = {"etag": response.headers.get("ETag"),
                               "last_modified": response.headers.get("Last-Modified"),
                               "content_length": response.headers.get("Content-Length")}
-            except (urllib.error.HTTPError, urllib.error.URLError):
+            except urllib.error.HTTPError:
                 remote = {}
+            except urllib.error.URLError as exc:
+                remote = curl_head(url) if WINDOWS_CURL_FALLBACK and is_certificate_verification_error(exc) else {}
             if remote and remote == {key: old_receipt.get(key) for key in remote} and old_receipt.get("sha256") == digest:
                 return destination.stat().st_size, digest
         elif expected_sha256 and digest == expected_sha256:
@@ -268,10 +424,17 @@ def download_resumable(url: str, destination: Path, expected_sha256: str | None,
     if offset:
         headers["Range"] = f"bytes={offset}-"
     request = urllib.request.Request(url, headers=headers)
+    curl_metadata = None
     try:
         response = urllib.request.urlopen(request, timeout=90)
     except urllib.error.HTTPError as exc:
         if exc.code == 416 and partial.exists():
+            response = None
+        else:
+            raise
+    except urllib.error.URLError as exc:
+        if WINDOWS_CURL_FALLBACK and is_certificate_verification_error(exc):
+            curl_metadata = curl_download(url, partial, offset)
             response = None
         else:
             raise
@@ -286,6 +449,8 @@ def download_resumable(url: str, destination: Path, expected_sha256: str | None,
             offset = 0
         with response, partial.open("ab" if append else "wb") as output:
             shutil.copyfileobj(response, output, 1024 * 1024)
+    elif curl_metadata is not None:
+        response_receipt = {"source_key": source_key, "url": url, **curl_metadata}
     state_file.write_text(json.dumps({"source_key": source_key, "url": url, "expected_sha256": expected_sha256,
                                      "bytes": partial.stat().st_size}, indent=2) + "\n", encoding="utf-8")
     digest = sha256_file(partial)
@@ -524,6 +689,9 @@ def apply_source_review(rows: list[dict]) -> None:
                                     "attribution_text": attribution, "status": effective_status,
                                     "verification_method": "official publisher/source page reviewed; archive contents not downloaded"})
     new_reviewed = {
+        "kinetic-A01": ("Quaternius", "CC0-1.0", cc0, "https://quaternius.com/packs/medievalvillagemegakit.html", "license-verified-awaiting-acquisition", True, "Medieval Village MegaKit Standard free edition by Quaternius; CC0 1.0."),
+        "kinetic-A02": ("Quaternius", "CC0-1.0", cc0, "https://quaternius.com/packs/fantasypropsmegakit.html", "license-verified-awaiting-acquisition", True, "Fantasy Props MegaKit Standard free edition by Quaternius; CC0 1.0."),
+        "kinetic-A03": ("Quaternius", "CC0-1.0", cc0, "https://quaternius.com/packs/modularcharacteroutfitsfantasy.html", "license-verified-awaiting-acquisition", True, "Modular Character Outfits - Fantasy Standard free edition by Quaternius; CC0 1.0."),
         "kinetic-A04": ("Kenney", "CC0-1.0", cc0, "https://kenney.nl/assets/fantasy-town-kit", "license-verified-awaiting-acquisition", True, "Fantasy Town Kit by Kenney; CC0 1.0."),
         "kinetic-A13": ("Kenney", "CC0-1.0", cc0, "https://kenney.nl/assets/modular-cave-kit", "license-verified-awaiting-acquisition", True, "Modular Cave Kit by Kenney; CC0 1.0."),
         "kinetic-B01": ("Poly Haven", "CC0-1.0", cc0, "https://polyhaven.com/license", "license-verified-awaiting-acquisition", True, "Poly Haven assets are CC0 1.0; identify each selected asset individually."),
@@ -543,6 +711,8 @@ def apply_source_review(rows: list[dict]) -> None:
                         "license_verified": True, "redistribution_allowed": allowed,
                         "attribution_text": attribution, "status": effective_status,
                         "verification_method": "official asset/source or license page reviewed; no asset bytes downloaded"})
+            if source_id in {"kinetic-A01", "kinetic-A02", "kinetic-A03"}:
+                row["source_url"] = evidence
     for source_id in ("billiards-BIL-001", "billiards-BIL-002", "billiards-BIL-006", "billiards-BIL-014", "billiards-SFX-006"):
         row = by_id.get(source_id)
         if row and not row.get("files"):
@@ -550,13 +720,6 @@ def apply_source_review(rows: list[dict]) -> None:
             if urls:
                 row["source_url"] = urls[0]
                 row["related_urls"] = [url for url in urls[1:] if url]
-    # Current Quaternius pages use a pack-specific choice between CC0 and QAL.
-    # Claims alone do not establish which license each listed new pack uses.
-    for source_id, row in by_id.items():
-        if source_id.startswith("kinetic-") and "quaternius.itch.io" in (row.get("source_url") or ""):
-            row.update({"license_verified": False, "redistribution_allowed": False,
-                        "status": "license-review-required",
-                        "restriction": "Quaternius confirms individual kits use either CC0 or QAL; the current QAL prohibits standalone asset redistribution. Verify the exact pack page/download license before mirroring."})
     destinations = {
         "D01": ("foundations-2d/ninja-adventure/ninja-adventure-asset-pack.zip", ["2d", "characters", "tilesets", "audio", "ui"], "89 MB"),
         "D03": ("foundations-2d/farming-set-pixel-art/farming-stuff.zip", ["2d", "pixel-art", "farming"], "45.1 KB"),
@@ -732,8 +895,14 @@ def command_audit(args: argparse.Namespace) -> int:
                 inherited["source_url"] = value["url"]
             if value.get("license"):
                 inherited["license_id"] = value["license"]
+            elif value.get("license_verified") is True and value.get("license_id"):
+                inherited["license_id"] = value["license_id"]
+                inherited["license_verified"] = True
+                inherited["redistribution_allowed"] = value.get("redistribution_allowed") is True
             if value.get("license_url"):
                 inherited["license_url"] = value["license_url"]
+            if value.get("license_evidence_path"):
+                inherited["license_evidence_path"] = value["license_evidence_path"]
             if value.get("attribution_text"):
                 inherited["attribution_text"] = value["attribution_text"]
             digest = value.get("sha256")
