@@ -57,7 +57,7 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 | [Through the Boards](through-the-boards/README.md) | See project status | [Spec](through-the-boards/SPEC.md) · [Roadmap](through-the-boards/ROADMAP.md) · [Status](through-the-boards/STATUS.md) |
 | [Throw Lab](throw-lab/README.md) | See project status | [Spec](throw-lab/SPEC.md) · [Roadmap](throw-lab/ROADMAP.md) · [Status](throw-lab/STATUS.md) |
 
-| [Ballistics Lab](ballistics-lab/README.md) | Development 0.1 — source committed, catalog and browser unverified | [Spec](ballistics-lab/SPEC.md) · [Roadmap](ballistics-lab/ROADMAP.md) · [Status](ballistics-lab/STATUS.md) |
+| [Ballistics Lab](ballistics-lab/README.md) | Development 0.2 — source committed, browser workflow added; catalog and browser unverified | [Spec](ballistics-lab/SPEC.md) · [Roadmap](ballistics-lab/ROADMAP.md) · [Status](ballistics-lab/STATUS.md) |
 
 ## Development
 
