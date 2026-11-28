@@ -9,7 +9,8 @@ try {
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
   assert((await p.goto(base)).ok());
   await p.waitForFunction(()=>window.BallisticsLab?.snapshot().ready,null,{timeout:60000});
-  assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().revision),'0.2');
+  assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().revision),'0.3');
+  if(process.env.REQUIRE_WASM==='1')assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().materialBackend),'Rust/WASM');
   await p.locator('#fire').click();
   await p.waitForFunction(()=>window.BallisticsLab.snapshot().damage[0]>0,null,{timeout:10000});
   await p.locator('#cycle').click();await p.waitForTimeout(800);
