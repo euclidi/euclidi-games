@@ -1,6 +1,6 @@
 # Ballistics Lab
 
-Development 0.3 — industrial research laboratory and fictional material physics sandbox. No combat or real ammunition calibration.
+Development 0.4 — industrial research laboratory and fictional material physics sandbox. No combat or real ammunition calibration.
 
 [Development route](https://euclidi.github.io/euclidi-games/ballistics-lab/) (Pages deployment not verified). WASD or touch pad to move, drag to look, Space/Fire to launch a virtual pellet, R/Cycle to reset the fictional rifle, I to inspect. Inspect to move, rotate or replace specimens and select visual modes. Replay captures recent material frames; one short recording can be saved locally.
 
@@ -12,3 +12,5 @@ The game uses an original placeholder rifle and reuses the repository arcade-pro
 Browser smoke: install Playwright and Chromium, serve repository root at port 8765, then run `node ballistics-lab/smoke.mjs`. The project-specific GitHub Actions workflow records actual desktop and landscape frames only on success. Check [workflow runs](https://github.com/euclidi/euclidi-games/actions/workflows/ballistics-lab.yml); no successful run is asserted here.
 
 Optional Rust/WASM relaxation build: `rustup target add wasm32-unknown-unknown`, `cargo build --release --target wasm32-unknown-unknown --manifest-path ballistics-lab/wasm/Cargo.toml`, copy the generated `gel_relaxation.wasm` to `ballistics-lab/wasm/gel_relaxation.wasm`, then run `node ballistics-lab/test-wasm.mjs`. The worker identifies the active backend; JS fallback is explicit. CI is configured to compile and test the module and publish only after actual browser capture. Results not yet verified.
+
+0.4: sculpted original cosmetic rifle, rounded interpolated gel surface and continuous damage-volume display. Visual displacement is exaggerated; no real ballistic accuracy is claimed. New browser verification is pending.

@@ -1,4 +1,4 @@
-# Status — 2026-11-28 — development 0.3
+# Status — 2026-11-28 — development 0.4
 
 Source implementation commits: material d3a1bff12c9c3b092df30455f88c8e66efbf003f, worker 8462f9506aae5d091bdf77be417955b7991b4bf9, material test b586c05b56c2de8f9c3e905582ea50de6c4986f2, range 35e52ddfe8ab09949596265d23557bc2bb6a40d3.
 
@@ -18,3 +18,8 @@ Range source 0df7bb059ad112c5fc3f8d402a65aa4148e14871 adds seeded original concr
 Rust source for the generic fictional lattice relaxation, optional WASM bridge, worker integration and parity tests were committed (5165890, 931fb4c, b14bf5d, e86e125, 5965aff). UI and QA report the selected backend (2e4cdf0); smoke requires Rust/WASM when configured (3140144). JavaScript reference assertions rerun: 8/8 passed. Range JavaScript syntax parse passed. Rust compiler unavailable locally; compiled kernel, six WASM parity assertions, browser rendering, desktop/mobile smoke and FPS remain unverified. No successful workflow run was returned by the available PR-run query; push-run state is not observable through that query.
 
 Publication workflow c3a1444 builds Rust/WASM, runs reference and parity tests, captures actual desktop/mobile browser frames and, only after verification succeeds, publishes the compiled kernel and a genuine catalog screenshot using targeted script 5eaf289. It rejects stale runtime source. Workflow execution and publication are unconfirmed. Local DNS lookup of Pages failed; external page reader likewise could not access the route or catalog. No verified Play button. Rifle model/animation, dynamic Rapier coupling and advanced visual fidelity remain outstanding. Gel still uses fictional impulses, not a measured penetration solver.
+
+
+## Revision 0.4 — owner playtest response
+
+0.3 was successfully compiled, browser-tested, registered with actual gameplay cover and deployed at fd38512b57fc9613353e1e9cb44fc51010f61133 (Actions 46160632051 and 46160915993). Owner reported primitive rifle model and unconvincing gel response. Shared asset tree inventory (352 entries) contains WRAD arms and 1911/AK47 art, but no documented bolt-action rifle model. This revision replaces the box-built rifle silhouette with original curved, textured cosmetic geometry, adds a rounded finer gel mesh with trilinear displacement interpolation, optical material revision and continuously sampled 3D damage visualization in place of natural-view dots. Displacement presentation is deliberately exaggerated by a fixed visual factor; the fictional material equations, impact mechanics and WASM kernel are unchanged, not a calibrated penetration model. No rigged hands, externally authored rifle asset, or dynamic rigid/soft coupling yet. JS module syntax parsed; new browser/shader/render verification and deployment are pending. Smoke captures an additional actual rifle screenshot. Publication remains conditional on successful browser checks.

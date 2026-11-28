@@ -43,7 +43,7 @@ jobs:
           for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8765/ballistics-lab/ >/dev/null && break; sleep 1; done
           node ballistics-lab/smoke.mjs
           mkdir release-evidence
-          cp ballistics-lab-gameplay.png ballistics-lab-mobile.png ballistics-lab/wasm/gel_relaxation.wasm release-evidence/
+          cp ballistics-lab-gameplay.png ballistics-lab-mobile.png ballistics-lab-rifle.png ballistics-lab/wasm/gel_relaxation.wasm release-evidence/
           git rev-parse HEAD > release-evidence/source.txt
       - uses: actions/upload-artifact@v4
         with:
