@@ -91,7 +91,7 @@ function buildSkin(){
   return {a:a.i,b:b.i,w,la:v.clone().sub(parts[a.i].center).applyQuaternion(parts[a.i].inv),lb:v.clone().sub(parts[b.i].center).applyQuaternion(parts[b.i].inv)};
  });
  triOwners=[];for(let i=0;i<inds.length;i+=3){const counts={};for(let j=0;j<3;j++){const a=bindings[inds[i+j]].a;counts[a]=(counts[a]||0)+1;}triOwners.push(+Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0]);}
- geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(verts.flatMap(v=>[v.x,v.y,v.z])),3).setUsage(THREE.DynamicDrawUsage));geo.setIndex(inds);geo.computeVertexNormals();
+ geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(verts.flatMap(v=>[v.x,v.y,v.z])),3).setUsage(THREE.DynamicDrawUsage));geo.setIndex(inds);geo.computeVertexNormals();geo.boundingSphere=new THREE.Sphere(V(0,H/2,0),4);
  skin=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x939393,roughness:.61,metalness:0,side:THREE.DoubleSide,envMapIntensity:.43}));skin.castShadow=true;skin.receiveShadow=true;skin.frustumCulled=false;scene.add(skin);
 }
 const dirs=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
