@@ -1,0 +1,79 @@
+{
+  "source_id": "d-assets-e91fd8954226",
+  "title": "Classic Weapons Pack v1.1 by Stein Games - 1024px optimized derivative subset",
+  "publisher": "Stein Games",
+  "source_url": "https://stein-indie.itch.io/classic-weapons-pack",
+  "license_id": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license_verified": true,
+  "redistribution_allowed": true,
+  "license_evidence_path": "foundations-3d/stein-classic-weapons-1024/LICENSE.txt",
+  "attribution_text": "Classic Weapons Pack by Stein Games. CC0 1.0; attribution is appreciated but not required. Original source textures are retained alongside the earlier 1024px derivatives.",
+  "files": [
+    {
+      "path": "foundations-3d/stein-classic-weapons-1024/1911/SKM_1911.fbx",
+      "bytes": 587180,
+      "sha256": "c309d110f5c6ca91481fd21d8fdbfed3ca9d6aeca7363a92662bfb4ec4d06ac9",
+      "format": "fbx",
+      "original_or_derived": "source FBX or 1024px texture derivative"
+    },
+    {
+      "path": "foundations-3d/stein-classic-weapons-1024/1911/T_1911_C.png",
+      "bytes": 1459883,
+      "sha256": "0036117e8ca2f7fdfa3c9913adc87197b0192a403c4cbe274260b8ddc38dca3b",
+      "format": "png",
+      "original_or_derived": "source FBX or 1024px texture derivative"
+    },
+    {
+      "path": "foundations-3d/stein-classic-weapons-1024/1911/T_1911_RMAO.png",
+      "bytes": 1297600,
+      "sha256": "ddfc4958dce3eec0847d7e79fbfb4290dd70999da8a096286c3f33f54cd0dd97",
+      "format": "png",
+      "original_or_derived": "source FBX or 1024px texture derivative"
+    },
+    {
+      "path": "foundations-3d/stein-classic-weapons-1024/1911/T_1991_N.png",
+      "bytes": 1168073,
+      "sha256": "115cf691783746c80f43a6e5acf0b310bd40e69142ef430273eee294f0be8432",
+      "format": "png",
+      "original_or_derived": "source FBX or 1024px texture derivative"
+    },
+    {
+      "path": "foundations-3d/stein-classic-weapons-1024/AK47/SKM_AK47.fbx",
+      "bytes": 865420,
+      "sha256": "b477a963e34173eee5814c731416926386305cdb2caacfd5ce6310eadc26b34f",
+      "format": "fbx",
+      "original_or_derived": "source FBX or 1024px texture derivative"
+    },
+    {
+      "path": "foundations-3d/stein-classic-weapons-1024/AK47/T_AK47_C.png",
+      "bytes": 1754690,
+      "sha256": "e3624a16e70e7096dd3e3798a131ac72687207f6a01b047f5acfe1ac74fbd40f",
+      "format": "png",
+      "original_or_derived": "source FBX or 1024px texture derivative"
+    },
+    {
+      "path": "foundations-3d/stein-classic-weapons-1024/AK47/T_AK47_N.png",
+      "bytes": 1427191,
+      "sha256": "8a66b8a5c27569409ee434b3ea762bdd454e7fde284e8e8f0165722c6f742ba2",
+      "format": "png",
+      "original_or_derived": "source FBX or 1024px texture derivative"
+    },
+    {
+      "path": "foundations-3d/stein-classic-weapons-1024/AK47/T_AK47_RMAO.png",
+      "bytes": 1337009,
+      "sha256": "f47c591f7992ee2676dc2b27f32be755ec688b0789eeeca90ea3fb0f87f9d0aa",
+      "format": "png",
+      "original_or_derived": "source FBX or 1024px texture derivative"
+    },
+    {
+      "path": "foundations-3d/stein-classic-weapons-1024/LICENSE.txt",
+      "bytes": 229,
+      "sha256": "e951f2b0020950145353d5d30354625ff2b1de12337c4695c2aaf1f8d30cef98",
+      "format": "txt",
+      "original_or_derived": "source FBX or 1024px texture derivative"
+    }
+  ],
+  "source_archive_sha256": "e91fd8954226cf99f72bd27065e0ef1042675a96cd9b600d77c623c2f50e90c0",
+  "derivative_note": "Textures in this directory were resampled to 1024px; unmodified 2048px source texture files for the full pack are in foundations-3d/stein-classic-weapons-original/. The original ZIP is not mirrored because it exceeds GitHub per-file limits."
+}
