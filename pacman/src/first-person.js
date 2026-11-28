@@ -1,4 +1,4 @@
-import {getTheme,enemyColor,mix} from './themes.js?v=181';
+import {getTheme,enemyColor,mix} from './themes.js?v=182';
 // Local grid-raycast renderer: same maze geometry, per-column depth, bitmap sprite billboards.
 export const FP_W=480,FP_H=360;
 export const TAU=Math.PI*2,ANGLE=[-Math.PI/2,Math.PI,Math.PI/2,0];
