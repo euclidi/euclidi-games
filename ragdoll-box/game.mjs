@@ -58,52 +58,25 @@ function resize(){
  const w=stage.clientWidth-2,h=stage.clientHeight-2;if(w<1||h<1)return;
  const cw=Math.floor(Math.min(w,h*W/H)),ch=Math.floor(cw*H/W);renderer.setPixelRatio(Math.min(2.25,Math.max(1,window.devicePixelRatio*.94)));renderer.setSize(cw,ch,true);
 }
-function segDistance(p,a,b){const ab=b.clone().sub(a);return p.distanceTo(a.clone().addScaledVector(ab,clamp(p.clone().sub(a).dot(ab)/ab.lengthSq(),0,1)));}
-function smin(a,b,k){const h=clamp(.5+.5*(b-a)/k,0,1);return b*(1-h)+a*h-k*h*(1-h);}
-function partField(x,y,z,p){
- const dx=x-p.av.x,dy=y-p.av.y,dz=z-p.av.z;
- const t=clamp((dx*p.axis.x+dy*p.axis.y+dz*p.axis.z)/p.len,0,1);
- const px=dx-p.axis.x*p.len*t,py=dy-p.axis.y*p.len*t,pz=dz-p.axis.z*p.len*t;
- let taper=1;
- if(p.n.startsWith('thigh')||p.n.startsWith('upper')||p.n.startsWith('lower')||p.n.startsWith('shin'))taper=1-.22*t+.09*Math.sin(t*Math.PI);
- return (Math.sqrt((px*px+py*py)/(p.rx*p.rx)+(pz*pz)/(p.rz*p.rz))-taper)*Math.min(p.rx,p.rz);
+
+let rest=[],bindings=[],originalIndex=[],triOwners=[],mannequinAsset=null;
+async function loadMannequin(){
+ const response=await fetch(new URL('./mannequin-hm08.json',import.meta.url));if(!response.ok)throw Error('MakeHuman mesh unavailable: '+response.status);
+ const a=await response.json();
+ if(a.source!=='MakeHuman hm08'||a.positions.length!==13380*3||a.indices.length!==26756*3||a.weights.length!==a.positions.length)throw Error('Invalid MakeHuman asset');
+ mannequinAsset=a;
 }
-function field(x,y,z){
- let d=10;for(const p of parts)d=smin(d,partField(x,y,z,p),.027);
- // Subtle face, chest and heel geometry; all fused into the same isosurface.
- const ell=(cx,cy,cz,rx,ry,rz)=>(Math.sqrt(((x-cx)/rx)**2+((y-cy)/ry)**2+((z-cz)/rz)**2)-1)*Math.min(rx,ry,rz);
- d=smin(d,ell(0,1.72,.083,.027,.041,.035),.014);
- d=smin(d,ell(0,1.635,.045,.061,.042,.056),.025);
- return d;
-}
-let rest=[],bindings=[],originalIndex=[],triOwners=[];
 function buildSkin(){
- const s=.028,nx=37,ny=72,nz=22,ox=-.504,oy=.01,oz=-.294;
- const f=new Float32Array(nx*ny*nz),id=(i,j,k)=>(j*nz+k)*nx+i;
- for(let j=0;j<ny;j++)for(let k=0;k<nz;k++)for(let i=0;i<nx;i++)f[id(i,j,k)]=field(ox+i*s,oy+j*s,oz+k*s);
- const corners=[[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]];
- const tets=[[0,5,1,6],[0,1,2,6],[0,2,3,6],[0,3,7,6],[0,7,4,6],[0,4,5,6]];
- const edge=new Map(),verts=[],inds=[];
- for(let j=0;j<ny-1;j++)for(let k=0;k<nz-1;k++)for(let i=0;i<nx-1;i++){
-  const ids=corners.map(c=>id(i+c[0],j+c[1],k+c[2])),vals=ids.map(a=>f[a]);if(vals.every(a=>a>=0)||vals.every(a=>a<0))continue;
-  const pos=corners.map(c=>V(ox+(i+c[0])*s,oy+(j+c[1])*s,oz+(k+c[2])*s));
-  const hit=(a,b)=>{const key=ids[a]<ids[b]?ids[a]+':'+ids[b]:ids[b]+':'+ids[a];if(edge.has(key))return edge.get(key);const t=vals[a]/(vals[a]-vals[b]),v=pos[a].clone().lerp(pos[b],t),n=verts.length;verts.push(v);edge.set(key,n);return n;};
-  const tri=(a,b,c,out)=>{const n=verts[b].clone().sub(verts[a]).cross(verts[c].clone().sub(verts[a]));if(n.dot(out)<0)inds.push(a,c,b);else inds.push(a,b,c);};
-  for(const tet of tets){const inside=tet.filter(a=>vals[a]<0),outside=tet.filter(a=>vals[a]>=0);if(!inside.length||!outside.length)continue;
-   const mid=a=>a.reduce((v,b)=>v.add(pos[b]),V()).multiplyScalar(1/a.length),out=mid(outside).sub(mid(inside));
-   if(inside.length===1)tri(...outside.map(b=>hit(inside[0],b)),out);
-   else if(outside.length===1)tri(...inside.map(a=>hit(a,outside[0])),out);
-   else{const [a,b]=inside,[c,d]=outside,ac=hit(a,c),ad=hit(a,d),bc=hit(b,c),bd=hit(b,d);tri(ac,ad,bc,out);tri(ad,bd,bc,out);}
-  }
- }
- rest=verts;originalIndex=inds;bindings=verts.map(v=>{
-  const ranked=parts.map((p,i)=>({i,d:Math.abs(partField(v.x,v.y,v.z,p))})).sort((a,b)=>a.d-b.d);
-  const a=ranked[0],b=ranked[1],w=clamp(.5+(b.d-a.d)/.115,.5,1);
-  return {a:a.i,b:b.i,w,la:v.clone().sub(parts[a.i].center).applyQuaternion(parts[a.i].inv),lb:v.clone().sub(parts[b.i].center).applyQuaternion(parts[b.i].inv)};
+ const asset=mannequinAsset;if(!asset)throw Error('Authored mesh not loaded');
+ const verts=[];for(let i=0;i<asset.positions.length;i+=3)verts.push(V(asset.positions[i],asset.positions[i+1],asset.positions[i+2]));
+ rest=verts;originalIndex=asset.indices.slice();
+ bindings=verts.map((v,i)=>{
+  const a=asset.weights[i*3],b=asset.weights[i*3+1],w=asset.weights[i*3+2];
+  return {a,b,w,la:v.clone().sub(parts[a].center).applyQuaternion(parts[a].inv),lb:v.clone().sub(parts[b].center).applyQuaternion(parts[b].inv)};
  });
- triOwners=[];for(let i=0;i<inds.length;i+=3){const counts={};for(let j=0;j<3;j++){const a=bindings[inds[i+j]].a;counts[a]=(counts[a]||0)+1;}triOwners.push(+Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0]);}
- geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(verts.flatMap(v=>[v.x,v.y,v.z])),3).setUsage(THREE.DynamicDrawUsage));geo.setIndex(inds);geo.computeVertexNormals();geo.boundingSphere=new THREE.Sphere(V(0,H/2,0),Math.hypot(W/2,H/2,D/2)+.5);
- skin=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x939393,roughness:.61,metalness:0,side:THREE.DoubleSide,envMapIntensity:.43}));skin.castShadow=true;skin.receiveShadow=true;skin.frustumCulled=false;scene.add(skin);
+ triOwners=[];for(let i=0;i<originalIndex.length;i+=3){const counts={};for(let j=0;j<3;j++){const a=bindings[originalIndex[i+j]].a;counts[a]=(counts[a]||0)+1;}triOwners.push(+Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0]);}
+ geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(asset.positions),3).setUsage(THREE.DynamicDrawUsage));geo.setIndex(originalIndex);geo.computeVertexNormals();geo.boundingSphere=new THREE.Sphere(V(0,H/2,0),Math.hypot(W/2,H/2,D/2)+.5);
+ skin=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x939393,roughness:.58,metalness:0,side:THREE.DoubleSide,envMapIntensity:.43}));skin.castShadow=true;skin.receiveShadow=true;skin.frustumCulled=false;scene.add(skin);
 }
 const dirs=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
 function makePart(p,i){
@@ -376,7 +349,7 @@ function tick(){
 }
 function loop(t){requestAnimationFrame(loop);if(!last)last=t;acc+=Math.min(.045,(t-last)/1000);last=t;let count=0;while(acc>=DT&&count<5){tick();acc-=DT;count++;}if(count===5)acc=0;updateSkin();renderFluid();renderer.render(scene,camera);frameCount++;}
 async function boot(){
- try{[THREE,R]=await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js'),import('https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.17.3/+esm')]);R=R.default||R;await R.init();lightAndRoom();reset();pointer();resize();status.hidden=true;requestAnimationFrame(loop);window.ragdollBox={get metrics(){return{parts:parts.length,vertices:rest.length,joints:joints.length,breaks,droplets:drops.length,reserve,frames:frameCount,simAge,damageWindow,chamber:[W,H,D],pixelRatio:renderer.getPixelRatio(),tetrahedra:parts.reduce((n,p)=>n+p.tets.length,0),actorMode:actor?.mode,actorBlend:actor?.blend,hitCount,mass:parts.reduce((n,p)=>n+p.m,0),meanVolumeRatio:parts.reduce((n,p)=>n+p.volumeRatio,0)/parts.length}},reset};}
+ try{[THREE,R]=await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js'),import('https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.17.3/+esm')]);R=R.default||R;await Promise.all([R.init(),loadMannequin()]);lightAndRoom();reset();pointer();resize();status.hidden=true;requestAnimationFrame(loop);window.ragdollBox={get metrics(){return{parts:parts.length,vertices:rest.length,meshSource:mannequinAsset.source,triangles:originalIndex.length/3,joints:joints.length,breaks,droplets:drops.length,reserve,frames:frameCount,simAge,damageWindow,chamber:[W,H,D],pixelRatio:renderer.getPixelRatio(),tetrahedra:parts.reduce((n,p)=>n+p.tets.length,0),actorMode:actor?.mode,actorBlend:actor?.blend,hitCount,mass:parts.reduce((n,p)=>n+p.m,0),meanVolumeRatio:parts.reduce((n,p)=>n+p.volumeRatio,0)/parts.length}},reset};}
  catch(e){console.error(e);status.textContent='Simulation failed to initialize. Check WebGL and your connection, then reload.';status.hidden=false;}
 }
 boot();
