@@ -1,3 +1,4 @@
+import {getTheme,themePCM} from './themes.js?v=180';
 
 export const RATE=96000,TICK=1584,PHASE=1048576;
 export const waves=Array.from({length:8},(_,w)=>Array.from({length:32},(_,i)=>{let x=i*Math.PI/16,s=Math.sin(x),t=2/Math.PI*Math.asin(s),v=[s,.8*s+.2*Math.sin(3*x),t,.68*s+.32*Math.sin(2*x),.6*t+.4*Math.sin(3*x),i<16?.83:-.83,.65*s+.2*Math.sin(4*x)+.15*Math.sin(7*x),.4*s+.35*Math.sin(2*x)+.25*Math.sin(5*x)][w];return Math.max(-8,Math.min(7,Math.round(v*7)))}));
@@ -10,7 +11,7 @@ export function makeSound(key){if(key==='skid-turn'||key==='skid-reverse')return
 const keys=['intro','intermission','dot1','dot2','siren1','siren2','siren3','siren4','siren5','fright','eyes','ghost','fruit','power','death','extra','skid-turn','skid-reverse'];
 let ctx=null,master=null,cache=new Map(),channels=new Map(),loop=null,loopKey='',muted=false,volume=1,music=true,sirens=true;
 function unlock(){try{if(!ctx){ctx=new AudioContext();master=ctx.createGain();master.gain.value=.64*volume;let filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=6200;filter.Q.value=.45;master.connect(filter);filter.connect(ctx.destination)}ctx.resume()}catch{}}
-function get(key){if(!ctx)return null;if(!cache.has(key)){let pcm=makeSound(key),b=ctx.createBuffer(1,pcm.length,RATE);b.copyToChannel(pcm,0);cache.set(key,b)}return cache.get(key)}
+function get(key){if(!ctx)return null;let t=getTheme(document.body.dataset.mazeTheme),id=t.id+':'+key;if(!cache.has(id)){let pcm=t.id==='classic'?makeSound(key):themePCM(t,key,RATE),b=ctx.createBuffer(1,pcm.length,RATE);b.copyToChannel(pcm,0);if(cache.size>=72)cache.delete(cache.keys().next().value);cache.set(id,b)}return cache.get(id)}
 function stopChannel(name){let a=channels.get(name);if(a){try{a.stop()}catch{}channels.delete(name)}}function stopLoop(){if(loop){try{loop.stop()}catch{}loop=null;loopKey=''}}function stopAll(){stopLoop();for(let k of [...channels.keys()])stopChannel(k)}
 function play(key,delay=0,channel='effect'){if(!ctx||muted||(!music&&(key==='intro'||key==='intermission')))return false;let b=get(key);if(!b)return false;stopChannel(channel);let a=ctx.createBufferSource();a.buffer=b;a._isTune=key==='intro'||key==='intermission';a.connect(master);channels.set(channel,a);a.onended=()=>{if(channels.get(channel)===a)channels.delete(channel)};a.start(ctx.currentTime+delay);return true}
 function ambient(key){if(!ctx||muted||!sirens){stopLoop();return}if(loopKey===key)return;stopLoop();let b=get(key);if(!b)return;loop=ctx.createBufferSource();loop.buffer=b;loop.loop=true;let g=ctx.createGain();g.gain.value=.63;loop.connect(g);g.connect(master);loop.start();loopKey=key}
