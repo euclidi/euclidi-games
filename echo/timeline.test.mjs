@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const make=vm.runInNewContext(readFileSync(new URL('./timeline.js',import.meta.url),'utf8')+'\ncreateTimeline');
+const t=make();t.set('hello world',0);assert.equal(t.step(0).value,'h');assert.equal(t.step(1),null);for(let i=20;i<900;i+=10)t.step(i);assert.equal(t.snapshot().shown,'hello world');t.set('hello earth',900);assert.equal(t.step(900).kind,'correct');for(let i=910;i<1800;i+=10)t.step(i);assert.equal(t.snapshot().shown,'hello earth');t.quiet(1800);assert.equal(t.step(4799),null);assert.equal(t.step(4800).kind,'erase');assert.equal(t.snapshot().shown,'hello eart');t.speak(4810);assert.equal(t.snapshot().target,'hello eart');assert.equal(t.step(9000),null);t.set('你好 e\u0301 👩‍👩‍👧‍👧',9000);for(let i=9000;i<10500;i+=10)t.step(i);assert.equal(t.snapshot().shown,'你好 e\u0301 👩‍👩‍👧‍👧');t.quiet(10500);assert.equal(t.step(13500).glyph,'👩‍👩‍👧‍👧');t.clear();assert.equal(t.snapshot().shown,'');console.log('13 timeline assertions passed');
