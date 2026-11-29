@@ -7,7 +7,7 @@ import {SHOPS,RESIDENTS} from '../content.js';
 import {INTERIORS} from '../world-art.js';
 const P=16,E=55*Math.PI/180,S=Math.sin(E),C=Math.cos(E);
 const R=new THREE.WebGLRenderer({antialias:false,alpha:true,preserveDrawingBuffer:true});
-R.setPixelRatio(1);R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.NoToneMapping;
+R.setPixelRatio(1);R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 const loader=new GLTFLoader(),cache=new Map(),sourceLog={},clipLog={};
 const carNames=['sedan','taxi','hatchback-sports','suv','sedan-sports','van'];
@@ -20,7 +20,7 @@ const floors=['#d2c4a9','#58656c','#a98a65','#8c999c','#aa9273','#748e97','#d6c8
 const shopFixtures=[
  ['kitchencabinet','kitchenfridgelarge','kitchenbar','kitchencabinetdrawer','cardboardboxclosed'],
  ['benchcushionlow','benchcushion','benchcushionlow','benchcushion','cabinetbed'],
- ['bookcaseopen','bookcaseopenlow','bookcaseclosedwide','bookcaseopen','bookcaseopenlow','bookcaseclosedwide'],
+ ['bookcaseopen','bookcaseopenlow','bookcaseclosedwide','bookcaseopen','bookcaseopenlow','bookcaseclosedwide','loungechair','desk'],
  ['kitchensink','kitchencabinetdrawer','bathroomsinksquare','cabinetbed','cardboardboxclosed'],
  ['cardboardboxclosed','bookcaseopenlow','cardboardboxopen','desk'],
  ['car','car','kitchensink','dryer'],
@@ -56,8 +56,8 @@ async function place(scene,pack,name,x,y,w,d,height,rotation=0,uniform=false,bas
 }
 function scene(w,h,background=null,shadows=true){
  const sc=new THREE.Scene();if(background!==null)sc.background=new THREE.Color(background);
- sc.add(new THREE.HemisphereLight(0xfff4df,0x677c91,2.15));
- const sun=new THREE.DirectionalLight(0xffe0b1,2.45);sun.position.set(w/P*.2-12,28,h/P/S*.3+8);
+ sc.add(new THREE.HemisphereLight(0xfff4df,0x677c91,1.45));
+ const sun=new THREE.DirectionalLight(0xffe0b1,2.15);sun.position.set(w/P*.2-12,28,h/P/S*.3+8);
  sun.target.position.set(w/P/2,0,h/P/S/2);sun.castShadow=shadows;sun.shadow.mapSize.set(2048,2048);
  const span=Math.max(w/P,h/P/S)*.72+8;Object.assign(sun.shadow.camera,{left:-span,right:span,top:span,bottom:-span,near:1,far:150});
  sun.shadow.normalBias=.025;sun.shadow.bias=-.0001;sun.shadow.radius=2;
@@ -147,7 +147,8 @@ async function fixture(sc,i,index,x,y,w,h){
   geometryBox(sc,x,y,w,h,.12,0x73614c);geometryBox(sc,x+2,y+2,w-4,h-4,.10,0xbca079,.12);
   geometryBox(sc,x+w*.18,y+h*.23,w*.64,h*.54,.10,index%2?0x487e85:0xb46b4b,.22);return
  }
- await place(sc,'furniture-kit',name,cx,cy,w-1,h-1,i===2?1.05:i===0?.75:i===8?.75:.75,0,false);
+ const repeats=w>=47&&i!==8&&name!=='desk'?2:1;
+ for(let q=0;q<repeats;q++)await place(sc,'furniture-kit',name,x+w*(q+.5)/repeats,cy,w/repeats-2,h-2,i===2?1.05:i===0?.75:.75,0,false);
  if(i===0||i===4||i===3){
   // Separate visible goods on counters using real source boxes/containers.
   for(let q=0;q<Math.floor(w/17);q++)await place(sc,'furniture-kit',i===0?'cardboardboxopen':'cardboardboxclosed',x+8+q*17,y+h/2,10,9,.30,0,true,.73)
