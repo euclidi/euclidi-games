@@ -1,4 +1,4 @@
-import {rooms,sites,spots,nearSite,roomBlocked,animalPosition} from "./world.js";
+import {rooms,sites,spots,nearSite,roomBlocked,animalPosition,scenery} from "./world.js";
 export function engine(){
  const crops={turnip:{days:4,season:[0],value:55,seed:15},potato:{days:6,season:[0,2],value:85,seed:25},corn:{days:9,season:[1],value:110,seed:35},tomato:{days:7,season:[1],value:95,seed:30},pumpkin:{days:10,season:[2],value:160,seed:50},cabbage:{days:8,season:[0,2],value:125,seed:40}};
  const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
@@ -42,7 +42,7 @@ export function engine(){
   if(s.mode==="campaign"&&s.day>=301&&s.campaignScore===null){s.campaignScore=Math.round(s.coins+Object.keys(s.plots).length*25+s.animals.length*200+s.buildings.length*500+s.npcs.reduce((a,n)=>a+n.bond*5,0));note(s,"Campaign evaluation: "+s.campaignScore+" points. Continue living here.")}
   if(pay)note(s,"Shipping earnings: "+pay+" G.");
  }
- function blocked(s,x,y){if(rooms[s.zone]&&roomBlocked(s.zone,x,y))return true;if(x<1||y<1||x>38||y>28)return true;if(s.zone==="farm"){if(x>=5&&x<=7&&y>=4&&y<=7)return !(x===6&&y===7);if(x>=27&&x<=29&&y>=4&&y<=7)return !(x===28&&y===7);if(x>=31&&y>=21)return true}if(s.zone==="village"&&y>=4&&y<=7&&((x>=5&&x<=7)||(x>=16&&x<=18)||(x>=27&&x<=29)))return true;if(s.zone==="lake"&&x>=19&&y>=10)return true;if(s.zone==="farm"&&((x===11&&y>=11&&y<=23)||(x===25&&y>=11&&y<=23)||(y===11&&x>=11&&x<=25)||(y===23&&x>=11&&x<=25))&&!(x===18&&(y===11||y===23)))return true;if(s.zone==="farm"&&s.buildings.some(b=>x>=b.x&&x<b.x+3&&y>=b.y&&y<b.y+4))return true;return false}
+ function blocked(s,x,y){if(rooms[s.zone]&&roomBlocked(s.zone,x,y))return true;if((scenery[s.zone]||[]).some(o=>o.x===x&&o.y===y))return true;if(s.zone==="farm"&&x===18&&y===13)return true;if(x<1||y<1||x>38||y>28)return true;if(s.zone==="farm"){if(x>=5&&x<=7&&y>=4&&y<=7)return !(x===6&&y===7);if(x>=27&&x<=29&&y>=4&&y<=7)return !(x===28&&y===7);if(x>=31&&y>=21)return true}if(s.zone==="village"&&y>=4&&y<=7&&((x>=5&&x<=7)||(x>=16&&x<=18)||(x>=27&&x<=29)))return true;if(s.zone==="lake"&&x>=19&&y>=10)return true;if(s.zone==="farm"&&((x===11&&y>=11&&y<=23)||(x===25&&y>=11&&y<=23)||(y===11&&x>=11&&x<=25)||(y===23&&x>=11&&x<=25))&&!(x===18&&(y===11||y===23)))return true;if(s.zone==="farm"&&s.buildings.some(b=>x>=b.x&&x<b.x+3&&y>=b.y&&y<b.y+4))return true;return false}
  function action(s,c){
   let msg="",p=s.plots[c.x+","+c.y],k=c.item;
   if(c.type==="tick"){advance(s,Math.min(10,Math.max(1,c.minutes||1)));return ""}
