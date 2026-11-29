@@ -1,18 +1,18 @@
 name: Innuendo Town browser QA
 on:
   push:
-    branches: [dev/innuendo-town, fix/innuendo-town-sprites, dev/innuendo-town-autonomy, dev/innuendo-town-art]
+    branches: [dev/innuendo-town-reconstruction]
     paths: ['innuendo-town/**', '.github/workflows/innuendo-town-qa.yml']
   pull_request:
     branches: [main]
     paths: ['innuendo-town/**', '.github/workflows/innuendo-town-qa.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   smoke:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,16 +21,37 @@ jobs:
       - run: node innuendo-town/qa/logic.mjs
       - run: |
           cd innuendo-town
-          npm install --no-save --package-lock=false phaser@3.90.0 playwright@1.56.1
-          mkdir -p vendor
-          cp node_modules/phaser/dist/phaser.min.js vendor/phaser.min.js
+          npm install --no-save --package-lock=false phaser@3.90.0 playwright@1.56.1 three@0.180.0
           npx playwright install --with-deps chromium
-      - run: |
+      - name: Bake verified source library
+        run: |
+          python3 innuendo-town/qa/prepare-art.py
           python3 -m http.server 8080 >/tmp/town-http.log 2>&1 &
+          echo $! > /tmp/town-server.pid
+          node innuendo-town/qa/bake.mjs
+      - name: Browser regression and all businesses
+        run: |
+          if ! curl -fsS http://127.0.0.1:8080/ >/dev/null; then python3 -m http.server 8080 >/tmp/town-http.log 2>&1 & fi
           node innuendo-town/qa/browser.mjs
+          node innuendo-town/qa/all-rooms.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: innuendo-town-qa
-          path: town-*.png
+          name: innuendo-town-reconstruction-qa
+          path: |
+            town-*.png
+            town-all-rooms.json
+            innuendo-town/assets/reconstruction/
           if-no-files-found: ignore
+      - name: Commit generated verified assets and actual gameplay evidence
+        if: github.event_name == 'push' && github.ref == 'refs/heads/dev/innuendo-town-reconstruction'
+        run: |
+          python3 -m pip install --break-system-packages Pillow
+          python3 innuendo-town/qa/package_preview.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add covers/manifest.json covers/innuendo-town-gameplay.webp innuendo-town/qa/evidence-v090.webp innuendo-town/qa/evidence-v090-rooms.webp innuendo-town/qa/results-v090.json
+          git add -f innuendo-town/assets/reconstruction/*.png innuendo-town/assets/reconstruction/manifest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Bake verified source sprites and capture actual v0.9 gameplay"
+          git push origin HEAD:dev/innuendo-town-reconstruction

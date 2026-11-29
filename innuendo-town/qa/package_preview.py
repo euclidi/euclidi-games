@@ -26,29 +26,35 @@ marker='</div><p id="empty" hidden>'
 assert s.count(marker)==1
 if 'data-name="innuendo town"' not in s: index.write_text(s.replace(marker,card+marker))
 else:
-    assert 'V0.8 · Playtest build' in s
+    assert 'V0.9 · Playtest build' in s
     print('Existing game card retained; refreshing gameplay cover only.')
 print('Packaged actual gameplay cover and one catalog card.')
 
-# A small contact sheet of actual browser frames and runtime-generated textures.
-from PIL import ImageDraw
+
+from PIL import ImageDraw,ImageFont
 qa=root/'innuendo-town/qa'
-evidence=Image.new('RGB',(1100,1400),(31,34,32))
+evidence=Image.new('RGB',(1440,1800),(28,28,27))
 d=ImageDraw.Draw(evidence)
+font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',16)
 def place(file,x,y,w,h,label,nearest=False):
-    a=Image.open(root/file).convert('RGBA')
-    a.thumbnail((w,h),Image.Resampling.NEAREST if nearest else Image.Resampling.LANCZOS)
+    im=Image.open(root/file).convert('RGBA')
     if nearest:
-        a=Image.open(root/file).convert('RGBA')
-        k=max(1,min(w//a.width,h//a.height))
-        a=a.resize((a.width*k,a.height*k),Image.Resampling.NEAREST)
-    d.text((x,y-18),label,fill=(222,211,181))
-    evidence.paste(a,(x,y),a)
-place('town-desktop.png',10,25,700,440,'ACTUAL DESKTOP')
-place('town-mobile.png',735,25,355,510,'ACTUAL MOBILE')
-place('town-interior.png',10,485,700,435,'ACTUAL INTERIOR')
-place('town-art-player.png',745,570,335,250,'PLAYER WALK SHEET',True)
-place('town-art-traffic.png',10,940,700,165,'TRAFFIC ATLAS',True)
-place('town-art-resident-11.png',745,855,335,250,'RESIDENT WALK SHEET',True)
-place('town-landscape.png',10,1150,1080,240,'ACTUAL LANDSCAPE MOBILE')
-evidence.save(qa/'evidence-v080.webp','WEBP',quality=87,method=6)
+        k=max(1,min(w//im.width,h//im.height)); im=im.resize((im.width*k,im.height*k),Image.Resampling.NEAREST)
+    else: im.thumbnail((w,h),Image.Resampling.LANCZOS)
+    d.text((x,y-21),label,font=font,fill=(230,218,190))
+    evidence.paste(im,(x,y),im)
+place('town-desktop.png',12,35,910,570,'ACTUAL DESKTOP / v0.9')
+place('town-mobile.png',944,35,470,565,'ACTUAL PORTRAIT')
+place('town-landscape.png',12,635,900,380,'ACTUAL LANDSCAPE')
+place('town-art-player.png',940,635,480,320,'ANIMATED SOURCE PLAYER',True)
+place('town-art-traffic.png',12,1045,900,180,'SOURCE VEHICLE ATLAS',True)
+place('town-art-resident-11.png',940,1045,480,320,'ANIMATED RESIDENT',True)
+place('town-dialogue.png',12,1280,900,505,'ACTUAL DIALOGUE')
+evidence.save(qa/'evidence-v090.webp','WEBP',quality=89,method=6)
+rooms=Image.new('RGB',(1440,1440),(28,28,27));d=ImageDraw.Draw(rooms)
+for i in range(8):
+    x=12+(i%2)*720;y=32+(i//2)*350
+    im=Image.open(root/f'town-room-{i}.png').convert('RGB');im.thumbnail((696,320),Image.Resampling.LANCZOS)
+    d.text((x,y-22),['Meat Market','Stiff Competition','Happy Endings','Deep & Tight','Morning Wood','Wet Spot','Well Hung','Thirst Trap'][i],font=font,fill=(230,218,190));rooms.paste(im,(x,y))
+rooms.save(qa/'evidence-v090-rooms.webp','WEBP',quality=88,method=6)
+(qa/'results-v090.json').write_text((root/'town-all-rooms.json').read_text())

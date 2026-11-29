@@ -17,3 +17,6 @@ Desktop and mobile browser boot; no runtime errors; asset dimensions and frame s
 
 ### v0.8 presentation refinement
 Use compatible new shared-library sprites for generic furnishings, vegetation, floor accents and UI glyphs, normalized to the existing palette. Keep modern street art and collision layout. Live town map reflects simulated residents and open businesses; collapsible register and separate landscape controls preserve playable area.
+
+### v0.9 reconstruction
+Retain the exact top-down simulation, Phaser, controls and save schema. Generate local orthographic bitmap scenes and animated sprites from a coherent shared modern source family; no runtime 3D dependency. Recompose the eight business rooms and apartment; keep collision footprints synchronized. Replace dashboard with an optional overlay field guide and context-driven HUD. Capture all eight business interiors and test paid jobs, cardinal movement, three viewport configurations, save restoration and audio decoding. Development deployment is the owner playtest handoff under AGENTS.md; visual quality is not established by smoke tests.
