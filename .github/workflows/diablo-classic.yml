@@ -1,0 +1,43 @@
+name: Diablo Classic browser build
+on:
+  push:
+    paths:
+      - 'diablo-classic/**'
+      - '.github/workflows/diablo-classic.yml'
+  pull_request:
+    paths:
+      - 'diablo-classic/**'
+      - '.github/workflows/diablo-classic.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  launcher:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test diablo-classic/core.test.mjs
+      - run: pip install playwright==1.51.0 && python -m playwright install --with-deps chromium
+      - run: python diablo-classic/browser-smoke.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diablo-launcher-evidence
+          path: diablo-classic/launcher-smoke.png
+  wasm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: '4.0.23'
+      - run: sudo apt-get update && sudo apt-get install -y ninja-build gettext
+      - run: bash diablo-classic/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diablo-classic-wasm
+          path: diablo-classic/dist/
+          if-no-files-found: error
