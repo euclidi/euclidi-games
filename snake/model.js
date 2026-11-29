@@ -202,15 +202,21 @@ function createGame(cfg, seed=123456, saved=null) {
       if(d>150){last=p;continue}
       while(d>0&&along+d>=want&&body.length<count){
         let t=(want-along)/d,px=last.x+dx*t,py=last.y+dy*t;
-        const w=cfg.reduced?0:Math.sin(s.age*8-body.length*.52)*Math.min(2.8,body.length*.29),a=Math.atan2(dy,dx),r=snakeRadius(cfg.species,want,s.length,s.bolus);
-        // Suppress decorative muscle displacement into solid terrain; preserve the actual trail.
-        let q=place(px+Math.sin(a)*w,py-Math.cos(a)*w);
-        if(solid(q.x,q.y,r*.8))q=place(px,py);
-        body.push(q);want+=5;
+        body.push(place(px,py));want+=5;
       }
       along+=d;last=p;
     }
     for(let iter=0;iter<3;iter++)for(let i=1;i<body.length;i++){let a=body[i-1],b=body[i],dx=axis(b.x-a.x,W),dy=axis(b.y-a.y,H),d=Math.hypot(dx,dy);if(d>.01&&d<20){let q=(d-5)/d*.72;body[i]=place(b.x-dx*q,b.y-dy*q)}}
+    // Apply the traveling muscular wave after guide constraints.
+    const guide=body.map(p=>({...p})),amp=cfg.species==="python"?4.5:cfg.species==="viper"?5.4:6.6;
+    if(!cfg.reduced)for(let i=1;i<body.length;i++){
+      const p=guide[i],a=guide[i-1],b=guide[Math.min(i+1,guide.length-1)],dx=axis(b.x-a.x,W),dy=axis(b.y-a.y,H),d=Math.hypot(dx,dy)||1;
+      const u=i/Math.max(1,body.length-1),r=snakeRadius(cfg.species,i*5,s.length,s.bolus),wave=Math.sin(s.age*7.2-i*.49)*amp*Math.sin(u*Math.PI/2)*Math.min(1,i/4);
+      for(const gain of [1,.75,.5,.25,0]){
+        const q=place(p.x-dy/d*wave*gain,p.y+dx/d*wave*gain);
+        if((cfg.boundary==="wrap"||q.x>=r&&q.x<=W-r&&q.y>=r&&q.y<=H-r)&&!solid(q.x,q.y,r*.85)){body[i]=q;break}
+      }
+    }
     s.body=body;
     s.markClock+=dt;
     if(s.markClock>=.075){s.markClock=0;const p=body.at(-1),q=body.at(-2);if(p&&q)mark(p.x,p.y,Math.atan2(axis(q.y-p.y,H),axis(q.x-p.x,W)),"snake")}
