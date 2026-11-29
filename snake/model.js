@@ -1,3 +1,4 @@
+function rockField(r,x,y,pad=0){const rx=r.w*.5,ry=r.h*.5,dx=(x-r.x-rx)/(rx+pad),dy=(y-r.y-ry)/(ry+pad),a=Math.atan2(dy,dx),seed=r.x*.071+r.y*.113;return Math.hypot(dx,dy)/(1+.08*Math.sin(a*3+seed)+.045*Math.cos(a*5-seed))}
 function bendGrass(plants,body,food,dt){
  let contact=0;const blend=1-Math.exp(-dt*19),recover=Math.exp(-dt*3.7);
  const points=body.concat(food.filter(p=>p.type!=="pellet"));
@@ -14,7 +15,7 @@ function createGame(cfg, seed=123456, saved=null) {
   const classic=cfg.mode==="classic"||(cfg.mode==="custom"&&cfg.movement==="grid");
   const rand=()=>{s.seed=(Math.imul(1664525,s.seed)+1013904223)>>>0;return s.seed/4294967296};
   const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-  const solid=(x,y,pad=0)=>s.rocks.some(r=>x>r.x-pad&&x<r.x+r.w+pad&&y>r.y-pad&&y<r.y+r.h+pad);
+  const solid=(x,y,pad=0)=>s.rocks.some(r=>classic?x>r.x-pad&&x<r.x+r.w+pad&&y>r.y-pad&&y<r.y+r.h+pad:rockField(r,x,y,pad)<1);
   const wrap=(x,max)=>(x%max+max)%max;
   const delta=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
   function position(){for(let i=0;i<600;i++){let x=(Math.floor(rand()*28)+1)*C+8,y=(Math.floor(rand()*18)+1)*C+8;if(!solid(x,y,10)&&distance({x,y},s.head)>54&&!s.food.some(f=>distance(f,{x,y})<18)&&!s.body.some(p=>distance(p,{x,y})<13)&&!s.cells.some(p=>distance({x:p.x*C+8,y:p.y*C+8},{x,y})<14))return{x,y};}return null}
@@ -31,10 +32,11 @@ function createGame(cfg, seed=123456, saved=null) {
   if(!saved)seedWorld();
   // Backward-compatible transient animation state; saved games retain world and score.
   for(const f of s.food){f.phase=f.phase||0;f.z=f.z||0;f.motion=f.motion||0;f.v=f.v||0;}
-  s.capture=s.capture||null;
+  s.capture=s.capture||null;s.marks=Array.isArray(s.marks)?s.marks.filter(p=>p&&Number.isFinite(p.born)):[];s.markClock=Number(s.markClock)||0;
   // Populate local grass clusters without changing existing rock or prey spawn decisions.
   if(!saved&&cfg.habitat==="grassland"){const origins=s.plants.slice();for(let i=0;i<origins.length;i+=2){let p=origins[i];for(let k=0;k<3;k++){let a=rand()*TAU,d=5+rand()*15,x=p.x+Math.cos(a)*d,y=p.y+Math.sin(a)*d;if(x>4&&x<W-4&&y>4&&y<H-4&&!solid(x,y,4))s.plants.push({x,y,v:Math.floor(rand()*4),size:4+rand()*9,bx:0,by:0})}}}
   let grassClock=0;
+  function mark(x,y,a,type){if(cfg.habitat==="arcade"||solid(x,y,0))return;s.marks.push({x,y,a,type,born:s.age});if(s.marks.length>580)s.marks.splice(0,s.marks.length-580)}
   function emit(e){s.event=e}
   function die(reason){s.dead=reason;emit("death")}
   function eat(i){let f=s.food[i];if(!f)return;s.food.splice(i,1);s.capture={x:f.x,y:f.y,type:f.type,age:0,a:f.a||0};const prey=f.type!=="pellet",amount=prey?2:1;s.score+=prey?25:10;s.caught++;s.hunger=clamp(s.hunger+(prey?30:12),0,100);s.bolus.push({age:0,size:prey?1:.35});if(classic)s.pending+=amount;else s.goal+=amount*12;if(cfg.growth==="instant"&&!classic)s.length=s.goal;emit(prey?"prey":"eat");newFood()}
@@ -59,6 +61,12 @@ function createGame(cfg, seed=123456, saved=null) {
         if(x>=8&&x<W&&y>=8&&y<H&&!solid(x,y,4)&&!s.food.some(q=>q!==f&&q.x===x&&q.y===y)){f.x=x;f.y=y}else f.a+=Math.PI*.7;continue
       }
       const frog=f.type==="frog",lizard=f.type==="lizard";
+      f.idleLeft=Math.max(0,(f.idleLeft||0)-dt);
+      f.idleWait=(f.idleWait??(2+(f.x%7)*.45))-dt;
+      if(fear){f.idleLeft=0;f.activity="escape";f.idleWait=2}
+      else if(f.idleLeft<=0&&f.idleWait<=0){f.activity=frog?"rest":lizard?"bask":rand()<.52?"groom":"sniff";f.idleLeft=.65+rand()*1.5;f.idleWait=3+rand()*4}
+      else if(f.idleLeft<=0)f.activity="wander";
+      const resting=!fear&&f.idleLeft>0;
       f.phase=(f.phase||0)+dt;
       if(frog){
         const cycle=fear?.49:1.65;
@@ -67,9 +75,11 @@ function createGame(cfg, seed=123456, saved=null) {
         f.z=Math.sin(hop*Math.PI)*8;
         f.motion=hop>0&&hop<1?1:0;
       }else{f.z=0;f.motion=fear?1:(lizard?(Math.sin(f.phase*3.4)>.18?1:.10):(Math.sin(f.phase*2.8)>.05?.75:.12))}
+      if(resting){f.z=0;f.motion=0;}
       const speed=(frog?(fear?76:39):lizard?(fear?68:20):(fear?62:23))*difficulty*f.motion;
       const turn=frog&&f.z>1?1.2:lizard?9:12;
       // Probe the next position, steering along an escape heading rather than bouncing in place.
+      if(resting)desired=f.a;
       let chosen=desired,best=-Infinity;
       for(const offset of [0,.55,-.55,1.1,-1.1,1.8,-1.8,Math.PI]){
         const a=desired+offset,x=f.x+Math.cos(a)*12,y=f.y+Math.sin(a)*12;
@@ -81,7 +91,11 @@ function createGame(cfg, seed=123456, saved=null) {
       f.v=(f.v||0)+(speed-(f.v||0))*Math.min(1,dt*18);
       let x=f.x+Math.cos(f.a)*f.v*dt,y=f.y+Math.sin(f.a)*f.v*dt;
       if(x<8||x>W-8||y<8||y>H-8||solid(x,y,4)){f.v=0;f.a+=clamp(delta(chosen,f.a),-dt*10,dt*10);continue}
-      f.x=x;f.y=y;f.frame=(f.frame||0)+dt*f.v/3.8;
+      const oldFrame=f.frame||0;f.x=x;f.y=y;f.frame=oldFrame+dt*f.v/3.8;
+      if(!resting&&f.v>8&&Math.floor(f.frame/2)!==Math.floor(oldFrame/2)){
+        const side=Math.floor(f.frame/2)%2?1:-1,off=frog?4:lizard?3:2.5;
+        if(!frog||f.z<2){mark(x-Math.sin(f.a)*side*off,y+Math.cos(f.a)*side*off,f.a,f.type);if(frog)mark(x+Math.sin(f.a)*side*off,y-Math.cos(f.a)*side*off,f.a,f.type)}
+      }
     }
   }
   function gridStep(){
@@ -119,13 +133,15 @@ function createGame(cfg, seed=123456, saved=null) {
     }
     for(let iter=0;iter<3;iter++)for(let i=1;i<body.length;i++){let a=body[i-1],b=body[i],dx=axis(b.x-a.x,W),dy=axis(b.y-a.y,H),d=Math.hypot(dx,dy);if(d>.01&&d<20){let q=(d-5)/d*.72;body[i]=place(b.x-dx*q,b.y-dy*q)}}
     s.body=body;
+    s.markClock+=dt;
+    if(s.markClock>=.075){s.markClock=0;const p=body.at(-1),q=body.at(-2);if(p&&q)mark(p.x,p.y,Math.atan2(axis(q.y-p.y,H),axis(q.x-p.x,W)),"snake")}
     if(body.slice(7).some(p=>Math.hypot(axis(p.x-h.x,W),axis(p.y-h.y,H))<9)){die("Self collision");return}
     if(body.slice(2).some(p=>solid(p.x,p.y,2))){s.health-=dt*14;if(s.health<=0){die("Body injury");return}}
     const fi=s.food.findIndex(f=>distance(f,h)<(f.type==="pellet"?8:10));if(fi>=0)eat(fi);
     if(cfg.mode!=="classic"){s.hunger=Math.max(0,s.hunger-dt*(cfg.difficulty==="hard"?2.1:cfg.difficulty==="easy"?.65:1.15));if(s.hunger===0){s.health-=dt*5;if(s.health<=0)die("Starvation")}}
   }
-  function step(dt){if(s.dead)return;s.age+=dt;if(s.capture){s.capture.age+=dt;if(s.capture.age>.48)s.capture=null;}s.bolus=s.bolus.filter(b=>(b.age+=dt)<15);preyStep(dt);if(classic){s.acc+=dt;let period=gridPeriod();while(s.acc>=period&&!s.dead){s.acc-=period;gridStep()}if(!s.dead){let fi=s.food.findIndex(f=>Math.floor(f.x/C)===s.cells[0].x&&Math.floor(f.y/C)===s.cells[0].y);if(fi>=0)eat(fi)}}else{organicStep(dt);grassClock+=dt;if(grassClock>=1/30){if(cfg.habitat==="grassland"||cfg.habitat==="wetlands")s.grassContact=bendGrass(s.plants,s.body,s.food,grassClock);grassClock=0}}}
+  function step(dt){if(s.dead)return;s.age+=dt;if(s.marks.length&&s.age-s.marks[0].born>10)s.marks=s.marks.filter(p=>s.age-p.born<=10);if(s.capture){s.capture.age+=dt;if(s.capture.age>.48)s.capture=null;}s.bolus=s.bolus.filter(b=>(b.age+=dt)<15);preyStep(dt);if(classic){s.acc+=dt;let period=gridPeriod();while(s.acc>=period&&!s.dead){s.acc-=period;gridStep()}if(!s.dead){let fi=s.food.findIndex(f=>Math.floor(f.x/C)===s.cells[0].x&&Math.floor(f.y/C)===s.cells[0].y);if(fi>=0)eat(fi)}}else{organicStep(dt);grassClock+=dt;if(grassClock>=1/30){if(cfg.habitat==="grassland"||cfg.habitat==="wetlands")s.grassContact=bendGrass(s.plants,s.body,s.food,grassClock);grassClock=0}}}
   function gridPeriod(){return Math.max(.065,16/(Number(cfg.speed)+Math.min(85,s.score*.11)))}
   function visualBody(){if(!classic)return s.body;let t=clamp(s.acc/gridPeriod(),0,1);return s.cells.map((p,i)=>{let old=s.prevCells[i]||p,dx=p.x-old.x,dy=p.y-old.y;if(Math.abs(dx)>1||Math.abs(dy)>1)return{x:p.x*C+8,y:p.y*C+8};return{x:(old.x+dx*t)*C+8,y:(old.y+dy*t)*C+8}})}
-  return {s,cfg,classic,step,steer,visualBody,gridPeriod,consume:()=>{let e=s.event;s.event="";return e},serialize:()=>JSON.parse(JSON.stringify(s))};
+  return {s,cfg,classic,step,steer,visualBody,gridPeriod,solid,consume:()=>{let e=s.event;s.event="";return e},serialize:()=>JSON.parse(JSON.stringify(s))};
 }
