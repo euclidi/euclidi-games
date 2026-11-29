@@ -29,3 +29,6 @@
 ## 0.1.14 corrective priorities
 - Owner-perceived game feel, menu clarity and coherent visual identity take precedence over new features. Check actual movement and interface captures, especially mobile, before declaring improvements satisfactory.
 - Refine 16-bit artwork and higher-tier art directions; preserve natural tail waves and existing mechanics while correcting collision clipping.
+
+## 0.1.15 follow-up
+- Verify the direct setup flow on desktop and mobile, including actual play launch and cancellation. Compare motion captures and visual quality with v0.1.14; keep prioritizing feel and art over feature expansion.
