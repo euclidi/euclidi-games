@@ -2,9 +2,9 @@ export function createMine(seed=2401){
  const W=800,H=220,F=166,Q=2,C=W/Q,R=H/Q;
  let rng=seed;const rnd=()=>((rng=Math.imul(rng,1664525)+1013904223|0)>>>0)/4294967296;
  const density=new Uint8Array(C*R),material=new Uint8Array(C*R);
- const posts=[{x:30,d:1},{x:90,d:1},{x:710,d:-1},{x:770,d:-1}],lamps=[40,95,705,760],rail=new Uint8Array(50),piles=[],chips=[],risk=new Float32Array(100);
+ const posts=[{x:30,d:1},{x:90,d:1},{x:710,d:-1},{x:770,d:-1}],lamps=[40,95,705,760],rail=new Uint8Array(50),piles=[],rubble=[],chips=[],risk=new Float32Array(100);
  const miners=[{name:"Arthur",d:1,x:85,cart:40,job:"plan",load:0,earned:0,stamina:100,phase:0,travel:0,level:1,cap:10},{name:"Elias",d:-1,x:715,cart:760,job:"plan",load:0,earned:0,stamina:100,phase:0,travel:0,level:1,cap:7}];
- const m={W,H,F,Q,C,R,density,material,posts,lamps,rail,piles,chips,risk,miners,time:0,credits:0,falls:0,removed:0,revision:1,linked:false,log:"Two miners begin work."};
+ const m={W,H,F,Q,C,R,density,material,posts,lamps,rail,piles,rubble,chips,risk,miners,time:0,credits:0,falls:0,removed:0,revision:1,linked:false,log:"Two miners begin work."};
  const idx=(x,y)=>Math.floor(y/Q)*C+Math.floor(x/Q);
  const solid=(x,y)=>x<0||x>=W||y<0||y>=H||density[idx(x,y)]>0;
  const open=x=>x>8&&x<W-8&&[12,32,52].every(v=>!solid(x,F-v));
@@ -14,19 +14,64 @@ export function createMine(seed=2401){
  const railAt=x=>rail[Math.max(0,Math.min(49,Math.floor(x/16)))]===2;
  const railOccupied=i=>[miners[0].cart-10,miners[0].cart+10].some(x=>Math.floor(x/16)===i);
  const onTrack=x=>x>=12&&x<=W-12&&railAt(x-10)&&railAt(x+10)&&railAt(x);
- const addPile=(x,n,v=n,mat=0)=>{let p=piles.find(p=>Math.abs(p.x-x)<13&&p.mat===mat);if(p){p.n+=n;p.v+=v}else piles.push({x,n,v,mat,seed:(Math.floor(x)*131+Math.floor(m.time*60)*17+mat*89)>>>0})};
+ let pileId=0,rockId=0;
+ const addPile=(x,n,v=n,mat=0,source=[],d=1)=>{
+   let p=piles.find(p=>Math.abs(p.x-x)<13&&p.mat===mat);if(!p){p={x,n:0,v:0,mat,id:++pileId};piles.push(p)}
+   p.n+=n;p.v+=v;
+   const count=Math.max(1,Math.ceil(n*3.5)),weights=Array.from({length:count},()=>.25+rnd()**1.8*2.2),sum=weights.reduce((a,b)=>a+b,0);
+   for(let i=0;i<count;i++){
+     const mass=n*weights[i]/sum,r=Math.max(1.05,Math.min(4.4,Math.sqrt(mass)*4.6)),q=source[Math.floor(rnd()*source.length)]||{x:x+(rnd()-.5)*10,y:F-20-rnd()*14};
+     let X=q.x-d*(r+2),Y=Math.min(F-r,q.y);
+     for(let k=0;k<24&&solid(X,Y);k++)X-=d*2;
+     if(solid(X,Y)){X=x;Y=F-r-2}
+     rubble.push({id:++rockId,pile:p.id,mat,mass,r,x:X,y:Y,vx:-d*(9+rnd()*28)+(rnd()-.5)*14,vy:-8-rnd()*32,angle:rnd()*Math.PI*2,spin:(rnd()-.5)*7,shape:Math.floor(rnd()*12)});
+   }
+ };
+ function takeRubble(p,n,x){
+   let left=n;const parts=rubble.filter(q=>q.pile===p.id).sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x));
+   for(let q of parts){if(left<=1e-9)break;let take=Math.min(left,q.mass);q.mass-=take;left-=take;if(q.mass>1e-9)q.r=Math.max(.6,q.r*Math.sqrt(q.mass/(q.mass+take)))}
+   for(let i=rubble.length-1;i>=0;i--)if(rubble[i].mass<=1e-9)rubble.splice(i,1);
+ }
+ function terrainRock(q){
+   if(q.y>F-q.r){q.y=F-q.r;if(q.vy>0)q.vy*=-.12;q.vx*=.78;q.spin*=.8}
+   q.x=Math.max(q.r+1,Math.min(W-q.r-1,q.x));q.y=Math.max(q.r+2,q.y);
+   for(let pass=0;pass<2;pass++)for(let j=0;j<8;j++){let a=j*Math.PI/4,dx=Math.cos(a),dy=Math.sin(a),r=q.r*.90;
+     if(solid(q.x+dx*r,q.y+dy*r)){q.x-=dx*.85;q.y-=dy*.85;let dot=q.vx*dx+q.vy*dy;if(dot>0){q.vx-=dot*dx*1.14;q.vy-=dot*dy*1.14}}}
+   q.y=Math.min(F-q.r,q.y);
+ }
+ function settleRubble(dt){
+   if(!rubble.length)return;
+   for(let q of rubble){q.ox=q.x;q.oy=q.y;q.vy=Math.min(95,q.vy+245*dt);q.vx*=.992;q.x+=q.vx*dt;q.y+=q.vy*dt;terrainRock(q)}
+   for(let iter=0;iter<4;iter++){
+     let buckets=new Map();
+     for(let q of rubble){let key=Math.floor(q.x/10)+Math.floor(q.y/10)*128;if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(q)}
+     for(let q of rubble){let ix=Math.floor(q.x/10),iy=Math.floor(q.y/10);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)for(let b of buckets.get(ix+dx+(iy+dy)*128)||[]){
+       if(b.id<=q.id)continue;let X=b.x-q.x,Y=b.y-q.y,d=Math.hypot(X,Y),r=(q.r+b.r)*.94;if(d>=r)continue;
+       if(d<.00001){X=(q.id%2?1:-1);Y=.08;d=Math.hypot(X,Y)}
+       let nx=X/d,ny=Y/d,pen=r-d,wa=b.mass/(q.mass+b.mass),wb=1-wa;
+       q.x-=nx*pen*wa*.9;q.y-=ny*pen*wa*.9;b.x+=nx*pen*wb*.9;b.y+=ny*pen*wb*.9;
+       let vn=(b.vx-q.vx)*nx+(b.vy-q.vy)*ny;
+       if(vn<0){let j=-vn*1.08;q.vx-=nx*j*wa;q.vy-=ny*j*wa;b.vx+=nx*j*wb;b.vy+=ny*j*wb}
+       if(Math.abs(nx)<.19&&Math.abs(ny)>.9&&pen>.06){let upper=q.y<b.y?q:b;upper.x+=(upper.id%2?1:-1)*Math.min(.17,pen*.15)}
+     }}
+     for(let q of rubble){q.y=Math.min(F-q.r,q.y);q.x=Math.max(q.r+1,Math.min(W-q.r-1,q.x))}
+   }
+   for(let q of rubble){terrainRock(q);let dx=q.x-q.ox,dy=q.y-q.oy;q.vx=(q.vx*.25+dx/dt*.75)*.92;q.vy=(q.vy*.25+dy/dt*.75)*.88;if(q.y>=F-q.r-.25){q.vx*=.74;if(Math.abs(q.vy)<12)q.vy=0}q.angle+=dx/Math.max(1,q.r)+q.spin*dt*.35;q.spin*=.91}
+ }
+
  function dig(x,y,d,power=340,collapse=false){
- let n=0,v=0,byMat=[0,0,0];for(let Y=Math.max(26,Math.floor((y-10)/2)*2);Y<Math.min(F,y+11);Y+=2)for(let X=Math.max(2,Math.floor((x-11)/2)*2);X<Math.min(W-2,x+12);X+=2){if(((X-x)/11)**2+((Y-y)/10)**2> .84+.28*Math.sin(X*1.7+Y*.8))continue;let i=idx(X,Y);if(!density[i])continue;let mat=material[i];density[i]=Math.max(0,density[i]-power/[1,1.5,.78][mat]);if(!density[i]){n++;byMat[mat]++;v+=[1,2,3][mat];if(chips.length<400&&rnd()<.30){let size=.6+Math.pow(rnd(),2.2)*4.1;chips.push({x:X-d*2,y:Y,vx:-d*(12+rnd()*62)/(1+size*.09),vy:-15-rnd()*70,s:size,angle:rnd()*6.28,spin:(rnd()-.5)*12,life:2.0+rnd()*1.3,mat})}}}
- if(n){m.removed+=n;let drop=Math.max(8,Math.min(W-8,x-d*15));for(let k=0;k<36&&solid(drop,F-4);k++)drop-=d*2;drop=Math.max(8,Math.min(W-8,drop));byMat.forEach((count,mat)=>{if(count)addPile(drop,count*.055,count*.055*[1,2,3][mat],mat)})}m.revision++;return n
+ let n=0,v=0,byMat=[0,0,0],sources=[[],[],[]];for(let Y=Math.max(26,Math.floor((y-10)/2)*2);Y<Math.min(F,y+11);Y+=2)for(let X=Math.max(2,Math.floor((x-11)/2)*2);X<Math.min(W-2,x+12);X+=2){if(((X-x)/11)**2+((Y-y)/10)**2> .84+.28*Math.sin(X*1.7+Y*.8))continue;let i=idx(X,Y);if(!density[i])continue;let mat=material[i];density[i]=Math.max(0,density[i]-power/[1,1.5,.78][mat]);if(!density[i]){n++;byMat[mat]++;sources[mat].push({x:X,y:Y});v+=[1,2,3][mat];if(chips.length<400&&rnd()<.30){let size=.6+Math.pow(rnd(),2.2)*4.1;chips.push({x:X-d*2,y:Y,vx:-d*(12+rnd()*62)/(1+size*.09),vy:-15-rnd()*70,s:size,angle:rnd()*6.28,spin:(rnd()-.5)*12,life:2.0+rnd()*1.3,mat})}}}
+ if(n){m.removed+=n;let drop=Math.max(8,Math.min(W-8,x-d*15));for(let k=0;k<36&&solid(drop,F-4);k++)drop-=d*2;drop=Math.max(8,Math.min(W-8,drop));byMat.forEach((count,mat)=>{if(count)addPile(drop,count*.055,count*.055*[1,2,3][mat],mat,sources[mat],d)})}m.revision++;return n
  }
  function face(a){let best=null;for(let y=F-94;y<=F-4;y+=6){for(let x=a.d>0?6:W-6;x>0&&x<W;x+=2*a.d){if(solid(x,y)){if(!best||a.d*(x-best.x)<0||(x===best.x&&Math.abs(y-(F-42))<Math.abs(best.y-(F-42))))best={x,y};break}}}return best}
  function span(x){if(!open(x))return 0;let L=x,R=x;for(let z=x;z>=Math.max(8,x-135);z-=3){L=z;if(!open(z)||posts.some(p=>Math.abs(p.x-z)<4))break}for(let z=x;z<=Math.min(W-8,x+135);z+=3){R=z;if(!open(z)||posts.some(p=>Math.abs(p.x-z)<4))break}return (R-L)/[.85,1.25,.72][material[idx(x,Math.max(0,roof(x)-4))]]}
  const side=(a,x)=>a.d*(x-W/2)<=12;
  const base=a=>a.d>0?40:W-40;
  // The runtime replaces these conservative defaults with the actual atlas sockets.
- const SWING_DURATION=1.44, STRIKE=.61;
+ const SWING_DURATION=1.44, STRIKE=.61, DRILL_DURATION=.84;
  let motion={mine:{x:32,y:-42},mine_high:{x:28,y:-66},mine_low:{x:31,y:-19}};
- const motionSamples={};
+ const motionSamples={},drillMotion={mine:{x:38,y:-42},mine_high:{x:34,y:-65},mine_low:{x:32,y:-18}};
+ function configureDrill(profile){for(let k of Object.keys(drillMotion)){let q=profile[k];if(Array.isArray(q)&&q.length>=24){let v=q[Math.floor(q.length*.53)];if(v&&v.x>12&&v.x<70&&v.y<0)drillMotion[k]=v}}}
  function configureMotion(profile){for(let k of Object.keys(motion)){let q=profile[k];if(Array.isArray(q)&&q.length>=24&&q.every(v=>Number.isFinite(v.x+v.y))){motionSamples[k]=q;let v=q[Math.floor(STRIKE*q.length)];if(v.x>8&&v.x<65&&v.y<0)motion[k]={...v};}else if(q&&Number.isFinite(q.x+q.y)&&q.x>8&&q.x<65&&q.y<0&&q.y>-115)motion[k]={x:q.x,y:q.y}}}
  function pickAt(clip,phase){let q=motionSamples[clip];if(!q)return null;let i=Math.max(0,Math.min(q.length-1,Math.floor(phase*q.length)));return q[i]}
  function selectContact(f){let opts=[];for(let [clip,q] of Object.entries(motionSamples))for(let i=Math.ceil(.49*q.length);i<=Math.floor(.62*q.length);i++){let v=q[i];if(v.x<15||v.x>60||v.y>=0)continue;opts.push({clip,tip:v,contact:(i+.25)/q.length,error:Math.abs(F+v.y-f.y)})}opts.sort((a,b)=>a.error-b.error||b.tip.x-a.tip.x);return opts[0]||null}
@@ -55,7 +100,7 @@ export function createMine(seed=2401){
  // material is trimmed with a short controlled chisel action before a full overhead strike.
  if(Math.abs(F+swing.tip.y-f.y)>14){set(a,"clearance",Math.max(12,Math.min(W-12,front-a.d*24)),f);return}
  set(a,"mine",goal,{...f,clip:swing.clip,tip:swing.tip,contact:swing.contact});
- }else set(a,"mine",Math.max(12,Math.min(W-12,front-a.d*25)),f)
+ }else {let clip=Object.keys(drillMotion).sort((u,v)=>Math.abs(F+drillMotion[u].y-f.y)-Math.abs(F+drillMotion[v].y-f.y))[0],tip=drillMotion[clip];set(a,"mine",Math.max(12,Math.min(W-12,front-a.d*tip.x)),{...f,clip,tip,contact:.53});}
  }
  function move(a,dt){let dx=a.goal-a.x,sgn=Math.sign(dx)||a.d,step=Math.min(Math.abs(dx),dt*(a.d>0?32:37)*(a.job==="haul"?.72:1)/(1+Math.min(12,piles.filter(p=>Math.abs(p.x-a.x)<12).reduce((n,p)=>n+p.n,0))*.04));a.x+=sgn*step;a.dir=sgn;a.travel+=step;a.moving=step>.001;return Math.abs(a.goal-a.x)<.05}
  function agent(a,dt){
@@ -76,9 +121,9 @@ export function createMine(seed=2401){
    }
  }else arrived=move(a,dt);
  if(!arrived)return;a.moving=false;a.phase+=dt;
- let dur=({mine:a.d>0?SWING_DURATION:.28,clearance:.78,support:a.d>0?2.7:2.2,rail:.9,lamp:.8,fetch:.1,push:.65,haul:1,turn:.12,retreat:.1})[a.job]||1;
- if((a.job==="mine"||a.job==="clearance")&&!a.struck&&a.phase>=dur*(a.job==="clearance"?.68:a.d>0?(a.data.contact||STRIKE):.65)){
- a.struck=true;let power=(a.job==="clearance"?245:a.d>0?390:195)*(1+(a.level-1)*.24);
+ let dur=({mine:a.d>0?SWING_DURATION:DRILL_DURATION,clearance:.78,support:a.d>0?2.7:2.2,rail:.9,lamp:.8,fetch:.1,push:.65,haul:1,turn:.12,retreat:.1})[a.job]||1;
+ if((a.job==="mine"||a.job==="clearance")&&!a.struck&&a.phase>=dur*(a.job==="clearance"?.68:a.d>0?(a.data.contact||STRIKE):.53)){
+ a.struck=true;let power=(a.job==="clearance"?245:a.d>0?390:310)*(1+(a.level-1)*.24);
  let x=a.data.x,y=a.data.y;
  if(a.d>0&&a.job==="mine"){let tx=a.x+a.data.tip.x,ty=F+a.data.tip.y;
  // Prefer the closest solid cell around the measured contact socket; no strike through empty air.
@@ -97,15 +142,15 @@ export function createMine(seed=2401){
  case "lamp":lamps.push(a.x);break;
  case "fetch":set(a,"push",Math.max(12,Math.min(W-12,a.data.x-a.d*36)),a.data);return;
  case "turn":set(a,"haul",base(a)+a.d*24);return;
- case "push":{a.value=0;for(let p of piles.filter(p=>p.n>.01&&Math.abs(p.x-a.cart)<32)){let n=Math.min(a.cap-a.load,p.n),v=p.v*n/Math.max(.001,p.n);a.value+=v;a.load+=n;p.v-=v;p.n-=n;if(a.load>=a.cap)break}break}
+ case "push":{a.value=0;for(let p of piles.filter(p=>p.n>.01&&Math.abs(p.x-a.cart)<32)){let n=Math.min(a.cap-a.load,p.n),v=p.v*n/Math.max(.001,p.n);a.value+=v;a.load+=n;p.v-=v;p.n-=n;takeRubble(p,n,a.cart);if(a.load>=a.cap)break}break}
  case "haul":m.credits+=Math.round(a.value||0);a.earned+=a.load;a.load=0;break;
  }
  set(a,"plan",a.x)
  }
  let structural=0;
- function step(dt){m.time+=dt;miners.forEach(a=>agent(a,dt));for(let i=chips.length-1;i>=0;i--){let p=chips[i];p.life-=dt;p.vy+=235*dt;let X=p.x+p.vx*dt,Y=p.y+p.vy*dt;if(solid(X,p.y)&&!solid(p.x,p.y)){p.vx*=-.28;X=p.x}if(Y>=F-p.s||(!solid(X,p.y)&&solid(X,Y))){Y=Math.min(F-p.s,p.y);p.vy=Math.abs(p.vy)<15?0:-Math.abs(p.vy)*.23;p.vx*=.64;p.spin*=.56}p.angle+=p.spin*dt;p.x=X;p.y=Y;if(p.life<=0)chips.splice(i,1)}structural+=dt;if(structural>.6){structural=0;for(let i=1;i<99;i++){let x=i*8,s=span(x);risk[i]=Math.max(0,risk[i]+(s>100?(s-100)*.015:-.2));if(risk[i]>1.5){risk[i]=0;if(dig(x,roof(x)-3,x<W/2?1:-1,650,true)){m.falls++;if(!railOccupied(Math.floor(x/16)))rail[Math.floor(x/16)]=0;m.log="Roof failure damaged the track.";for(let a of miners)if(Math.abs(a.x-x)<26)set(a,"retreat",Math.max(15,Math.min(W-15,a.x-a.d*25)));break}}}}
+ function step(dt){m.time+=dt;miners.forEach(a=>agent(a,dt));settleRubble(dt);for(let i=chips.length-1;i>=0;i--){let p=chips[i];p.life-=dt;p.vy+=235*dt;let X=p.x+p.vx*dt,Y=p.y+p.vy*dt;if(solid(X,p.y)&&!solid(p.x,p.y)){p.vx*=-.28;X=p.x}if(Y>=F-p.s||(!solid(X,p.y)&&solid(X,Y))){Y=Math.min(F-p.s,p.y);p.vy=Math.abs(p.vy)<15?0:-Math.abs(p.vy)*.23;p.vx*=.64;p.spin*=.56}p.angle+=p.spin*dt;p.x=X;p.y=Y;if(p.life<=0)chips.splice(i,1)}structural+=dt;if(structural>.6){structural=0;for(let i=1;i<99;i++){let x=i*8,s=span(x);risk[i]=Math.max(0,risk[i]+(s>100?(s-100)*.015:-.2));if(risk[i]>1.5){risk[i]=0;if(dig(x,roof(x)-3,x<W/2?1:-1,650,true)){m.falls++;if(!railOccupied(Math.floor(x/16)))rail[Math.floor(x/16)]=0;m.log="Roof failure damaged the track.";for(let a of miners)if(Math.abs(a.x-x)<26)set(a,"retreat",Math.max(15,Math.min(W-15,a.x-a.d*25)));break}}}}
  m.linked=!face(miners[0]);}
- function act(tool,x,y){if(tool==="dig")dig(x,y,x<W/2?1:-1,430);if(tool==="support"){let i=posts.findIndex(p=>Math.abs(p.x-x)<11);if(i>=0)posts.splice(i,1);else if(open(x))posts.push({x,d:x<W/2?1:-1})}if(tool==="rail"&&open(x)){let i=Math.floor(x/16);if(!railOccupied(i))rail[i]=rail[i]===2?0:2}if(tool==="lamp"&&open(x)){let i=lamps.findIndex(p=>Math.abs(p-x)<12);if(i>=0)lamps.splice(i,1);else lamps.push(x)}if(tool==="rubble"&&open(x))addPile(x,8,0);if(tool==="clear")for(let p of piles)if(Math.abs(p.x-x)<20)p.n=p.v=0;if(tool==="inspect")m.log=solid(x,y)?["Shale","Granite","Coal"][material[idx(x,y)]]:"Roof span index "+span(x).toFixed(1)}
+ function act(tool,x,y){if(tool==="dig")dig(x,y,x<W/2?1:-1,430);if(tool==="support"){let i=posts.findIndex(p=>Math.abs(p.x-x)<11);if(i>=0)posts.splice(i,1);else if(open(x))posts.push({x,d:x<W/2?1:-1})}if(tool==="rail"&&open(x)){let i=Math.floor(x/16);if(!railOccupied(i))rail[i]=rail[i]===2?0:2}if(tool==="lamp"&&open(x)){let i=lamps.findIndex(p=>Math.abs(p-x)<12);if(i>=0)lamps.splice(i,1);else lamps.push(x)}if(tool==="rubble"&&open(x))addPile(x,8,0);if(tool==="clear")for(let p of piles)if(Math.abs(p.x-x)<20){takeRubble(p,p.n,x);p.n=p.v=0;}if(tool==="inspect")m.log=solid(x,y)?["Shale","Granite","Coal"][material[idx(x,y)]]:"Roof span index "+span(x).toFixed(1)}
  function upgrade(i){let a=miners[i],cost=a.level*12;if(m.credits>=cost){m.credits-=cost;a.level++;a.cap+=2}}
- return Object.assign(m,{step,act,upgrade,solid,open,roof,span,idx,face,onTrack,configureMotion,clearSwing,pickAt})
+ return Object.assign(m,{step,act,upgrade,solid,open,roof,span,idx,face,onTrack,configureMotion,configureDrill,clearSwing,pickAt})
 }

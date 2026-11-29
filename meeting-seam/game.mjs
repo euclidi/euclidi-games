@@ -7,12 +7,12 @@ cv.width=800*S;cv.height=340*S;for(const ctx of [wg,ag,as,c]){ctx.scale(S,S);ctx
 let g=wg, silhouette=null;
 const art=createArt();
 const baked={miners:[null,null],props:{},status:'loading'};
-const ASSET_REV='0.6.2';
+const ASSET_REV='0.7';
 async function loadAtlas(name){let [meta,img]=await Promise.all([fetch('./assets/'+name+'.json?v='+ASSET_REV,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(name+' metadata unavailable');return r.json()}),new Promise((resolve,reject)=>{let img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src='./assets/'+name+'.png?v='+ASSET_REV})]);if(!meta.spritekiln||!meta.frames)throw Error(name+' invalid atlas');return {meta,img}}
 function frameOf(atlas,clip,dir,time,ratio){let k=atlas.meta.spritekiln,anim=k.animations[clip]||k.animations.idle,mirrored=!anim.directions[dir]&&!!k.mirrors?.[dir],v=anim.directions[dir]||anim.directions[k.mirrors?.[dir]]||Object.values(anim.directions)[0];if(!v?.frames?.length)return null;let n=v.frames.length,total=v.durations.reduce((a,b)=>a+b,0),t=((time%total)+total)%total,index=0;if(ratio!==undefined)index=Math.min(n-1,Math.floor(Math.max(0,ratio)*n));else while(index<n-1&&t>=v.durations[index])t-=v.durations[index++];return {r:atlas.meta.frames[v.frames[index]].frame,p:k.pivot,mirror:mirrored,lamp:v.sockets?.lamp?.[index]}}
 function swingRatio(a,duration){let phase=a.phase/duration;if(a.impactAt!=null&&a.data?.contact){let age=m.time-a.impactAt,hold=.064,blend=.14,anchor=a.data.contact;if(age<=hold)return anchor;if(age<hold+blend){let k=(age-hold)/blend;k=k*k*(3-2*k);return anchor+(phase-anchor)*k}}return Math.min(.999,phase)}
-function bakedPerson(a,i){const atlas=baked.miners[i];if(!atlas)return null;let d=a.moving?a.dir:a.d,clip=a.moving?'walk':a.job==='mine'?(a.data?.clip||'mine'):['support','rail','lamp','push','clearance'].includes(a.job)?'work':'idle',duration=i===0?1.44:.28,v=frameOf(atlas,clip,d>0?'e':'w',clip==='walk'?a.travel*1080/32:m.time*1000,clip.startsWith('mine')?swingRatio(a,duration):undefined);if(!v)return null;let scale=i===0?.825:.73,x=a.x,y=m.F,sign=v.mirror?-1:1;g.save();g.translate(Math.round(x*2)/2,y);g.scale(sign,1);g.drawImage(atlas.img,v.r.x,v.r.y,v.r.w,v.r.h,-v.p.x*scale,-v.p.y*scale,v.r.w*scale,v.r.h*scale);g.restore();let aim=clip.startsWith('mine')&&a.data?Math.atan2(a.data.y-(y-54),Math.max(12,Math.abs(a.data.x-x))):clip==='work'?.24:0;return v.lamp?[x+v.lamp[0]*scale*sign,y+v.lamp[1]*scale,d,aim]:[x+d*10,y-54,d,aim]}
-function configureMotion(){let atlas=baked.miners[0];if(!atlas)return;let profile={};for(let k of ['mine','mine_high','mine_low']){let frames=atlas.meta.spritekiln.animations[k]?.directions.e?.sockets?.pick_tip;if(!frames?.length)continue;profile[k]=frames.map(v=>({x:v[0]*.825,y:v[1]*.825}))}m.configureMotion(profile)}
+function bakedPerson(a,i){const atlas=baked.miners[i];if(!atlas)return null;let d=a.moving?a.dir:a.d,clip=a.moving?'walk':a.job==='mine'?(a.data?.clip||'mine'):['support','rail','lamp','push','clearance'].includes(a.job)?'work':'idle',duration=i===0?1.44:.84,v=frameOf(atlas,clip,d>0?'e':'w',clip==='walk'?a.travel*1080/(i===0?32:37):m.time*1000,clip.startsWith('mine')?swingRatio(a,duration):undefined);if(!v)return null;let scale=i===0?.825:.73,x=a.x,y=m.F,sign=v.mirror?-1:1;g.save();g.translate(Math.round(x*2)/2,y);g.scale(sign,1);g.drawImage(atlas.img,v.r.x,v.r.y,v.r.w,v.r.h,-v.p.x*scale,-v.p.y*scale,v.r.w*scale,v.r.h*scale);g.restore();let aim=clip.startsWith('mine')&&a.data?Math.atan2(a.data.y-(y-54),Math.max(12,Math.abs(a.data.x-x))):clip==='work'?.24:0;return v.lamp?[x+v.lamp[0]*scale*sign,y+v.lamp[1]*scale,d,aim]:[x+d*10,y-54,d,aim]}
+function configureMotion(){let atlas=baked.miners[0];if(!atlas)return;let profile={};for(let k of ['mine','mine_high','mine_low']){let frames=atlas.meta.spritekiln.animations[k]?.directions.e?.sockets?.pick_tip;if(!frames?.length)continue;profile[k]=frames.map(v=>({x:v[0]*.825,y:v[1]*.825}))}m.configureMotion(profile);let east=baked.miners[1],drill={};if(east){for(let k of ['mine','mine_high','mine_low']){let q=east.meta.spritekiln.animations[k]?.directions.w?.sockets?.drill_tip;if(q?.length)drill[k]=q.map(v=>({x:-v[0]*.73,y:v[1]*.73}))}m.configureDrill(drill)}}
 function cropProp(atlas){let v=frameOf(atlas,'idle','e',0);let out=document.createElement('canvas');out.width=v.r.w;out.height=v.r.h;let t=out.getContext('2d',{willReadFrequently:true});t.drawImage(atlas.img,v.r.x,v.r.y,v.r.w,v.r.h,0,0,v.r.w,v.r.h);let p=t.getImageData(0,0,out.width,out.height).data,L=out.width,R=-1,T=out.height,B=-1;for(let y=0;y<out.height;y++)for(let x=0;x<out.width;x++)if(p[(y*out.width+x)*4+3]>60){L=Math.min(L,x);R=Math.max(R,x);T=Math.min(T,y);B=Math.max(B,y)}if(R<L)throw Error('empty sprite');let c=document.createElement('canvas');c.width=R-L+1;c.height=B-T+1;c.getContext('2d').drawImage(out,L,T,c.width,c.height,0,0,c.width,c.height);return c}
 Promise.allSettled(['arthur','elias','cart','barrow','fixture','rock','timber','steelpost','rail'].map(async(name,i)=>{let a=await loadAtlas(name);if(i<2)baked.miners[i]=a;else baked.props[name]=cropProp(a)})).then(results=>{let n=results.filter(r=>r.status==='fulfilled').length;baked.status=n===results.length?'baked':n?'partial':'legacy';configureMotion();document.documentElement.dataset.assetMode=baked.status;const tag=document.querySelector('#asset-status');if(tag)tag.textContent=n===results.length?'3D-BAKED BITMAP ATLAS · 9/9':n?'BAKED ATLAS '+n+'/9 · LEGACY FALLBACK':'LEGACY ART · BAKED ATLASES NOT AVAILABLE';draw()});
 function propArt(name,legacy){return baked.props[name]||legacy}
@@ -54,23 +54,18 @@ function person(a,i){
 }
 function wallFixtures(){for(let x of m.lamps){let y=m.roof(x)+16;sprite(propArt('fixture',art.fixture),x-9,y-10,18,22)}}
 function rockSprite(mat,x,y,w,h,angle,flip){g.save();g.translate(x,y);g.rotate(angle);g.scale(flip?-1:1,1);let img=mat===0?propArt('rock',art.rocks[0]):art.rocks[mat%3];g.drawImage(img,-w/2,-h/2,w,h);g.restore()}
+const fragmentAtlas=Array.from({length:3},(_,mat)=>Array.from({length:12},(_,variant)=>{
+ const cv=document.createElement('canvas');cv.width=cv.height=24;let ctx=cv.getContext('2d'),im=ctx.createImageData(24,24);
+ const palette=[[112,105,91],[145,139,128],[64,72,73]][mat],verts=Array.from({length:7},(_,i)=>{let a=i*Math.PI*2/7,rad=8+hash(variant*19+i,mat+7)*3.5;return [12+Math.cos(a)*rad,12+Math.sin(a)*rad]});
+ function inside(x,y){let hit=false;for(let i=0,j=verts.length-1;i<verts.length;j=i++){let [a,b]=verts[i],[c,d]=verts[j];if((b>y)!=(d>y)&&x<(c-a)*(y-b)/(d-b)+a)hit=!hit}return hit}
+ for(let y=0;y<24;y++)for(let x=0;x<24;x++){if(!inside(x+.5,y+.5))continue;let k=(y*24+x)*4,edge=!inside(x-1,y)||!inside(x+1,y)||!inside(x,y-1)||!inside(x,y+1),facet=x+y*.6<13+hash(variant,8)*6?18:-15,grain=(hash(x+variant*31,y+mat*17)-.5)*20;for(let j=0;j<3;j++)im.data[k+j]=palette[j]+facet+grain-(edge?24:0);im.data[k+3]=255}
+ ctx.putImageData(im,0,0);return cv
+}));
+function fragment(p){let size=p.r*2.15;g.save();g.translate(p.x,p.y);g.rotate(p.angle);g.drawImage(fragmentAtlas[p.mat][p.shape],-size/2,-size/2,size,size);g.restore()}
 function props(){
  let F=m.F;
  for(let p of m.posts){let y=m.roof(p.x),a=p.d>0?propArt('timber',art.timber):propArt('steelpost',art.steel);if(baked.props[p.d>0?'timber':'steelpost'])sprite(a,p.x-5,y,10,F-y);else for(let j=y;j<F;j+=12){let h=Math.min(12,F-j);g.drawImage(a,0,0,a.width,h,Math.round(p.x-5),Math.round(j),10,h)}g.save();g.translate(p.x,y);g.rotate(Math.PI/2);sprite(a,-3,-15,7,30);g.restore()}
- for(let p of m.piles){
-   if(p.n<=.05)continue;
-   const count=Math.min(62,Math.ceil(p.n*4)),width=8+Math.sqrt(p.n)*8,placed=[];
-   for(let i=0;i<count;i++){
-     let key=(p.seed||p.x|0)+i*23,sz=1.5+Math.pow(hash(key,9),1.9)*7.8,w=sz*(.8+hash(key,12)*.75),h=sz*(.55+hash(key,15)*.4),rx=w*.5,ry=h*.5;
-     let x=p.x+(hash(key,19)+hash(key,21)-1)*width*.58;
-     if(m.solid(x,F-3))continue;
-     let y=F-ry;
-     for(let q of placed){let dx=Math.abs(x-q.x),r=rx+q.rx;if(dx<r)y=Math.min(y,q.y-(ry+q.ry)*Math.sqrt(1-(dx/r)**2)*.79)}
-     if(y<F-25||m.solid(x,y))continue;
-     placed.push({x,y,rx,ry});
-     rockSprite(p.mat||0,x,y,w,h,(hash(key,27)-.5)*1.8,hash(key,28)>.5);
-   }
- }
+ for(let p of m.rubble)fragment(p);
  for(let a of m.miners){let x=a.cart,img=a.d>0?propArt('cart',art.cart):propArt('barrow',art.barrow);g.save();g.translate(Math.round(x),F-(a.d>0?4:0));g.scale(a.d,1);
    let h=a.d>0?Math.min(30,46*img.height/img.width):22;sprite(img,-23,-h,46,h);
    for(let i=0;i<Math.ceil(a.load*2);i++){let sz=2+Math.pow(hash(i,44),1.5)*6;rockSprite(i%3,-13+hash(i,8)*26,-h+4-Math.floor(i/7)*3-hash(i,6)*3,sz,sz*.7,hash(i,17)*2,!!(i%2))}

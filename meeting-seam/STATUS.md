@@ -32,3 +32,6 @@ Inspected the actual 0.6 atlas and its three 36-frame pick-tip tracks. The nomin
 
 ## 0.6.2 — localized impact weight
 Added a 64 ms contact-pose hold, smoothly catching up to the baked recovery over 140 ms without extending the simulation cycle. Strike audio gain is modulated by measured incoming pick velocity; a short material-coloured dust burst is localized to the collision point and composited into mine lighting. No global camera shake. Measured 0.6 socket trajectories used for regression; new 0.6.1 grip atlas is a separate pending bake. Browser visual confirmation of impact hold is pending.
+
+## 0.7 — persistent granular debris
+Removed render-time pile reconstruction. Fragments now originate at excavation cells, retain identity/mass/rotation, settle with gravity, floor and terrain contacts, global broadphase particle separation, rolling and damping. Loading and manual clearing remove physical fragment mass. 36 pre-rasterized silhouettes preserve bitmap style. Circular contact envelopes approximate angular rocks; this is not a full convex rigid-body solver. Elias's runtime now supports height-specific 0.84 s drill cycles and measured drill-tip reach; new baked clips are being authored separately.
