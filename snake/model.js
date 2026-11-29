@@ -6,7 +6,7 @@ function snakeRadius(species,z,total,bolus=[]){
   const {width,hl,hw}=snakeDimensions(species),viper=species==="viper",skull=hw*(viper?.97:.90),neck=width*.58;
   if(z<0){
     const t=Math.max(0,Math.min(1,-z/hl));
-    if(viper)return Math.max(.7,hw*(1-.76*Math.pow(t,1.12))); // broad rear jaw, narrowed snout
+    if(viper)return Math.max(.7,skull*(1-.76*Math.pow(t,1.12))); // broad rear jaw, narrowed snout
     return Math.max(.65,t<.32?skull+(hw-skull)*Math.sin(t/.32*Math.PI/2):hw*Math.pow(Math.max(0,1-((t-.32)/.68)**2),.66));
   }
   const t=Math.max(0,Math.min(1,z/Math.max(total,1))),blend=Math.max(0,Math.min(1,z/(width*1.8))),smooth=blend*blend*(3-2*blend);
@@ -57,7 +57,11 @@ function createGame(cfg, seed=123456, saved=null) {
     for(let i=0;i<=5;i++){
       const z=-dimensions.hl*i/5,rad=snakeRadius(cfg.species,z,1,[]),px=x-co*z,py=y-si*z;
       if(cfg.boundary!=="wrap"&&(px-rad<1||py-rad<1||px+rad>W-1||py+rad>H-1))return "Boundary collision";
-      if(solid(cfg.boundary==="wrap"?wrap(px,W):px,cfg.boundary==="wrap"?wrap(py,H):py,rad*.87))return "Obstacle collision";
+      const sx=cfg.boundary==="wrap"?wrap(px,W):px,sy=cfg.boundary==="wrap"?wrap(py,H):py;
+      if(solid(sx,sy,rad*1.12)){
+        for(let j=0;j<12;j++){const t=j*Math.PI/6,xx=px+Math.cos(t)*rad,yy=py+Math.sin(t)*rad;if(solid(cfg.boundary==="wrap"?wrap(xx,W):xx,cfg.boundary==="wrap"?wrap(yy,H):yy,0))return "Obstacle collision";}
+        if(solid(sx,sy,0))return "Obstacle collision";
+      }
     }
     return "";
   }
@@ -75,7 +79,7 @@ function createGame(cfg, seed=123456, saved=null) {
     for(let i=0;i<(classic&&cfg.food==="pellets"?1:classic?3:7);i++)newFood();
   }
   if(!saved)seedWorld();
-  if(!classic)for(const r of s.rocks)r.kind=obstacleKind(r,cfg.habitat);
+  if(!classic){for(const r of s.rocks)r.kind=obstacleKind(r,cfg.habitat);s.plants=s.plants.filter(p=>!solid(p.x,p.y,3));}
   // Backward-compatible transient animation state; saved games retain world and score.
   for(const f of s.food){f.phase=f.phase||0;f.z=f.z||0;f.motion=f.motion||0;f.v=f.v||0;}
   s.capture=s.capture||null;s.marks=Array.isArray(s.marks)?s.marks.filter(p=>p&&Number.isFinite(p.born)):[];s.markClock=Number(s.markClock)||0;
@@ -94,19 +98,29 @@ function createGame(cfg, seed=123456, saved=null) {
       f.t-=dt;const d=distance(f,s.head),fear=d<(cfg.difficulty==="hard"?120:cfg.difficulty==="easy"?55:85);
       f.panic=fear?1:Math.max(0,(f.panic||0)-dt*1.6);
       let desired=f.a;
-      if(fear){
+      if(!classic){
+        f.hideLeft=Math.max(0,(f.hideLeft||0)-dt);
+        if(d<32){f.hideLeft=0;f.shelter=null}
+        if(f.shelter&&distance(f,f.shelter)<6&&d>38&&f.type!=="frog"){
+          f.hideLeft=Math.max(f.hideLeft,.9+(f.type==="mouse"?.55:0));f.shelter=null;f.v=0;
+        }
+      }
+      const hiding=!classic&&f.hideLeft>0&&d>32;
+      if(fear&&!hiding){
         const away=Math.atan2(axisDelta(f.y-s.head.y,H),axisDelta(f.x-s.head.x,W));
         let best=null,bestScore=0;
         for(const p of s.plants){const pd=distance(p,f);if(pd>45||pd<8||distance(p,s.head)<d+10)continue;const a=Math.atan2(axisDelta(p.y-f.y,H),axisDelta(p.x-f.x,W)),score=(45-pd)*Math.max(0,Math.cos(delta(a,away)));if(score>bestScore){best=p;bestScore=score}}
         desired=best?away+delta(Math.atan2(axisDelta(best.y-f.y,H),axisDelta(best.x-f.x,W)),away)*.62:away;
         if(!classic){
-          f.shelter=best?{x:best.x,y:best.y}:null;
+          if(f.shelter&&(distance(f,f.shelter)>65||distance(f.shelter,s.head)<d-4||solid(f.shelter.x,f.shelter.y,5)))f.shelter=null;
+          if(!f.shelter&&best&&!solid(best.x,best.y,5))f.shelter={x:best.x,y:best.y};
+          if(f.shelter&&d>40)desired=Math.atan2(axisDelta(f.shelter.y-f.y,H),axisDelta(f.shelter.x-f.x,W));
           // A stable side preference prevents frame-to-frame indecision and permits evasive turns.
           if(!f.escapeSide)f.escapeSide=((Math.floor(f.x)+Math.floor(f.y))%2?1:-1);
           desired+=Math.sin(s.age*4+f.x*.03)*.22*f.escapeSide;
         }
       }else if(f.t<=0){desired=f.a+(rand()-.5)*2.8;f.t=.8+rand()*2.4}
-      if(!classic&&!fear){f.shelter=null;f.escapeSide=0;}
+      if(!classic&&!fear&&!hiding&&!f.shelter)f.escapeSide=0;
       if(classic){
         f.a+=delta(desired,f.a)*Math.min(1,dt*8);
         f.frame+=dt;if(f.frame<(fear?.22:.65))continue;f.frame=0;
@@ -116,10 +130,12 @@ function createGame(cfg, seed=123456, saved=null) {
       const frog=f.type==="frog",lizard=f.type==="lizard";
       f.idleLeft=Math.max(0,(f.idleLeft||0)-dt);
       f.idleWait=(f.idleWait??(2+(f.x%7)*.45))-dt;
-      if(fear){f.idleLeft=0;f.activity="escape";f.idleWait=2}
+      if(hiding){f.idleLeft=0;f.activity="hide";f.idleWait=2}
+      else if(fear){f.idleLeft=0;f.activity=f.shelter?"seek-cover":"escape";f.idleWait=2}
+      else if(f.shelter){f.activity="seek-cover";desired=Math.atan2(axisDelta(f.shelter.y-f.y,H),axisDelta(f.shelter.x-f.x,W))}
       else if(f.idleLeft<=0&&f.idleWait<=0){f.activity=frog?"rest":lizard?"bask":rand()<.52?"groom":"sniff";f.idleLeft=.65+rand()*1.5;f.idleWait=3+rand()*4}
       else if(f.idleLeft<=0)f.activity="wander";
-      const resting=!fear&&f.idleLeft>0;
+      const resting=hiding||(!fear&&f.idleLeft>0&&!f.shelter);
       f.phase=(f.phase||0)+dt;
       if(frog){
         const cycle=fear?.49:1.65;
@@ -132,7 +148,7 @@ function createGame(cfg, seed=123456, saved=null) {
       const speed=(frog?(fear?76:39):lizard?(fear?68:20):(fear?62:23))*difficulty*f.motion;
       const turn=frog&&f.z>1?1.2:lizard?9:12;
       // Probe the next position, steering along an escape heading rather than bouncing in place.
-      if(resting)desired=f.a;
+      if(resting){desired=f.a;if(hiding){f.v=0;continue}}
       let chosen=desired,best=-Infinity;
       for(const offset of [0,.4,-.4,.8,-.8,1.2,-1.2,1.7,-1.7,2.3,-2.3,Math.PI]){
         const a=desired+offset,co=Math.cos(a),si=Math.sin(a),x=f.x+co*12,y=f.y+si*12;
