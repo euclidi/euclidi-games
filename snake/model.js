@@ -79,7 +79,9 @@ function createGame(cfg, seed=123456, saved=null) {
     for(let i=0;i<n*5&&s.rocks.length<n;i++){let x=(2+Math.floor(rand()*26))*C,y=(2+Math.floor(rand()*16))*C,w=(1+Math.floor(rand()*2))*C,h=C;if(x<255&&x+w>55&&y<210&&y+h>110)continue;if(s.rocks.some(r=>x<r.x+r.w+16&&x+w+16>r.x&&y<r.y+r.h+16&&y+h+16>r.y))continue;s.rocks.push({x,y,w,h,...(!classic?{kind:obstacleKind({x,y,w,h},cfg.habitat)}:{})})}
     if(cfg.habitat!=="arcade")for(let i=0;i<110;i++){let x=8+rand()*464,y=8+rand()*304;if(!solid(x,y,5))s.plants.push({x,y,v:Math.floor(rand()*4),size:3+rand()*8})}
     for(let i=0;i<260;i++)s.trail.push({x:cfg.boundary==="wrap"?wrap(s.head.x-i*2,W):s.head.x-i*2,y:s.head.y,a:0});
-    for(let i=0;i<17;i++)s.body.push({x:s.head.x-i*5,y:s.head.y});
+    const extra=Math.max(0,Math.min(4,Math.floor(Number(cfg.initialSize)||5)-5));s.length+=extra*10;s.goal+=extra*10;
+    for(let i=0;i<extra;i++){const p=s.cells.at(-1);s.cells.push({x:p.x-1,y:p.y})}
+    for(let i=0;i<=Math.floor(s.length/5);i++)s.body.push({x:s.head.x-i*5,y:s.head.y});
     s.prevCells=s.cells.map(p=>({...p}));
     for(let i=0;i<(classic&&cfg.food==="pellets"?1:classic?3:7);i++)newFood();
   }
