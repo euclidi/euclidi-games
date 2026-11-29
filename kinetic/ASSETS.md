@@ -11,3 +11,6 @@ Gaps: coherent medieval timber structures, clothing variants, weapon-specific an
 
 ## Internal courtyard
 Candidate CC0 castle walls/towers, nature trees/stone, food barrels, KayKit ranger, bow and arrow are referenced by the internal courtyard. The extraction script validates archive checksums before use. Actual assembled visual style and scale must be reviewed from browser captures; these are not approved final art. No new generated assets.
+
+## Quaternius mannequin integration
+Use `animation-libraries/v2/Mannequin_F.glb` and non-root-motion `v1/UAL1_Standard.glb` / `v2/UAL2_Standard.glb`. Existing CC0 licenses and source records are retained; no external asset acquisition required. The exact imported skeleton/channel mapping and visual suitability are subject to CI/browser verification. Pistol clips are not treated as archery clips. Bow handling and hand alignment require dedicated work.

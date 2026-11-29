@@ -1,12 +1,14 @@
 import {Engine,Scene,Vector3,Color3,Color4,UniversalCamera,HemisphericLight,DirectionalLight,MeshBuilder,StandardMaterial,PhysicsAggregate,PhysicsShapeType,HavokPlugin,ImportMeshAsync,TransformNode,Quaternion,ShadowGenerator} from '@babylonjs/core';
 import '@babylonjs/loaders/glTF';
 import HavokPhysics from '@babylonjs/havok';
+import {createMotion} from '../src/motion.mjs';
 import {createSession} from '../src/session.mjs';
 import {saveSession,loadSession} from '../src/storage.mjs';
 const $=id=>document.getElementById(id), canvas=$('view'), state={phase:'loading',errors:[],shots:0,hit:0,position:[0,0,0],camera:'first',assets:[]};window.kineticPlay=state;
 const lib='/assets/resource-library/foundations-3d/', models='/kinetic/qa/generated/models/';
 const vec=(a)=>new Vector3(...a), arr=p=>[p.x,p.y,p.z], limit=(n,a,b)=>Math.max(a,Math.min(b,n));
 const session=createSession(), keys=new Set(), shots=new Map(), recoveries=new Map();
+let motion, velocity=Vector3.Zero();
 let engine,scene,cam,actor,body,bow,arrowTemplate,rockTemplate,heldStone,shadow,selected=null,origin='hunter',started=false,first=true,yaw=0,pitch=0,charge=0,charging=false,look=null,clock=0,notice='',noticeUntil=0;
 const targets=[], obstacles=[];
 function tell(message){notice=message;noticeUntil=performance.now()+4500;$('notice').textContent=message}
@@ -19,7 +21,7 @@ async function model(name,url,height,{centered=false,axisFit=false}={}){
  const mesh=data.meshes.filter(m=>m.getTotalVertices()>0);const ext=bounds(mesh);for(const m of mesh){m.receiveShadows=true;shadow?.addShadowCaster(m)}
  state.assets.push({name,vertices:mesh.reduce((n,m)=>n+m.getTotalVertices(),0)});
  const axis=b.size.x>=b.size.y&&b.size.x>=b.size.z?new Vector3(1,0,0):b.size.y>=b.size.z?new Vector3(0,1,0):new Vector3(0,0,1);
- return {pivot,mesh,animations:data.animationGroups||[],size:ext.size,axis};
+ return {pivot,root,mesh,nodes:[...new Set([...data.meshes,...(data.transformNodes||[]),...(data.skeletons||[]).flatMap(s=>s.bones.map(b=>b.getTransformNode?.()||b))])],animations:data.animationGroups||[],size:ext.size,axis};
 }
 function place(m,x,z,y=0,rotation=0){m.pivot.position.set(x,y,z);m.pivot.rotation.y=rotation;m.pivot.computeWorldMatrix(true);return m}
 function physicalObstacle(m,{bounce=.15,score=false,id=m.pivot.name}={}){
@@ -54,6 +56,7 @@ function release(){if(!charging)return;charging=false;const power=charge;charge=
  if(!id){tell('Cannot release: check equipment or ammunition.');refresh();return}
  const temp=item.type==='shortbow'?arrowTemplate:rockTemplate;const visual=cloneVisual(temp,id);visual.position.copyFrom(p);
  if(item.type==='shortbow')visual.rotationQuaternion=fromAxis(temp.axis,d);
+ if(item.type==='stone')motion?.throw();
  shots.set(id,{visual,item:item.uid,kind:item.type,axis:temp.axis});state.shots++;refresh();
 }
 function recover(){const near=[...recoveries].filter(([,p])=>Vector3.Distance(p.visual.position,actor.position)<2.4).sort((a,b)=>Vector3.Distance(a[1].visual.position,actor.position)-Vector3.Distance(b[1].visual.position,actor.position))[0];
@@ -63,11 +66,13 @@ function recover(){const near=[...recoveries].filter(([,p])=>Vector3.Distance(p.
 function switchCamera(){first=!first;state.camera=first?'first':'third';$('perspective').textContent=first?'Third person':'First person'}
 function update(dt){
  if(!started)return;
- const speed=3.4,forward=new Vector3(Math.sin(yaw),0,Math.cos(yaw)),right=new Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+ const crouch=keys.has('c'),speed=crouch?1.6:keys.has('shift')?5.4:3.4,forward=new Vector3(Math.sin(yaw),0,Math.cos(yaw)),right=new Vector3(Math.cos(yaw),0,-Math.sin(yaw));
  let move=forward.scale((keys.has('w')?1:0)-(keys.has('s')?1:0)).add(right.scale((keys.has('d')?1:0)-(keys.has('a')?1:0)));
  const pad=navigator.getGamepads?.()[0];if(pad){move.addInPlace(right.scale(Math.abs(pad.axes[0])>.18?pad.axes[0]:0));move.addInPlace(forward.scale(Math.abs(pad.axes[1])>.18?-pad.axes[1]:0));yaw+=(Math.abs(pad.axes[2])>.18?pad.axes[2]:0)*dt*1.9;pitch=limit(pitch-(Math.abs(pad.axes[3])>.18?pad.axes[3]:0)*dt*1.5,-1.3,1.3);const trigger=(pad.buttons[7]?.value||0)>.25;if(trigger&&!state.trigger)startCharge();if(!trigger&&state.trigger)release();state.trigger=trigger;}
  if(move.lengthSquared()>1)move.normalize();
- actor.moveWithCollisions(move.scale(speed*dt));actor.position.y=.86;actor.position.x=limit(actor.position.x,-8.5,8.5);actor.position.z=limit(actor.position.z,-4.5,17.5);
+ velocity=Vector3.Lerp(velocity,move.scale(speed),1-Math.exp(-dt*12));
+ const before=actor.position.clone();actor.moveWithCollisions(velocity.scale(dt));actor.position.y=.86;actor.position.x=limit(actor.position.x,-8.5,8.5);actor.position.z=limit(actor.position.z,-4.5,17.5);
+ const actual=actor.position.subtract(before);actual.y=0;state.motion=motion.update(dt>0?actual.length()/dt:0,crouch,dt);
  body.pivot.position.copyFrom(actor.position.subtract(new Vector3(0,.86,0)));body.pivot.rotation.y=yaw;body.pivot.setEnabled(!first);
  const eye=actor.position.add(new Vector3(0,.68,0)),d=direction();
  const desired=first?eye:eye.subtract(d.scale(3.4)).add(new Vector3(0,.5,0));cam.position.copyFrom(desired);cam.setTarget(eye.add(d.scale(18)));
@@ -89,7 +94,9 @@ async function init(){
  const hk=await HavokPhysics({locateFile:()=>new URL('./generated/HavokPhysics.wasm',import.meta.url).href});scene.enablePhysics(new Vector3(0,-9.81,0),new HavokPlugin(true,hk));
  const ground=MeshBuilder.CreateGround('courtyard surface',{width:22,height:26},scene);ground.position.z=6;ground.material=material('packed earth','#82755d');ground.receiveShadows=true;ground.checkCollisions=true;new PhysicsAggregate(ground,PhysicsShapeType.BOX,{mass:0},scene);
  actor=MeshBuilder.CreateBox('hidden collision hull',{width:.65,height:1.72,depth:.65},scene);actor.isVisible=false;actor.position.set(0,.86,0);actor.ellipsoid=new Vector3(.325,.86,.325);actor.ellipsoidOffset=Vector3.Zero();
- body=await model('ranger',lib+'fps-and-archery/kaykit/Characters/gltf/Ranger.glb',1.72);
+ const ual=lib+'quaternius/animation-libraries/';
+ body=await model('quaternius-female-mannequin',ual+'v2/Mannequin_F.glb',1.72);
+ for(const g of body.animations)g.stop();motion=await createMotion(scene,body,ual);state.motionAudit=motion.audit;
  bow=await model('bow',lib+'fps-and-archery/kaykit/Assets/gltf/bow_withString.gltf',1.05,{centered:true});
  arrowTemplate=await model('arrow-template',lib+'fps-and-archery/kaykit/Assets/gltf/arrow_bow.gltf',.65,{centered:true,axisFit:true});arrowTemplate.pivot.setEnabled(false);
  rockTemplate=await model('stone-template',models+'nature-kit/rock-smalla.glb',.18,{centered:true,axisFit:true});rockTemplate.pivot.setEnabled(false);heldStone=cloneVisual(rockTemplate,'held-stone');heldStone.setEnabled(false);
@@ -105,7 +112,7 @@ $('begin').onclick=()=>{origin=$('origin').value;session.begin(origin);started=t
 $('bow').onclick=()=>choose('shortbow');$('stone').onclick=()=>choose('stone');$('perspective').onclick=switchCamera;$('recover').onclick=recover;
 $('save').onclick=async()=>{try{await saveSession('courtyard',session);tell('Character saved')}catch(e){tell(e.message)}};
 $('load').onclick=async()=>{try{if(shots.size){tell('Finish the current shot first');return}const v=await loadSession('courtyard',session);if(!v){tell('No save');return}for(const r of recoveries.values())r.visual.dispose();recoveries.clear();selected=v.character.inventory.find(x=>x.available!==false)?.uid||null;refresh();tell('Character loaded')}catch(e){tell(e.message)}};
-addEventListener('keydown',e=>{if(!started||e.target?.tagName==='SELECT')return;const k=e.key.toLowerCase();if(['w','a','s','d',' ','v','e'].includes(k))e.preventDefault();keys.add(k);if(k===' '&&!e.repeat)startCharge();if(k==='v'&&!e.repeat)switchCamera();if(k==='e'&&!e.repeat)recover()});
+addEventListener('keydown',e=>{if(!started||e.target?.tagName==='SELECT')return;const k=e.key.toLowerCase();if(['w','a','s','d',' ','v','e','shift','c'].includes(k))e.preventDefault();keys.add(k);if(k===' '&&!e.repeat)startCharge();if(k==='v'&&!e.repeat)switchCamera();if(k==='e'&&!e.repeat)recover()});
 addEventListener('keyup',e=>{keys.delete(e.key.toLowerCase());if(e.key===' ')release()});addEventListener('blur',()=>{keys.clear();charging=false;charge=0});
 canvas.addEventListener('pointerdown',e=>{look={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(!look||look.id!==e.pointerId)return;yaw+=(e.clientX-look.x)*.004;pitch=limit(pitch-(e.clientY-look.y)*.004,-1.3,1.3);look.x=e.clientX;look.y=e.clientY});

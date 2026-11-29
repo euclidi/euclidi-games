@@ -12,6 +12,7 @@ for(const viewport of [{width:1280,height:720},{width:412,height:915}]){
  await page.waitForFunction(()=>['ready','failed'].includes(window.kineticPlay?.phase),{},{timeout:120000});
  check('scene initializes',(await page.evaluate(()=>window.kineticPlay.phase))==='ready');await page.locator('#begin').click();
  await page.waitForFunction(()=>window.kineticPlay.phase==='playing');
+ check('mannequin and seven mapped animation groups',await page.evaluate(()=>window.kineticPlay.assets.some(a=>a.name==='quaternius-female-mannequin')&&Object.keys(window.kineticPlay.motionAudit).length===7&&Object.values(window.kineticPlay.motionAudit).every(a=>a.matched>=8&&a.matched/a.total>=.65)));
  check('starting bow and ammo',await page.evaluate(()=>window.kineticPlay.selected==='shortbow'&&window.kineticPlay.ammo===8));
  if(mobile){const b=await page.locator('#fire').boundingBox();await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.waitForTimeout(1250);await page.mouse.up()}else{await page.keyboard.down('Space');await page.waitForTimeout(1250);await page.keyboard.up('Space')}
  await page.waitForFunction(()=>window.kineticPlay.lastImpact!=null,{},{timeout:15000});
@@ -23,6 +24,8 @@ for(const viewport of [{width:1280,height:720},{width:412,height:915}]){
  const start=await page.evaluate(()=>window.kineticPlay.position[2]);
  if(mobile){const b=await page.locator('[data-key=w]').boundingBox();await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.waitForTimeout(500);await page.mouse.up()}else{await page.keyboard.down('w');await page.waitForTimeout(500);await page.keyboard.up('w')}
  check('movement changes player location',await page.evaluate(z=>window.kineticPlay.position[2]>z+.1,start));
+ check('motion weights change during locomotion',await page.evaluate(()=>window.kineticPlay.motion.walk+window.kineticPlay.motion.jog>.2));
+ await page.waitForFunction(()=>window.kineticPlay.motion.idle>.95,{},{timeout:4000});
  await page.locator('#perspective').click();check('camera toggle',await page.evaluate(()=>window.kineticPlay.camera==='third'));
  await page.screenshot({path:new URL('courtyard-third-'+viewport.width+'.png',out).pathname});
  await page.locator('#perspective').click();await page.locator('#stone').click();check('stone acquisition',await page.evaluate(()=>window.kineticPlay.selected==='stone'));
