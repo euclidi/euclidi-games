@@ -1,6 +1,6 @@
 /* SNAKE LCD Organic v0.1 — direct WebGL 2 pixel renderer */
 (function boot(){
-  const $=id=>document.getElementById(id),W=480,H=320,version="0.1.12",key="snake-lcd-v1",clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),fmt=n=>String(Math.floor(n)).padStart(4,"0");
+  const $=id=>document.getElementById(id),W=480,H=320,version="0.1.13",key="snake-lcd-v1",clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),fmt=n=>String(Math.floor(n)).padStart(4,"0");
   const palettes={olive:["#aab77c","#25351f"],gameboy:["#9bbc0f","#0f380f"],graphite:["#c0c3bc","#252a28"],amber:["#ceba82","#4b341d"],ice:["#b5cdd5","#274353"],inverse:["#26332b","#b8d3af"]};
   const base={mode:"classic",classicArt:"8-bit",tracks:true,movement:"grid",food:"pellets",habitat:"arcade",growth:"instant",boundary:"wall",obstacles:0,speed:96,sensitivity:1,difficulty:"normal",species:"grass",pattern:"diamond",initialSize:5,palette:"auto",grid:.16,presentation:"auto",paper:"#aab77c",ink:"#25351f",contrast:1,ghost:.02,pixel:1,control:"pad",sound:true,music:true,organicAudio:true,ambience:true,preyAudio:true,volume:.35,reduced:matchMedia("(prefers-reduced-motion: reduce)").matches};
   let store={};try{store=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}
@@ -48,7 +48,7 @@
   const shades=[0,65,120,185,240];
   function sprite(mask,x,y,a=0,scale=1,flip=false){let h=mask.length,w=mask[0].length,c=Math.cos(a),s=Math.sin(a);for(let j=0;j<h;j++)for(let i=0;i<w;i++){let v=Number(mask[j][i]);if(!v)continue;let xx=(i-(w-1)/2)*scale,yy=(j-(h-1)/2)*scale*(flip?-1:1);for(let oy=0;oy<scale;oy++)for(let ox=0;ox<scale;ox++)put(Math.round(x+c*xx-s*yy)+ox,Math.round(y+s*xx+c*yy)+oy,shades[v])}}
   function presentation(g){if(g.cfg.mode==="classic")return "classic";if(g.cfg.mode==="organic")return "organic";return g.cfg.presentation==="classic"||g.cfg.presentation==="organic"?g.cfg.presentation:g.classic?"classic":"organic"}
-  function currentPalette(mode){let k=cfg.palette==="auto"?(mode==="classic"?"gameboy":"olive"):cfg.palette;return k==="custom"?[cfg.paper,cfg.ink]:palettes[k]||palettes.olive}
+  function currentPalette(mode){let k=cfg.palette==="auto"?(mode==="classic"?(cfg.classicArt==="64-bit"?"graphite":cfg.classicArt==="Modern"?"ice":"gameboy"):"olive"):cfg.palette;return k==="custom"?[cfg.paper,cfg.ink]:palettes[k]||palettes.olive}
   function ground(s,c,style){pixels.fill(0);depth.fill(1e5);for(let i=0;i<4800;i++){let x=(i*137+Math.floor(i/11)*19)%W,y=(i*71+Math.floor(i/7)*29)%H;if(style!=="classic"&&c.habitat!=="arcade")put(x,y,10+(i%4)*4)}
     if(style!=="classic"&&c.habitat==="wetlands")for(let y=12;y<H;y+=13)for(let x=(y*13)%24;x<W;x+=24){line(x,y,x+7,y,24);put(x+9,y+1,20)}
     if(style!=="classic")for(const p of s.plants){if(c.habitat==="desert"){sprite(masks.cactus,p.x,p.y,(p.v-1.5)*.19,1)}else{grassTuft(p,s.age,true);grassTuft(p,s.age,false)}}
@@ -59,6 +59,7 @@
       else{put(p.x,p.y,ink);for(const side of [-1,0,1])put(p.x+co*1.6-si*side,p.y+si*1.6+co*side,ink*.83);if(p.type==="lizard"||p.type==="frog")put(p.x+co*3,p.y+si*3,ink*.65)}
     }
     for(const r of s.rocks){
+      if(style==="classic"&&volumetricArt(c))continue;
       if(c.mode==="classic"||c.movement==="grid"){for(let y=0;y<r.h;y++)for(let x=0;x<r.w;x++){let edge=x<2||y<2||x>=r.w-2||y>=r.h-2;let n=((x*19+y*43+r.x*7)^((x+y)*13))&15;put(r.x+x,r.y+y,edge?145:y<4?185:55+n*4)}continue}
       for(let y=r.y-4;y<=r.y+r.h+7;y++)for(let x=r.x-4;x<=r.x+r.w+7;x++)if(rockField(r,x-3,y-3)<1.05)put(x,y,44);
       for(let y=r.y-4;y<=r.y+r.h+4;y++)for(let x=r.x-4;x<=r.x+r.w+4;x++){
@@ -77,7 +78,56 @@
     const size=p.size||7,bx=p.bx||0,by=p.by||0;for(let i=0;i<5;i++){if(front&&i%2===0)continue;const a=(p.v||0)*.73+i*2.399,rootX=p.x+Math.cos(a)*1.9,rootY=p.y+Math.sin(a)*1.7,h=size*(.52+.11*i),sway=cfg.reduced?0:Math.sin(time*1.6+p.x*.09+i)*.65,dx=Math.cos(a)*h*.54+bx+sway,dy=Math.sin(a)*h*.44-h*.57+by;let px=rootX,py=rootY;for(let t=1;t<=5;t++){let q=t/5,x=rootX+dx*q*q,y=rootY+dy*q;if(shadow){line(px+2,py+2,x+2+q*3,y+2+q*2,28+Math.round(q*15))}else{line(px,py,x,y,Math.round((front?93:115)+i*11-q*25));if(t<3&&i%2===0)put(x+1,y,86)}px=x;py=y}}}
   function gridDelta(d,n,c){return c.boundary==="wrap"?((d+n/2)%n+n)%n-n/2:d}
   function gridCoord(x,n,c){return c.boundary==="wrap"?((x%n)+n)%n:x}
-  function classicSnake(g){if((g.cfg.classicArt||"8-bit")!=="8-bit"){classicIllustrated(g);return}const pts=g.classic?g.s.cells.map(p=>({x:p.x*16+8,y:p.y*16+8})):g.visualBody().filter((_,i)=>i%3===0);for(let i=pts.length-1;i>=0;i--){let p=pts[i],x=Math.round(p.x)-6,y=Math.round(p.y)-6;rect(x,y,13,13,226);if(i>0&&g.classic){const q=pts[i-1],dx=gridDelta(q.x-p.x,W,g.cfg),dy=gridDelta(q.y-p.y,H,g.cfg);if(Math.abs(dx)+Math.abs(dy)===16){for(let k=0;k<=16;k++)for(let j=-3;j<=3;j++)put(gridCoord(Math.round(p.x+dx*k/16+(dy?j:0)),W,g.cfg),gridCoord(Math.round(p.y+dy*k/16+(dx?j:0)),H,g.cfg),226)}}if(i===0){const a=g.s.head.a||0;for(const sign of [-1,1]){const ex=Math.round(p.x+Math.cos(a)*3-Math.sin(a)*sign*3),ey=Math.round(p.y+Math.sin(a)*3+Math.cos(a)*sign*3);replace(ex,ey,0);replace(ex+1,ey,0)}}}}
+  function volumetricArt(c){return c.classicArt==="64-bit"||c.classicArt==="Modern"}
+  // Actual 3D meshes, projected into the shared indexed LCD with a depth buffer.
+  function classicVolume(g){
+    const c=g.cfg,s=g.s,modern=c.classicArt==="Modern",sides=modern?16:6,step=modern?2:4;
+    const wrap=c.boundary==="wrap",proj=v=>[v[0],v[1]-v[2]*.48,-v[2],v[3]];
+    const ink=(nx,ny,nz,base)=>clamp(base+58*(nx*.40+ny*.52-nz*.75),45,245);
+    function triangle(A,B,C,flat=false,pattern=0){
+      const a=proj(A),b=proj(B),c0=proj(C),den=(b[1]-c0[1])*(a[0]-c0[0])+(c0[0]-b[0])*(a[1]-c0[1]);if(Math.abs(den)<.00001)return;
+      const x0=Math.floor(Math.min(a[0],b[0],c0[0])),x1=Math.ceil(Math.max(a[0],b[0],c0[0])),y0=Math.floor(Math.min(a[1],b[1],c0[1])),y1=Math.ceil(Math.max(a[1],b[1],c0[1]));
+      for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+        const u=((b[1]-c0[1])*(x-c0[0])+(c0[0]-b[0])*(y-c0[1]))/den,v=((c0[1]-a[1])*(x-c0[0])+(a[0]-c0[0])*(y-c0[1]))/den,w=1-u-v;
+        if(u<-.0001||v<-.0001||w<-.0001)continue;
+        const px=wrap?gridCoord(x,W,g.cfg):x,py=wrap?gridCoord(y,H,g.cfg):y;if(px<0||px>=W||py<0||py>=H)continue;const i=py*W+px,z=u*a[2]+v*b[2]+w*c0[2];
+        if(z>=depth[i])continue;depth[i]=z;
+        let shade=flat?Math.round((a[3]+b[3]+c0[3])/3/20)*20:u*a[3]+v*b[3]+w*c0[3];
+        if(pattern&&modern)shade+=((px*13+py*7)%11===0?8:0);
+        replace(px,py,clamp(Math.round(shade),0,255));
+      }
+    }
+    function quad(a,b,c,d,pattern=0){triangle(a,b,c,!modern,pattern);triangle(a,c,d,!modern,pattern)}
+    function ball(x,y,z,rx,ry,rz,base,rot=0){
+      const rings=modern?8:4,N=modern?14:6,verts=[];
+      for(let j=0;j<=rings;j++){const ph=Math.PI*j/rings,ring=[];for(let i=0;i<N;i++){const th=i*Math.PI*2/N,nx=Math.sin(ph)*Math.cos(th),ny=Math.sin(ph)*Math.sin(th),nz=Math.cos(ph),u=nx*rx,v=ny*ry;
+        ring.push([x+u*Math.cos(rot)-v*Math.sin(rot),y+u*Math.sin(rot)+v*Math.cos(rot),z+nz*rz,ink(nx*Math.cos(rot)-ny*Math.sin(rot),nx*Math.sin(rot)+ny*Math.cos(rot),nz,base)]);}verts.push(ring);}
+      for(let j=1;j<=rings;j++)for(let i=0;i<N;i++){let k=(i+1)%N;quad(verts[j-1][i],verts[j-1][k],verts[j][k],verts[j][i]);}
+    }
+    function shadow(x,y,r){for(const dx of wrap?[-W,0,W]:[0])for(const dy of wrap?[-H,0,H]:[0])if(x+dx>-16&&x+dx<W+16&&y+dy>-16&&y+dy<H+16)ellipse(x+dx+2,y+dy+2,r+1,r*.68,modern?48:58)}
+    for(let y=4;y<H;y+=8)for(let x=4;x<W;x+=8){const n=((x*19+y*37)^(x*y))&31;if(modern){if(n<8){put(x,y,24+n);put(x+1,y+1,20+n)}if(n===12)line(x,y,x+2,y-3,35)}else if(n<9){rect(x,y,2,2,29+n);put(x+3,y,18)}}
+    for(const r of s.rocks){const h=modern?6:8,x=r.x,y=r.y,w=r.w,l=r.h;const v=(x,y,z,k)=>[x,y,z,k];
+      quad(v(x,y+l,0,160),v(x+w,y+l,0,160),v(x+w,y+l,h,175),v(x,y+l,h,175));
+      quad(v(x+w,y,0,192),v(x+w,y+l,0,192),v(x+w,y+l,h,175),v(x+w,y,h,175));
+      quad(v(x,y,h,105),v(x+w,y,h,121),v(x+w,y+l,h,142),v(x,y+l,h,124),1);
+    }
+    for(const f of s.food){shadow(f.x,f.y,5);const bob=c.reduced?0:Math.sin(s.age*4+f.x*.1)*.65;ball(f.x,f.y,5+bob,4.8,4.5,4.6,169);ball(f.x+1,f.y,10+bob,1,1,1.9,200);if(modern)ball(f.x+3,f.y-1,10+bob,2.5,.9,.55,142,.5)}
+    const raw=g.classic?s.cells.map(p=>({x:p.x*16+8,y:p.y*16+8})):g.visualBody().filter((_,i)=>i%3===0);if(!raw.length)return;
+    const path=[{...raw[0]}];for(let i=1;i<raw.length;i++){const q=path.at(-1),p=raw[i];path.push({x:q.x+gridDelta(p.x-raw[i-1].x,W,c),y:q.y+gridDelta(p.y-raw[i-1].y,H,c)})}
+    const points=[path[0]];
+    for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/step));for(let j=1;j<=n;j++)points.push({x:a.x+(b.x-a.x)*j/n,y:a.y+(b.y-a.y)*j/n})}
+    for(let i=0;i<points.length;i++){const p=points[i],t=i/Math.max(1,points.length-1),r=5.4*Math.min(1,.28+(1-t)*4);shadow(gridCoord(p.x,W,c),gridCoord(p.y,H,c),r)}
+    const rings=[];
+    for(let i=0;i<points.length;i++){
+      const p=points[i],before=points[Math.max(0,i-1)],after=points[Math.min(points.length-1,i+1)],a=Math.atan2(after.y-before.y,after.x-before.x),t=i/Math.max(1,points.length-1),r=5.5*Math.min(1,.26+(1-t)*4),ring=[];
+      for(let k=0;k<sides;k++){const ph=k*Math.PI*2/sides,n=Math.cos(ph),nz=Math.sin(ph),z=r*.92+nz*r*.9,base=modern?158+((Math.floor(i/3)%5===0)?20:0):158+((Math.floor(i/2)%4===0)?24:0);ring.push([p.x-Math.sin(a)*n*r,p.y+Math.cos(a)*n*r,z,ink(-Math.sin(a)*n,Math.cos(a)*n,nz,base)])}
+      rings.push(ring);
+    }
+    for(let j=1;j<rings.length;j++)for(let k=0;k<sides;k++){const l=(k+1)%sides;quad(rings[j-1][k],rings[j-1][l],rings[j][l],rings[j][k],1)}
+    const head=path[0],a=s.head.a||0,co=Math.cos(a),si=Math.sin(a);ball(head.x+co*1.2,head.y+si*1.2,5,6.6,5.2,4.7,150,a);
+    for(const side of [-1,1]){const x=head.x+co*3-si*side*3.2,y=head.y+si*3+co*side*3.2;ball(x,y,8,1.35,1.35,1.25,241);if(modern)ball(x+co*.55,y+si*.55,9,.65,.65,.5,68)}
+  }
+  function classicSnake(g){if(volumetricArt(g.cfg)){classicVolume(g);return}if((g.cfg.classicArt||"8-bit")!=="8-bit"){classicIllustrated(g);return}const pts=g.classic?g.s.cells.map(p=>({x:p.x*16+8,y:p.y*16+8})):g.visualBody().filter((_,i)=>i%3===0);for(let i=pts.length-1;i>=0;i--){let p=pts[i],x=Math.round(p.x)-6,y=Math.round(p.y)-6;rect(x,y,13,13,226);if(i>0&&g.classic){const q=pts[i-1],dx=gridDelta(q.x-p.x,W,g.cfg),dy=gridDelta(q.y-p.y,H,g.cfg);if(Math.abs(dx)+Math.abs(dy)===16){for(let k=0;k<=16;k++)for(let j=-3;j<=3;j++)put(gridCoord(Math.round(p.x+dx*k/16+(dy?j:0)),W,g.cfg),gridCoord(Math.round(p.y+dy*k/16+(dx?j:0)),H,g.cfg),226)}}if(i===0){const a=g.s.head.a||0;for(const sign of [-1,1]){const ex=Math.round(p.x+Math.cos(a)*3-Math.sin(a)*sign*3),ey=Math.round(p.y+Math.sin(a)*3+Math.cos(a)*sign*3);replace(ex,ey,0);replace(ex+1,ey,0)}}}}
   function classicIllustrated(g){
     if(g.cfg.classicArt==="32-bit"&&g.classic){
       const s=g.s,c=g.cfg,points=[];
@@ -223,7 +273,7 @@
     const s=g.s,c=g.cfg,style=presentation(g);ground(s,c,style);
     for(const f of s.food){
       if(f.type==="pellet"||style==="classic"){
-        if(style==="classic"){classicFood(f,c)}
+        if(style==="classic"){if(!volumetricArt(c))classicFood(f,c)}
         else sprite(masks.pellet,f.x,f.y,0,1);continue
       }
       prey(f,c);
@@ -247,9 +297,9 @@
   }
   function applyPalette(){let p=currentPalette(settingOpen()?previewMode:game?presentation(game):"classic");document.documentElement.style.setProperty("--paper",p[0]);document.documentElement.style.setProperty("--ink",p[1]);$("pad").hidden=cfg.control!=="pad";$("stick").hidden=cfg.control!=="stick";$("sound").textContent=cfg.sound?"SOUND ON":"SOUND OFF";save()}
   function audio(){try{if(!ctx){let A=window.AudioContext||window.webkitAudioContext;if(A)ctx=new A()}if(ctx?.state==="suspended")ctx.resume().catch(()=>{})}catch(e){console.warn("Audio unavailable",e)}}
-  function tone(event){if(!cfg.sound||!ctx||ctx.state!=="running")return;let notes=event==="death"?[220,165,82]:event==="prey"?[330,440,660]:event==="eat"?[660,880]:[196];let t=ctx.currentTime;notes.forEach((n,i)=>{let o=ctx.createOscillator(),gain=ctx.createGain();o.type=game&&presentation(game)==="organic"?"sine":"square";o.frequency.value=n;gain.gain.setValueAtTime(.001,t+i*.075);gain.gain.exponentialRampToValueAtTime(Math.max(.001,Number(cfg.volume)*(event==="rustle"?.025:.085)),t+i*.075+.012);gain.gain.exponentialRampToValueAtTime(.001,t+i*.075+.085);o.connect(gain).connect(ctx.destination);o.start(t+i*.075);o.stop(t+i*.075+.09)})}
+  function tone(event){if(!cfg.sound||!ctx||ctx.state!=="running")return;let notes=event==="death"?[220,165,82]:event==="prey"?[330,440,660]:event==="eat"?[660,880]:[196];let t=ctx.currentTime;notes.forEach((n,i)=>{let o=ctx.createOscillator(),gain=ctx.createGain();o.type=game&&presentation(game)==="organic"?"sine":game&&volumetricArt(game.cfg)?(game.cfg.classicArt==="Modern"?"sine":"triangle"):"square";o.frequency.value=n;gain.gain.setValueAtTime(.001,t+i*.075);gain.gain.exponentialRampToValueAtTime(Math.max(.001,Number(cfg.volume)*(event==="rustle"?.025:.085)),t+i*.075+.012);gain.gain.exponentialRampToValueAtTime(.001,t+i*.075+.085);o.connect(gain).connect(ctx.destination);o.start(t+i*.075);o.stop(t+i*.075+.09)})}
   function configFor(mode){if(mode==="classic")return{...cfg,mode,movement:"grid",food:"pellets",habitat:"arcade",growth:"instant"};if(mode==="organic")return{...cfg,mode,movement:"organic",food:"prey",habitat:cfg.habitat==="arcade"?"grassland":cfg.habitat,growth:"biological"};return{...cfg,mode:"custom"}}
-  function start(mode,resume=false){if(renderer==="unavailable"){$("message").textContent="Display unavailable. Try another browser or enable graphics support.";return}audio();let c=resume?{...base,...saved.cfg}:configFor(mode);game=createGame(c,Date.now()>>>0,resume?saved.state:null);if(!resume&&Number(c.initialSize)>5){let n=Number(c.initialSize)-5;game.s.goal+=n*10;game.s.length+=n*10;for(let i=0;i<n;i++){let p=game.s.cells.at(-1);game.s.cells.push({x:p.x-1,y:p.y})}game.s.prevCells=game.s.cells.map(p=>({...p}))}history.fill(0);running=true;paused=false;failed=false;menu=false;acc=0;saveAt=0;$("overlay").hidden=true;$("pause").textContent="PAUSE";$("modeTitle").textContent=game.classic?"Classic / grid":"Organic / continuous";$("notes").textContent=game.classic?"Collect food. No reversing into your own body. Speed rises with score.":"Steer around obstacles, hunt moving prey, and keep hunger above zero.";bootTime=mode==="classic"&&!resume?(cfg.reduced?.35:1.15):0;$("classicBoot").hidden=bootTime===0;$("bootTitle").textContent="SNAKE";$("bootHint").textContent="INITIALIZING";applyPalette();tone("menu");updateHUD(true)}
+  function start(mode,resume=false){if(renderer==="unavailable"){$("message").textContent="Display unavailable. Try another browser or enable graphics support.";return}audio();let c=resume?{...base,...saved.cfg}:configFor(mode);game=createGame(c,Date.now()>>>0,resume?saved.state:null);if(!resume&&Number(c.initialSize)>5){let n=Number(c.initialSize)-5;game.s.goal+=n*10;game.s.length+=n*10;for(let i=0;i<n;i++){let p=game.s.cells.at(-1);game.s.cells.push({x:p.x-1,y:p.y})}game.s.prevCells=game.s.cells.map(p=>({...p}))}history.fill(0);running=true;paused=false;failed=false;menu=false;acc=0;saveAt=0;$("overlay").hidden=true;$("pause").textContent="PAUSE";$("modeTitle").textContent=game.classic?"Classic / "+(game.cfg.classicArt||"8-bit"):"Organic / continuous";$("notes").textContent=game.classic?"Collect food. No reversing into your own body. Speed rises with score.":"Steer around obstacles, hunt moving prey, and keep hunger above zero.";bootTime=mode==="classic"&&!resume?(cfg.reduced?.35:1.15):0;$("classicBoot").hidden=bootTime===0;$("bootTitle").textContent="SNAKE";$("bootHint").textContent="INITIALIZING";applyPalette();tone("menu");updateHUD(true)}
   function openMenu(message="Classic arcade or living survival."){bootTime=0;$("classicBoot").hidden=true;soundscape.stop();snapshot();running=false;menu=true;paused=false;$("overlay").hidden=false;$("message").textContent=message;$("resume").hidden=!saved;$("pause").textContent="PAUSE";$("status").textContent="STANDBY"}
   function pause(){if(menu||failed)return;paused=!paused;running=!paused;$("pause").textContent=paused?"RESUME":"PAUSE";$("status").textContent=paused?"PAUSED":"ACTIVE";if(paused){soundscape.stop();snapshot()}}
   let hudAt=-1,hudState="";
@@ -258,7 +308,7 @@
   const groups=[
     ["Game", [["presentation","Presentation","select",["auto","classic","organic"]],["movement","Movement","select",["grid","organic"]],["food","Food","select",["pellets","prey","mixed"]],["habitat","Habitat","select",["arcade","grassland","desert","wetlands"]],["growth","Growth","select",["instant","biological"]],["boundary","Boundary","select",["wall","wrap"]],["obstacles","Extra obstacles","range",0,12,1],["difficulty","Difficulty","select",["easy","normal","hard"]],["speed","Speed","range",45,155,5]]],
     ["Snake", [["species","Species","select",["grass","viper","python"]],["pattern","Scale pattern","select",["diamond","banded","speckled","plain"]],["initialSize","Initial size","range",5,9,1]]],
-    ["Display", [["classicArt","Classic art","select",["8-bit","16-bit","32-bit"]],["palette","Palette","select",["auto",...Object.keys(palettes),"custom"]],["paper","Custom background","color"],["ink","Custom ink","color"],["contrast","Contrast","range",.6,1.7,.1],["ghost","Persistence","range",0,.75,.01],["pixel","Pixel size","select",[1,2,3]],["grid","Classic grid","range",0,.5,.05],["tracks","Terrain tracks","checkbox"]]],
+    ["Display", [["classicArt","Classic art","select",["8-bit","16-bit","32-bit","64-bit","Modern"]],["palette","Palette","select",["auto",...Object.keys(palettes),"custom"]],["paper","Custom background","color"],["ink","Custom ink","color"],["contrast","Contrast","range",.6,1.7,.1],["ghost","Persistence","range",0,.75,.01],["pixel","Pixel size","select",[1,2,3]],["grid","Classic grid","range",0,.5,.05],["tracks","Terrain tracks","checkbox"]]],
     ["Controls", [["control","Touch control","select",["pad","stick","swipe"]],["sensitivity","Turn sensitivity","range",.6,1.5,.1],["reduced","Reduced motion","checkbox"]]],
     ["Sound", [["sound","Master audio","checkbox"],["music","Classic music","checkbox"],["organicAudio","Organic sounds","checkbox"],["ambience","Habitat ambience","checkbox"],["preyAudio","Prey proximity","checkbox"],["volume","Master volume","range",0,1,.05]]]
   ];
@@ -310,5 +360,5 @@
   }
   function frame(ms){requestAnimationFrame(frame);let dt=Math.min(.05,(ms-(last||ms))/1000);last=ms;gamepad();if(running&&game&&bootTime>0){bootTime=Math.max(0,bootTime-dt);$("bootTitle").textContent=bootTime>.48?"SNAKE":"READY";$("bootHint").textContent=bootTime>.48?"LCD-01 / CLASSIC":"GET READY";$("classicBoot").hidden=bootTime<=0;}else if(running&&game){acc+=dt;while(acc>=1/120){game.step(1/120);acc-=1/120;let event=game.consume();if(event&&event!=="death")tone(event);if(game.s.dead){finish();break}}if(running){best[game.cfg.mode]=Math.max(best[game.cfg.mode]||0,game.s.score);if(game.s.age-saveAt>4){saveAt=game.s.age;snapshot();save()}}updateHUD()}soundscape.update(ctx,game,cfg,running&&bootTime===0&&!settingOpen());if(settingOpen()&&!$("settingsPreview").hidden){if(ms-previewLast>32||!previewGame)renderPreview(ms)}else render(game||idle);window.__snake={version,mode:game?.cfg.mode,presentation:game?presentation(game):null,booting:bootTime>0,running,score:game?.s.score||0,state:game?.s,renderer}}
   requestAnimationFrame(frame);
-  if(location.protocol==="https:"&&"serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=0.1.12").catch(()=>{});
+  if(location.protocol==="https:"&&"serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=0.1.13").catch(()=>{});
 })();
