@@ -1,7 +1,7 @@
 // Sample-based, gesture-unlocked, quiet environmental mix.
 // All audio ships locally; source provenance is in assets/audio/CREDITS.md.
 const CUES={click:.20,confirm:.25,error:.16,switch:.17,back:.15,door:.22,coins:.24,step0:.105,step1:.105,step2:.10};
-const LOOPS={street:.22,interior:.13,night:.13};
+const LOOPS={street:.15,interior:.10,night:.10};
 export class TownSound{
  constructor(){this.context=null;this.enabled=false;this.buffers=new Map();this.pending=new Map();this.layers=new Map();this.desired='street';this.lastStep=0;this.stepDistance=0;this.stepIndex=0;this.lastCue=0}
  async load(name){
@@ -15,7 +15,7 @@ export class TownSound{
   if(!on){if(this.master)this.master.gain.setTargetAtTime(0,this.context.currentTime,.07);return}
   try{if(!this.context){this.context=new (window.AudioContext||window.webkitAudioContext)();this.master=this.context.createGain();this.master.gain.value=0;this.master.connect(this.context.destination)}
    await this.context.resume();if(!this.enabled)return;
-   this.master.gain.setTargetAtTime(.8,this.context.currentTime,.08);
+   this.master.gain.setTargetAtTime(.72,this.context.currentTime,.08);
    for(const name of Object.keys(CUES))this.load(name);
    await this.ambience(this.desired);
   }catch{this.enabled=false}
