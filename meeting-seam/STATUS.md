@@ -21,3 +21,8 @@ Nine model sources and a SpriteKiln baking workflow are committed. The runtime l
 
 ## 0.5.1 — baked model orientation correction
 Inspected the published 0.5 atlas images: the cart and rail were rendered end-on, and Arthur's wrist-relative pick never reached an overhead pose. Rotated the cart and rail models into the side-view plane, preserved the cart sprite aspect ratio instead of forcing a fixed height, authored an overhead pick windup with a world-oriented wrist tool bone, and added a pick-tip socket for future contact measurement. Cache-busted the atlas loads. 0.5 simulation tests and asset bake passed; 0.5.1 geometry and motion need a fresh bake and visual assessment. No new cloth solver or exact pick-tip IK is claimed.
+
+## 0.6 — weighted overhead swing
+- Authored six full-body pose states per swing, blended at rig-channel level with cosine easing, with high/mid/low contact variants. 36 frames per variant at 40 ms; slower anticipation, compressed impact acceleration, recoil and recovery. No image-opacity crossfade.
+- Increased initial tunnel height from 68 to 104 world pixels and added autonomous roof/face trimming for swing clearance. The core selects a stance using the measured atlas pick-tip socket and only strikes near solid rock. A short trim action handles unreachable extremities. New atlas data requires a successful rebake; fallback profile is approximate.
+- Impact event drives weight-scaled sound, independent of excavation count. Browser and subjective motion quality remain to be verified.

@@ -60,7 +60,7 @@ jobs:
               assert(state.layers.indexOf('foregroundActors')<state.layers.indexOf('backgroundLighting'));
               if(process.env.REQUIRE_FRESH==='true'){
                 assert(state.clips.every(x=>x.walk===24),'rebake did not publish 24-frame walk cycles');
-                assert.equal(state.clips[0].mine,24);
+                assert.equal(state.clips[0].mine,36);assert.equal(state.clips[0].mine_high,36);assert.equal(state.clips[0].mine_low,36);
               }
               await page.locator('[data-speed="12"]').click();
               await page.waitForFunction(()=>window.meetingSeam.state.removed>70,{},{timeout:30000});

@@ -45,7 +45,7 @@ jobs:
               assert d['spritekiln']['frame_size']==128
               assert all(a in d['spritekiln']['animations'] for a in ('idle','walk','mine','work'))
               if name == 'arthur':
-                  assert all('pick_tip' in v['sockets'] for v in d['spritekiln']['animations']['mine']['directions'].values())
+                  assert all(len(v['frames']) == 36 and 'pick_tip' in v['sockets'] for clip in ('mine','mine_high','mine_low') for v in d['spritekiln']['animations'][clip]['directions'].values())
               assert im.width>=128 and im.height>=128 and im.mode=='RGBA'
           for name in ('cart','barrow','fixture','rock','timber','steelpost','rail'):
               p=Path('meeting-seam/assets')
