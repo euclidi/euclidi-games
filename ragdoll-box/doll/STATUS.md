@@ -15,3 +15,8 @@ Local numeric exercise executed 1320 steps across idle/walk/hold/release/recover
 
 ## Promotion to Ragdoll Box v0.8.2
 The owner clarified this implementation replaces the earlier mannequin as the canonical release. This directory is implementation source, not a separately listed game. No numerical or rendered test is newly claimed by promotion.
+
+## v0.8.3 — walking/recovery continuity and cover correction
+- Canonical route remains the articulated doll. Turn before walking, slower acceleration, stance-foot targets, reach-limited swing, torso weight-shift targets and preserved recovery facing. Still uses assisted point-mass dynamics, not true rotational rigid bodies or authored recovery clips. No claim of natural rendered motion.
+- Isolated actual 66-part asset test at physics commit 6ed13fe7b9106a01a315e49a023994c8807dbd3e: 4 orientations x 2520 steps and 840-step walking test, finite throughout. Standing times 4.47/4.67/4.48/12.92 seconds (back/front/side/opposite); one retry remains slow. One-meter walking command ended x=1.028 m, pelvis 1.008 m, summed stance ankle horizontal displacement 0.174 m over 632 samples; maximum sampled proxy overlap across falls 13.92 mm. No runtime/browser evidence in this session. Drive catalog and hard rules reviewed; no new clips qualified or imported.
+- Existing cover recipe was still checking old MakeHuman metrics. Updated for canonical #view and 66 articulated parts, added scoped refresh workflow to capture and publish actual gameplay. Capture workflow commit eae6849b6dd27f24a63adb2e5ae2da5db0f0d45f; capture, cover replacement and live deployment not confirmed. Historical cover remains until actual capture succeeds. Shared runner/profile and rendered playtest still pending.
