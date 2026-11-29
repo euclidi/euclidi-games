@@ -25,3 +25,7 @@
 ## 0.1.13 follow-up
 - 64-bit and Modern initial volumetric tiers exist; improve mesh topology at turns, surface materials, scenery, frame pacing, animation and actual visual differentiation. Measure browser/device rendering performance and verify Pages.
 - Retain exact classic grid rules and organic behavior; continue approved renderer and physics migration rather than calling the initial 480×320 CPU mesh implementation final.
+
+## 0.1.14 corrective priorities
+- Owner-perceived game feel, menu clarity and coherent visual identity take precedence over new features. Check actual movement and interface captures, especially mobile, before declaring improvements satisfactory.
+- Refine 16-bit artwork and higher-tier art directions; preserve natural tail waves and existing mechanics while correcting collision clipping.
