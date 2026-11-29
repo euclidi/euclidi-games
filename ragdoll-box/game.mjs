@@ -304,8 +304,8 @@ function updateActor(){
  const touching=p=>{const t=p.body.translation(),q=Q().copy(p.body.rotation()),axis=V(0,1,0).applyQuaternion(q);return t.y-Math.abs(axis.y)*p.len*.38-Math.min(p.rx,p.rz)*.68<.085;};
  const grounded=parts.some(touching),feetGround=parts.some(p=>p.n.startsWith('foot')&&touching(p));if(grounded)a.lastGround=simAge;a.contactCount=parts.filter(touching).length;
  const down=pos.y<.62||up.y<.42,speed=vel.length();
- const release=mode=>{a.mode=mode;a.blend=0;a.walk=false;a.weight=0;a.speed=0;a.recovery=null;a.feet={};a.x=pos.x;a.z=pos.z;};
- if(held){for(const p of parts)p.lastTarget=null;release('held');knockUntil=Math.max(knockUntil,simAge+.32);return;}
+ const release=mode=>{a.mode=mode;a.blend=0;a.walk=false;a.weight=0;a.speed=0;a.recovery=null;a.feet={};for(const p of parts)p.lastTarget=null;a.x=pos.x;a.z=pos.z;};
+ if(held){release('held');knockUntil=Math.max(knockUntil,simAge+.32);return;}
  if(!legsIntact||!autonomous||gravityScale!==1){release('ragdoll');return;}
  if(simAge<knockUntil||(!grounded&&!a.recovery&&(simAge-a.lastGround>.16||down||speed>1.4))){release('ragdoll');return;}
  if(!a.recovery&&down){
