@@ -1,3 +1,7 @@
+# Articulated implementation roadmap history
+
+Now part of Ragdoll Box v0.8.2; see [current roadmap](../ROADMAP.md).
+
 # Roadmap
 
 1. Isolate symmetrical standing source pose and attach every actual part to rigid links. Verify complete mapping and license.

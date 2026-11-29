@@ -1,4 +1,4 @@
-# Ragdoll Box — development build 0.8
+# Ragdoll Box — development build 0.8.2
 
 ## v0.6 — interaction-first repair (Buddy-style direction)
 - Retains the approved Three.js/Rapier/XPBD architecture and MakeHuman asset, with no ground-up engine replacement yet. Hand mode uses projected hit direction, segment-distance fallback picking, mass-adjusted damped grip springs and bounded release impulses. Only activated grabs disable balance. Pointer cancellation, lost capture, blur and visibility changes clear grips/fields.
@@ -66,3 +66,7 @@ Interactive Buddy minimalism with a naturally moving anatomical humanoid is now 
 - Recovery requires 0.85 s grounded whole-body velocity below 0.40 m/s, then smooth interpolation from measured pose for three seconds; upright support and low speed required for completion. Passive rebound/settling telemetry added. This is still assisted pose recovery, not a validated physically supported get-up animation.
 - JS source parsed after removing imports and substituting import.meta URL. Rapier runtime, rendering, all gameplay inputs and shared CI have not been verified for this revision. Separate ball-joint study received its own fall repairs and isolated numeric test; do not attribute those results to the primary build.
 - Drive catalog, README and workflow rules accessed; manifest returned no readable text through connector. Existing assets retained because the defect is in controller/contact physics; no new archive or asset imported. Further asset qualification and true contact-aware recovery motion remain pending.
+
+## v0.8.2 — canonical articulated upgrade
+- Owner clarified the former ball-joint study is the replacement primary release. Canonical entry loads unchanged authored mesh chunks and v0.1.2 solver code; former study entry redirects to canonical. One catalog card and one play link. Earlier mannequin implementation retained in source and history, not launched. Existing cover is historical v0.5 evidence; current cover capture pending.
+- No new asset or solver changes in this routing/version correction. Previous isolated numerical results are recorded in doll/STATUS.md and are not new browser evidence. Canonical browser audit retargeted. Live Pages and rendered current release not verified at commit.

@@ -1,3 +1,9 @@
+# Ragdoll Box — current release specification (v0.8.2)
+
+Owner clarification, 2026-11-29: the articulated ball-joint doll is the replacement primary character and sandbox, not an independent experiment. Preserve its native geometry, minimalist chamber and direct controls. The existing ball-joint implementation is promoted without changing its physics code. Any future production solver migration must preserve the approved articulated appearance and interaction, and be evaluated separately. Earlier silicone/fluid features are not present in this release; their original scope is preserved below for historical reference, not represented as implemented.
+
+## Previous specification and decisions
+
 # Ragdoll Box
 One dark rectangular chamber, one seamless synthetic gray silicone humanoid, fixed orthographic side view with a genuinely 3D world. Reflective titanium internal skeleton, bright magenta finite liquid. Direct tap, grab, drag, fling and multitouch. Reset and fullscreen only. Slightly low-resolution softly reconstructed footage aesthetic, directional shadows, no overlays, no weapons or progression.
 

@@ -1,32 +1,32 @@
-name: Ragdoll Box smoke
+name: Ragdoll Box v0.8.2 QA
 on:
   push:
     branches: [main]
-    paths:
-      - 'ragdoll-box/**'
-      - '.github/workflows/ragdoll-box-smoke.yml'
+    paths: ['ragdoll-box/**', '.github/workflows/ragdoll-box-smoke.yml', 'index.html']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  smoke:
+  browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-      - run: node --check ragdoll-box/game.mjs && node --check ragdoll-box/motion.mjs && node --check ragdoll-box/limb-motion.mjs && node --check ragdoll-box/smoke.mjs
+          node-version: '22'
+      - run: node --check ragdoll-box/doll/game.js
       - run: npm install --no-save --no-package-lock playwright@1.56.1
       - run: npx playwright install --with-deps chromium
-      - run: |
-          python3 -m http.server 8000 > /tmp/ragdoll-server.log 2>&1 &
-          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/ragdoll-box/ >/dev/null && break; sleep 1; done
+      - name: Actual desktop and portrait input audit
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/doll-http.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ragdoll-box/ >/dev/null 2>&1 && break; sleep 1; done
           node ragdoll-box/smoke.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ragdoll-smoke
-          path: ragdoll-*.png
-          if-no-files-found: ignore
+          name: ragdoll-box-browser-evidence
+          path: ragdoll-box/doll/qa-output/
