@@ -4,7 +4,7 @@ from pathlib import Path
 root=Path(__file__).resolve().parents[2]
 base=root/'assets/resource-library/foundations-3d/kenney-full'
 target=root/'innuendo-town/qa/bake-input'
-packs=['city-kit-commercial','car-kit','furniture-kit','mini-characters','food-kit']
+packs=['city-kit-commercial','car-kit','furniture-kit','mini-characters','food-kit','city-kit-roads','nature-kit']
 manifest=json.loads((base/'manifest.json').read_text())
 for key in packs:
     m=next(p for p in manifest['packs'] if p['pack']==key)
@@ -20,4 +20,4 @@ for key in packs:
             out=target/key/p.name
             out.parent.mkdir(parents=True,exist_ok=True)
             out.write_bytes(f.read(name))
-print('Five verified local CC0 model packs extracted for offline bitmap rendering.')
+print('Seven verified local CC0 model packs extracted for offline bitmap rendering.')

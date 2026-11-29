@@ -54,3 +54,18 @@ assert.ok(sim.shops.every(s=>s.ordersFulfilled>0&&s.cash>0));
 assert.ok(sim.shops.some(s=>s.restocks>0));
 assert.ok(sim.agents.every(a=>a.decisionCount>10));
 console.log('Seven-day autonomous town, route bounds, trade, wages, relationships and persistence checks passed:',sim.decisions,sim.trades,sim.conversations);
+
+const layout=await load('../layout.js'),site=layout.streetPlan(m.SHOPS),solid=layout.streetBlocks(m.SHOPS);
+assert.equal(site.plots.length,8);assert.equal(site.parking.length,2);
+const buildings=new Set();for(const b of m.SHOPS)for(let y=b.y;y<b.y+b.h;y++)for(let x=b.x;x<b.x+b.w;x++)buildings.add(y*72+x);
+for(const p of site.props)for(let y=p.y;y<p.y+p.h;y++)for(let x=p.x;x<p.x+p.w;x++){assert.ok(!layout.streetSurface(x,y));assert.ok(!buildings.has(y*72+x))}
+for(const b of m.SHOPS){const d=layout.shopDoor(b);assert.ok(!solid.has(d.y*72+d.x));for(let dx=-1;dx<=1;dx++)assert.ok(!solid.has((d.y+1)*72+d.x+dx));}
+for(let i=0;i<9;i++){
+ const occ=new Set();
+ for(const p of layout.roomPlan(i))for(let y=p.y;y<p.y+p.h;y++)for(let x=p.x;x<p.x+p.w;x++){
+  assert.ok(x>=1&&x<25&&y>=2&&y<18);assert.ok(!occ.has(y*26+x),'fixture overlap room '+i);occ.add(y*26+x)
+ }
+ assert.ok(m.pathfind(26,19,occ,{x:13,y:17},{x:13,y:7}).length>0);
+ if(i===4)for(const x of [5,6,7,21])assert.ok(!occ.has(13*26+x));
+}
+console.log('Street surfaces, curb furniture, door approach, nine room layouts and cargo clearances verified:',site.props.length,solid.size);

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {SHOPS,RESIDENTS} from '../content.js';
-import {INTERIORS} from '../world-art.js';
+import {STREET,streetSurface,streetPlan,shopDoor,roomPlan} from '../layout.js';
 const P=16,E=40*Math.PI/180,S=Math.sin(E),C=Math.cos(E);
 const R=new THREE.WebGLRenderer({antialias:false,alpha:true,preserveDrawingBuffer:true});
 R.setPixelRatio(1);R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
@@ -17,17 +17,6 @@ const people=['character-male-a','character-male-b','character-female-a','charac
 const avatar=[0,2,4,5,8,10];
 const colors=[0x963d31,0x254c65,0x73533b,0x276a68,0x835830,0x356a8a,0x805165,0x82435c];
 const floors=['#d2c4a9','#58656c','#a98a65','#8c999c','#aa9273','#748e97','#d6c8af','#513f51','#c2a47f'];
-const shopFixtures=[
- ['kitchencabinet','kitchenfridgelarge','kitchenbar','kitchencabinetdrawer','cardboardboxclosed'],
- ['benchcushionlow','benchcushion','benchcushionlow','benchcushion','cabinetbed'],
- ['bookcaseopen','bookcaseopenlow','bookcaseclosedwide','bookcaseopen','bookcaseopenlow','bookcaseclosedwide','loungechair','desk'],
- ['kitchensink','kitchencabinetdrawer','bathroomsinksquare','cabinetbed','cardboardboxclosed'],
- ['cardboardboxclosed','bookcaseopenlow','cardboardboxopen','desk'],
- ['car','car','kitchensink','dryer'],
- ['gallery','gallery','gallery','gallery','benchcushionlow'],
- ['loungesofa','loungesofa','kitchenbar','kitchenbar','loungechair','loungechair'],
- ['beddouble','loungesofa','bookcaseclosedwide']
-];
 function canvas(w,h){let a=document.createElement('canvas');a.width=w;a.height=h;return a}
 function rect(ctx,x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
 function hash(x,y,k=0){let z=Math.imul(x+11,374761393)^Math.imul(y+13,668265263)^Math.imul(k+19,1274126177);z=Math.imul(z^(z>>>13),1274126177);return ((z^(z>>>16))>>>0)/4294967296}
@@ -46,7 +35,8 @@ function configure(m){m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveSha
 function bounds(o){o.updateMatrixWorld(true);return new THREE.Box3().setFromObject(o)}
 function fit(o,w,d,height,uniform=false){
  const bb=bounds(o),sz=bb.getSize(new THREE.Vector3());if(Math.min(sz.x,sz.y,sz.z)<=0)throw Error('Degenerate source mesh');
- if(uniform){const k=Math.min(w/sz.x,d/sz.z,height/sz.y);o.scale.multiplyScalar(k)}
+ if(uniform==='exact'){o.scale.multiply(new THREE.Vector3(w/sz.x,height/sz.y,d/sz.z))}
+ else if(uniform){const k=Math.min(w/sz.x,d/sz.z,height/sz.y);o.scale.multiplyScalar(k)}
  else o.scale.multiply(new THREE.Vector3(w/sz.x,Math.min(height/sz.y,Math.max(w/sz.x,d/sz.z)*1.25),d/sz.z));
  const b=bounds(o),mid=b.getCenter(new THREE.Vector3());o.position.x-=mid.x;o.position.y-=b.min.y;o.position.z-=mid.z;return o
 }
@@ -74,73 +64,71 @@ function floor(scene,tex){
  m.rotation.x=-Math.PI/2;m.position.set(tex.width/P/2,0,tex.height/P/S/2);m.receiveShadow=true;scene.add(m)
 }
 function ground(){
- const a=canvas(1152,672),c=a.getContext('2d');
+ const a=canvas(1152,672),c=a.getContext('2d'),plan=streetPlan(SHOPS),vertical=STREET.vertical,horizontal=STREET.horizontal;
+ const near=(n,arr)=>arr.some(v=>n===v-1||n===v+3);
  for(let y=0;y<42;y++)for(let x=0;x<72;x++){
-  const X=x*16,Y=y*16,v=[17,18,19,35,36,37,53,54,55].includes(x),h=[16,17,18,36,37,38].includes(y),
-  curb=[16,20,34,38,52,56].includes(x)||[15,19,35,39].includes(y),walk=(y>=11&&y<=15)||(y>=19&&y<=23)||(y>=32&&y<=35)||y>=39||curb;
+  const X=x*16,Y=y*16,road=streetSurface(x,y);
+  const lot=plan.parking.find(p=>x>=p.x&&x<p.x+p.w&&y>=p.y&&y<p.y+p.h);
+  const plot=plan.plots.find(p=>x>=p.x&&x<p.x+p.w&&y>=p.y&&y<p.y+p.h);
+  const pave=!road&&(near(x,vertical)||near(y,horizontal)||plot&&(y===plot.y||Math.abs(x-plot.door)<=1||y===plot.y+plot.h-1||plan.props.some(p=>x>=p.x&&x<p.x+p.w&&y>=p.y&&y<p.y+p.h)));
   const n=hash(x,y);
-  rect(c,X,Y,16,16,v||h?(n>.65?'#4d5157':'#484c53'):walk?(n>.7?'#c3b8a5':'#b4ac9d'):(n>.5?'#81966e':'#758965'));
-  if(walk&&!v&&!h){rect(c,X,Y,16,1,'#938e83');rect(c,X+(y%2?8:0),Y,1,16,'#a09b8d');if(curb){rect(c,X,Y+13,16,2,'#ded5bf');rect(c,X,Y+15,16,1,'#8c8a80')}}
-  for(let i=0;i<(walk?3:6);i++){const k=hash(x,y,i);rect(c,X+Math.floor(k*15),Y+Math.floor(hash(x,y,i+11)*15),1,1,v||h?'#5a5d60':walk?'#c7bdaa':'#6b805f')}
-  if((y===17||y===37)&&!v&&x%3===0)rect(c,X+2,Y+7,12,2,'#d5c498');
-  if([18,36,54].includes(x)&&!h&&y%3===0)rect(c,X+7,Y+2,2,12,'#d5c498')
+  rect(c,X,Y,16,16,road||lot?(n>.83?'#4a4e51':'#45494d'):pave?'#ada89b':(n>.6?'#77896a':'#708264'));
+  if(pave&&!lot){rect(c,X,Y,16,1,'#8d8c83');rect(c,X+(y%2?8:0),Y,1,16,'#8d8c83');}
+  for(let i=0;i<4;i++)rect(c,X+Math.floor(hash(x,y,i)*15),Y+Math.floor(hash(x,y,i+11)*15),1,1,road||lot?'#55585b':pave?'#b9b4a7':'#63765b');
  }
- for(const cx of [18,36,54])for(const cy of [17,37]){let X=cx*16,Y=cy*16;for(let i=0;i<6;i++){rect(c,X-23+i*8,Y-31,5,9,'#e0d8c4');rect(c,X-23+i*8,Y+31,5,9,'#e0d8c4');rect(c,X-39,Y-23+i*8,9,5,'#e0d8c4');rect(c,X+39,Y-23+i*8,9,5,'#e0d8c4')}}
- // Parking bays, planted property strips and service paths break the tiled grid.
- for(const b of SHOPS){let x=b.x*16,y=(b.y+b.h)*16,w=b.w*16;
- rect(c,x+7,y+2,w-14,5,'#d8cbb4');
- if([0,3,4,5].includes(b.id)){for(let i=0;i<3;i++){rect(c,x+8+i*27,y+34,1,19,'#e8dcc0');rect(c,x+8+i*27,y+34,25,1,'#e8dcc0')}}
- else{rect(c,x+8,y+23,36,13,'#667b55');rect(c,x+w-44,y+23,36,13,'#667b55')}
+ for(let y=0;y<42;y++)for(let x=0;x<72;x++){
+  if(streetSurface(x,y))continue;const X=x*16,Y=y*16;
+  const driveway=plan.parking.some(p=>x>=p.x&&x<p.x+p.w&&y===p.roadY-1);
+  if(x>0&&streetSurface(x-1,y))rect(c,X,Y,2,16,'#d5cbb5');
+  if(x<71&&streetSurface(x+1,y))rect(c,X+14,Y,2,16,'#d5cbb5');
+  if(y>0&&streetSurface(x,y-1))rect(c,X,Y,16,2,'#d5cbb5');
+  if(y<41&&streetSurface(x,y+1)&&!driveway)rect(c,X,Y+14,16,2,'#d5cbb5');
  }
+ for(const row of horizontal){const y=row*16;
+  for(let x=8;x<1152;x+=32)if(!vertical.some(v=>x+12>=v*16-12&&x<=v*16+60))rect(c,x,y+23,12,2,'#d8c89c');
+ }
+ for(const col of vertical){const x=col*16;
+  for(let y=8;y<672;y+=32)if(!horizontal.some(v=>y+12>=v*16-12&&y<=v*16+60))rect(c,x+23,y,2,12,'#d8c89c');
+ }
+ // Each zebra stripe lies entirely on a road approach, never on the sidewalk.
+ for(const col of vertical)for(const row of horizontal){
+  const x=col*16,y=row*16;
+  for(let k=0;k<6;k++){const s=3+k*7;rect(c,x+s,y-9,4,8,'#e0dbca');rect(c,x+s,y+49,4,8,'#e0dbca');rect(c,x-9,y+s,8,4,'#e0dbca');rect(c,x+49,y+s,8,4,'#e0dbca')}
+  rect(c,x,y-12,48,2,'#b9b6a8');rect(c,x,y+59,48,2,'#b9b6a8');
+ }
+ for(const p of plan.parking){const x=p.x*16,y=p.y*16,w=p.w*16,h=p.h*16;
+  rect(c,x,y,2,h-3,'#e1d7b8');rect(c,x+w-2,y,2,h-3,'#e1d7b8');rect(c,x,y,w,2,'#e1d7b8');rect(c,x+4,y+3,w-8,3,'#aaa99b');
+ }
+ for(const p of plan.plots){const X=p.x*16,Y=p.y*16,W=p.w*16;rect(c,X,Y,W,3,'#c5bcab');rect(c,p.door*16,Y,16,Math.min(16,p.h*16),'#c5bcab')}
  return a
 }
-function sign(sc,name,x,y,w,color,height){
- const a=canvas(256,48),c=a.getContext('2d');rect(c,0,0,256,48,'#222c2f');rect(c,2,2,252,44,'#'+color.toString(16).padStart(6,'0'));rect(c,4,4,248,1,'#e8d4ae');c.fillStyle='#fff3d8';c.textAlign='center';c.textBaseline='middle';c.font='bold 25px sans-serif';c.fillText(name,128,24,244);
- const t=new THREE.CanvasTexture(a);t.colorSpace=THREE.SRGBColorSpace;t.magFilter=THREE.NearestFilter;
- const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w/P,.63),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide}));const [X,Z]=groundPos(x,y);mesh.position.set(X,height,Z+.025);sc.add(mesh)
-}
-function bitmapSign(ctx,label,x,y,w,color){
- const left=Math.round(x-w/2),top=Math.round(y);rect(ctx,left-1,top-1,w+2,13,'#37302b');
- rect(ctx,left,top,w,11,'#'+color.toString(16).padStart(6,'0'));rect(ctx,left+1,top+1,w-2,1,'#d5b889');
- ctx.font='bold 9px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff0c7';ctx.fillText(label,Math.round(x),top+6,w-4);
-}
 async function world(){
- const w=1152,h=672,sc=scene(w,h,0x9eab94);floor(sc,ground());
+ const w=1152,h=672,sc=scene(w,h,0x899781);floor(sc,ground());
  for(const b of SHOPS){
-  const x=b.x*16,y=b.y*16,W=b.w*16,H=b.h*16,front=y+H-3;
-  const d=H*.62,height=(H-d)/(P*C)*.95;
-  await place(sc,'city-kit-commercial',cityNames[b.id],x+W/2,front-d/2,W-5,d,height);
-  // A raised threshold and mounted sign establish the real interaction entrance.
-  geometryBox(sc,x+W/2-12,front-1,24,5,.08,0xa9a69c);
-  // Source building geometry is retained behind a purpose-built street-level shop facade.
-  const Y=front-1,facadeH=Math.min(1.85,height*.85),wallColor=[0xb66a51,0x6d8d9a,0xd0a779,0x78a3a1,0xaa7e4e,0x7ea5b5,0xb9a08c,0x9b6a83][b.id];
-  geometryBox(sc,x+3,Y,W-6,2,facadeH,wallColor);
-  const center=(b.x+Math.floor(b.w/2)+.5)*P;
-  for(let xx=x+14;xx<x+W-14;xx+=28){if(Math.abs(xx+9-center)<20)continue;
-   const [X,Z]=groundPos(xx+9,Y+2);box(sc,X,Z,1.14,.09,.82,0x263f4c,.30);box(sc,X,Z+.06,1.02,.035,.70,0x8aafbd,.36);box(sc,X,Z+.09,.045,.035,.70,0x334d55,.36)
+  const x=b.x*P,y=b.y*P,W=b.w*P,H=b.h*P,front=y+H-2;
+  const height=Math.min(3.2,(H-30)/(P*C)),d=H-height*P*C-4;
+  await place(sc,'city-kit-commercial',cityNames[b.id],x+W/2,front-d/2,W-4,d,height,0,'exact');
+  const center=(shopDoor(b).x+.5)*P,Y=front+.1;
+  const wallColor=[0xb66a51,0x6d8d9a,0xd0a779,0x78a3a1,0xaa7e4e,0x7ea5b5,0xb9a08c,0x9b6a83][b.id];
+  geometryBox(sc,x+2,Y,W-4,2,height,wallColor);
+  geometryBox(sc,x+1,Y-1,W-2,3,.13,0x353c3d,height);
+  geometryBox(sc,x+2,Y+1,W-4,2,.18,0x6d6c63);
+  for(let xx=x+14;xx<x+W-18;xx+=26){if(Math.abs(xx+9-center)<22)continue;
+   const [X,Z]=groundPos(xx+9,Y+2);
+   box(sc,X,Z,1.18,.13,1.12,0x433e35,.46);box(sc,X,Z+.09,1.04,.035,.97,0x64858d,.53);box(sc,X,Z+.12,.055,.035,.97,0xbcc0ac,.53);box(sc,X,Z+.12,1.04,.035,.05,0xbcc0ac,1.00)
   }
-  const [DX,DZ]=groundPos(center,Y+2);box(sc,DX,DZ,.95,.12,1.42,0x383f3f,0);box(sc,DX,DZ+.075,.75,.06,1.18,0x56737d,.10);box(sc,DX+.26,DZ+.13,.055,.035,.10,0xf3ce84,.57);
-  // Licensed canopy geometry and physical window frames give the storefront a silhouette.
-  if([0,2,6,7].includes(b.id))await place(sc,'city-kit-commercial','detail-awning-wide',x+W/2,Y+2,W-15,8,.45,0,false,facadeH+.02);
-  else geometryBox(sc,x+4,Y-1,W-8,6,.14,colors[b.id],facadeH);
-  for(const [xx,yy] of [[x+9,front+24],[x+W-15,front+24]]){
-   await place(sc,'furniture-kit','pottedplant',xx,yy,12,11,.75,0,true);
-  }
-  if(b.id%2===0)await place(sc,'furniture-kit','bench',x+25,front+24,28,10,.65);
-  else await place(sc,'furniture-kit','benchcushionlow',x+W-30,front+27,27,12,.65);
+  const [DX,DZ]=groundPos(center,Y+2);
+  box(sc,DX,DZ,1.08,.14,1.63,0x3b4140,0);box(sc,DX,DZ+.095,.92,.055,1.46,0x597279,.09);
+  box(sc,DX,DZ+.13,.88,.045,.60,0x364b55,.91);box(sc,DX+.32,DZ+.15,.06,.035,.12,0xecd099,.62);
+  geometryBox(sc,center-11,front+1,22,5,.07,0x9d9583);
+  geometryBox(sc,x+4,Y+1,W-8,4,.11,colors[b.id],2.18);
  }
- // Actual source models in the town's landscaped edges, away from the walking axis.
- for(const x of [24,227,526,813,1110])for(const y of [22,204,380,540,643]){
-  await place(sc,'furniture-kit','pottedplant',x,y,16,16,1.2,0,true)
+ for(const p of streetPlan(SHOPS).props){
+  const cx=(p.x+p.w/2)*P,cy=(p.y+p.h/2)*P;
+  if(p.pack==='nature-kit'){geometryBox(sc,p.x*P,p.y*P,p.w*P,p.h*P,.12,0x8e8978);geometryBox(sc,p.x*P+2,p.y*P+2,p.w*P-4,p.h*P-4,.13,0x657951,.12)}
+  await place(sc,p.pack,p.model,cx,cy,p.w*P-3,p.h*P-3,p.height,p.rotation,p.uniform||false,p.pack==='nature-kit'?.25:0)
  }
- for(const x of [120,442,750,1040])for(const y of [236,562]){
-  geometryBox(sc,x-3,y-3,6,6,.1,0x898c87);
-  geometryBox(sc,x-1,y-1,2,2,1.6,0x3e4c50);
-  geometryBox(sc,x-3,y-3,6,5,.16,0xe3d6b1,1.6)
- }
- const im=canvas(w,h),ctx=im.getContext('2d');ctx.drawImage(render(sc,camera(w,h),w,h),0,0);
- for(const b of SHOPS){const W=b.w*P,x=b.x*P,y=(b.y+b.h)*P-31;bitmapSign(ctx,b.sign,x+W/2,y,Math.min(W-18,b.sign.length*7+12),colors[b.id]);}
- await output('town.png',im);
+ await output('town.png',render(sc,camera(w,h),w,h));
 }
 function roomFloor(i){
  const a=canvas(416,304),c=a.getContext('2d'),wood=[2,4,8].includes(i),base=floors[i];rect(c,0,0,416,304,base);
@@ -157,58 +145,31 @@ function roomFloor(i){
  if(i===4){for(let x=38;x<120;x+=8)rect(c,x,208,3,36,'#bfa36c');for(let x=320;x<368;x+=8)rect(c,x,210,3,36,'#bfa36c')}
  return a
 }
-async function fixture(sc,i,index,x,y,w,h){
- const name=shopFixtures[i][index%shopFixtures[i].length],cx=x+w/2,cy=y+h/2;
- if(name==='car'){await place(sc,'car-kit',index===0?'sedan':'hatchback-sports',cx,cy,w-1,h-1,.8,0,true);return}
- if(name==='gallery'){
-  geometryBox(sc,x,y,w,h,.12,0x73614c);geometryBox(sc,x+2,y+2,w-4,h-4,.10,0xbca079,.12);
-  geometryBox(sc,x+w*.18,y+h*.23,w*.64,h*.54,.10,index%2?0x487e85:0xb46b4b,.22);return
+async function fixture(sc,i,p){
+ const x=p.x*16,y=p.y*16,w=p.w*16,h=p.h*16,cx=x+w/2,cy=y+h/2;
+ const o=await place(sc,p.pack,p.model,cx,cy,w-3,h-3,p.height,p.rotation,p.modular?'exact':true);
+ const b=bounds(o),top=b.max.y;
+ if(p.stock==='register'){await place(sc,'furniture-kit','computerscreen',cx-22,cy,15,9,.46,0,true,top);return}
+ if(p.stock){
+  const names=p.stock==='meat'?['meat-raw','meat-ribs','meat-sausage','meat-patty','bacon-raw']:p.stock==='drinks'?['lemon','soda-glass','lemon','soda-glass']:['cardboardboxclosed','cardboardboxopen'];
+  const pack=p.stock==='boxes'?'furniture-kit':'food-kit',count=Math.max(2,Math.floor(w/15));
+  for(let j=0;j<count;j++)await place(sc,pack,names[j%names.length],x+(j+.5)*w/count,cy,10,10,.24,0,true,top);
  }
- const repeats=w>=47&&i!==8&&name!=='desk'?2:1;
- for(let q=0;q<repeats;q++)await place(sc,'furniture-kit',name,x+w*(q+.5)/repeats,cy,w/repeats-2,h-2,i===2?1.05:i===0?.75:.75,0,false);
- if(i===0){
-  const foods=['meat-raw','meat-ribs','meat-sausage','meat-patty','bacon-raw'];
-  for(let q=0;q<Math.max(1,Math.floor(w/10));q++)await place(sc,'food-kit',foods[(index+q)%foods.length],x+5+q*10,cy,8,7,.20,0,true,.70);
+ if(p.gym){
+  geometryBox(sc,cx-18,cy-4,36,3,.12,0x343c40,top+.16);
+  for(const off of [-18,14])geometryBox(sc,cx+off,cy-7,4,9,.36,0x252a2d,top)
  }
- if(i===4||i===3){
-  // Separate visible goods on counters using real source boxes/containers.
-  for(let q=0;q<Math.floor(w/17);q++)await place(sc,'furniture-kit',i===0?'cardboardboxopen':'cardboardboxclosed',x+8+q*17,y+h/2,10,9,.30,0,true,.73)
- }
- if(i===7&&index>=2&&index<4){await place(sc,'furniture-kit','kitchencoffeemachine',cx,cy,10,8,.35,0,true,.65);for(let q=0;q<3;q++)await place(sc,'food-kit',q===2?'lemon':'soda-glass',x+6+q*9,cy,7,7,.30,0,true,.73)}
 }
 async function room(i){
  const w=416,h=304,sc=scene(w,h,0x232a31);floor(sc,roomFloor(i));
- // Cutaway walls. Their visible faces and shadows use the same projection as people and props.
- const wall= i===7?0x794a60:i===1?0x677c84:i===5?0x72969c:i===2?0xc0ab87:i===4?0xaa8963:0xb6b29f;
- geometryBox(sc,0,0,416,17,1.25,wall);geometryBox(sc,0,17,13,269,.42,wall);geometryBox(sc,403,17,13,269,.42,wall);
- geometryBox(sc,0,286,193,18,.15,0x7c817c);geometryBox(sc,239,286,177,18,.15,0x7c817c);
- geometryBox(sc,15,29,386,2,.13,0x655f52);geometryBox(sc,14,30,2,256,.15,0x655f52);geometryBox(sc,400,30,2,256,.15,0x655f52);
- for(const x of [43,117,286,359]){
-  // Inset warm/cool glazing on cutaway back wall, actual geometry.
-  const [X,Z]=groundPos(x,17.8);
-  box(sc,X,Z,.95,.07,.54,0x304854,.43);
-  box(sc,X,Z+.055,.84,.025,.42,0x95b6b9,.49);
-  box(sc,X,Z+.08,.045,.025,.42,0x44585c,.49)
- }
- // Continuous rear cabinetry and stock at wall edges, plus recognizable equipment.
- for(const x of [42,116,302,374]){
-  await place(sc,'furniture-kit',i===2?'bookcaseopen':i===7?'bookcaseclosed':i===8?'bookcaseclosedwide':i===0?'kitchenfridgelarge':'kitchencabinet',x,30,32,12,1.12,0,false)
- }
- const layout=INTERIORS[i]||INTERIORS[8];for(let j=0;j<layout.length;j++){const [x,y,, ,ww,hh]=layout[j];await fixture(sc,i,j,x*16,y*16,ww*16,hh*16)}
- if(i<8){
-  await place(sc,'furniture-kit','kitchenbar',208,72,96,16,.76);
-  await place(sc,'furniture-kit','computerscreen',173,71,14,8,.44,0,true,.76);
-  await place(sc,'furniture-kit','cardboardboxclosed',240,72,11,9,.24,0,true,.76);
-  // Sign is rasterized after the scene render to preserve exact lettering.
- }
- // Full-height room accents along walls, clear of central navigation and job bay.
- for(const x of [24,392]){await place(sc,'furniture-kit','pottedplant',x,48,12,12,.9,0,true);await place(sc,'furniture-kit','lampsquarefloor',x,170,11,11,1.1,0,true)}
- if(i===8){await place(sc,'furniture-kit','cabinettelevision',216,49,52,14,.9);await place(sc,'furniture-kit','rugrectangle',208,191,78,40,.03,0,false)}
- if(i===1){for(const x of [59,347]){geometryBox(sc,x-14,203,28,2,.24,0x383f45,.32);for(const dx of [-14,14])geometryBox(sc,x+dx-3,198,6,12,.65,0x333c42);geometryBox(sc,x-10,222,20,4,.09,0x252c31);geometryBox(sc,x-2,212,4,23,.4,0x4d5860)}}
- if(i===5){for(const x of [59,347]){geometryBox(sc,x-19,184,38,2,.85,0x456b7b);geometryBox(sc,x-19,184,2,30,.8,0xabc2c1)}}
- const im=canvas(w,h),ctx=im.getContext('2d');ctx.drawImage(render(sc,camera(w,h),w,h),0,0);
- if(i<8)bitmapSign(ctx,SHOPS[i].sign,208,35,Math.min(166,SHOPS[i].sign.length*7+14),colors[i]);
- await output('room-'+i+'.png',im)
+ const wall=[0xb6b29f,0x677c84,0xc0ab87,0x8fa8a6,0xaa8963,0x72969c,0xb6b29f,0x794a60,0xc6b69a][i];
+ geometryBox(sc,0,0,416,32,1.3,wall);geometryBox(sc,0,32,16,256,.40,wall);geometryBox(sc,400,32,16,256,.40,wall);
+ geometryBox(sc,0,288,192,16,.20,0x6e746d);geometryBox(sc,240,288,176,16,.20,0x6e746d);
+ geometryBox(sc,16,31,384,2,.14,0x625d50);
+ for(const x of [132,284]){const [X,Z]=groundPos(x,31.5);box(sc,X,Z,1.12,.08,.64,0x354b53,.5);box(sc,X,Z+.06,.98,.025,.51,0x98b6b9,.56);box(sc,X,Z+.08,.05,.025,.51,0x44585c,.56)}
+ for(const p of roomPlan(i))await fixture(sc,i,p);
+ if(i===6){for(let j=0;j<3;j++){const [X,Z]=groundPos(162+j*46,32);box(sc,X,Z,1.8,.07,.68,0x8d6842,.58);box(sc,X,Z+.05,1.59,.03,.48,[0x437b82,0xb16d50,0x919663][j],.68)}}
+ await output('room-'+i+'.png',render(sc,camera(w,h),w,h));
 }
 async function actor(name,idx,filename,variant=0){
  const g=await model('mini-characters',name);
@@ -253,5 +214,5 @@ window.bakeTown=async()=>{
  for(let i=0;i<16;i++)await actor(people[i],i,'npc-'+i+'.png',i>=12?(i%2?1:2):0);
  for(let i=0;i<6;i++)await actor(people[avatar[i]],i,'player-'+i+'.png');
  await cars();await crate();
- await window.writeBakedFile('manifest.json',JSON.stringify({version:'090',projectionDegrees:40,modelSources:Object.keys(sourceLog).sort(),actors:clipLog,traffic:carNames,source:'assets/resource-library/foundations-3d/kenney-full/manifest.json'},null,2)+'\n');
+ await window.writeBakedFile('manifest.json',JSON.stringify({version:'0100',projectionDegrees:40,modelSources:Object.keys(sourceLog).sort(),actors:clipLog,traffic:carNames,source:'assets/resource-library/foundations-3d/kenney-full/manifest.json'},null,2)+'\n');
 };

@@ -9,14 +9,18 @@ try {
  await page.locator('#boot').waitFor({state:'hidden',timeout:30000});
  assert.equal(await page.locator('#canvas canvas').count(),1);
  await page.screenshot({path:'town-desktop.png'});
- await page.locator('#canvas canvas').screenshot({path:'town-cover.png'});
+ await page.locator('#canvas').screenshot({path:'town-cover.png'});
  const state=()=>page.evaluate(()=>window.townQA());
  const first=await state();
  assert.equal(first.town.agents.length,16);
  await page.waitForFunction(()=>window.townQA().town.decisions>0,null,{timeout:12000});
  const autonomous=await state();assert.ok(autonomous.town.time>first.town.time);assert.equal(autonomous.player.x,first.player.x);assert.equal(autonomous.player.y,first.player.y);
  assert.equal(first.vehicles.length,8);
- assert.equal(first.art.version,'090');assert.deepEqual(first.art.shipment,[1152,672]);assert.equal(first.art.actorWidth,32);assert.equal(first.art.actorHeight,40);
+ assert.equal(first.layout.labels,8);
+ const signs=await page.locator('.world-sign').evaluateAll(nodes=>nodes.map(n=>({text:n.textContent,font:parseFloat(getComputedStyle(n).fontSize),width:n.offsetWidth,scroll:n.scrollWidth,transform:getComputedStyle(n).transform,visible:!n.hidden})));
+ assert.ok(signs.some(s=>s.visible&&s.font>=14));assert.ok(signs.every(s=>!s.visible||s.scroll<=s.width+1&&s.transform==='none'));
+ assert.ok(first.layout.blocked.length>8);
+ assert.equal(first.art.version,'0100');assert.deepEqual(first.art.shipment,[1152,672]);assert.equal(first.art.actorWidth,32);assert.equal(first.art.actorHeight,40);
  const models=['sedan','taxi','hatch','wagon','coupe','van'];
  for(const c of first.vehicles){assert.ok(models.includes(c.color));assert.equal(c.frame,c.color+(c.dir<0?'-left':'-right'));assert.deepEqual([c.width,c.height,c.angle],[48,28,0]);assert.equal(c.cutX,models.indexOf(c.color)*48);assert.equal(c.cutY,c.dir<0?28:0)}
  const preview=await page.evaluate(()=>window.townArtPreview());
@@ -31,7 +35,7 @@ try {
   const idle=(await state()).player;assert.equal(idle.dir,dir);assert.equal(idle.frame, idle.look*81+col);
  }
  const after=await state();assert.ok(after.vehicles.some((c,i)=>Math.abs(c.x-first.vehicles[i].x)>10));
- await page.locator('#canvas canvas').screenshot({path:'town-cover.png'});
+ await page.locator('#canvas').screenshot({path:'town-cover.png'});
  assert.equal(await page.locator('#townRegister').isVisible(),false);
  await page.locator('#registerToggle').click();
  await page.locator('[data-tab=contacts]').click();
@@ -42,7 +46,7 @@ try {
  await page.locator('#registerToggle').click();assert.equal(await page.locator('#townRegister').isVisible(),false);await page.locator('#registerToggle').click();assert.equal(await page.locator('#townRegister').isVisible(),true);
  await page.locator('#panel .entry').first().getByRole('button',{name:'Go'}).click();
  await page.waitForFunction(()=>document.querySelector('#district').textContent==='THE MEAT MARKET',{},{timeout:30000});
- assert.equal((await state()).art.backdrop,'room-backdrop-090-0');
+ assert.equal((await state()).art.backdrop,'room-backdrop-0100-0');
  await page.waitForFunction(()=>window.townQA().art.sound.loops.includes('interior'),null,{timeout:15000});
  const indoorStart=(await state()).town;
  await page.waitForFunction(t=>window.townQA().town.time>t+1,indoorStart.time,{timeout:5000});
