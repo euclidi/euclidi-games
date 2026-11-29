@@ -41,6 +41,17 @@ function run(model,game,audio){
  feeding.step(1/120);check("single capture begins feeding",feeding.s.caught===1&&feeding.s.capture.type==="mouse");feeding.step(1/120);check("feeding prevents duplicate rapid capture",feeding.s.caught===1);
  feeding.s.food=[];feeding.s.capture.age=.16;r.drawScene(feeding);const gape=r.pixels.reduce((a,b,i)=>(a+b*(i+1))>>>0,0);feeding.s.capture=null;r.drawScene(feeding);check("feeding changes actual raster",gape!==r.pixels.reduce((a,b,i)=>(a+b*(i+1))>>>0,0));
  let edge=make({boundary:"wrap",habitat:"arcade"});edge.s.body=[];edge.s.food=[{type:"mouse",x:1,y:80,a:0,frame:0,v:0}];edge.s.rocks=[];r.drawScene(edge);check("prey sprite crosses edge",r.pixels.slice(75*480,85*480).some((v,i)=>i%480>474&&v>100));
+ const meshSigs=[];
+ for(const art of ["64-bit","Modern"]){
+   let z=make({mode:"classic",movement:"grid",habitat:"arcade",food:"pellets",boundary:"wrap",classicArt:art});
+   z.s.cells=[{x:0,y:10},{x:29,y:10},{x:28,y:10},{x:27,y:10},{x:26,y:10}];z.s.head={x:8,y:168,a:0};z.s.food=[{x:240,y:160,type:"pellet"}];z.s.rocks=[];r.drawScene(z);
+   check(art+" real triangle depth",r.depth.some(v=>v< -5));
+   check(art+" edge continuity",r.pixels[168*480+479]>70&&r.pixels[168*480]>70);
+   const sig=r.pixels.reduce((a,b,i)=>(a+b*(i+1))>>>0,0);meshSigs.push(sig);
+   z.step(.21);check(art+" grid rules",z.s.cells[0].x===1);
+   z.s.food=[];r.drawScene(z);check(art+" fruit mesh changed raster",r.pixels.reduce((a,b,i)=>(a+b*(i+1))>>>0,0)!==sig);
+ }
+ check("volumetric tiers distinct raster",new Set(meshSigs).size===2);
  return tests;
 }
 const fs=require("node:fs"),path=require("node:path");
