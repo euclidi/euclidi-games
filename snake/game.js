@@ -1,6 +1,6 @@
 /* SNAKE LCD Organic v0.1 — direct WebGL 2 pixel renderer */
 (function boot(){
-  const $=id=>document.getElementById(id),W=480,H=320,version="0.1.9",key="snake-lcd-v1",clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),fmt=n=>String(Math.floor(n)).padStart(4,"0");
+  const $=id=>document.getElementById(id),W=480,H=320,version="0.1.10",key="snake-lcd-v1",clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),fmt=n=>String(Math.floor(n)).padStart(4,"0");
   const palettes={olive:["#aab77c","#25351f"],gameboy:["#9bbc0f","#0f380f"],graphite:["#c0c3bc","#252a28"],amber:["#ceba82","#4b341d"],ice:["#b5cdd5","#274353"],inverse:["#26332b","#b8d3af"]};
   const base={mode:"classic",classicArt:"8-bit",movement:"grid",food:"pellets",habitat:"arcade",growth:"instant",boundary:"wall",obstacles:0,speed:96,sensitivity:1,difficulty:"normal",species:"grass",pattern:"diamond",initialSize:5,palette:"auto",grid:.16,presentation:"auto",paper:"#aab77c",ink:"#25351f",contrast:1,ghost:.02,pixel:1,control:"pad",sound:true,music:true,organicAudio:true,ambience:true,preyAudio:true,volume:.35,reduced:matchMedia("(prefers-reduced-motion: reduce)").matches};
   let store={};try{store=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}
@@ -53,10 +53,10 @@
     if(style!=="classic"&&c.habitat==="wetlands")for(let y=12;y<H;y+=13)for(let x=(y*13)%24;x<W;x+=24){line(x,y,x+7,y,24);put(x+9,y+1,20)}
     if(style!=="classic")for(const p of s.plants){if(c.habitat==="desert"){sprite(masks.cactus,p.x,p.y,(p.v-1.5)*.19,1)}else{grassTuft(p,s.age,true);grassTuft(p,s.age,false)}}
     if(style!=="classic")for(const p of s.marks||[]){
-      const age=s.age-p.born,fade=clamp(1-age/10,0,1),ink=Math.round(fade*(c.habitat==="desert"?66:42));
+      const age=s.age-p.born,fade=clamp(1-age/10,0,1),ink=Math.round(fade*(c.habitat==="desert"?100:c.habitat==="wetlands"?83:73));
       if(ink<3)continue;const co=Math.cos(p.a),si=Math.sin(p.a);
-      if(p.type==="snake"){line(p.x-co*4,p.y-si*4,p.x+co*3,p.y+si*3,ink);put(p.x-si*1.5,p.y+co*1.5,ink*.66)}
-      else{put(p.x,p.y,ink);put(p.x+co-si,p.y+si+co,ink*.72);put(p.x+co+si,p.y+si-co,ink*.72);if(p.type==="lizard")put(p.x+co*2,p.y+si*2,ink*.65)}
+      if(p.type==="snake"){line(p.x-co*4,p.y-si*4,p.x+co*3,p.y+si*3,ink);for(const side of [-1,1])line(p.x-co*3-si*side*2,p.y-si*3+co*side*2,p.x+co*3-si*side*2,p.y+si*3+co*side*2,ink*.54)}
+      else{put(p.x,p.y,ink);for(const side of [-1,0,1])put(p.x+co*1.6-si*side,p.y+si*1.6+co*side,ink*.83);if(p.type==="lizard"||p.type==="frog")put(p.x+co*3,p.y+si*3,ink*.65)}
     }
     for(const r of s.rocks){
       if(c.mode==="classic"||c.movement==="grid"){for(let y=0;y<r.h;y++)for(let x=0;x<r.w;x++){let edge=x<2||y<2||x>=r.w-2||y>=r.h-2;let n=((x*19+y*43+r.x*7)^((x+y)*13))&15;put(r.x+x,r.y+y,edge?145:y<4?185:55+n*4)}continue}
@@ -64,18 +64,33 @@
       for(let y=r.y-4;y<=r.y+r.h+4;y++)for(let x=r.x-4;x<=r.x+r.w+4;x++){
         const f=rockField(r,x,y);if(f>=1)continue;const lx=(x-r.x)/r.w,ly=(y-r.y)/r.h,n=((x*19+y*43+r.x*7)^((x+y)*13))&7;
         let shade=f>.88?179:84+Math.round(ly*74+lx*23)+n*3;
-        if(f<.78&&Math.abs(ly-.30-.18*Math.sin(lx*7+r.y))<.07)shade-=31;
+        if(r.kind==="log"||r.kind==="root"){shade=f>.88?192:104+Math.round(ly*55)+n*3;if(Math.abs(ly-.35-.11*Math.sin(lx*11))<.075||Math.abs(ly-.64-.07*Math.cos(lx*13))<.055)shade+=43;if(r.kind==="log"&&lx<.23)shade=125+Math.round(35*Math.cos(Math.hypot((lx-.05)*3,ly-.5)*19));}
+        if((!r.kind||r.kind==="rock")&&f<.78&&Math.abs(ly-.30-.18*Math.sin(lx*7+r.y))<.07)shade-=31;
         if(c.habitat==="wetlands"&&ly>.62&&f<.87&&n<4)shade+=27;
         replace(x,y,shade);
       }
     }
-    if(style==="classic"){if(c.classicArt==="16-bit"||c.classicArt==="32-bit"){const rich=c.classicArt==="32-bit";for(let y=8;y<H;y+=16)for(let x=8;x<W;x+=16){if(((x+y)/16)%2===0)put(x-5,y-5,rich?28:17);if(rich&&((x*7+y*3)%29)<8){put(x+5,y+4,24);put(x+4,y+5,19)}}}const shade=Math.round(255*clamp(Number(cfg.grid??.16),0,.5)*.65);if(shade>0){for(let x=0;x<W;x+=16)line(x,0,x,H-1,shade);for(let y=0;y<H;y+=16)line(0,y,W-1,y,shade)}}
-    if(c.boundary==="wall"){for(let x=0;x<W;x+=3){put(x,1,130);put(x,H-2,130)}for(let y=0;y<H;y+=3){put(1,y,130);put(W-2,y,130)}}
+    if(style==="classic"){if(c.classicArt==="16-bit"||c.classicArt==="32-bit"){const rich=c.classicArt==="32-bit";for(let y=8;y<H;y+=16)for(let x=8;x<W;x+=16){if(((x+y)/16)%2===0)put(x-5,y-5,rich?28:17);if(rich&&((x*7+y*3)%29)<8){line(x+4,y+5,x+3,y+1,45);line(x+4,y+5,x+7,y+2,39);put(x+4,y+5,66)}else if(rich&&(x+y)%48===0){put(x-5,y+4,47);put(x-4,y+5,33);put(x-3,y+5,26)}}}const shade=Math.round(255*clamp(Number(cfg.grid??.16),0,.5)*.65);if(shade>0){for(let x=0;x<W;x+=16)line(x,0,x,H-1,shade);for(let y=0;y<H;y+=16)line(0,y,W-1,y,shade)}}
+    if(c.boundary==="wall"){const ornate=style==="classic"&&c.classicArt==="32-bit";for(let x=0;x<W;x+=3){put(x,1,130);put(x,H-2,130);if(ornate){put(x,3,76);put(x,H-4,76)}}for(let y=0;y<H;y+=3){put(1,y,130);put(W-2,y,130);if(ornate){put(3,y,76);put(W-4,y,76)}}}
   }
   function grassTuft(p,time,shadow=false,front=false){
     const size=p.size||7,bx=p.bx||0,by=p.by||0;for(let i=0;i<5;i++){if(front&&i%2===0)continue;const a=(p.v||0)*.73+i*2.399,rootX=p.x+Math.cos(a)*1.9,rootY=p.y+Math.sin(a)*1.7,h=size*(.52+.11*i),sway=cfg.reduced?0:Math.sin(time*1.6+p.x*.09+i)*.65,dx=Math.cos(a)*h*.54+bx+sway,dy=Math.sin(a)*h*.44-h*.57+by;let px=rootX,py=rootY;for(let t=1;t<=5;t++){let q=t/5,x=rootX+dx*q*q,y=rootY+dy*q;if(shadow){line(px+2,py+2,x+2+q*3,y+2+q*2,28+Math.round(q*15))}else{line(px,py,x,y,Math.round((front?93:115)+i*11-q*25));if(t<3&&i%2===0)put(x+1,y,86)}px=x;py=y}}}
   function classicSnake(g){if((g.cfg.classicArt||"8-bit")!=="8-bit"){classicIllustrated(g);return}const pts=g.classic?g.s.cells.map(p=>({x:p.x*16+8,y:p.y*16+8})):g.visualBody().filter((_,i)=>i%3===0);for(let i=pts.length-1;i>=0;i--){let p=pts[i],x=Math.round(p.x)-6,y=Math.round(p.y)-6;rect(x,y,13,13,226);if(i>0&&g.classic){const q=pts[i-1],dx=q.x-p.x,dy=q.y-p.y;if(Math.abs(dx)+Math.abs(dy)===16){if(dx>0)rect(x+13,y+3,3,7,226);if(dx<0)rect(x-3,y+3,3,7,226);if(dy>0)rect(x+3,y+13,7,3,226);if(dy<0)rect(x+3,y-3,7,3,226)}}if(i===0){const a=g.s.head.a||0;for(const sign of [-1,1]){const ex=Math.round(p.x+Math.cos(a)*3-Math.sin(a)*sign*3),ey=Math.round(p.y+Math.sin(a)*3+Math.cos(a)*sign*3);replace(ex,ey,0);replace(ex+1,ey,0)}}}}
   function classicIllustrated(g){
+    if(g.cfg.classicArt==="32-bit"&&g.classic){
+      const s=g.s,c=g.cfg,points=[];
+      // Grid rules remain exact; interpolate only the visual path along each occupied cell.
+      for(let i=0;i<s.cells.length;i++){
+        const p=s.cells[i],x=p.x*16+8,y=p.y*16+8;
+        if(i===0)points.push({x,y});
+        else{const q=points.at(-1),dx=x-q.x,dy=y-q.y;
+          if(Math.hypot(dx,dy)>30){points.push({x,y});continue}
+          for(let k=1;k<=4;k++)points.push({x:q.x+dx*k/4,y:q.y+dy*k/4});
+        }
+      }
+      if(points.length>1)snake(points,s.head.a,{...s,bolus:[],capture:null},{...c,species:"grass",pattern:"diamond",reduced:true});
+      return;
+    }
     const advanced=g.cfg.classicArt==="32-bit",pts=g.classic?g.s.cells.map(p=>({x:p.x*16+8,y:p.y*16+8})):g.visualBody().filter((_,i)=>i%3===0),radius=advanced?6.6:6;
     for(let i=pts.length-1;i>=0;i--){
       const p=pts[i],q=pts[i-1],r=i===pts.length-1?radius*.77:radius;
@@ -88,7 +103,7 @@
   }
   function classicFood(f,c){const x=Math.round(f.x),y=Math.round(f.y),art=c.classicArt||"8-bit";
     if(art==="8-bit"){rect(x-3,y-3,7,7,242);replace(x,y,0);return}
-    if(art==="32-bit")ellipse(x+2,y+3,6,4,70);
+    if(art==="32-bit"){ellipse(x+2,y+3,6,4,70);ellipse(x,y,5,5,220);for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){const d=Math.hypot(i,j);if(d<3.8)replace(x+i,y+j,Math.round(125+d*13+j*5))}line(x,y-4,x+1,y-7,228);line(x+1,y-6,x+5,y-7,170);put(x-2,y-2,44);return}
     ellipse(x-2,y+1,4,4,222);ellipse(x+2,y+1,4,4,222);replace(x-3,y-1,90);replace(x-2,y-1,90);replace(x-3,y,110);
     line(x,y-3,x+1,y-6,220);line(x+1,y-5,x+4,y-6,158);
   }
@@ -128,7 +143,7 @@
         limb(-3,side*3,-6-ext*3,side*(5+ext*2),-3-ext*8,side*(7+ext*2));limb(4,side*2,5,side*4,7,side*5);
         for(let i=-1;i<=1;i++)line(...local(-3-ext*8,side*(7+ext*2)),...local(-4-ext*8+i,side*(8+ext*2)),154);
       }
-      shape(-1,0,6.4,5.1,140);shape(3,0,4.8,4.9,152);
+      shape(-1,0,6.4,5.1+(c.reduced?0:Math.sin((f.phase||0)*5)*.35),140);shape(3,0,4.8,4.9,152);
       for(const side of [-1,1]){shape(5,side*3.6,2.5,2.3,176);dot(6,side*4,255);dot(5,side*3,54)}
       for(let i=0;i<6;i++)dot(-4+i*1.5,Math.sin(i*2.4)*2,207);
       line(...local(7,-2),...local(7,2),195);
@@ -144,19 +159,11 @@
   function snake(points,angle,s,c){
     if(points.length<2)return;
     const wrapping=c.boundary==="wrap",axis=(d,m)=>wrapping?(d>m/2?d-m:d< -m/2?d+m:d):d,wrap=(v,m)=>(v%m+m)%m;
-    const width=c.species==="python"?9.4:c.species==="viper"?7.2:5.8;
-    const h=points[0],co=Math.cos(angle),si=Math.sin(angle),viper=c.species==="viper",python=c.species==="python",hl=width*(viper?1.60:python?1.58:1.74),hw=width*(viper?1.21:python?1.02:.89);
+    const {width,hl,hw}=snakeDimensions(c.species);
+    const h=points[0],co=Math.cos(angle),si=Math.sin(angle),viper=c.species==="viper";
     let total=0,seg=[];
     for(let i=1;i<points.length;i++){let a=points[i-1],b=points[i],dx=axis(b.x-a.x,W),dy=axis(b.y-a.y,H),d=Math.hypot(dx,dy);if(d>.01&&d<40){seg.push({a,dx,dy,d,along:total});total+=d}}
-    const neck=width*.58,skull=hw*.90;
-    function radius(z){
-      if(z<0){const t=clamp(-z/hl,0,1);return Math.max(.65,t<.36?skull+(hw-skull)*Math.sin(t/.36*Math.PI/2):hw*Math.pow(Math.max(0,1-((t-.36)/.64)**2),viper?.85:.62))}
-      const t=clamp(z/Math.max(total,1),0,1),blend=clamp(z/(width*1.65),0,1),smooth=blend*blend*(3-2*blend);
-      let r=(skull+(neck-skull)*Math.sin(blend*Math.PI))*(1-smooth)+width*smooth;
-      r*=Math.min(1,.10+Math.pow((1-t)*3.5,.85));
-      for(const bol of s.bolus||[]){const loc=13+bol.age*5.2;r+=bol.size*3.3*Math.exp(-(((z-loc)/9)**2))*(1-bol.age/15)*Math.min(1,z/7)}
-      return Math.max(.65,r)
-    }
+    const radius=z=>snakeRadius(c.species,z,total,s.bolus||[]);
     const snout={x:h.x+co*hl,y:h.y+si*hl};
     seg.unshift({a:snout,dx:-co*hl,dy:-si*hl,d:hl,along:-hl});
     function plot(x,y,v){if(wrapping){x=wrap(x,W);y=wrap(y,H)}replace(x,y,v)}
@@ -167,7 +174,7 @@
         let px=wrapping?wrap(x,W):x,py=wrapping?wrap(y,H):y;if(px<0||px>=W||py<0||py>=H)continue;
         const t=clamp(((x-a.x)*dx+(y-a.y)*dy)/(d*d),0,1),rx=x-a.x-t*dx,ry=y-a.y-t*dy,z=along+t*d,r=radius(z),rad=Math.hypot(rx,ry)/r,k=py*W+px;
         if(rad>1||rad>=depth[k])continue;depth[k]=rad;
-        const lateral=(-rx*dy+ry*dx)/d/r,light=Math.sqrt(Math.max(0,1-rad*rad)),row=Math.floor((lateral+1)*2.4),sc=((z+10000+(row%2)*1.8)%3.6),patternBlend=clamp((z+width*.7)/(width*1.8),0,1);
+        const lateral=clamp((-rx*dy+ry*dx)/d/r,-1,1),light=Math.sqrt(Math.max(0,1-rad*rad)),row=Math.floor((lateral+1)*2.4),sc=((z+10000+(row%2)*1.8)%3.6),patternBlend=clamp((z+width*.7)/(width*1.8),0,1);
         let shade=rad>.89?220:155-light*37+lateral*24;
         if(rad<.89){
           if(c.pattern==="diamond"&&Math.abs(lateral)<.69&&Math.abs((z%18)-9)<(1-Math.abs(lateral)/.69)*8)shade+=(viper?65:48)*patternBlend;
@@ -183,12 +190,18 @@
     const local=(u,v)=>[Math.round(h.x+u*co-v*si),Math.round(h.y+u*si+v*co)];
     const mark=(u,v,k)=>{let [x,y]=local(u,v);const px=wrapping?wrap(x,W):x,py=wrapping?wrap(y,H):y;if(px>=0&&px<W&&py>=0&&py<H&&depth[py*W+px]<=1)plot(x,y,k)};
     for(const side of [-1,1]){
-      const eyeU=hl*(viper?.12:.24),eyeV=side*hw*.61;
+      const eyeU=hl*(viper?.22:.28),eyeV=side*hw*(viper?.58:.60);
       mark(eyeU,eyeV,251);mark(eyeU-1,eyeV,245);mark(eyeU+1,eyeV,238);mark(eyeU,eyeV-side,53);
       if(viper)mark(eyeU+.4,eyeV+side,247);
       mark(hl*.73,side*hw*.19,245);
+      if(viper)mark(hl*.48,side*hw*.31,212);
     }
-    const flick=!c.reduced&&((s.age*1.17)%1)<.11;
+    // Short swallowing pulse follows the mouth, not a disconnected sprite.
+    if(s.capture&&s.capture.type!=="pellet"&&s.capture.age<.24){
+      const open=Math.sin(s.capture.age/.24*Math.PI);
+      for(let i=-2;i<=2;i++)mark(hl*.78, i*open, 210);
+    }
+    const flick=!c.reduced&&((s.age*1.17)%1)<.11&&!s.capture;
     if(flick){let n=4+Math.sin((s.age*1.17%1)/.11*Math.PI)*6;line(...local(hl,0),...local(hl+n,0),220);line(...local(hl+n,0),...local(hl+n+3,-2),220);line(...local(hl+n,0),...local(hl+n+3,2),220)}
     if(!c.reduced&&s.capture&&s.capture.age<.24){const q=s.capture.age/.24,rr=3+q*8;for(let i=0;i<6;i++){const a=i*Math.PI/3;put(s.capture.x+Math.cos(a)*rr,s.capture.y+Math.sin(a)*rr,Math.round(150*(1-q)))}}
   }
@@ -280,5 +293,5 @@
   }
   function frame(ms){requestAnimationFrame(frame);let dt=Math.min(.05,(ms-(last||ms))/1000);last=ms;gamepad();if(running&&game&&bootTime>0){bootTime=Math.max(0,bootTime-dt);$("bootTitle").textContent=bootTime>.48?"SNAKE":"READY";$("bootHint").textContent=bootTime>.48?"LCD-01 / CLASSIC":"GET READY";$("classicBoot").hidden=bootTime<=0;}else if(running&&game){acc+=dt;while(acc>=1/120){game.step(1/120);acc-=1/120;let event=game.consume();if(event&&event!=="death")tone(event);if(game.s.dead){finish();break}}if(running){best[game.cfg.mode]=Math.max(best[game.cfg.mode]||0,game.s.score);if(game.s.age-saveAt>4){saveAt=game.s.age;snapshot();save()}}updateHUD()}soundscape.update(ctx,game,cfg,running&&bootTime===0&&!settingOpen());if(settingOpen()&&!$("settingsPreview").hidden){if(ms-previewLast>32||!previewGame)renderPreview(ms)}else render(game||idle);window.__snake={version,mode:game?.cfg.mode,presentation:game?presentation(game):null,booting:bootTime>0,running,score:game?.s.score||0,state:game?.s,renderer}}
   requestAnimationFrame(frame);
-  if(location.protocol==="https:"&&"serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=0.1.9").catch(()=>{});
+  if(location.protocol==="https:"&&"serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=0.1.10").catch(()=>{});
 })();
