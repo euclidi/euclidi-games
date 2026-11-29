@@ -85,8 +85,10 @@ bones:
   fxspace:    {parent: root, pos: "[-0.20, smear_y, smear_z]", rot: "[0, 0, pi/2]"}   # x: sword side
 
 ik:
-  arm_L: {start: shoulder_L, space: torso_rot, target: hand_L, lengths: [0.29, 0.27],
-          pole: [0.3, 0.0, -1.0], pole_space: torso_rot, up: [0, 0, 1], joint: elbow_L, end: wrist_L}
+  arm_R: {start: shoulder_R, space: torso_rot, target: "[-hand_R[0]*0.45, hand_R[1], hand_R[2]]", lengths: [0.29, 0.27],
+          pole: [-0.3, 0.0, -1.0], pole_space: torso_rot, up: [0, 0, 1], joint: elbow_R, end: wrist_R}
+  arm_L: {start: shoulder_L, space: swordgrip, target: [0, 0.16, 0.054], lengths: [0.29, 0.27],
+          pole: [0.55, 0.0, -1.0], pole_space: torso_rot, up: [0, 0, 1], joint: elbow_L, end: wrist_L}
   leg_L: {start: hip_L, space: root, target: "foot_L + [0, 0.08, -0.02]", lengths: [0.42, 0.40],
           pole: [0.1, 0, 1.0], pole_space: legyaw, joint: knee_L, end: ankle_L}
 
@@ -225,6 +227,9 @@ parts:
 sockets:
   lamp: {bone: head, offset: [0, 0.213, 0.27]}
   pick_tip: {bone: swordgrip, offset: [0, 0.40, 0.45]}
+  shaft_grip: {bone: swordgrip, offset: [0, 0.16, 0.054]}
+  support_wrist: {bone: wrist_L, offset: [0, 0, 0]}
+  primary_wrist: {bone: wrist_R, offset: [0, 0, 0]}
 
 animations:
   idle:

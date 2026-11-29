@@ -26,9 +26,12 @@ export function createMine(seed=2401){
  // The runtime replaces these conservative defaults with the actual atlas sockets.
  const SWING_DURATION=1.44, STRIKE=.61;
  let motion={mine:{x:32,y:-42},mine_high:{x:28,y:-66},mine_low:{x:31,y:-19}};
- function configureMotion(profile){for(let k of Object.keys(motion)){let q=profile[k];if(q&&Number.isFinite(q.x+q.y)&&q.x>8&&q.x<65&&q.y<0&&q.y>-115)motion[k]={x:q.x,y:q.y}}}
- function selectSwing(f){let k=Object.keys(motion).sort((a,b)=>Math.abs(motion[a].y-(f.y-F))-Math.abs(motion[b].y-(f.y-F)))[0];return {clip:k,tip:motion[k]}}
- function clearSwing(x,d){for(let y=F-96;y<=F-64;y+=8)for(let dx=-15;dx<=12;dx+=6)if(solid(x+dx*d,y))return {x:x+dx*d,y};return null}
+ const motionSamples={};
+ function configureMotion(profile){for(let k of Object.keys(motion)){let q=profile[k];if(Array.isArray(q)&&q.length>=24&&q.every(v=>Number.isFinite(v.x+v.y))){motionSamples[k]=q;let v=q[Math.floor(STRIKE*q.length)];if(v.x>8&&v.x<65&&v.y<0)motion[k]={...v};}else if(q&&Number.isFinite(q.x+q.y)&&q.x>8&&q.x<65&&q.y<0&&q.y>-115)motion[k]={x:q.x,y:q.y}}}
+ function pickAt(clip,phase){let q=motionSamples[clip];if(!q)return null;let i=Math.max(0,Math.min(q.length-1,Math.floor(phase*q.length)));return q[i]}
+ function selectContact(f){let opts=[];for(let [clip,q] of Object.entries(motionSamples))for(let i=Math.ceil(.49*q.length);i<=Math.floor(.62*q.length);i++){let v=q[i];if(v.x<15||v.x>60||v.y>=0)continue;opts.push({clip,tip:v,contact:(i+.25)/q.length,error:Math.abs(F+v.y-f.y)})}opts.sort((a,b)=>a.error-b.error||b.tip.x-a.tip.x);return opts[0]||null}
+ function selectSwing(f){let exact=selectContact(f);if(exact)return exact;let k=Object.keys(motion).sort((a,b)=>Math.abs(motion[a].y-(f.y-F))-Math.abs(motion[b].y-(f.y-F)))[0];return {clip:k,tip:motion[k],contact:STRIKE}}
+ function clearSwing(x,d,clip){let q=motionSamples[clip];if(q){for(let i=0;i<Math.ceil(q.length*.46);i++){let v=q[i];if(v.y>-60)continue;for(let dx of [-4,0,4])for(let dy of [-4,0]){let X=x+d*v.x+dx,Y=F+v.y+dy;if(solid(X,Y))return {x:X,y:Y}}}return null}for(let y=F-96;y<=F-64;y+=8)for(let dx=-15;dx<=12;dx+=6)if(solid(x+dx*d,y))return {x:x+dx*d,y};return null}
 
  function set(a,job,goal,data){a.job=job;a.goal=goal;a.data=data;a.phase=0;a.moving=false;a.struck=false}
  function plan(a){
@@ -46,12 +49,12 @@ export function createMine(seed=2401){
  if(open(goal)&&!lamps.some(x=>Math.abs(x-goal)<80)){set(a,"lamp",goal);return}
  if(!f){set(a,"idle",a.x);return}
  if(a.d>0){
- const swing=selectSwing(f),goal=Math.max(12,Math.min(W-12,front-a.d*swing.tip.x)),clear=clearSwing(goal,a.d);
+ const swing=selectSwing(f),goal=Math.max(12,Math.min(W-12,front-a.d*swing.tip.x)),clear=clearSwing(goal,a.d,swing.clip);
  if(clear){set(a,"clearance",Math.max(12,Math.min(W-12,clear.x-a.d*18)),clear);return}
  // Choose the nearest surface height this swing can actually reach. Outlying roof/floor
  // material is trimmed with a short controlled chisel action before a full overhead strike.
  if(Math.abs(F+swing.tip.y-f.y)>14){set(a,"clearance",Math.max(12,Math.min(W-12,front-a.d*24)),f);return}
- set(a,"mine",goal,{...f,clip:swing.clip,tip:swing.tip});
+ set(a,"mine",goal,{...f,clip:swing.clip,tip:swing.tip,contact:swing.contact});
  }else set(a,"mine",Math.max(12,Math.min(W-12,front-a.d*25)),f)
  }
  function move(a,dt){let dx=a.goal-a.x,sgn=Math.sign(dx)||a.d,step=Math.min(Math.abs(dx),dt*(a.d>0?32:37)*(a.job==="haul"?.72:1)/(1+Math.min(12,piles.filter(p=>Math.abs(p.x-a.x)<12).reduce((n,p)=>n+p.n,0))*.04));a.x+=sgn*step;a.dir=sgn;a.travel+=step;a.moving=step>.001;return Math.abs(a.goal-a.x)<.05}
@@ -74,15 +77,15 @@ export function createMine(seed=2401){
  }else arrived=move(a,dt);
  if(!arrived)return;a.moving=false;a.phase+=dt;
  let dur=({mine:a.d>0?SWING_DURATION:.28,clearance:.78,support:a.d>0?2.7:2.2,rail:.9,lamp:.8,fetch:.1,push:.65,haul:1,turn:.12,retreat:.1})[a.job]||1;
- if((a.job==="mine"||a.job==="clearance")&&!a.struck&&a.phase>=dur*(a.job==="clearance"?.68:a.d>0?STRIKE:.65)){
+ if((a.job==="mine"||a.job==="clearance")&&!a.struck&&a.phase>=dur*(a.job==="clearance"?.68:a.d>0?(a.data.contact||STRIKE):.65)){
  a.struck=true;let power=(a.job==="clearance"?245:a.d>0?390:195)*(1+(a.level-1)*.24);
  let x=a.data.x,y=a.data.y;
  if(a.d>0&&a.job==="mine"){let tx=a.x+a.data.tip.x,ty=F+a.data.tip.y;
  // Prefer the closest solid cell around the measured contact socket; no strike through empty air.
- let best=null;for(let dy=-12;dy<=12;dy+=2)for(let dx=-6;dx<=6;dx+=2){let px=tx+dx,py=ty+dy;if(solid(px,py)){let score=dx*dx+dy*dy;if(!best||score<best.score)best={x:px,y:py,score}}}
+ let best=null;for(let dy=-10;dy<=10;dy+=2)for(let dx=-6;dx<=6;dx+=2){let px=tx+dx,py=ty+dy;if(solid(px,py)){let score=dx*dx+dy*dy;if(!best||score<best.score)best={x:px,y:py,score}}}
  if(best){x=best.x;y=best.y}else power=0;
  }
- if(power){let removed=dig(x,y,a.d,power);m.lastImpact={x,y,time:m.time,strength:a.job==="clearance"?.42:a.d>0?1:.28,removed};a.stamina-=a.d>0?2.5:1.4;}
+ if(power){let removed=dig(x,y,a.d,power);m.lastImpact={x,y,time:m.time,strength:a.job==="clearance"?.42:a.d>0?1:.28,removed,clip:a.data.clip||null,contact:a.data.contact||null};a.stamina-=a.d>0?2.5:1.4;}
  }
  if(a.phase<dur)return;
  switch(a.job){
@@ -102,5 +105,5 @@ export function createMine(seed=2401){
  m.linked=!face(miners[0]);}
  function act(tool,x,y){if(tool==="dig")dig(x,y,x<W/2?1:-1,430);if(tool==="support"){let i=posts.findIndex(p=>Math.abs(p.x-x)<11);if(i>=0)posts.splice(i,1);else if(open(x))posts.push({x,d:x<W/2?1:-1})}if(tool==="rail"&&open(x)){let i=Math.floor(x/16);if(!railOccupied(i))rail[i]=rail[i]===2?0:2}if(tool==="lamp"&&open(x)){let i=lamps.findIndex(p=>Math.abs(p-x)<12);if(i>=0)lamps.splice(i,1);else lamps.push(x)}if(tool==="rubble"&&open(x))addPile(x,8,0);if(tool==="clear")for(let p of piles)if(Math.abs(p.x-x)<20)p.n=p.v=0;if(tool==="inspect")m.log=solid(x,y)?["Shale","Granite","Coal"][material[idx(x,y)]]:"Roof span index "+span(x).toFixed(1)}
  function upgrade(i){let a=miners[i],cost=a.level*12;if(m.credits>=cost){m.credits-=cost;a.level++;a.cap+=2}}
- return Object.assign(m,{step,act,upgrade,solid,open,roof,span,idx,face,onTrack,configureMotion,clearSwing})
+ return Object.assign(m,{step,act,upgrade,solid,open,roof,span,idx,face,onTrack,configureMotion,clearSwing,pickAt})
 }

@@ -1,3 +1,8 @@
 import assert from 'node:assert/strict';import {createMine} from './core.mjs';
 for(const seed of [2401,19,842]){const m=createMine(seed);let previous=m.miners[0].cart,swings=0,lastStrike=-1;assert(m.roof(85)<=m.F-96,'initial overhead clearance');
 for(let i=0;i<18000;i++){m.step(1/30);let a=m.miners[0];assert(m.onTrack(a.cart),'cart left rail at '+a.cart);assert(Math.abs(a.cart-previous)<1.2,'cart teleported');previous=a.cart;if(m.lastImpact?.strength===1&&m.lastImpact.time!==lastStrike){lastStrike=m.lastImpact.time;swings++;}assert(m.chips.every(p=>Number.isFinite(p.x+p.y+p.angle)));}assert(swings>5,'overhand strikes did not connect');assert(m.removed>100);assert(m.miners.every(a=>a.earned>0),'haul stalled '+JSON.stringify(m.miners));assert(m.posts.length>4);assert(m.credits>0);console.log('PASS seed',seed,'excavated',m.removed,'delivered',m.miners.map(a=>a.earned));}
+
+// Validate using published socket tracks as well as fallback geometry.
+import fs from 'node:fs';
+const atlas=JSON.parse(fs.readFileSync(new URL('./assets/arthur.json',import.meta.url))).spritekiln;
+if(atlas.animations.mine_high){const m=createMine(),profile={};for(const k of ['mine','mine_high','mine_low'])profile[k]=atlas.animations[k].directions.e.sockets.pick_tip.map(v=>({x:v[0]*.825,y:v[1]*.825}));m.configureMotion(profile);let strikes=0,last=-1;for(let i=0;i<18000;i++){m.step(1/30);assert(m.onTrack(m.miners[0].cart));if(m.lastImpact?.strength===1&&m.lastImpact.time!==last){strikes++;last=m.lastImpact.time;}}assert(strikes>5,'measured atlas mining stalled');assert(m.miners.every(a=>a.earned>0));console.log('PASS measured atlas',strikes,'strikes',m.removed,'cells');}
