@@ -1,4 +1,4 @@
-# Status — 2026-11-28 — development 0.6
+# Status — 2026-11-28 — development 0.7
 
 Source implementation commits: material d3a1bff12c9c3b092df30455f88c8e66efbf003f, worker 8462f9506aae5d091bdf77be417955b7991b4bf9, material test b586c05b56c2de8f9c3e905582ea50de6c4986f2, range 35e52ddfe8ab09949596265d23557bc2bb6a40d3.
 
@@ -33,3 +33,8 @@ Start empty; each fictional shot requires a deliberate reload action with visibl
 ## Revision 0.6 — viewmodel refinement
 
 Owner requested continued model improvement. Cosmetic sculpt now uses subdivided longitudinal curves, smoothed seams, a reworked stock silhouette, fine surface textures and a nonfunctional muzzle appearance. Added dedicated rifle inspection mode (drag to rotate, wheel to zoom) and integrated the CC0 WRAD arms GLB from the repository with approximate runtime visual posing. The arms are a low-poly asset, and pose quality/contact/clipping have not been visually verified. No internal working weapon mechanism or real-world construction dimensions; model is a fictional visual prop. No gel equations changed. Source module syntax passed; browser QA extended to require the arm asset and capture rifle view. New release/deployment unverified. Revision 0.5 Pages deployment succeeded at 76d9133 (Actions 46162239909); prior owner feedback and records retained.
+
+
+## Revision 0.7 — authored model replacement
+
+Owner selected the existing Stein Games CC0 AK47 FBX model with single-shot gameplay via semi-automatic mode. Removed custom primitive rifle meshes and fake bolt geometry. Loads shared authored mesh plus albedo and normal map; packed RMAO texture is loaded but not assigned because channel order is unverified. Bounding-box normalization and approximate wrist targets are provisional until actual browser render inspection; no real-world mechanism or weapon behavior is simulated. Semi mode fires one fictional projectile per activation, with a deliberately small five-shot virtual range magazine and reload when empty. Gel physics unchanged. Browser QA requires the actual FBX, nonzero authored mesh count, correct one-shot decrement, empty-magazine lockout and reload. Source syntax passed; new browser results and deployment pending.

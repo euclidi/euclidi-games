@@ -1,6 +1,6 @@
 # Ballistics Lab
 
-Development 0.6 — industrial research laboratory and fictional material physics sandbox. No combat or real ammunition calibration.
+Development 0.7 — industrial research laboratory and fictional material physics sandbox. No combat or real ammunition calibration.
 
 [Development route](https://euclidi.github.io/euclidi-games/ballistics-lab/) (Pages deployment not verified). WASD or touch pad to move, drag to look, Space/Fire to launch a virtual pellet, R/Load to reload the fictional rifle, I to inspect. Inspect to move, rotate or replace specimens and select visual modes. Replay captures recent material frames; one short recording can be saved locally.
 
@@ -18,3 +18,5 @@ Optional Rust/WASM relaxation build: `rustup target add wasm32-unknown-unknown`,
 0.5: begin empty, reload before each shot, direct drag placement in inspection, optional tool panel, less exaggerated gel motion and persistent cosmetic dents. No calibrated cavity model.
 
 0.6 adds a smoother cosmetic rifle model, CC0 WRAD first-person arms, and a Rifle inspection mode. Drag to rotate; mouse wheel zooms. Arms pose/contact and actual model fidelity remain unverified.
+
+0.7 replaces custom geometry with the authored Stein Games CC0 AK47 cosmetic asset. Fictional semi mode uses one shot per trigger press and a five-shot virtual range magazine. Model orientation/hand contact pending rendered validation.

@@ -9,7 +9,9 @@ try {
   const errors=[];p.on('pageerror',e=>errors.push(e.message));
   assert((await p.goto(base)).ok());
   await p.waitForFunction(()=>window.BallisticsLab?.snapshot().ready,null,{timeout:60000});
-  assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().revision),'0.6');
+  assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().revision),'0.7');
+  assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().gunAsset),'Stein AK47 FBX loaded');
+  assert((await p.evaluate(()=>window.BallisticsLab.snapshot().viewmodelMeshes))>0);
   if(process.env.REQUIRE_WASM==='1')assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().materialBackend),'Rust/WASM');
   await p.waitForFunction(()=>window.BallisticsLab.snapshot().armAsset!=='loading',null,{timeout:30000});
   assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().armAsset),'CC0 rig loaded');
@@ -22,7 +24,11 @@ try {
   await p.waitForFunction(()=>window.BallisticsLab.snapshot().loaded);
   await p.locator('#fire').click();
   await p.waitForFunction(()=>window.BallisticsLab.snapshot().damage[0]>0,null,{timeout:10000});
-  assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().loaded),false);
+  assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().ammo),4);
+  assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().loaded),true);
+  for(let i=0;i<4;i++)await p.locator('#fire').click();
+  assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().ammo),0);
+  assert(await p.locator('#fire').isDisabled());
   await p.locator('#cycle').click();await p.waitForFunction(()=>window.BallisticsLab.snapshot().loaded);
   await p.locator('#inspect').click();
   await p.locator('#tools').click();
