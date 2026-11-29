@@ -7,6 +7,7 @@ run.PROFILES["chocolate-overload"]={"route":"chocolate-overload/","ready":"!!win
 {"op":"click","target":"#start"},
 {"op":"expect","js":"chocolateAudit.snapshot().running && chocolateAudit.snapshot().physics === 'Havok'"},
 {"op":"expect","js":"chocolateAudit.snapshot().caught >= 1 && chocolateAudit.snapshot().score > 0","timeout":15000},
+{"op":"expect","js":"chocolateAudit.snapshot().asset === 'CC0 bowl radial derivative'"},
 {"op":"checkpoint","name":"first-catch","sample":"chocolateAudit.snapshot()"},
 {"op":"pad","axes":[0.8,0,0,0]},
 {"op":"expect","js":"chocolateAudit.snapshot().x > 1"},
@@ -17,5 +18,8 @@ run.PROFILES["chocolate-overload"]={"route":"chocolate-overload/","ready":"!!win
 {"op":"expect","js":"chocolateAudit.snapshot().paused"},
 {"op":"checkpoint","name":"paused-factory","sample":"chocolateAudit.snapshot()"},
 {"op":"click","target":"#pause"},
-{"op":"expect","js":"!chocolateAudit.snapshot().paused"}]}
+{"op":"expect","js":"!chocolateAudit.snapshot().paused"},
+{"op":"hold","key":"ArrowLeft","ms":650},
+{"op":"expect","js":"chocolateAudit.snapshot().x < 1.3"},
+{"op":"checkpoint","name":"movement","sample":"chocolateAudit.snapshot()"}]}
 run.main()

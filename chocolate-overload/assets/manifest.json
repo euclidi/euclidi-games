@@ -1,0 +1,19 @@
+{
+  "assets": [
+    {
+      "name": "Mixing bowl radial derivative",
+      "author": "MilkAndBanana",
+      "license": "CC0-1.0",
+      "source": "Cooking Assets/GLB/All/mbowl_mixing_bowl.glb",
+      "sha256": "2fd7909b7aef6771e733ef3c260ad936fe53ff16e9d12ffc595887ebf07b4445",
+      "transform": "22 radial cross-section samples, 32-segment lathe, original texture replaced with game PBR material",
+      "runtime": "game.js",
+      "status": "integrated in source; rendering pending"
+    },
+    {
+      "name": "LowPolyCartoonWoman",
+      "status": "acquired, not redistributed",
+      "reason": "license and rig unverified"
+    }
+  ]
+}
