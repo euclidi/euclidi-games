@@ -1279,7 +1279,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_e_1": {
    "frame": {
@@ -1300,7 +1300,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_e_2": {
    "frame": {
@@ -1321,7 +1321,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_e_3": {
    "frame": {
@@ -1342,7 +1342,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_e_4": {
    "frame": {
@@ -1363,7 +1363,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_e_5": {
    "frame": {
@@ -1384,7 +1384,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_e_6": {
    "frame": {
@@ -1405,7 +1405,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_e_7": {
    "frame": {
@@ -1426,7 +1426,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_e_8": {
    "frame": {
@@ -1447,7 +1447,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_e_9": {
    "frame": {
@@ -1468,7 +1468,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_e_10": {
    "frame": {
@@ -1489,7 +1489,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_e_11": {
    "frame": {
@@ -1510,7 +1510,385 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
+  },
+  "mine_e_12": {
+   "frame": {
+    "x": 1536,
+    "y": 512,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_e_13": {
+   "frame": {
+    "x": 1664,
+    "y": 512,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_e_14": {
+   "frame": {
+    "x": 1792,
+    "y": 512,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_e_15": {
+   "frame": {
+    "x": 1920,
+    "y": 512,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_e_16": {
+   "frame": {
+    "x": 2048,
+    "y": 512,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_e_17": {
+   "frame": {
+    "x": 2176,
+    "y": 512,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_e_18": {
+   "frame": {
+    "x": 2304,
+    "y": 512,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_e_19": {
+   "frame": {
+    "x": 2432,
+    "y": 512,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_e_20": {
+   "frame": {
+    "x": 2560,
+    "y": 512,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_e_21": {
+   "frame": {
+    "x": 2688,
+    "y": 512,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_e_22": {
+   "frame": {
+    "x": 2816,
+    "y": 512,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_e_23": {
+   "frame": {
+    "x": 2944,
+    "y": 512,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_e_24": {
+   "frame": {
+    "x": 3072,
+    "y": 512,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_e_25": {
+   "frame": {
+    "x": 3200,
+    "y": 512,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_e_26": {
+   "frame": {
+    "x": 3328,
+    "y": 512,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_e_27": {
+   "frame": {
+    "x": 3456,
+    "y": 512,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_e_28": {
+   "frame": {
+    "x": 3584,
+    "y": 512,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_e_29": {
+   "frame": {
+    "x": 3712,
+    "y": 512,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
   },
   "mine_w_0": {
    "frame": {
@@ -1531,7 +1909,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_w_1": {
    "frame": {
@@ -1552,7 +1930,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_w_2": {
    "frame": {
@@ -1573,7 +1951,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_w_3": {
    "frame": {
@@ -1594,7 +1972,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_w_4": {
    "frame": {
@@ -1615,7 +1993,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_w_5": {
    "frame": {
@@ -1636,7 +2014,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_w_6": {
    "frame": {
@@ -1657,7 +2035,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_w_7": {
    "frame": {
@@ -1678,7 +2056,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_w_8": {
    "frame": {
@@ -1699,7 +2077,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_w_9": {
    "frame": {
@@ -1720,7 +2098,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_w_10": {
    "frame": {
@@ -1741,7 +2119,7 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
   },
   "mine_w_11": {
    "frame": {
@@ -1762,12 +2140,2910 @@
     "w": 128,
     "h": 128
    },
-   "duration": 24
+   "duration": 28
+  },
+  "mine_w_12": {
+   "frame": {
+    "x": 1536,
+    "y": 640,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_w_13": {
+   "frame": {
+    "x": 1664,
+    "y": 640,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_w_14": {
+   "frame": {
+    "x": 1792,
+    "y": 640,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_w_15": {
+   "frame": {
+    "x": 1920,
+    "y": 640,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_w_16": {
+   "frame": {
+    "x": 2048,
+    "y": 640,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_w_17": {
+   "frame": {
+    "x": 2176,
+    "y": 640,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_w_18": {
+   "frame": {
+    "x": 2304,
+    "y": 640,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_w_19": {
+   "frame": {
+    "x": 2432,
+    "y": 640,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_w_20": {
+   "frame": {
+    "x": 2560,
+    "y": 640,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_w_21": {
+   "frame": {
+    "x": 2688,
+    "y": 640,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_w_22": {
+   "frame": {
+    "x": 2816,
+    "y": 640,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_w_23": {
+   "frame": {
+    "x": 2944,
+    "y": 640,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_w_24": {
+   "frame": {
+    "x": 3072,
+    "y": 640,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_w_25": {
+   "frame": {
+    "x": 3200,
+    "y": 640,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_w_26": {
+   "frame": {
+    "x": 3328,
+    "y": 640,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_w_27": {
+   "frame": {
+    "x": 3456,
+    "y": 640,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_w_28": {
+   "frame": {
+    "x": 3584,
+    "y": 640,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_w_29": {
+   "frame": {
+    "x": 3712,
+    "y": 640,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_0": {
+   "frame": {
+    "x": 0,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_1": {
+   "frame": {
+    "x": 128,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_2": {
+   "frame": {
+    "x": 256,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_3": {
+   "frame": {
+    "x": 384,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_4": {
+   "frame": {
+    "x": 512,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_5": {
+   "frame": {
+    "x": 640,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_6": {
+   "frame": {
+    "x": 768,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_7": {
+   "frame": {
+    "x": 896,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_8": {
+   "frame": {
+    "x": 1024,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_9": {
+   "frame": {
+    "x": 1152,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_10": {
+   "frame": {
+    "x": 1280,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_11": {
+   "frame": {
+    "x": 1408,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_12": {
+   "frame": {
+    "x": 1536,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_13": {
+   "frame": {
+    "x": 1664,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_14": {
+   "frame": {
+    "x": 1792,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_15": {
+   "frame": {
+    "x": 1920,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_16": {
+   "frame": {
+    "x": 2048,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_17": {
+   "frame": {
+    "x": 2176,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_18": {
+   "frame": {
+    "x": 2304,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_19": {
+   "frame": {
+    "x": 2432,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_20": {
+   "frame": {
+    "x": 2560,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_21": {
+   "frame": {
+    "x": 2688,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_22": {
+   "frame": {
+    "x": 2816,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_23": {
+   "frame": {
+    "x": 2944,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_24": {
+   "frame": {
+    "x": 3072,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_25": {
+   "frame": {
+    "x": 3200,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_26": {
+   "frame": {
+    "x": 3328,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_27": {
+   "frame": {
+    "x": 3456,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_28": {
+   "frame": {
+    "x": 3584,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_e_29": {
+   "frame": {
+    "x": 3712,
+    "y": 768,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_0": {
+   "frame": {
+    "x": 0,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_1": {
+   "frame": {
+    "x": 128,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_2": {
+   "frame": {
+    "x": 256,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_3": {
+   "frame": {
+    "x": 384,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_4": {
+   "frame": {
+    "x": 512,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_5": {
+   "frame": {
+    "x": 640,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_6": {
+   "frame": {
+    "x": 768,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_7": {
+   "frame": {
+    "x": 896,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_8": {
+   "frame": {
+    "x": 1024,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_9": {
+   "frame": {
+    "x": 1152,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_10": {
+   "frame": {
+    "x": 1280,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_11": {
+   "frame": {
+    "x": 1408,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_12": {
+   "frame": {
+    "x": 1536,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_13": {
+   "frame": {
+    "x": 1664,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_14": {
+   "frame": {
+    "x": 1792,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_15": {
+   "frame": {
+    "x": 1920,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_16": {
+   "frame": {
+    "x": 2048,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_17": {
+   "frame": {
+    "x": 2176,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_18": {
+   "frame": {
+    "x": 2304,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_19": {
+   "frame": {
+    "x": 2432,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_20": {
+   "frame": {
+    "x": 2560,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_21": {
+   "frame": {
+    "x": 2688,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_22": {
+   "frame": {
+    "x": 2816,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_23": {
+   "frame": {
+    "x": 2944,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_24": {
+   "frame": {
+    "x": 3072,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_25": {
+   "frame": {
+    "x": 3200,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_26": {
+   "frame": {
+    "x": 3328,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_27": {
+   "frame": {
+    "x": 3456,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_28": {
+   "frame": {
+    "x": 3584,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_high_w_29": {
+   "frame": {
+    "x": 3712,
+    "y": 896,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_0": {
+   "frame": {
+    "x": 0,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_1": {
+   "frame": {
+    "x": 128,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_2": {
+   "frame": {
+    "x": 256,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_3": {
+   "frame": {
+    "x": 384,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_4": {
+   "frame": {
+    "x": 512,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_5": {
+   "frame": {
+    "x": 640,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_6": {
+   "frame": {
+    "x": 768,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_7": {
+   "frame": {
+    "x": 896,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_8": {
+   "frame": {
+    "x": 1024,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_9": {
+   "frame": {
+    "x": 1152,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_10": {
+   "frame": {
+    "x": 1280,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_11": {
+   "frame": {
+    "x": 1408,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_12": {
+   "frame": {
+    "x": 1536,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_13": {
+   "frame": {
+    "x": 1664,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_14": {
+   "frame": {
+    "x": 1792,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_15": {
+   "frame": {
+    "x": 1920,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_16": {
+   "frame": {
+    "x": 2048,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_17": {
+   "frame": {
+    "x": 2176,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_18": {
+   "frame": {
+    "x": 2304,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_19": {
+   "frame": {
+    "x": 2432,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_20": {
+   "frame": {
+    "x": 2560,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_21": {
+   "frame": {
+    "x": 2688,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_22": {
+   "frame": {
+    "x": 2816,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_23": {
+   "frame": {
+    "x": 2944,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_24": {
+   "frame": {
+    "x": 3072,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_25": {
+   "frame": {
+    "x": 3200,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_26": {
+   "frame": {
+    "x": 3328,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_27": {
+   "frame": {
+    "x": 3456,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_28": {
+   "frame": {
+    "x": 3584,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_e_29": {
+   "frame": {
+    "x": 3712,
+    "y": 1024,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_0": {
+   "frame": {
+    "x": 0,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_1": {
+   "frame": {
+    "x": 128,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_2": {
+   "frame": {
+    "x": 256,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_3": {
+   "frame": {
+    "x": 384,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_4": {
+   "frame": {
+    "x": 512,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_5": {
+   "frame": {
+    "x": 640,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_6": {
+   "frame": {
+    "x": 768,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_7": {
+   "frame": {
+    "x": 896,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_8": {
+   "frame": {
+    "x": 1024,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_9": {
+   "frame": {
+    "x": 1152,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_10": {
+   "frame": {
+    "x": 1280,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_11": {
+   "frame": {
+    "x": 1408,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_12": {
+   "frame": {
+    "x": 1536,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_13": {
+   "frame": {
+    "x": 1664,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_14": {
+   "frame": {
+    "x": 1792,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_15": {
+   "frame": {
+    "x": 1920,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_16": {
+   "frame": {
+    "x": 2048,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_17": {
+   "frame": {
+    "x": 2176,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_18": {
+   "frame": {
+    "x": 2304,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_19": {
+   "frame": {
+    "x": 2432,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_20": {
+   "frame": {
+    "x": 2560,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_21": {
+   "frame": {
+    "x": 2688,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_22": {
+   "frame": {
+    "x": 2816,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_23": {
+   "frame": {
+    "x": 2944,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_24": {
+   "frame": {
+    "x": 3072,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_25": {
+   "frame": {
+    "x": 3200,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_26": {
+   "frame": {
+    "x": 3328,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_27": {
+   "frame": {
+    "x": 3456,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_28": {
+   "frame": {
+    "x": 3584,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
+  },
+  "mine_low_w_29": {
+   "frame": {
+    "x": 3712,
+    "y": 1152,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 28
   },
   "work_e_0": {
    "frame": {
     "x": 0,
-    "y": 768,
+    "y": 1280,
     "w": 128,
     "h": 128
    },
@@ -1783,12 +5059,12 @@
     "w": 128,
     "h": 128
    },
-   "duration": 100
+   "duration": 40
   },
   "work_e_1": {
    "frame": {
     "x": 128,
-    "y": 768,
+    "y": 1280,
     "w": 128,
     "h": 128
    },
@@ -1804,12 +5080,12 @@
     "w": 128,
     "h": 128
    },
-   "duration": 100
+   "duration": 40
   },
   "work_e_2": {
    "frame": {
     "x": 256,
-    "y": 768,
+    "y": 1280,
     "w": 128,
     "h": 128
    },
@@ -1825,12 +5101,12 @@
     "w": 128,
     "h": 128
    },
-   "duration": 100
+   "duration": 40
   },
   "work_e_3": {
    "frame": {
     "x": 384,
-    "y": 768,
+    "y": 1280,
     "w": 128,
     "h": 128
    },
@@ -1846,12 +5122,12 @@
     "w": 128,
     "h": 128
    },
-   "duration": 100
+   "duration": 40
   },
   "work_e_4": {
    "frame": {
     "x": 512,
-    "y": 768,
+    "y": 1280,
     "w": 128,
     "h": 128
    },
@@ -1867,12 +5143,12 @@
     "w": 128,
     "h": 128
    },
-   "duration": 100
+   "duration": 40
   },
   "work_e_5": {
    "frame": {
     "x": 640,
-    "y": 768,
+    "y": 1280,
     "w": 128,
     "h": 128
    },
@@ -1888,12 +5164,12 @@
     "w": 128,
     "h": 128
    },
-   "duration": 100
+   "duration": 40
   },
   "work_e_6": {
    "frame": {
     "x": 768,
-    "y": 768,
+    "y": 1280,
     "w": 128,
     "h": 128
    },
@@ -1909,12 +5185,12 @@
     "w": 128,
     "h": 128
    },
-   "duration": 100
+   "duration": 40
   },
   "work_e_7": {
    "frame": {
     "x": 896,
-    "y": 768,
+    "y": 1280,
     "w": 128,
     "h": 128
    },
@@ -1930,12 +5206,264 @@
     "w": 128,
     "h": 128
    },
-   "duration": 100
+   "duration": 40
+  },
+  "work_e_8": {
+   "frame": {
+    "x": 1024,
+    "y": 1280,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_e_9": {
+   "frame": {
+    "x": 1152,
+    "y": 1280,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_e_10": {
+   "frame": {
+    "x": 1280,
+    "y": 1280,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_e_11": {
+   "frame": {
+    "x": 1408,
+    "y": 1280,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_e_12": {
+   "frame": {
+    "x": 1536,
+    "y": 1280,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_e_13": {
+   "frame": {
+    "x": 1664,
+    "y": 1280,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_e_14": {
+   "frame": {
+    "x": 1792,
+    "y": 1280,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_e_15": {
+   "frame": {
+    "x": 1920,
+    "y": 1280,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_e_16": {
+   "frame": {
+    "x": 2048,
+    "y": 1280,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_e_17": {
+   "frame": {
+    "x": 2176,
+    "y": 1280,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_e_18": {
+   "frame": {
+    "x": 2304,
+    "y": 1280,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_e_19": {
+   "frame": {
+    "x": 2432,
+    "y": 1280,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
   },
   "work_w_0": {
    "frame": {
     "x": 0,
-    "y": 896,
+    "y": 1408,
     "w": 128,
     "h": 128
    },
@@ -1951,12 +5479,12 @@
     "w": 128,
     "h": 128
    },
-   "duration": 100
+   "duration": 40
   },
   "work_w_1": {
    "frame": {
     "x": 128,
-    "y": 896,
+    "y": 1408,
     "w": 128,
     "h": 128
    },
@@ -1972,12 +5500,12 @@
     "w": 128,
     "h": 128
    },
-   "duration": 100
+   "duration": 40
   },
   "work_w_2": {
    "frame": {
     "x": 256,
-    "y": 896,
+    "y": 1408,
     "w": 128,
     "h": 128
    },
@@ -1993,12 +5521,12 @@
     "w": 128,
     "h": 128
    },
-   "duration": 100
+   "duration": 40
   },
   "work_w_3": {
    "frame": {
     "x": 384,
-    "y": 896,
+    "y": 1408,
     "w": 128,
     "h": 128
    },
@@ -2014,12 +5542,12 @@
     "w": 128,
     "h": 128
    },
-   "duration": 100
+   "duration": 40
   },
   "work_w_4": {
    "frame": {
     "x": 512,
-    "y": 896,
+    "y": 1408,
     "w": 128,
     "h": 128
    },
@@ -2035,12 +5563,12 @@
     "w": 128,
     "h": 128
    },
-   "duration": 100
+   "duration": 40
   },
   "work_w_5": {
    "frame": {
     "x": 640,
-    "y": 896,
+    "y": 1408,
     "w": 128,
     "h": 128
    },
@@ -2056,12 +5584,12 @@
     "w": 128,
     "h": 128
    },
-   "duration": 100
+   "duration": 40
   },
   "work_w_6": {
    "frame": {
     "x": 768,
-    "y": 896,
+    "y": 1408,
     "w": 128,
     "h": 128
    },
@@ -2077,12 +5605,12 @@
     "w": 128,
     "h": 128
    },
-   "duration": 100
+   "duration": 40
   },
   "work_w_7": {
    "frame": {
     "x": 896,
-    "y": 896,
+    "y": 1408,
     "w": 128,
     "h": 128
    },
@@ -2098,7 +5626,259 @@
     "w": 128,
     "h": 128
    },
-   "duration": 100
+   "duration": 40
+  },
+  "work_w_8": {
+   "frame": {
+    "x": 1024,
+    "y": 1408,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_w_9": {
+   "frame": {
+    "x": 1152,
+    "y": 1408,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_w_10": {
+   "frame": {
+    "x": 1280,
+    "y": 1408,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_w_11": {
+   "frame": {
+    "x": 1408,
+    "y": 1408,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_w_12": {
+   "frame": {
+    "x": 1536,
+    "y": 1408,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_w_13": {
+   "frame": {
+    "x": 1664,
+    "y": 1408,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_w_14": {
+   "frame": {
+    "x": 1792,
+    "y": 1408,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_w_15": {
+   "frame": {
+    "x": 1920,
+    "y": 1408,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_w_16": {
+   "frame": {
+    "x": 2048,
+    "y": 1408,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_w_17": {
+   "frame": {
+    "x": 2176,
+    "y": 1408,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_w_18": {
+   "frame": {
+    "x": 2304,
+    "y": 1408,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
+  },
+  "work_w_19": {
+   "frame": {
+    "x": 2432,
+    "y": 1408,
+    "w": 128,
+    "h": 128
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 128,
+    "h": 128
+   },
+   "sourceSize": {
+    "w": 128,
+    "h": 128
+   },
+   "duration": 40
   }
  },
  "meta": {
@@ -2107,8 +5887,8 @@
   "image": "elias.png",
   "format": "RGBA8888",
   "size": {
-   "w": 3072,
-   "h": 1024
+   "w": 3840,
+   "h": 1536
   },
   "scale": "1",
   "frameTags": [
@@ -2139,25 +5919,49 @@
    {
     "name": "mine_e",
     "from": 60,
-    "to": 71,
+    "to": 89,
     "direction": "forward"
    },
    {
     "name": "mine_w",
-    "from": 72,
-    "to": 83,
+    "from": 90,
+    "to": 119,
+    "direction": "forward"
+   },
+   {
+    "name": "mine_high_e",
+    "from": 120,
+    "to": 149,
+    "direction": "forward"
+   },
+   {
+    "name": "mine_high_w",
+    "from": 150,
+    "to": 179,
+    "direction": "forward"
+   },
+   {
+    "name": "mine_low_e",
+    "from": 180,
+    "to": 209,
+    "direction": "forward"
+   },
+   {
+    "name": "mine_low_w",
+    "from": 210,
+    "to": 239,
     "direction": "forward"
    },
    {
     "name": "work_e",
-    "from": 84,
-    "to": 91,
+    "from": 240,
+    "to": 259,
     "direction": "forward"
    },
    {
     "name": "work_w",
-    "from": 92,
-    "to": 99,
+    "from": 260,
+    "to": 279,
     "direction": "forward"
    }
   ]
@@ -2250,6 +6054,102 @@
          -77.89,
          0.0
         ]
+       ],
+       "drill_tip": [
+        [
+         38.53,
+         -62.34,
+         5.48
+        ],
+        [
+         38.53,
+         -62.79,
+         5.48
+        ],
+        [
+         38.53,
+         -62.79,
+         5.48
+        ],
+        [
+         38.53,
+         -62.34,
+         5.48
+        ],
+        [
+         38.53,
+         -61.89,
+         5.48
+        ],
+        [
+         38.53,
+         -61.89,
+         5.48
+        ]
+       ],
+       "drill_grip": [
+        [
+         13.73,
+         -46.24,
+         1.78
+        ],
+        [
+         13.73,
+         -46.69,
+         1.78
+        ],
+        [
+         13.73,
+         -46.69,
+         1.78
+        ],
+        [
+         13.73,
+         -46.24,
+         1.78
+        ],
+        [
+         13.73,
+         -45.79,
+         1.78
+        ],
+        [
+         13.73,
+         -45.79,
+         1.78
+        ]
+       ],
+       "support_wrist": [
+        [
+         13.73,
+         -46.24,
+         1.78
+        ],
+        [
+         13.73,
+         -46.69,
+         1.78
+        ],
+        [
+         13.73,
+         -46.69,
+         1.78
+        ],
+        [
+         13.73,
+         -46.24,
+         1.78
+        ],
+        [
+         13.73,
+         -45.79,
+         1.78
+        ],
+        [
+         13.73,
+         -45.79,
+         1.78
+        ]
        ]
       }
      },
@@ -2303,6 +6203,102 @@
          -17.15,
          -77.89,
          0.0
+        ]
+       ],
+       "drill_tip": [
+        [
+         -38.53,
+         -62.34,
+         -5.48
+        ],
+        [
+         -38.53,
+         -62.79,
+         -5.48
+        ],
+        [
+         -38.53,
+         -62.79,
+         -5.48
+        ],
+        [
+         -38.53,
+         -62.34,
+         -5.48
+        ],
+        [
+         -38.53,
+         -61.89,
+         -5.48
+        ],
+        [
+         -38.53,
+         -61.89,
+         -5.48
+        ]
+       ],
+       "drill_grip": [
+        [
+         -13.73,
+         -46.24,
+         -1.78
+        ],
+        [
+         -13.73,
+         -46.69,
+         -1.78
+        ],
+        [
+         -13.73,
+         -46.69,
+         -1.78
+        ],
+        [
+         -13.73,
+         -46.24,
+         -1.78
+        ],
+        [
+         -13.73,
+         -45.79,
+         -1.78
+        ],
+        [
+         -13.73,
+         -45.79,
+         -1.78
+        ]
+       ],
+       "support_wrist": [
+        [
+         -13.73,
+         -46.24,
+         -1.78
+        ],
+        [
+         -13.73,
+         -46.69,
+         -1.78
+        ],
+        [
+         -13.73,
+         -46.69,
+         -1.78
+        ],
+        [
+         -13.73,
+         -46.24,
+         -1.78
+        ],
+        [
+         -13.73,
+         -45.79,
+         -1.78
+        ],
+        [
+         -13.73,
+         -45.79,
+         -1.78
         ]
        ]
       }
@@ -2489,6 +6485,372 @@
          -77.25,
          -1.21
         ]
+       ],
+       "drill_tip": [
+        [
+         44.0,
+         -61.0,
+         4.89
+        ],
+        [
+         43.87,
+         -61.12,
+         4.92
+        ],
+        [
+         43.49,
+         -61.42,
+         5.0
+        ],
+        [
+         42.88,
+         -61.85,
+         5.11
+        ],
+        [
+         42.09,
+         -62.29,
+         5.25
+        ],
+        [
+         41.16,
+         -62.63,
+         5.37
+        ],
+        [
+         40.16,
+         -62.79,
+         5.48
+        ],
+        [
+         39.17,
+         -62.75,
+         5.55
+        ],
+        [
+         38.24,
+         -62.52,
+         5.58
+        ],
+        [
+         37.44,
+         -62.17,
+         5.59
+        ],
+        [
+         36.82,
+         -61.82,
+         5.57
+        ],
+        [
+         36.44,
+         -61.55,
+         5.56
+        ],
+        [
+         36.31,
+         -61.45,
+         5.56
+        ],
+        [
+         36.44,
+         -61.55,
+         5.56
+        ],
+        [
+         36.82,
+         -61.82,
+         5.57
+        ],
+        [
+         37.44,
+         -62.17,
+         5.59
+        ],
+        [
+         38.24,
+         -62.52,
+         5.58
+        ],
+        [
+         39.17,
+         -62.75,
+         5.55
+        ],
+        [
+         40.16,
+         -62.79,
+         5.48
+        ],
+        [
+         41.16,
+         -62.63,
+         5.37
+        ],
+        [
+         42.09,
+         -62.29,
+         5.25
+        ],
+        [
+         42.88,
+         -61.85,
+         5.11
+        ],
+        [
+         43.49,
+         -61.42,
+         5.0
+        ],
+        [
+         43.87,
+         -61.12,
+         4.92
+        ]
+       ],
+       "drill_grip": [
+        [
+         18.13,
+         -46.68,
+         1.19
+        ],
+        [
+         18.0,
+         -46.79,
+         1.22
+        ],
+        [
+         17.62,
+         -47.1,
+         1.3
+        ],
+        [
+         17.01,
+         -47.53,
+         1.42
+        ],
+        [
+         16.22,
+         -47.96,
+         1.55
+        ],
+        [
+         15.29,
+         -48.3,
+         1.68
+        ],
+        [
+         14.3,
+         -48.47,
+         1.78
+        ],
+        [
+         13.3,
+         -48.42,
+         1.85
+        ],
+        [
+         12.37,
+         -48.19,
+         1.89
+        ],
+        [
+         11.57,
+         -47.84,
+         1.89
+        ],
+        [
+         10.96,
+         -47.49,
+         1.88
+        ],
+        [
+         10.57,
+         -47.23,
+         1.87
+        ],
+        [
+         10.44,
+         -47.13,
+         1.86
+        ],
+        [
+         10.57,
+         -47.23,
+         1.87
+        ],
+        [
+         10.96,
+         -47.49,
+         1.88
+        ],
+        [
+         11.57,
+         -47.84,
+         1.89
+        ],
+        [
+         12.37,
+         -48.19,
+         1.89
+        ],
+        [
+         13.3,
+         -48.42,
+         1.85
+        ],
+        [
+         14.3,
+         -48.47,
+         1.78
+        ],
+        [
+         15.29,
+         -48.3,
+         1.68
+        ],
+        [
+         16.22,
+         -47.96,
+         1.55
+        ],
+        [
+         17.01,
+         -47.53,
+         1.42
+        ],
+        [
+         17.62,
+         -47.1,
+         1.3
+        ],
+        [
+         18.0,
+         -46.79,
+         1.22
+        ]
+       ],
+       "support_wrist": [
+        [
+         17.47,
+         -47.17,
+         0.7
+        ],
+        [
+         17.41,
+         -47.23,
+         0.78
+        ],
+        [
+         17.23,
+         -47.4,
+         1.0
+        ],
+        [
+         16.93,
+         -47.59,
+         1.35
+        ],
+        [
+         16.22,
+         -47.96,
+         1.55
+        ],
+        [
+         15.29,
+         -48.3,
+         1.68
+        ],
+        [
+         14.3,
+         -48.47,
+         1.78
+        ],
+        [
+         13.3,
+         -48.42,
+         1.85
+        ],
+        [
+         12.37,
+         -48.19,
+         1.89
+        ],
+        [
+         11.57,
+         -47.84,
+         1.89
+        ],
+        [
+         10.96,
+         -47.49,
+         1.88
+        ],
+        [
+         10.57,
+         -47.23,
+         1.87
+        ],
+        [
+         10.44,
+         -47.13,
+         1.86
+        ],
+        [
+         10.57,
+         -47.23,
+         1.87
+        ],
+        [
+         10.96,
+         -47.49,
+         1.88
+        ],
+        [
+         11.57,
+         -47.84,
+         1.89
+        ],
+        [
+         12.37,
+         -48.19,
+         1.89
+        ],
+        [
+         13.3,
+         -48.42,
+         1.85
+        ],
+        [
+         14.3,
+         -48.47,
+         1.78
+        ],
+        [
+         15.29,
+         -48.3,
+         1.68
+        ],
+        [
+         16.22,
+         -47.96,
+         1.55
+        ],
+        [
+         16.93,
+         -47.59,
+         1.35
+        ],
+        [
+         17.23,
+         -47.4,
+         1.0
+        ],
+        [
+         17.41,
+         -47.23,
+         0.78
+        ]
        ]
       }
      },
@@ -2669,6 +7031,372 @@
          -77.25,
          1.21
         ]
+       ],
+       "drill_tip": [
+        [
+         -44.0,
+         -61.0,
+         -4.89
+        ],
+        [
+         -43.87,
+         -61.12,
+         -4.92
+        ],
+        [
+         -43.49,
+         -61.42,
+         -5.0
+        ],
+        [
+         -42.88,
+         -61.85,
+         -5.11
+        ],
+        [
+         -42.09,
+         -62.29,
+         -5.25
+        ],
+        [
+         -41.16,
+         -62.63,
+         -5.37
+        ],
+        [
+         -40.16,
+         -62.79,
+         -5.48
+        ],
+        [
+         -39.17,
+         -62.75,
+         -5.55
+        ],
+        [
+         -38.24,
+         -62.52,
+         -5.58
+        ],
+        [
+         -37.44,
+         -62.17,
+         -5.59
+        ],
+        [
+         -36.82,
+         -61.82,
+         -5.57
+        ],
+        [
+         -36.44,
+         -61.55,
+         -5.56
+        ],
+        [
+         -36.31,
+         -61.45,
+         -5.56
+        ],
+        [
+         -36.44,
+         -61.55,
+         -5.56
+        ],
+        [
+         -36.82,
+         -61.82,
+         -5.57
+        ],
+        [
+         -37.44,
+         -62.17,
+         -5.59
+        ],
+        [
+         -38.24,
+         -62.52,
+         -5.58
+        ],
+        [
+         -39.17,
+         -62.75,
+         -5.55
+        ],
+        [
+         -40.16,
+         -62.79,
+         -5.48
+        ],
+        [
+         -41.16,
+         -62.63,
+         -5.37
+        ],
+        [
+         -42.09,
+         -62.29,
+         -5.25
+        ],
+        [
+         -42.88,
+         -61.85,
+         -5.11
+        ],
+        [
+         -43.49,
+         -61.42,
+         -5.0
+        ],
+        [
+         -43.87,
+         -61.12,
+         -4.92
+        ]
+       ],
+       "drill_grip": [
+        [
+         -18.13,
+         -46.68,
+         -1.19
+        ],
+        [
+         -18.0,
+         -46.79,
+         -1.22
+        ],
+        [
+         -17.62,
+         -47.1,
+         -1.3
+        ],
+        [
+         -17.01,
+         -47.53,
+         -1.42
+        ],
+        [
+         -16.22,
+         -47.96,
+         -1.55
+        ],
+        [
+         -15.29,
+         -48.3,
+         -1.68
+        ],
+        [
+         -14.3,
+         -48.47,
+         -1.78
+        ],
+        [
+         -13.3,
+         -48.42,
+         -1.85
+        ],
+        [
+         -12.37,
+         -48.19,
+         -1.89
+        ],
+        [
+         -11.57,
+         -47.84,
+         -1.89
+        ],
+        [
+         -10.96,
+         -47.49,
+         -1.88
+        ],
+        [
+         -10.57,
+         -47.23,
+         -1.87
+        ],
+        [
+         -10.44,
+         -47.13,
+         -1.86
+        ],
+        [
+         -10.57,
+         -47.23,
+         -1.87
+        ],
+        [
+         -10.96,
+         -47.49,
+         -1.88
+        ],
+        [
+         -11.57,
+         -47.84,
+         -1.89
+        ],
+        [
+         -12.37,
+         -48.19,
+         -1.89
+        ],
+        [
+         -13.3,
+         -48.42,
+         -1.85
+        ],
+        [
+         -14.3,
+         -48.47,
+         -1.78
+        ],
+        [
+         -15.29,
+         -48.3,
+         -1.68
+        ],
+        [
+         -16.22,
+         -47.96,
+         -1.55
+        ],
+        [
+         -17.01,
+         -47.53,
+         -1.42
+        ],
+        [
+         -17.62,
+         -47.1,
+         -1.3
+        ],
+        [
+         -18.0,
+         -46.79,
+         -1.22
+        ]
+       ],
+       "support_wrist": [
+        [
+         -17.47,
+         -47.17,
+         -0.7
+        ],
+        [
+         -17.41,
+         -47.23,
+         -0.78
+        ],
+        [
+         -17.23,
+         -47.4,
+         -1.0
+        ],
+        [
+         -16.93,
+         -47.59,
+         -1.35
+        ],
+        [
+         -16.22,
+         -47.96,
+         -1.55
+        ],
+        [
+         -15.29,
+         -48.3,
+         -1.68
+        ],
+        [
+         -14.3,
+         -48.47,
+         -1.78
+        ],
+        [
+         -13.3,
+         -48.42,
+         -1.85
+        ],
+        [
+         -12.37,
+         -48.19,
+         -1.89
+        ],
+        [
+         -11.57,
+         -47.84,
+         -1.89
+        ],
+        [
+         -10.96,
+         -47.49,
+         -1.88
+        ],
+        [
+         -10.57,
+         -47.23,
+         -1.87
+        ],
+        [
+         -10.44,
+         -47.13,
+         -1.86
+        ],
+        [
+         -10.57,
+         -47.23,
+         -1.87
+        ],
+        [
+         -10.96,
+         -47.49,
+         -1.88
+        ],
+        [
+         -11.57,
+         -47.84,
+         -1.89
+        ],
+        [
+         -12.37,
+         -48.19,
+         -1.89
+        ],
+        [
+         -13.3,
+         -48.42,
+         -1.85
+        ],
+        [
+         -14.3,
+         -48.47,
+         -1.78
+        ],
+        [
+         -15.29,
+         -48.3,
+         -1.68
+        ],
+        [
+         -16.22,
+         -47.96,
+         -1.55
+        ],
+        [
+         -16.93,
+         -47.59,
+         -1.35
+        ],
+        [
+         -17.23,
+         -47.4,
+         -1.0
+        ],
+        [
+         -17.41,
+         -47.23,
+         -0.78
+        ]
        ]
       }
      }
@@ -2691,84 +7419,666 @@
        "mine_e_8",
        "mine_e_9",
        "mine_e_10",
-       "mine_e_11"
+       "mine_e_11",
+       "mine_e_12",
+       "mine_e_13",
+       "mine_e_14",
+       "mine_e_15",
+       "mine_e_16",
+       "mine_e_17",
+       "mine_e_18",
+       "mine_e_19",
+       "mine_e_20",
+       "mine_e_21",
+       "mine_e_22",
+       "mine_e_23",
+       "mine_e_24",
+       "mine_e_25",
+       "mine_e_26",
+       "mine_e_27",
+       "mine_e_28",
+       "mine_e_29"
       ],
       "durations": [
-       24,
-       24,
-       24,
-       24,
-       24,
-       24,
-       24,
-       24,
-       24,
-       24,
-       24,
-       24
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28
       ],
       "events": {},
       "sockets": {
        "lamp": [
         [
-         22.31,
-         -75.2,
+         17.71,
+         -77.98,
          0.0
         ],
         [
-         22.58,
-         -74.92,
-         0.0
+         17.85,
+         -77.83,
+         0.05
         ],
         [
-         22.58,
+         18.25,
+         -77.4,
+         0.21
+        ],
+        [
+         18.81,
+         -76.79,
+         0.44
+        ],
+        [
+         19.4,
+         -76.13,
+         0.71
+        ],
+        [
+         19.89,
+         -75.56,
+         0.94
+        ],
+        [
+         20.18,
+         -75.22,
+         1.09
+        ],
+        [
+         20.3,
+         -75.11,
+         1.08
+        ],
+        [
+         21.03,
          -74.57,
-         0.0
+         0.73
         ],
         [
-         22.31,
-         -74.51,
-         0.0
+         22.29,
+         -73.56,
+         0.03
         ],
         [
-         22.04,
-         -74.79,
-         0.0
+         23.65,
+         -72.39,
+         -0.85
         ],
         [
-         22.04,
-         -75.14,
-         0.0
+         24.66,
+         -71.46,
+         -1.59
         ],
         [
-         22.31,
-         -75.2,
-         0.0
+         25.3,
+         -71.12,
+         -1.9
         ],
         [
-         22.58,
-         -74.92,
-         0.0
+         24.48,
+         -71.06,
+         -1.84
         ],
         [
-         22.58,
-         -74.57,
-         0.0
+         25.33,
+         -71.15,
+         -1.9
         ],
         [
-         22.31,
-         -74.51,
-         0.0
+         24.93,
+         -71.15,
+         -1.87
         ],
         [
-         22.04,
-         -74.79,
-         0.0
+         24.52,
+         -71.14,
+         -1.84
         ],
         [
-         22.04,
-         -75.14,
-         0.0
+         25.38,
+         -71.25,
+         -1.91
+        ],
+        [
+         24.18,
+         -71.18,
+         -1.82
+        ],
+        [
+         25.07,
+         -71.28,
+         -1.88
+        ],
+        [
+         24.69,
+         -71.26,
+         -1.86
+        ],
+        [
+         24.35,
+         -71.5,
+         -1.75
+        ],
+        [
+         23.08,
+         -72.72,
+         -1.26
+        ],
+        [
+         21.44,
+         -74.09,
+         -0.73
+        ],
+        [
+         20.71,
+         -74.66,
+         -0.52
+        ],
+        [
+         20.51,
+         -74.89,
+         -0.48
+        ],
+        [
+         19.97,
+         -75.51,
+         -0.37
+        ],
+        [
+         19.22,
+         -76.35,
+         -0.24
+        ],
+        [
+         18.47,
+         -77.17,
+         -0.12
+        ],
+        [
+         17.91,
+         -77.77,
+         -0.03
+        ]
+       ],
+       "drill_tip": [
+        [
+         38.57,
+         -62.29,
+         4.7
+        ],
+        [
+         39.22,
+         -61.97,
+         4.71
+        ],
+        [
+         40.96,
+         -61.01,
+         4.76
+        ],
+        [
+         43.26,
+         -59.51,
+         4.84
+        ],
+        [
+         45.5,
+         -57.76,
+         4.96
+        ],
+        [
+         47.2,
+         -56.19,
+         5.08
+        ],
+        [
+         48.12,
+         -55.21,
+         5.17
+        ],
+        [
+         48.41,
+         -54.92,
+         5.17
+        ],
+        [
+         49.84,
+         -53.63,
+         5.05
+        ],
+        [
+         52.33,
+         -51.2,
+         4.71
+        ],
+        [
+         54.98,
+         -48.35,
+         4.16
+        ],
+        [
+         56.93,
+         -46.05,
+         3.62
+        ],
+        [
+         57.97,
+         -44.71,
+         3.37
+        ],
+        [
+         56.97,
+         -46.02,
+         3.44
+        ],
+        [
+         58.05,
+         -44.6,
+         3.36
+        ],
+        [
+         57.62,
+         -45.2,
+         3.39
+        ],
+        [
+         57.17,
+         -45.8,
+         3.42
+        ],
+        [
+         58.27,
+         -44.33,
+         3.35
+        ],
+        [
+         56.87,
+         -46.2,
+         3.44
+        ],
+        [
+         57.99,
+         -44.74,
+         3.37
+        ],
+        [
+         57.56,
+         -45.32,
+         3.4
+        ],
+        [
+         56.88,
+         -45.95,
+         3.5
+        ],
+        [
+         53.92,
+         -48.28,
+         3.94
+        ],
+        [
+         50.2,
+         -50.91,
+         4.34
+        ],
+        [
+         48.55,
+         -51.97,
+         4.48
+        ],
+        [
+         48.03,
+         -52.74,
+         4.5
+        ],
+        [
+         46.51,
+         -54.79,
+         4.55
+        ],
+        [
+         44.16,
+         -57.48,
+         4.61
+        ],
+        [
+         41.51,
+         -59.99,
+         4.66
+        ],
+        [
+         39.38,
+         -61.7,
+         4.69
+        ]
+       ],
+       "drill_grip": [
+        [
+         13.77,
+         -46.19,
+         1.0
+        ],
+        [
+         14.08,
+         -46.39,
+         1.01
+        ],
+        [
+         14.96,
+         -46.93,
+         1.06
+        ],
+        [
+         16.18,
+         -47.65,
+         1.15
+        ],
+        [
+         17.47,
+         -48.36,
+         1.27
+        ],
+        [
+         18.54,
+         -48.92,
+         1.39
+        ],
+        [
+         19.16,
+         -49.24,
+         1.47
+        ],
+        [
+         19.4,
+         -49.21,
+         1.48
+        ],
+        [
+         20.76,
+         -48.28,
+         1.35
+        ],
+        [
+         23.13,
+         -46.53,
+         1.02
+        ],
+        [
+         25.68,
+         -44.43,
+         0.47
+        ],
+        [
+         27.55,
+         -42.7,
+         -0.08
+        ],
+        [
+         28.53,
+         -41.88,
+         -0.33
+        ],
+        [
+         27.64,
+         -42.32,
+         -0.26
+        ],
+        [
+         28.61,
+         -41.86,
+         -0.33
+        ],
+        [
+         28.21,
+         -42.08,
+         -0.3
+        ],
+        [
+         27.81,
+         -42.3,
+         -0.27
+        ],
+        [
+         28.81,
+         -41.82,
+         -0.35
+        ],
+        [
+         27.53,
+         -42.47,
+         -0.25
+        ],
+        [
+         28.55,
+         -42.0,
+         -0.33
+        ],
+        [
+         28.16,
+         -42.2,
+         -0.3
+        ],
+        [
+         27.5,
+         -42.58,
+         -0.19
+        ],
+        [
+         24.63,
+         -44.19,
+         0.25
+        ],
+        [
+         21.07,
+         -45.86,
+         0.65
+        ],
+        [
+         19.49,
+         -46.51,
+         0.78
+        ],
+        [
+         19.12,
+         -46.52,
+         0.8
+        ],
+        [
+         18.12,
+         -46.53,
+         0.86
+        ],
+        [
+         16.71,
+         -46.49,
+         0.92
+        ],
+        [
+         15.26,
+         -46.38,
+         0.97
+        ],
+        [
+         14.17,
+         -46.25,
+         0.99
+        ]
+       ],
+       "support_wrist": [
+        [
+         13.77,
+         -46.19,
+         1.0
+        ],
+        [
+         14.08,
+         -46.39,
+         1.01
+        ],
+        [
+         14.96,
+         -46.93,
+         1.06
+        ],
+        [
+         16.18,
+         -47.65,
+         1.15
+        ],
+        [
+         17.47,
+         -48.36,
+         1.27
+        ],
+        [
+         18.54,
+         -48.92,
+         1.39
+        ],
+        [
+         19.16,
+         -49.24,
+         1.47
+        ],
+        [
+         19.4,
+         -49.21,
+         1.48
+        ],
+        [
+         20.76,
+         -48.28,
+         1.35
+        ],
+        [
+         22.22,
+         -47.08,
+         0.4
+        ],
+        [
+         23.14,
+         -45.98,
+         -1.02
+        ],
+        [
+         23.72,
+         -45.09,
+         -2.1
+        ],
+        [
+         24.06,
+         -44.73,
+         -2.59
+        ],
+        [
+         23.62,
+         -44.79,
+         -2.33
+        ],
+        [
+         24.09,
+         -44.75,
+         -2.62
+        ],
+        [
+         23.88,
+         -44.8,
+         -2.51
+        ],
+        [
+         23.66,
+         -44.85,
+         -2.4
+        ],
+        [
+         24.13,
+         -44.83,
+         -2.7
+        ],
+        [
+         23.49,
+         -44.92,
+         -2.33
+        ],
+        [
+         23.97,
+         -44.89,
+         -2.63
+        ],
+        [
+         23.77,
+         -44.92,
+         -2.52
+        ],
+        [
+         23.51,
+         -45.07,
+         -2.27
+        ],
+        [
+         22.29,
+         -45.7,
+         -1.14
+        ],
+        [
+         20.53,
+         -46.23,
+         0.27
+        ],
+        [
+         19.49,
+         -46.51,
+         0.78
+        ],
+        [
+         19.12,
+         -46.52,
+         0.8
+        ],
+        [
+         18.12,
+         -46.53,
+         0.86
+        ],
+        [
+         16.71,
+         -46.49,
+         0.92
+        ],
+        [
+         15.26,
+         -46.38,
+         0.97
+        ],
+        [
+         14.17,
+         -46.25,
+         0.99
         ]
        ]
       }
@@ -2787,84 +8097,3388 @@
        "mine_w_8",
        "mine_w_9",
        "mine_w_10",
-       "mine_w_11"
+       "mine_w_11",
+       "mine_w_12",
+       "mine_w_13",
+       "mine_w_14",
+       "mine_w_15",
+       "mine_w_16",
+       "mine_w_17",
+       "mine_w_18",
+       "mine_w_19",
+       "mine_w_20",
+       "mine_w_21",
+       "mine_w_22",
+       "mine_w_23",
+       "mine_w_24",
+       "mine_w_25",
+       "mine_w_26",
+       "mine_w_27",
+       "mine_w_28",
+       "mine_w_29"
       ],
       "durations": [
-       24,
-       24,
-       24,
-       24,
-       24,
-       24,
-       24,
-       24,
-       24,
-       24,
-       24,
-       24
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28
       ],
       "events": {},
       "sockets": {
        "lamp": [
         [
-         -22.31,
-         -75.2,
+         -17.71,
+         -77.98,
          0.0
         ],
         [
-         -22.58,
-         -74.92,
-         0.0
+         -17.85,
+         -77.83,
+         -0.05
         ],
         [
-         -22.58,
+         -18.25,
+         -77.4,
+         -0.21
+        ],
+        [
+         -18.81,
+         -76.79,
+         -0.44
+        ],
+        [
+         -19.4,
+         -76.13,
+         -0.71
+        ],
+        [
+         -19.89,
+         -75.56,
+         -0.94
+        ],
+        [
+         -20.18,
+         -75.22,
+         -1.09
+        ],
+        [
+         -20.3,
+         -75.11,
+         -1.08
+        ],
+        [
+         -21.03,
          -74.57,
+         -0.73
+        ],
+        [
+         -22.29,
+         -73.56,
+         -0.03
+        ],
+        [
+         -23.65,
+         -72.39,
+         0.85
+        ],
+        [
+         -24.66,
+         -71.46,
+         1.59
+        ],
+        [
+         -25.3,
+         -71.12,
+         1.9
+        ],
+        [
+         -24.48,
+         -71.06,
+         1.84
+        ],
+        [
+         -25.33,
+         -71.15,
+         1.9
+        ],
+        [
+         -24.93,
+         -71.15,
+         1.87
+        ],
+        [
+         -24.52,
+         -71.14,
+         1.84
+        ],
+        [
+         -25.38,
+         -71.25,
+         1.91
+        ],
+        [
+         -24.18,
+         -71.18,
+         1.82
+        ],
+        [
+         -25.07,
+         -71.28,
+         1.88
+        ],
+        [
+         -24.69,
+         -71.26,
+         1.86
+        ],
+        [
+         -24.35,
+         -71.5,
+         1.75
+        ],
+        [
+         -23.08,
+         -72.72,
+         1.26
+        ],
+        [
+         -21.44,
+         -74.09,
+         0.73
+        ],
+        [
+         -20.71,
+         -74.66,
+         0.52
+        ],
+        [
+         -20.51,
+         -74.89,
+         0.48
+        ],
+        [
+         -19.97,
+         -75.51,
+         0.37
+        ],
+        [
+         -19.22,
+         -76.35,
+         0.24
+        ],
+        [
+         -18.47,
+         -77.17,
+         0.12
+        ],
+        [
+         -17.91,
+         -77.77,
+         0.03
+        ]
+       ],
+       "drill_tip": [
+        [
+         -38.57,
+         -62.29,
+         -4.7
+        ],
+        [
+         -39.22,
+         -61.97,
+         -4.71
+        ],
+        [
+         -40.96,
+         -61.01,
+         -4.76
+        ],
+        [
+         -43.26,
+         -59.51,
+         -4.84
+        ],
+        [
+         -45.5,
+         -57.76,
+         -4.96
+        ],
+        [
+         -47.2,
+         -56.19,
+         -5.08
+        ],
+        [
+         -48.12,
+         -55.21,
+         -5.17
+        ],
+        [
+         -48.41,
+         -54.92,
+         -5.17
+        ],
+        [
+         -49.84,
+         -53.63,
+         -5.05
+        ],
+        [
+         -52.33,
+         -51.2,
+         -4.71
+        ],
+        [
+         -54.98,
+         -48.35,
+         -4.16
+        ],
+        [
+         -56.93,
+         -46.05,
+         -3.62
+        ],
+        [
+         -57.97,
+         -44.71,
+         -3.37
+        ],
+        [
+         -56.97,
+         -46.02,
+         -3.44
+        ],
+        [
+         -58.05,
+         -44.6,
+         -3.36
+        ],
+        [
+         -57.62,
+         -45.2,
+         -3.39
+        ],
+        [
+         -57.17,
+         -45.8,
+         -3.42
+        ],
+        [
+         -58.27,
+         -44.33,
+         -3.35
+        ],
+        [
+         -56.87,
+         -46.2,
+         -3.44
+        ],
+        [
+         -57.99,
+         -44.74,
+         -3.37
+        ],
+        [
+         -57.56,
+         -45.32,
+         -3.4
+        ],
+        [
+         -56.88,
+         -45.95,
+         -3.5
+        ],
+        [
+         -53.92,
+         -48.28,
+         -3.94
+        ],
+        [
+         -50.2,
+         -50.91,
+         -4.34
+        ],
+        [
+         -48.55,
+         -51.97,
+         -4.48
+        ],
+        [
+         -48.03,
+         -52.74,
+         -4.5
+        ],
+        [
+         -46.51,
+         -54.79,
+         -4.55
+        ],
+        [
+         -44.16,
+         -57.48,
+         -4.61
+        ],
+        [
+         -41.51,
+         -59.99,
+         -4.66
+        ],
+        [
+         -39.38,
+         -61.7,
+         -4.69
+        ]
+       ],
+       "drill_grip": [
+        [
+         -13.77,
+         -46.19,
+         -1.0
+        ],
+        [
+         -14.08,
+         -46.39,
+         -1.01
+        ],
+        [
+         -14.96,
+         -46.93,
+         -1.06
+        ],
+        [
+         -16.18,
+         -47.65,
+         -1.15
+        ],
+        [
+         -17.47,
+         -48.36,
+         -1.27
+        ],
+        [
+         -18.54,
+         -48.92,
+         -1.39
+        ],
+        [
+         -19.16,
+         -49.24,
+         -1.47
+        ],
+        [
+         -19.4,
+         -49.21,
+         -1.48
+        ],
+        [
+         -20.76,
+         -48.28,
+         -1.35
+        ],
+        [
+         -23.13,
+         -46.53,
+         -1.02
+        ],
+        [
+         -25.68,
+         -44.43,
+         -0.47
+        ],
+        [
+         -27.55,
+         -42.7,
+         0.08
+        ],
+        [
+         -28.53,
+         -41.88,
+         0.33
+        ],
+        [
+         -27.64,
+         -42.32,
+         0.26
+        ],
+        [
+         -28.61,
+         -41.86,
+         0.33
+        ],
+        [
+         -28.21,
+         -42.08,
+         0.3
+        ],
+        [
+         -27.81,
+         -42.3,
+         0.27
+        ],
+        [
+         -28.81,
+         -41.82,
+         0.35
+        ],
+        [
+         -27.53,
+         -42.47,
+         0.25
+        ],
+        [
+         -28.55,
+         -42.0,
+         0.33
+        ],
+        [
+         -28.16,
+         -42.2,
+         0.3
+        ],
+        [
+         -27.5,
+         -42.58,
+         0.19
+        ],
+        [
+         -24.63,
+         -44.19,
+         -0.25
+        ],
+        [
+         -21.07,
+         -45.86,
+         -0.65
+        ],
+        [
+         -19.49,
+         -46.51,
+         -0.78
+        ],
+        [
+         -19.12,
+         -46.52,
+         -0.8
+        ],
+        [
+         -18.12,
+         -46.53,
+         -0.86
+        ],
+        [
+         -16.71,
+         -46.49,
+         -0.92
+        ],
+        [
+         -15.26,
+         -46.38,
+         -0.97
+        ],
+        [
+         -14.17,
+         -46.25,
+         -0.99
+        ]
+       ],
+       "support_wrist": [
+        [
+         -13.77,
+         -46.19,
+         -1.0
+        ],
+        [
+         -14.08,
+         -46.39,
+         -1.01
+        ],
+        [
+         -14.96,
+         -46.93,
+         -1.06
+        ],
+        [
+         -16.18,
+         -47.65,
+         -1.15
+        ],
+        [
+         -17.47,
+         -48.36,
+         -1.27
+        ],
+        [
+         -18.54,
+         -48.92,
+         -1.39
+        ],
+        [
+         -19.16,
+         -49.24,
+         -1.47
+        ],
+        [
+         -19.4,
+         -49.21,
+         -1.48
+        ],
+        [
+         -20.76,
+         -48.28,
+         -1.35
+        ],
+        [
+         -22.22,
+         -47.08,
+         -0.4
+        ],
+        [
+         -23.14,
+         -45.98,
+         1.02
+        ],
+        [
+         -23.72,
+         -45.09,
+         2.1
+        ],
+        [
+         -24.06,
+         -44.73,
+         2.59
+        ],
+        [
+         -23.62,
+         -44.79,
+         2.33
+        ],
+        [
+         -24.09,
+         -44.75,
+         2.62
+        ],
+        [
+         -23.88,
+         -44.8,
+         2.51
+        ],
+        [
+         -23.66,
+         -44.85,
+         2.4
+        ],
+        [
+         -24.13,
+         -44.83,
+         2.7
+        ],
+        [
+         -23.49,
+         -44.92,
+         2.33
+        ],
+        [
+         -23.97,
+         -44.89,
+         2.63
+        ],
+        [
+         -23.77,
+         -44.92,
+         2.52
+        ],
+        [
+         -23.51,
+         -45.07,
+         2.27
+        ],
+        [
+         -22.29,
+         -45.7,
+         1.14
+        ],
+        [
+         -20.53,
+         -46.23,
+         -0.27
+        ],
+        [
+         -19.49,
+         -46.51,
+         -0.78
+        ],
+        [
+         -19.12,
+         -46.52,
+         -0.8
+        ],
+        [
+         -18.12,
+         -46.53,
+         -0.86
+        ],
+        [
+         -16.71,
+         -46.49,
+         -0.92
+        ],
+        [
+         -15.26,
+         -46.38,
+         -0.97
+        ],
+        [
+         -14.17,
+         -46.25,
+         -0.99
+        ]
+       ]
+      }
+     }
+    }
+   },
+   "mine_high": {
+    "loop": true,
+    "directions": {
+     "e": {
+      "row": 6,
+      "frames": [
+       "mine_high_e_0",
+       "mine_high_e_1",
+       "mine_high_e_2",
+       "mine_high_e_3",
+       "mine_high_e_4",
+       "mine_high_e_5",
+       "mine_high_e_6",
+       "mine_high_e_7",
+       "mine_high_e_8",
+       "mine_high_e_9",
+       "mine_high_e_10",
+       "mine_high_e_11",
+       "mine_high_e_12",
+       "mine_high_e_13",
+       "mine_high_e_14",
+       "mine_high_e_15",
+       "mine_high_e_16",
+       "mine_high_e_17",
+       "mine_high_e_18",
+       "mine_high_e_19",
+       "mine_high_e_20",
+       "mine_high_e_21",
+       "mine_high_e_22",
+       "mine_high_e_23",
+       "mine_high_e_24",
+       "mine_high_e_25",
+       "mine_high_e_26",
+       "mine_high_e_27",
+       "mine_high_e_28",
+       "mine_high_e_29"
+      ],
+      "durations": [
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28
+      ],
+      "events": {},
+      "sockets": {
+       "lamp": [
+        [
+         17.71,
+         -77.98,
          0.0
         ],
         [
-         -22.31,
-         -74.51,
+         17.85,
+         -77.83,
+         0.05
+        ],
+        [
+         18.25,
+         -77.4,
+         0.21
+        ],
+        [
+         18.81,
+         -76.79,
+         0.44
+        ],
+        [
+         19.4,
+         -76.13,
+         0.71
+        ],
+        [
+         19.89,
+         -75.56,
+         0.94
+        ],
+        [
+         20.18,
+         -75.22,
+         1.09
+        ],
+        [
+         20.27,
+         -75.16,
+         1.08
+        ],
+        [
+         20.68,
+         -75.11,
+         0.72
+        ],
+        [
+         21.38,
+         -74.99,
+         0.03
+        ],
+        [
+         22.1,
+         -74.8,
+         -0.79
+        ],
+        [
+         22.62,
+         -74.62,
+         -1.46
+        ],
+        [
+         23.09,
+         -74.58,
+         -1.74
+        ],
+        [
+         22.23,
+         -74.49,
+         -1.67
+        ],
+        [
+         23.13,
+         -74.61,
+         -1.74
+        ],
+        [
+         22.71,
+         -74.59,
+         -1.71
+        ],
+        [
+         22.27,
+         -74.58,
+         -1.67
+        ],
+        [
+         23.18,
+         -74.71,
+         -1.74
+        ],
+        [
+         21.92,
+         -74.6,
+         -1.65
+        ],
+        [
+         22.85,
+         -74.73,
+         -1.72
+        ],
+        [
+         22.46,
+         -74.7,
+         -1.69
+        ],
+        [
+         22.27,
+         -74.71,
+         -1.6
+        ],
+        [
+         21.78,
+         -74.75,
+         -1.18
+        ],
+        [
+         21.05,
+         -74.71,
+         -0.71
+        ],
+        [
+         20.71,
+         -74.66,
+         -0.52
+        ],
+        [
+         20.51,
+         -74.89,
+         -0.48
+        ],
+        [
+         19.97,
+         -75.51,
+         -0.37
+        ],
+        [
+         19.22,
+         -76.35,
+         -0.24
+        ],
+        [
+         18.47,
+         -77.17,
+         -0.12
+        ],
+        [
+         17.91,
+         -77.77,
+         -0.03
+        ]
+       ],
+       "drill_tip": [
+        [
+         38.57,
+         -62.29,
+         4.7
+        ],
+        [
+         38.61,
+         -63.62,
+         4.71
+        ],
+        [
+         38.77,
+         -67.28,
+         4.76
+        ],
+        [
+         39.04,
+         -72.42,
+         4.85
+        ],
+        [
+         39.42,
+         -77.87,
+         4.99
+        ],
+        [
+         39.81,
+         -82.41,
+         5.13
+        ],
+        [
+         40.06,
+         -85.09,
+         5.24
+        ],
+        [
+         40.29,
+         -85.44,
+         5.24
+        ],
+        [
+         42.18,
+         -84.23,
+         5.1
+        ],
+        [
+         45.5,
+         -81.96,
+         4.71
+        ],
+        [
+         49.06,
+         -79.25,
+         4.08
+        ],
+        [
+         51.71,
+         -77.03,
+         3.45
+        ],
+        [
+         53.3,
+         -75.78,
+         3.15
+        ],
+        [
+         51.45,
+         -76.92,
+         3.24
+        ],
+        [
+         53.46,
+         -75.68,
+         3.15
+        ],
+        [
+         52.63,
+         -76.22,
+         3.19
+        ],
+        [
+         51.79,
+         -76.75,
+         3.23
+        ],
+        [
+         53.86,
+         -75.47,
+         3.13
+        ],
+        [
+         51.22,
+         -77.11,
+         3.25
+        ],
+        [
+         53.31,
+         -75.85,
+         3.16
+        ],
+        [
+         52.5,
+         -76.36,
+         3.2
+        ],
+        [
+         51.55,
+         -76.95,
+         3.32
+        ],
+        [
+         47.7,
+         -79.17,
+         3.82
+        ],
+        [
+         42.84,
+         -81.6,
+         4.29
+        ],
+        [
+         40.69,
+         -82.55,
+         4.44
+        ],
+        [
+         40.5,
+         -81.24,
+         4.47
+        ],
+        [
+         40.0,
+         -77.61,
+         4.53
+        ],
+        [
+         39.42,
+         -72.58,
+         4.61
+        ],
+        [
+         38.94,
+         -67.47,
+         4.66
+        ],
+        [
+         38.66,
+         -63.69,
+         4.69
+        ]
+       ],
+       "drill_grip": [
+        [
+         13.77,
+         -46.19,
+         1.0
+        ],
+        [
+         13.96,
+         -47.3,
+         1.01
+        ],
+        [
+         14.52,
+         -50.35,
+         1.06
+        ],
+        [
+         15.4,
+         -54.66,
+         1.16
+        ],
+        [
+         16.47,
+         -59.23,
+         1.29
+        ],
+        [
+         17.45,
+         -63.06,
+         1.44
+        ],
+        [
+         18.08,
+         -65.31,
+         1.54
+        ],
+        [
+         18.35,
+         -65.62,
+         1.55
+        ],
+        [
+         19.98,
+         -64.7,
+         1.41
+        ],
+        [
+         22.85,
+         -62.94,
+         1.02
+        ],
+        [
+         25.94,
+         -60.82,
+         0.38
+        ],
+        [
+         28.23,
+         -59.06,
+         -0.25
+        ],
+        [
+         29.51,
+         -58.21,
+         -0.54
+        ],
+        [
+         28.19,
+         -58.66,
+         -0.46
+        ],
+        [
+         29.62,
+         -58.19,
+         -0.55
+        ],
+        [
+         29.02,
+         -58.42,
+         -0.51
+        ],
+        [
+         28.41,
+         -58.65,
+         -0.47
+        ],
+        [
+         29.88,
+         -58.17,
+         -0.56
+        ],
+        [
+         27.98,
+         -58.83,
+         -0.44
+        ],
+        [
+         29.47,
+         -58.36,
+         -0.54
+        ],
+        [
+         28.89,
+         -58.57,
+         -0.5
+        ],
+        [
+         28.08,
+         -58.96,
+         -0.38
+        ],
+        [
+         24.68,
+         -60.6,
+         0.13
+        ],
+        [
+         20.45,
+         -62.29,
+         0.59
+        ],
+        [
+         18.57,
+         -62.93,
+         0.74
+        ],
+        [
+         18.18,
+         -61.83,
+         0.77
+        ],
+        [
+         17.16,
+         -58.83,
+         0.84
+        ],
+        [
+         15.89,
+         -54.67,
+         0.91
+        ],
+        [
+         14.76,
+         -50.46,
+         0.96
+        ],
+        [
+         14.02,
+         -47.34,
+         0.99
+        ]
+       ],
+       "support_wrist": [
+        [
+         13.77,
+         -46.19,
+         1.0
+        ],
+        [
+         13.96,
+         -47.3,
+         1.01
+        ],
+        [
+         14.52,
+         -50.35,
+         1.06
+        ],
+        [
+         15.4,
+         -54.66,
+         1.16
+        ],
+        [
+         16.47,
+         -59.23,
+         1.29
+        ],
+        [
+         17.45,
+         -63.06,
+         1.44
+        ],
+        [
+         18.08,
+         -65.31,
+         1.54
+        ],
+        [
+         18.35,
+         -65.62,
+         1.55
+        ],
+        [
+         19.98,
+         -64.7,
+         1.41
+        ],
+        [
+         22.85,
+         -62.94,
+         1.02
+        ],
+        [
+         25.45,
+         -60.74,
+         0.1
+        ],
+        [
+         26.52,
+         -58.89,
+         -1.12
+        ],
+        [
+         27.12,
+         -58.07,
+         -1.69
+        ],
+        [
+         26.36,
+         -58.49,
+         -1.36
+        ],
+        [
+         27.16,
+         -58.05,
+         -1.72
+        ],
+        [
+         26.81,
+         -58.26,
+         -1.58
+        ],
+        [
+         26.43,
+         -58.47,
+         -1.44
+        ],
+        [
+         27.24,
+         -58.04,
+         -1.81
+        ],
+        [
+         26.14,
+         -58.64,
+         -1.35
+        ],
+        [
+         26.98,
+         -58.2,
+         -1.72
+        ],
+        [
+         26.64,
+         -58.39,
+         -1.58
+        ],
+        [
+         26.29,
+         -58.8,
+         -1.27
+        ],
+        [
+         24.68,
+         -60.6,
+         0.13
+        ],
+        [
+         20.45,
+         -62.29,
+         0.59
+        ],
+        [
+         18.57,
+         -62.93,
+         0.74
+        ],
+        [
+         18.18,
+         -61.83,
+         0.77
+        ],
+        [
+         17.16,
+         -58.83,
+         0.84
+        ],
+        [
+         15.89,
+         -54.67,
+         0.91
+        ],
+        [
+         14.76,
+         -50.46,
+         0.96
+        ],
+        [
+         14.02,
+         -47.34,
+         0.99
+        ]
+       ]
+      }
+     },
+     "w": {
+      "row": 7,
+      "frames": [
+       "mine_high_w_0",
+       "mine_high_w_1",
+       "mine_high_w_2",
+       "mine_high_w_3",
+       "mine_high_w_4",
+       "mine_high_w_5",
+       "mine_high_w_6",
+       "mine_high_w_7",
+       "mine_high_w_8",
+       "mine_high_w_9",
+       "mine_high_w_10",
+       "mine_high_w_11",
+       "mine_high_w_12",
+       "mine_high_w_13",
+       "mine_high_w_14",
+       "mine_high_w_15",
+       "mine_high_w_16",
+       "mine_high_w_17",
+       "mine_high_w_18",
+       "mine_high_w_19",
+       "mine_high_w_20",
+       "mine_high_w_21",
+       "mine_high_w_22",
+       "mine_high_w_23",
+       "mine_high_w_24",
+       "mine_high_w_25",
+       "mine_high_w_26",
+       "mine_high_w_27",
+       "mine_high_w_28",
+       "mine_high_w_29"
+      ],
+      "durations": [
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28
+      ],
+      "events": {},
+      "sockets": {
+       "lamp": [
+        [
+         -17.71,
+         -77.98,
          0.0
         ],
         [
-         -22.04,
-         -74.79,
+         -17.85,
+         -77.83,
+         -0.05
+        ],
+        [
+         -18.25,
+         -77.4,
+         -0.21
+        ],
+        [
+         -18.81,
+         -76.79,
+         -0.44
+        ],
+        [
+         -19.4,
+         -76.13,
+         -0.71
+        ],
+        [
+         -19.89,
+         -75.56,
+         -0.94
+        ],
+        [
+         -20.18,
+         -75.22,
+         -1.09
+        ],
+        [
+         -20.27,
+         -75.16,
+         -1.08
+        ],
+        [
+         -20.68,
+         -75.11,
+         -0.72
+        ],
+        [
+         -21.38,
+         -74.99,
+         -0.03
+        ],
+        [
+         -22.1,
+         -74.8,
+         0.79
+        ],
+        [
+         -22.62,
+         -74.62,
+         1.46
+        ],
+        [
+         -23.09,
+         -74.58,
+         1.74
+        ],
+        [
+         -22.23,
+         -74.49,
+         1.67
+        ],
+        [
+         -23.13,
+         -74.61,
+         1.74
+        ],
+        [
+         -22.71,
+         -74.59,
+         1.71
+        ],
+        [
+         -22.27,
+         -74.58,
+         1.67
+        ],
+        [
+         -23.18,
+         -74.71,
+         1.74
+        ],
+        [
+         -21.92,
+         -74.6,
+         1.65
+        ],
+        [
+         -22.85,
+         -74.73,
+         1.72
+        ],
+        [
+         -22.46,
+         -74.7,
+         1.69
+        ],
+        [
+         -22.27,
+         -74.71,
+         1.6
+        ],
+        [
+         -21.78,
+         -74.75,
+         1.18
+        ],
+        [
+         -21.05,
+         -74.71,
+         0.71
+        ],
+        [
+         -20.71,
+         -74.66,
+         0.52
+        ],
+        [
+         -20.51,
+         -74.89,
+         0.48
+        ],
+        [
+         -19.97,
+         -75.51,
+         0.37
+        ],
+        [
+         -19.22,
+         -76.35,
+         0.24
+        ],
+        [
+         -18.47,
+         -77.17,
+         0.12
+        ],
+        [
+         -17.91,
+         -77.77,
+         0.03
+        ]
+       ],
+       "drill_tip": [
+        [
+         -38.57,
+         -62.29,
+         -4.7
+        ],
+        [
+         -38.61,
+         -63.62,
+         -4.71
+        ],
+        [
+         -38.77,
+         -67.28,
+         -4.76
+        ],
+        [
+         -39.04,
+         -72.42,
+         -4.85
+        ],
+        [
+         -39.42,
+         -77.87,
+         -4.99
+        ],
+        [
+         -39.81,
+         -82.41,
+         -5.13
+        ],
+        [
+         -40.06,
+         -85.09,
+         -5.24
+        ],
+        [
+         -40.29,
+         -85.44,
+         -5.24
+        ],
+        [
+         -42.18,
+         -84.23,
+         -5.1
+        ],
+        [
+         -45.5,
+         -81.96,
+         -4.71
+        ],
+        [
+         -49.06,
+         -79.25,
+         -4.08
+        ],
+        [
+         -51.71,
+         -77.03,
+         -3.45
+        ],
+        [
+         -53.3,
+         -75.78,
+         -3.15
+        ],
+        [
+         -51.45,
+         -76.92,
+         -3.24
+        ],
+        [
+         -53.46,
+         -75.68,
+         -3.15
+        ],
+        [
+         -52.63,
+         -76.22,
+         -3.19
+        ],
+        [
+         -51.79,
+         -76.75,
+         -3.23
+        ],
+        [
+         -53.86,
+         -75.47,
+         -3.13
+        ],
+        [
+         -51.22,
+         -77.11,
+         -3.25
+        ],
+        [
+         -53.31,
+         -75.85,
+         -3.16
+        ],
+        [
+         -52.5,
+         -76.36,
+         -3.2
+        ],
+        [
+         -51.55,
+         -76.95,
+         -3.32
+        ],
+        [
+         -47.7,
+         -79.17,
+         -3.82
+        ],
+        [
+         -42.84,
+         -81.6,
+         -4.29
+        ],
+        [
+         -40.69,
+         -82.55,
+         -4.44
+        ],
+        [
+         -40.5,
+         -81.24,
+         -4.47
+        ],
+        [
+         -40.0,
+         -77.61,
+         -4.53
+        ],
+        [
+         -39.42,
+         -72.58,
+         -4.61
+        ],
+        [
+         -38.94,
+         -67.47,
+         -4.66
+        ],
+        [
+         -38.66,
+         -63.69,
+         -4.69
+        ]
+       ],
+       "drill_grip": [
+        [
+         -13.77,
+         -46.19,
+         -1.0
+        ],
+        [
+         -13.96,
+         -47.3,
+         -1.01
+        ],
+        [
+         -14.52,
+         -50.35,
+         -1.06
+        ],
+        [
+         -15.4,
+         -54.66,
+         -1.16
+        ],
+        [
+         -16.47,
+         -59.23,
+         -1.29
+        ],
+        [
+         -17.45,
+         -63.06,
+         -1.44
+        ],
+        [
+         -18.08,
+         -65.31,
+         -1.54
+        ],
+        [
+         -18.35,
+         -65.62,
+         -1.55
+        ],
+        [
+         -19.98,
+         -64.7,
+         -1.41
+        ],
+        [
+         -22.85,
+         -62.94,
+         -1.02
+        ],
+        [
+         -25.94,
+         -60.82,
+         -0.38
+        ],
+        [
+         -28.23,
+         -59.06,
+         0.25
+        ],
+        [
+         -29.51,
+         -58.21,
+         0.54
+        ],
+        [
+         -28.19,
+         -58.66,
+         0.46
+        ],
+        [
+         -29.62,
+         -58.19,
+         0.55
+        ],
+        [
+         -29.02,
+         -58.42,
+         0.51
+        ],
+        [
+         -28.41,
+         -58.65,
+         0.47
+        ],
+        [
+         -29.88,
+         -58.17,
+         0.56
+        ],
+        [
+         -27.98,
+         -58.83,
+         0.44
+        ],
+        [
+         -29.47,
+         -58.36,
+         0.54
+        ],
+        [
+         -28.89,
+         -58.57,
+         0.5
+        ],
+        [
+         -28.08,
+         -58.96,
+         0.38
+        ],
+        [
+         -24.68,
+         -60.6,
+         -0.13
+        ],
+        [
+         -20.45,
+         -62.29,
+         -0.59
+        ],
+        [
+         -18.57,
+         -62.93,
+         -0.74
+        ],
+        [
+         -18.18,
+         -61.83,
+         -0.77
+        ],
+        [
+         -17.16,
+         -58.83,
+         -0.84
+        ],
+        [
+         -15.89,
+         -54.67,
+         -0.91
+        ],
+        [
+         -14.76,
+         -50.46,
+         -0.96
+        ],
+        [
+         -14.02,
+         -47.34,
+         -0.99
+        ]
+       ],
+       "support_wrist": [
+        [
+         -13.77,
+         -46.19,
+         -1.0
+        ],
+        [
+         -13.96,
+         -47.3,
+         -1.01
+        ],
+        [
+         -14.52,
+         -50.35,
+         -1.06
+        ],
+        [
+         -15.4,
+         -54.66,
+         -1.16
+        ],
+        [
+         -16.47,
+         -59.23,
+         -1.29
+        ],
+        [
+         -17.45,
+         -63.06,
+         -1.44
+        ],
+        [
+         -18.08,
+         -65.31,
+         -1.54
+        ],
+        [
+         -18.35,
+         -65.62,
+         -1.55
+        ],
+        [
+         -19.98,
+         -64.7,
+         -1.41
+        ],
+        [
+         -22.85,
+         -62.94,
+         -1.02
+        ],
+        [
+         -25.45,
+         -60.74,
+         -0.1
+        ],
+        [
+         -26.52,
+         -58.89,
+         1.12
+        ],
+        [
+         -27.12,
+         -58.07,
+         1.69
+        ],
+        [
+         -26.36,
+         -58.49,
+         1.36
+        ],
+        [
+         -27.16,
+         -58.05,
+         1.72
+        ],
+        [
+         -26.81,
+         -58.26,
+         1.58
+        ],
+        [
+         -26.43,
+         -58.47,
+         1.44
+        ],
+        [
+         -27.24,
+         -58.04,
+         1.81
+        ],
+        [
+         -26.14,
+         -58.64,
+         1.35
+        ],
+        [
+         -26.98,
+         -58.2,
+         1.72
+        ],
+        [
+         -26.64,
+         -58.39,
+         1.58
+        ],
+        [
+         -26.29,
+         -58.8,
+         1.27
+        ],
+        [
+         -24.68,
+         -60.6,
+         -0.13
+        ],
+        [
+         -20.45,
+         -62.29,
+         -0.59
+        ],
+        [
+         -18.57,
+         -62.93,
+         -0.74
+        ],
+        [
+         -18.18,
+         -61.83,
+         -0.77
+        ],
+        [
+         -17.16,
+         -58.83,
+         -0.84
+        ],
+        [
+         -15.89,
+         -54.67,
+         -0.91
+        ],
+        [
+         -14.76,
+         -50.46,
+         -0.96
+        ],
+        [
+         -14.02,
+         -47.34,
+         -0.99
+        ]
+       ]
+      }
+     }
+    }
+   },
+   "mine_low": {
+    "loop": true,
+    "directions": {
+     "e": {
+      "row": 8,
+      "frames": [
+       "mine_low_e_0",
+       "mine_low_e_1",
+       "mine_low_e_2",
+       "mine_low_e_3",
+       "mine_low_e_4",
+       "mine_low_e_5",
+       "mine_low_e_6",
+       "mine_low_e_7",
+       "mine_low_e_8",
+       "mine_low_e_9",
+       "mine_low_e_10",
+       "mine_low_e_11",
+       "mine_low_e_12",
+       "mine_low_e_13",
+       "mine_low_e_14",
+       "mine_low_e_15",
+       "mine_low_e_16",
+       "mine_low_e_17",
+       "mine_low_e_18",
+       "mine_low_e_19",
+       "mine_low_e_20",
+       "mine_low_e_21",
+       "mine_low_e_22",
+       "mine_low_e_23",
+       "mine_low_e_24",
+       "mine_low_e_25",
+       "mine_low_e_26",
+       "mine_low_e_27",
+       "mine_low_e_28",
+       "mine_low_e_29"
+      ],
+      "durations": [
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28
+      ],
+      "events": {},
+      "sockets": {
+       "lamp": [
+        [
+         17.71,
+         -77.98,
          0.0
         ],
         [
-         -22.04,
-         -75.14,
+         17.85,
+         -77.83,
+         0.05
+        ],
+        [
+         18.25,
+         -77.4,
+         0.21
+        ],
+        [
+         18.81,
+         -76.79,
+         0.44
+        ],
+        [
+         19.4,
+         -76.13,
+         0.71
+        ],
+        [
+         19.89,
+         -75.56,
+         0.94
+        ],
+        [
+         20.18,
+         -75.22,
+         1.09
+        ],
+        [
+         20.32,
+         -75.09,
+         1.08
+        ],
+        [
+         21.22,
+         -74.24,
+         0.73
+        ],
+        [
+         22.77,
+         -72.68,
+         0.03
+        ],
+        [
+         24.39,
+         -70.86,
+         -0.87
+        ],
+        [
+         25.55,
+         -69.41,
+         -1.65
+        ],
+        [
+         26.22,
+         -68.88,
+         -1.97
+        ],
+        [
+         25.43,
+         -68.83,
+         -1.91
+        ],
+        [
+         26.26,
+         -68.9,
+         -1.97
+        ],
+        [
+         25.87,
+         -68.91,
+         -1.94
+        ],
+        [
+         25.47,
+         -68.91,
+         -1.91
+        ],
+        [
+         26.31,
+         -69.01,
+         -1.98
+        ],
+        [
+         25.15,
+         -68.95,
+         -1.89
+        ],
+        [
+         26.0,
+         -69.04,
+         -1.95
+        ],
+        [
+         25.64,
+         -69.03,
+         -1.93
+        ],
+        [
+         25.26,
+         -69.42,
+         -1.81
+        ],
+        [
+         23.72,
+         -71.45,
+         -1.29
+        ],
+        [
+         21.66,
+         -73.71,
+         -0.74
+        ],
+        [
+         20.71,
+         -74.66,
+         -0.52
+        ],
+        [
+         20.51,
+         -74.89,
+         -0.48
+        ],
+        [
+         19.97,
+         -75.51,
+         -0.37
+        ],
+        [
+         19.22,
+         -76.35,
+         -0.24
+        ],
+        [
+         18.47,
+         -77.17,
+         -0.12
+        ],
+        [
+         17.91,
+         -77.77,
+         -0.03
+        ]
+       ],
+       "drill_tip": [
+        [
+         38.57,
+         -62.29,
+         4.7
+        ],
+        [
+         39.82,
+         -60.38,
+         4.71
+        ],
+        [
+         42.8,
+         -54.79,
+         4.76
+        ],
+        [
+         45.65,
+         -46.35,
+         4.84
+        ],
+        [
+         46.83,
+         -36.97,
+         4.94
+        ],
+        [
+         46.31,
+         -29.1,
+         5.04
+        ],
+        [
+         45.35,
+         -24.56,
+         5.11
+        ],
+        [
+         45.23,
+         -23.68,
+         5.11
+        ],
+        [
+         46.21,
+         -22.43,
+         5.01
+        ],
+        [
+         47.89,
+         -20.12,
+         4.71
+        ],
+        [
+         49.36,
+         -18.28,
+         4.51
+        ],
+        [
+         50.25,
+         -17.14,
+         4.36
+        ],
+        [
+         50.55,
+         -16.44,
+         4.31
+        ],
+        [
+         50.55,
+         -17.22,
+         4.26
+        ],
+        [
+         50.55,
+         -16.38,
+         4.31
+        ],
+        [
+         50.55,
+         -16.74,
+         4.29
+        ],
+        [
+         50.55,
+         -17.1,
+         4.27
+        ],
+        [
+         50.54,
+         -16.24,
+         4.33
+        ],
+        [
+         50.53,
+         -17.36,
+         4.26
+        ],
+        [
+         50.54,
+         -16.49,
+         4.31
+        ],
+        [
+         50.54,
+         -16.84,
+         4.29
+        ],
+        [
+         50.24,
+         -17.17,
+         4.31
+        ],
+        [
+         48.52,
+         -18.42,
+         4.39
+        ],
+        [
+         46.22,
+         -19.96,
+         4.46
+        ],
+        [
+         45.1,
+         -20.75,
+         4.5
+        ],
+        [
+         45.79,
+         -23.5,
+         4.52
+        ],
+        [
+         46.85,
+         -31.22,
+         4.57
+        ],
+        [
+         46.33,
+         -41.99,
+         4.62
+        ],
+        [
+         43.53,
+         -52.52,
+         4.66
+        ],
+        [
+         40.1,
+         -59.78,
+         4.69
+        ]
+       ],
+       "drill_grip": [
+        [
+         13.77,
+         -46.19,
+         1.0
+        ],
+        [
+         14.22,
+         -45.6,
+         1.01
+        ],
+        [
+         15.32,
+         -43.86,
+         1.06
+        ],
+        [
+         16.52,
+         -41.27,
+         1.14
+        ],
+        [
+         17.3,
+         -38.39,
+         1.24
+        ],
+        [
+         17.55,
+         -35.97,
+         1.35
+        ],
+        [
+         17.53,
+         -34.56,
+         1.41
+        ],
+        [
+         17.62,
+         -34.25,
+         1.42
+        ],
+        [
+         18.73,
+         -33.36,
+         1.31
+        ],
+        [
+         20.67,
+         -31.67,
+         1.01
+        ],
+        [
+         22.44,
+         -30.52,
+         0.81
+        ],
+        [
+         23.58,
+         -29.91,
+         0.67
+        ],
+        [
+         24.11,
+         -29.67,
+         0.61
+        ],
+        [
+         23.73,
+         -29.67,
+         0.56
+        ],
+        [
+         24.15,
+         -29.69,
+         0.62
+        ],
+        [
+         23.98,
+         -29.71,
+         0.6
+        ],
+        [
+         23.81,
+         -29.73,
+         0.57
+        ],
+        [
+         24.24,
+         -29.76,
+         0.63
+        ],
+        [
+         23.7,
+         -29.78,
+         0.56
+        ],
+        [
+         24.14,
+         -29.81,
+         0.62
+        ],
+        [
+         23.97,
+         -29.81,
+         0.6
+        ],
+        [
+         23.56,
+         -29.93,
+         0.61
+        ],
+        [
+         21.54,
+         -30.5,
+         0.7
+        ],
+        [
+         18.85,
+         -31.16,
+         0.76
+        ],
+        [
+         17.58,
+         -31.56,
+         0.81
+        ],
+        [
+         17.63,
+         -32.53,
+         0.83
+        ],
+        [
+         17.56,
+         -35.25,
+         0.87
+        ],
+        [
+         16.91,
+         -39.01,
+         0.92
+        ],
+        [
+         15.64,
+         -42.71,
+         0.97
+        ],
+        [
+         14.32,
+         -45.29,
+         0.99
+        ]
+       ],
+       "support_wrist": [
+        [
+         13.77,
+         -46.19,
+         1.0
+        ],
+        [
+         14.22,
+         -45.6,
+         1.01
+        ],
+        [
+         15.16,
+         -44.06,
+         0.91
+        ],
+        [
+         15.32,
+         -42.82,
+         0.06
+        ],
+        [
+         15.17,
+         -41.47,
+         -0.65
+        ],
+        [
+         14.83,
+         -40.35,
+         -1.12
+        ],
+        [
+         14.55,
+         -39.7,
+         -1.34
+        ],
+        [
+         14.55,
+         -39.57,
+         -1.41
+        ],
+        [
+         15.16,
+         -39.34,
+         -1.78
+        ],
+        [
+         16.13,
+         -38.88,
+         -2.49
+        ],
+        [
+         17.13,
+         -38.5,
+         -2.97
+        ],
+        [
+         17.82,
+         -38.21,
+         -3.26
+        ],
+        [
+         18.19,
+         -38.15,
+         -3.39
+        ],
+        [
+         17.82,
+         -37.96,
+         -3.37
+        ],
+        [
+         18.22,
+         -38.19,
+         -3.39
+        ],
+        [
+         18.04,
+         -38.13,
+         -3.38
+        ],
+        [
+         17.86,
+         -38.06,
+         -3.37
+        ],
+        [
+         18.26,
+         -38.32,
+         -3.4
+        ],
+        [
+         17.72,
+         -38.05,
+         -3.37
+        ],
+        [
+         18.14,
+         -38.31,
+         -3.4
+        ],
+        [
+         17.97,
+         -38.23,
+         -3.39
+        ],
+        [
+         17.68,
+         -38.26,
+         -3.33
+        ],
+        [
+         16.33,
+         -38.51,
+         -3.06
+        ],
+        [
+         14.49,
+         -38.69,
+         -2.75
+        ],
+        [
+         13.63,
+         -38.77,
+         -2.57
+        ],
+        [
+         13.84,
+         -39.16,
+         -2.38
+        ],
+        [
+         14.37,
+         -40.26,
+         -1.8
+        ],
+        [
+         14.86,
+         -41.85,
+         -0.84
+        ],
+        [
+         15.0,
+         -43.5,
+         0.38
+        ],
+        [
+         14.32,
+         -45.29,
+         0.99
+        ]
+       ]
+      }
+     },
+     "w": {
+      "row": 9,
+      "frames": [
+       "mine_low_w_0",
+       "mine_low_w_1",
+       "mine_low_w_2",
+       "mine_low_w_3",
+       "mine_low_w_4",
+       "mine_low_w_5",
+       "mine_low_w_6",
+       "mine_low_w_7",
+       "mine_low_w_8",
+       "mine_low_w_9",
+       "mine_low_w_10",
+       "mine_low_w_11",
+       "mine_low_w_12",
+       "mine_low_w_13",
+       "mine_low_w_14",
+       "mine_low_w_15",
+       "mine_low_w_16",
+       "mine_low_w_17",
+       "mine_low_w_18",
+       "mine_low_w_19",
+       "mine_low_w_20",
+       "mine_low_w_21",
+       "mine_low_w_22",
+       "mine_low_w_23",
+       "mine_low_w_24",
+       "mine_low_w_25",
+       "mine_low_w_26",
+       "mine_low_w_27",
+       "mine_low_w_28",
+       "mine_low_w_29"
+      ],
+      "durations": [
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28,
+       28
+      ],
+      "events": {},
+      "sockets": {
+       "lamp": [
+        [
+         -17.71,
+         -77.98,
          0.0
         ],
         [
-         -22.31,
-         -75.2,
-         0.0
+         -17.85,
+         -77.83,
+         -0.05
         ],
         [
-         -22.58,
-         -74.92,
-         0.0
+         -18.25,
+         -77.4,
+         -0.21
         ],
         [
-         -22.58,
-         -74.57,
-         0.0
+         -18.81,
+         -76.79,
+         -0.44
         ],
         [
-         -22.31,
-         -74.51,
-         0.0
+         -19.4,
+         -76.13,
+         -0.71
         ],
         [
-         -22.04,
-         -74.79,
-         0.0
+         -19.89,
+         -75.56,
+         -0.94
         ],
         [
-         -22.04,
-         -75.14,
-         0.0
+         -20.18,
+         -75.22,
+         -1.09
+        ],
+        [
+         -20.32,
+         -75.09,
+         -1.08
+        ],
+        [
+         -21.22,
+         -74.24,
+         -0.73
+        ],
+        [
+         -22.77,
+         -72.68,
+         -0.03
+        ],
+        [
+         -24.39,
+         -70.86,
+         0.87
+        ],
+        [
+         -25.55,
+         -69.41,
+         1.65
+        ],
+        [
+         -26.22,
+         -68.88,
+         1.97
+        ],
+        [
+         -25.43,
+         -68.83,
+         1.91
+        ],
+        [
+         -26.26,
+         -68.9,
+         1.97
+        ],
+        [
+         -25.87,
+         -68.91,
+         1.94
+        ],
+        [
+         -25.47,
+         -68.91,
+         1.91
+        ],
+        [
+         -26.31,
+         -69.01,
+         1.98
+        ],
+        [
+         -25.15,
+         -68.95,
+         1.89
+        ],
+        [
+         -26.0,
+         -69.04,
+         1.95
+        ],
+        [
+         -25.64,
+         -69.03,
+         1.93
+        ],
+        [
+         -25.26,
+         -69.42,
+         1.81
+        ],
+        [
+         -23.72,
+         -71.45,
+         1.29
+        ],
+        [
+         -21.66,
+         -73.71,
+         0.74
+        ],
+        [
+         -20.71,
+         -74.66,
+         0.52
+        ],
+        [
+         -20.51,
+         -74.89,
+         0.48
+        ],
+        [
+         -19.97,
+         -75.51,
+         0.37
+        ],
+        [
+         -19.22,
+         -76.35,
+         0.24
+        ],
+        [
+         -18.47,
+         -77.17,
+         0.12
+        ],
+        [
+         -17.91,
+         -77.77,
+         0.03
+        ]
+       ],
+       "drill_tip": [
+        [
+         -38.57,
+         -62.29,
+         -4.7
+        ],
+        [
+         -39.82,
+         -60.38,
+         -4.71
+        ],
+        [
+         -42.8,
+         -54.79,
+         -4.76
+        ],
+        [
+         -45.65,
+         -46.35,
+         -4.84
+        ],
+        [
+         -46.83,
+         -36.97,
+         -4.94
+        ],
+        [
+         -46.31,
+         -29.1,
+         -5.04
+        ],
+        [
+         -45.35,
+         -24.56,
+         -5.11
+        ],
+        [
+         -45.23,
+         -23.68,
+         -5.11
+        ],
+        [
+         -46.21,
+         -22.43,
+         -5.01
+        ],
+        [
+         -47.89,
+         -20.12,
+         -4.71
+        ],
+        [
+         -49.36,
+         -18.28,
+         -4.51
+        ],
+        [
+         -50.25,
+         -17.14,
+         -4.36
+        ],
+        [
+         -50.55,
+         -16.44,
+         -4.31
+        ],
+        [
+         -50.55,
+         -17.22,
+         -4.26
+        ],
+        [
+         -50.55,
+         -16.38,
+         -4.31
+        ],
+        [
+         -50.55,
+         -16.74,
+         -4.29
+        ],
+        [
+         -50.55,
+         -17.1,
+         -4.27
+        ],
+        [
+         -50.54,
+         -16.24,
+         -4.33
+        ],
+        [
+         -50.53,
+         -17.36,
+         -4.26
+        ],
+        [
+         -50.54,
+         -16.49,
+         -4.31
+        ],
+        [
+         -50.54,
+         -16.84,
+         -4.29
+        ],
+        [
+         -50.24,
+         -17.17,
+         -4.31
+        ],
+        [
+         -48.52,
+         -18.42,
+         -4.39
+        ],
+        [
+         -46.22,
+         -19.96,
+         -4.46
+        ],
+        [
+         -45.1,
+         -20.75,
+         -4.5
+        ],
+        [
+         -45.79,
+         -23.5,
+         -4.52
+        ],
+        [
+         -46.85,
+         -31.22,
+         -4.57
+        ],
+        [
+         -46.33,
+         -41.99,
+         -4.62
+        ],
+        [
+         -43.53,
+         -52.52,
+         -4.66
+        ],
+        [
+         -40.1,
+         -59.78,
+         -4.69
+        ]
+       ],
+       "drill_grip": [
+        [
+         -13.77,
+         -46.19,
+         -1.0
+        ],
+        [
+         -14.22,
+         -45.6,
+         -1.01
+        ],
+        [
+         -15.32,
+         -43.86,
+         -1.06
+        ],
+        [
+         -16.52,
+         -41.27,
+         -1.14
+        ],
+        [
+         -17.3,
+         -38.39,
+         -1.24
+        ],
+        [
+         -17.55,
+         -35.97,
+         -1.35
+        ],
+        [
+         -17.53,
+         -34.56,
+         -1.41
+        ],
+        [
+         -17.62,
+         -34.25,
+         -1.42
+        ],
+        [
+         -18.73,
+         -33.36,
+         -1.31
+        ],
+        [
+         -20.67,
+         -31.67,
+         -1.01
+        ],
+        [
+         -22.44,
+         -30.52,
+         -0.81
+        ],
+        [
+         -23.58,
+         -29.91,
+         -0.67
+        ],
+        [
+         -24.11,
+         -29.67,
+         -0.61
+        ],
+        [
+         -23.73,
+         -29.67,
+         -0.56
+        ],
+        [
+         -24.15,
+         -29.69,
+         -0.62
+        ],
+        [
+         -23.98,
+         -29.71,
+         -0.6
+        ],
+        [
+         -23.81,
+         -29.73,
+         -0.57
+        ],
+        [
+         -24.24,
+         -29.76,
+         -0.63
+        ],
+        [
+         -23.7,
+         -29.78,
+         -0.56
+        ],
+        [
+         -24.14,
+         -29.81,
+         -0.62
+        ],
+        [
+         -23.97,
+         -29.81,
+         -0.6
+        ],
+        [
+         -23.56,
+         -29.93,
+         -0.61
+        ],
+        [
+         -21.54,
+         -30.5,
+         -0.7
+        ],
+        [
+         -18.85,
+         -31.16,
+         -0.76
+        ],
+        [
+         -17.58,
+         -31.56,
+         -0.81
+        ],
+        [
+         -17.63,
+         -32.53,
+         -0.83
+        ],
+        [
+         -17.56,
+         -35.25,
+         -0.87
+        ],
+        [
+         -16.91,
+         -39.01,
+         -0.92
+        ],
+        [
+         -15.64,
+         -42.71,
+         -0.97
+        ],
+        [
+         -14.32,
+         -45.29,
+         -0.99
+        ]
+       ],
+       "support_wrist": [
+        [
+         -13.77,
+         -46.19,
+         -1.0
+        ],
+        [
+         -14.22,
+         -45.6,
+         -1.01
+        ],
+        [
+         -15.16,
+         -44.06,
+         -0.91
+        ],
+        [
+         -15.32,
+         -42.82,
+         -0.06
+        ],
+        [
+         -15.17,
+         -41.47,
+         0.65
+        ],
+        [
+         -14.83,
+         -40.35,
+         1.12
+        ],
+        [
+         -14.55,
+         -39.7,
+         1.34
+        ],
+        [
+         -14.55,
+         -39.57,
+         1.41
+        ],
+        [
+         -15.16,
+         -39.34,
+         1.78
+        ],
+        [
+         -16.13,
+         -38.88,
+         2.49
+        ],
+        [
+         -17.13,
+         -38.5,
+         2.97
+        ],
+        [
+         -17.82,
+         -38.21,
+         3.26
+        ],
+        [
+         -18.19,
+         -38.15,
+         3.39
+        ],
+        [
+         -17.82,
+         -37.96,
+         3.37
+        ],
+        [
+         -18.22,
+         -38.19,
+         3.39
+        ],
+        [
+         -18.04,
+         -38.13,
+         3.38
+        ],
+        [
+         -17.86,
+         -38.06,
+         3.37
+        ],
+        [
+         -18.26,
+         -38.32,
+         3.4
+        ],
+        [
+         -17.72,
+         -38.05,
+         3.37
+        ],
+        [
+         -18.14,
+         -38.31,
+         3.4
+        ],
+        [
+         -17.97,
+         -38.23,
+         3.39
+        ],
+        [
+         -17.68,
+         -38.26,
+         3.33
+        ],
+        [
+         -16.33,
+         -38.51,
+         3.06
+        ],
+        [
+         -14.49,
+         -38.69,
+         2.75
+        ],
+        [
+         -13.63,
+         -38.77,
+         2.57
+        ],
+        [
+         -13.84,
+         -39.16,
+         2.38
+        ],
+        [
+         -14.37,
+         -40.26,
+         1.8
+        ],
+        [
+         -14.86,
+         -41.85,
+         0.84
+        ],
+        [
+         -15.0,
+         -43.5,
+         -0.38
+        ],
+        [
+         -14.32,
+         -45.29,
+         -0.99
         ]
        ]
       }
@@ -2875,7 +11489,7 @@
     "loop": true,
     "directions": {
      "e": {
-      "row": 6,
+      "row": 10,
       "frames": [
        "work_e_0",
        "work_e_1",
@@ -2884,17 +11498,41 @@
        "work_e_4",
        "work_e_5",
        "work_e_6",
-       "work_e_7"
+       "work_e_7",
+       "work_e_8",
+       "work_e_9",
+       "work_e_10",
+       "work_e_11",
+       "work_e_12",
+       "work_e_13",
+       "work_e_14",
+       "work_e_15",
+       "work_e_16",
+       "work_e_17",
+       "work_e_18",
+       "work_e_19"
       ],
       "durations": [
-       100,
-       100,
-       100,
-       100,
-       100,
-       100,
-       100,
-       100
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40
       ],
       "events": {},
       "sockets": {
@@ -2938,12 +11576,378 @@
          24.72,
          -70.5,
          0.0
+        ],
+        [
+         24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         24.72,
+         -70.5,
+         0.0
+        ]
+       ],
+       "drill_tip": [
+        [
+         52.95,
+         -49.88,
+         5.69
+        ],
+        [
+         52.17,
+         -49.46,
+         5.95
+        ],
+        [
+         51.52,
+         -49.14,
+         6.17
+        ],
+        [
+         51.03,
+         -48.92,
+         6.33
+        ],
+        [
+         50.73,
+         -48.78,
+         6.44
+        ],
+        [
+         50.63,
+         -48.74,
+         6.47
+        ],
+        [
+         50.73,
+         -48.78,
+         6.44
+        ],
+        [
+         51.03,
+         -48.92,
+         6.33
+        ],
+        [
+         51.52,
+         -49.14,
+         6.17
+        ],
+        [
+         52.17,
+         -49.46,
+         5.95
+        ],
+        [
+         52.95,
+         -49.88,
+         5.69
+        ],
+        [
+         53.68,
+         -50.56,
+         5.48
+        ],
+        [
+         54.02,
+         -51.85,
+         5.48
+        ],
+        [
+         54.29,
+         -52.87,
+         5.48
+        ],
+        [
+         54.46,
+         -53.53,
+         5.48
+        ],
+        [
+         54.52,
+         -53.75,
+         5.48
+        ],
+        [
+         54.46,
+         -53.53,
+         5.48
+        ],
+        [
+         54.29,
+         -52.87,
+         5.48
+        ],
+        [
+         54.02,
+         -51.85,
+         5.48
+        ],
+        [
+         53.68,
+         -50.56,
+         5.48
+        ]
+       ],
+       "drill_grip": [
+        [
+         26.02,
+         -37.66,
+         1.99
+        ],
+        [
+         25.24,
+         -37.25,
+         2.25
+        ],
+        [
+         24.59,
+         -36.93,
+         2.47
+        ],
+        [
+         24.1,
+         -36.7,
+         2.64
+        ],
+        [
+         23.8,
+         -36.57,
+         2.74
+        ],
+        [
+         23.7,
+         -36.53,
+         2.77
+        ],
+        [
+         23.8,
+         -36.57,
+         2.74
+        ],
+        [
+         24.1,
+         -36.7,
+         2.64
+        ],
+        [
+         24.59,
+         -36.93,
+         2.47
+        ],
+        [
+         25.24,
+         -37.25,
+         2.25
+        ],
+        [
+         26.02,
+         -37.66,
+         1.99
+        ],
+        [
+         26.75,
+         -38.35,
+         1.78
+        ],
+        [
+         27.09,
+         -39.63,
+         1.78
+        ],
+        [
+         27.36,
+         -40.66,
+         1.78
+        ],
+        [
+         27.54,
+         -41.31,
+         1.78
+        ],
+        [
+         27.6,
+         -41.54,
+         1.78
+        ],
+        [
+         27.54,
+         -41.31,
+         1.78
+        ],
+        [
+         27.36,
+         -40.66,
+         1.78
+        ],
+        [
+         27.09,
+         -39.63,
+         1.78
+        ],
+        [
+         26.75,
+         -38.35,
+         1.78
+        ]
+       ],
+       "support_wrist": [
+        [
+         22.45,
+         -40.75,
+         -0.47
+        ],
+        [
+         21.89,
+         -40.34,
+         -0.2
+        ],
+        [
+         21.42,
+         -40.01,
+         0.02
+        ],
+        [
+         21.05,
+         -39.78,
+         0.2
+        ],
+        [
+         20.83,
+         -39.65,
+         0.3
+        ],
+        [
+         20.75,
+         -39.6,
+         0.34
+        ],
+        [
+         20.83,
+         -39.65,
+         0.3
+        ],
+        [
+         21.05,
+         -39.78,
+         0.2
+        ],
+        [
+         21.42,
+         -40.01,
+         0.02
+        ],
+        [
+         21.89,
+         -40.34,
+         -0.2
+        ],
+        [
+         22.45,
+         -40.75,
+         -0.47
+        ],
+        [
+         23.04,
+         -41.31,
+         -0.65
+        ],
+        [
+         23.59,
+         -42.18,
+         -0.48
+        ],
+        [
+         24.01,
+         -42.9,
+         -0.35
+        ],
+        [
+         24.28,
+         -43.38,
+         -0.28
+        ],
+        [
+         24.37,
+         -43.54,
+         -0.25
+        ],
+        [
+         24.28,
+         -43.38,
+         -0.28
+        ],
+        [
+         24.01,
+         -42.9,
+         -0.35
+        ],
+        [
+         23.59,
+         -42.18,
+         -0.48
+        ],
+        [
+         23.04,
+         -41.31,
+         -0.65
         ]
        ]
       }
      },
      "w": {
-      "row": 7,
+      "row": 11,
       "frames": [
        "work_w_0",
        "work_w_1",
@@ -2952,17 +11956,41 @@
        "work_w_4",
        "work_w_5",
        "work_w_6",
-       "work_w_7"
+       "work_w_7",
+       "work_w_8",
+       "work_w_9",
+       "work_w_10",
+       "work_w_11",
+       "work_w_12",
+       "work_w_13",
+       "work_w_14",
+       "work_w_15",
+       "work_w_16",
+       "work_w_17",
+       "work_w_18",
+       "work_w_19"
       ],
       "durations": [
-       100,
-       100,
-       100,
-       100,
-       100,
-       100,
-       100,
-       100
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40,
+       40
       ],
       "events": {},
       "sockets": {
@@ -3006,6 +12034,372 @@
          -24.72,
          -70.5,
          0.0
+        ],
+        [
+         -24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         -24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         -24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         -24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         -24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         -24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         -24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         -24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         -24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         -24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         -24.72,
+         -70.5,
+         0.0
+        ],
+        [
+         -24.72,
+         -70.5,
+         0.0
+        ]
+       ],
+       "drill_tip": [
+        [
+         -52.95,
+         -49.88,
+         -5.69
+        ],
+        [
+         -52.17,
+         -49.46,
+         -5.95
+        ],
+        [
+         -51.52,
+         -49.14,
+         -6.17
+        ],
+        [
+         -51.03,
+         -48.92,
+         -6.33
+        ],
+        [
+         -50.73,
+         -48.78,
+         -6.44
+        ],
+        [
+         -50.63,
+         -48.74,
+         -6.47
+        ],
+        [
+         -50.73,
+         -48.78,
+         -6.44
+        ],
+        [
+         -51.03,
+         -48.92,
+         -6.33
+        ],
+        [
+         -51.52,
+         -49.14,
+         -6.17
+        ],
+        [
+         -52.17,
+         -49.46,
+         -5.95
+        ],
+        [
+         -52.95,
+         -49.88,
+         -5.69
+        ],
+        [
+         -53.68,
+         -50.56,
+         -5.48
+        ],
+        [
+         -54.02,
+         -51.85,
+         -5.48
+        ],
+        [
+         -54.29,
+         -52.87,
+         -5.48
+        ],
+        [
+         -54.46,
+         -53.53,
+         -5.48
+        ],
+        [
+         -54.52,
+         -53.75,
+         -5.48
+        ],
+        [
+         -54.46,
+         -53.53,
+         -5.48
+        ],
+        [
+         -54.29,
+         -52.87,
+         -5.48
+        ],
+        [
+         -54.02,
+         -51.85,
+         -5.48
+        ],
+        [
+         -53.68,
+         -50.56,
+         -5.48
+        ]
+       ],
+       "drill_grip": [
+        [
+         -26.02,
+         -37.66,
+         -1.99
+        ],
+        [
+         -25.24,
+         -37.25,
+         -2.25
+        ],
+        [
+         -24.59,
+         -36.93,
+         -2.47
+        ],
+        [
+         -24.1,
+         -36.7,
+         -2.64
+        ],
+        [
+         -23.8,
+         -36.57,
+         -2.74
+        ],
+        [
+         -23.7,
+         -36.53,
+         -2.77
+        ],
+        [
+         -23.8,
+         -36.57,
+         -2.74
+        ],
+        [
+         -24.1,
+         -36.7,
+         -2.64
+        ],
+        [
+         -24.59,
+         -36.93,
+         -2.47
+        ],
+        [
+         -25.24,
+         -37.25,
+         -2.25
+        ],
+        [
+         -26.02,
+         -37.66,
+         -1.99
+        ],
+        [
+         -26.75,
+         -38.35,
+         -1.78
+        ],
+        [
+         -27.09,
+         -39.63,
+         -1.78
+        ],
+        [
+         -27.36,
+         -40.66,
+         -1.78
+        ],
+        [
+         -27.54,
+         -41.31,
+         -1.78
+        ],
+        [
+         -27.6,
+         -41.54,
+         -1.78
+        ],
+        [
+         -27.54,
+         -41.31,
+         -1.78
+        ],
+        [
+         -27.36,
+         -40.66,
+         -1.78
+        ],
+        [
+         -27.09,
+         -39.63,
+         -1.78
+        ],
+        [
+         -26.75,
+         -38.35,
+         -1.78
+        ]
+       ],
+       "support_wrist": [
+        [
+         -22.45,
+         -40.75,
+         0.47
+        ],
+        [
+         -21.89,
+         -40.34,
+         0.2
+        ],
+        [
+         -21.42,
+         -40.01,
+         -0.02
+        ],
+        [
+         -21.05,
+         -39.78,
+         -0.2
+        ],
+        [
+         -20.83,
+         -39.65,
+         -0.3
+        ],
+        [
+         -20.75,
+         -39.6,
+         -0.34
+        ],
+        [
+         -20.83,
+         -39.65,
+         -0.3
+        ],
+        [
+         -21.05,
+         -39.78,
+         -0.2
+        ],
+        [
+         -21.42,
+         -40.01,
+         -0.02
+        ],
+        [
+         -21.89,
+         -40.34,
+         0.2
+        ],
+        [
+         -22.45,
+         -40.75,
+         0.47
+        ],
+        [
+         -23.04,
+         -41.31,
+         0.65
+        ],
+        [
+         -23.59,
+         -42.18,
+         0.48
+        ],
+        [
+         -24.01,
+         -42.9,
+         0.35
+        ],
+        [
+         -24.28,
+         -43.38,
+         0.28
+        ],
+        [
+         -24.37,
+         -43.54,
+         0.25
+        ],
+        [
+         -24.28,
+         -43.38,
+         0.28
+        ],
+        [
+         -24.01,
+         -42.9,
+         0.35
+        ],
+        [
+         -23.59,
+         -42.18,
+         0.48
+        ],
+        [
+         -23.04,
+         -41.31,
+         0.65
         ]
        ]
       }
@@ -3014,7 +12408,10 @@
    }
   },
   "sockets": [
-   "lamp"
+   "lamp",
+   "drill_tip",
+   "drill_grip",
+   "support_wrist"
   ]
  }
 }
