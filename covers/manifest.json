@@ -196,13 +196,13 @@
     "file": "covers/ragdoll-box-gameplay.webp",
     "kind": "gameplay",
     "original_size": [
-      1276,
-      748
+      1280,
+      718
     ],
-    "route": "./ragdoll-box/?v=0.5",
-    "selector": "#stage canvas",
-    "sha256": "1d35bcb23a2d66de5b8ed917ba80cd34f2bf49afe518e991aefb9e92b6df5787",
-    "source": "28a379bd639f97c8cf00caa47145707328a6baa1",
+    "route": "./ragdoll-box/?v=0.8.5",
+    "selector": "#view",
+    "sha256": "8e3c9b1aba3dc66b362c330ca0827dc230a2a230a7f2e2756854c05356a828ef",
+    "source": "01dd8d6b081fa6436d80e810c8c194d03dd48937",
     "viewport": [
       1280,
       800
