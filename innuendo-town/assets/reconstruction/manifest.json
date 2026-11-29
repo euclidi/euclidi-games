@@ -1,5 +1,5 @@
 {
-  "version": "090",
+  "version": "0100",
   "projectionDegrees": 40,
   "modelSources": [
     "car-kit/hatchback-sports",
@@ -16,7 +16,7 @@
     "city-kit-commercial/building-k",
     "city-kit-commercial/building-m",
     "city-kit-commercial/building-n",
-    "city-kit-commercial/detail-awning-wide",
+    "city-kit-roads/light-square",
     "food-kit/bacon-raw",
     "food-kit/lemon",
     "food-kit/meat-patty",
@@ -29,11 +29,9 @@
     "furniture-kit/bench",
     "furniture-kit/benchcushion",
     "furniture-kit/benchcushionlow",
-    "furniture-kit/bookcaseclosed",
     "furniture-kit/bookcaseclosedwide",
     "furniture-kit/bookcaseopen",
     "furniture-kit/bookcaseopenlow",
-    "furniture-kit/cabinetbed",
     "furniture-kit/cabinettelevision",
     "furniture-kit/cardboardboxclosed",
     "furniture-kit/cardboardboxopen",
@@ -43,14 +41,11 @@
     "furniture-kit/kitchenbar",
     "furniture-kit/kitchencabinet",
     "furniture-kit/kitchencabinetdrawer",
-    "furniture-kit/kitchencoffeemachine",
     "furniture-kit/kitchenfridgelarge",
     "furniture-kit/kitchensink",
-    "furniture-kit/lampsquarefloor",
     "furniture-kit/loungechair",
     "furniture-kit/loungesofa",
     "furniture-kit/pottedplant",
-    "furniture-kit/rugrectangle",
     "mini-characters/character-female-a",
     "mini-characters/character-female-b",
     "mini-characters/character-female-c",
@@ -62,7 +57,8 @@
     "mini-characters/character-male-c",
     "mini-characters/character-male-d",
     "mini-characters/character-male-e",
-    "mini-characters/character-male-f"
+    "mini-characters/character-male-f",
+    "nature-kit/tree-default"
   ],
   "actors": {
     "npc-0.png": {
