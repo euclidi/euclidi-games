@@ -6,6 +6,7 @@ const base=process.env.COVER_BASE||'http://127.0.0.1:8765/euclidi-games/';
 const out=process.env.COVER_OUTPUT||'cover-captures';
 const source=process.env.GITHUB_SHA||'local';
 const recipes={
+  "chocolate overload":{slug:"chocolate-overload",selector:"#stage",prepare:async p=>{await p.locator('#start').click({timeout:60000});await p.waitForFunction(()=>window.chocolateAudit?.snapshot().caught>=1,null,{timeout:15000});}},
   "harvest 96":{slug:"harvest-96",selector:"#screen canvas",prepare:async p=>{await p.locator("#boot").waitFor({state:"hidden",timeout:60000});await p.waitForFunction(()=>document.querySelector("#hud")?.textContent.includes("Spring"));await p.getByRole("button",{name:"USE TOOL",exact:true}).click();await p.waitForFunction(()=>document.querySelector("#msg")?.textContent.includes("Tilled soil"));await p.getByRole("button",{name:"Turnip",exact:true}).click();await p.getByRole("button",{name:"USE TOOL",exact:true}).click();await p.waitForFunction(()=>document.querySelector("#msg")?.textContent.includes("Planted turnip"));}},
   "ragdoll box":{slug:"ragdoll-box",selector:"#stage canvas",prepare:async p=>{await p.waitForFunction(()=>{const m=window.ragdollBox?.metrics;return document.querySelector("#status")?.hidden===true&&m?.meshSource==="MakeHuman hm08"&&m?.parts===17&&m?.frames>=15&&m?.breaks===0;},null,{timeout:90000});}},
   "udder descent":{slug:"udder-descent",selector:".scene",prepare:async p=>{await p.locator("#start").click();await p.locator("#overlay").waitFor({state:"hidden"});}},

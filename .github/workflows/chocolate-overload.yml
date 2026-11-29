@@ -24,3 +24,46 @@ jobs:
           path: chocolate-overload/qa/
       - run: python3 tools/check_catalog_returns.py
       - run: python3 tools/check_project_docs.py
+  publish:
+    needs: playtest
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pages: write
+    concurrency:
+      group: chocolate-overload-publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: chocolate-overload-qa
+          path: chocolate-overload/qa
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.3.0
+      - name: Integrate verified gameplay cover and catalog card
+        env:
+          TESTED_SOURCE: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          git diff --exit-code "$TESTED_SOURCE" HEAD -- chocolate-overload .github/workflows/chocolate-overload.yml
+          python chocolate-overload/publish.py
+          python tools/check_project_docs.py
+          python tools/check_catalog_returns.py
+          git add index.html covers/manifest.json covers/chocolate-overload-gameplay.webp chocolate-overload/STATUS.md README.md
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Publish tested Chocolate Overload development build"
+            git push origin HEAD:main
+          fi
+      - name: Request Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
