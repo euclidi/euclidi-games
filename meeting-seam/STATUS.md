@@ -29,3 +29,6 @@ Inspected the published 0.5 atlas images: the cart and rail were rendered end-on
 
 ## 0.6.1 — shaft-constrained grip and sampled contact
 Inspected the actual 0.6 atlas and its three 36-frame pick-tip tracks. The nominal 61% frame had widely different heights (approx. 24, 47 and 7 world pixels above floor); a single timing could not fit an irregular face. Runtime now selects a downswing sample by target height and uses its measured x/y for stance, collision and strike time. Preflight checks the measured overhead path. Arthur's support arm is IK-targeted to a shaft socket, with an independently authored primary arm to avoid a cyclic dependency; grip and wrist sockets enable numerical bake QA. The visual result of the new IK requires a fresh atlas. Existing player controls and excavation economy preserved.
+
+## 0.6.2 — localized impact weight
+Added a 64 ms contact-pose hold, smoothly catching up to the baked recovery over 140 ms without extending the simulation cycle. Strike audio gain is modulated by measured incoming pick velocity; a short material-coloured dust burst is localized to the collision point and composited into mine lighting. No global camera shake. Measured 0.6 socket trajectories used for regression; new 0.6.1 grip atlas is a separate pending bake. Browser visual confirmation of impact hold is pending.

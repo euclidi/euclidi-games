@@ -33,7 +33,7 @@ export function createMine(seed=2401){
  function selectSwing(f){let exact=selectContact(f);if(exact)return exact;let k=Object.keys(motion).sort((a,b)=>Math.abs(motion[a].y-(f.y-F))-Math.abs(motion[b].y-(f.y-F)))[0];return {clip:k,tip:motion[k],contact:STRIKE}}
  function clearSwing(x,d,clip){let q=motionSamples[clip];if(q){for(let i=0;i<Math.ceil(q.length*.46);i++){let v=q[i];if(v.y>-60)continue;for(let dx of [-4,0,4])for(let dy of [-4,0]){let X=x+d*v.x+dx,Y=F+v.y+dy;if(solid(X,Y))return {x:X,y:Y}}}return null}for(let y=F-96;y<=F-64;y+=8)for(let dx=-15;dx<=12;dx+=6)if(solid(x+dx*d,y))return {x:x+dx*d,y};return null}
 
- function set(a,job,goal,data){a.job=job;a.goal=goal;a.data=data;a.phase=0;a.moving=false;a.struck=false}
+ function set(a,job,goal,data){a.job=job;a.goal=goal;a.data=data;a.phase=0;a.moving=false;a.struck=false;a.impactAt=null}
  function plan(a){
  const f=face(a),front=f?f.x:W/2;
  if(a.stamina<15){set(a,"rest",a.x);return}
@@ -85,7 +85,9 @@ export function createMine(seed=2401){
  let best=null;for(let dy=-10;dy<=10;dy+=2)for(let dx=-6;dx<=6;dx+=2){let px=tx+dx,py=ty+dy;if(solid(px,py)){let score=dx*dx+dy*dy;if(!best||score<best.score)best={x:px,y:py,score}}}
  if(best){x=best.x;y=best.y}else power=0;
  }
- if(power){let removed=dig(x,y,a.d,power);m.lastImpact={x,y,time:m.time,strength:a.job==="clearance"?.42:a.d>0?1:.28,removed,clip:a.data.clip||null,contact:a.data.contact||null};a.stamina-=a.d>0?2.5:1.4;}
+ if(power){let mat=material[idx(x,y)]||0,removed=dig(x,y,a.d,power),energy=1;
+ if(a.d>0&&a.job==="mine"){let q=motionSamples[a.data.clip],j=q?Math.floor((a.data.contact||STRIKE)*q.length):0;if(q&&j>0){let u=q[j],v=q[j-1];energy=Math.max(.65,Math.min(1.35,Math.hypot(u.x-v.x,u.y-v.y)/7));}a.impactAt=m.time;}
+ m.lastImpact={x,y,time:m.time,strength:a.job==="clearance"?.42:a.d>0?1:.28,removed,clip:a.data.clip||null,contact:a.data.contact||null,mat,energy,dir:a.d};a.stamina-=a.d>0?2.5:1.4;}
  }
  if(a.phase<dur)return;
  switch(a.job){
