@@ -1,0 +1,33 @@
+name: Ragdoll Box II native seam audit
+on:
+  push:
+    branches: [main]
+    paths: ['ragdoll-box/v2/**', '.github/workflows/ragdoll-box-v2.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          for f in ragdoll-box/v2/*.mjs; do node --check "$f"; done
+          node ragdoll-box/v2/seam-audit.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.56.1 three@0.160.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/rb2-http.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ragdoll-box/v2/seam-preview.html >/dev/null && break; sleep 1; done
+          node ragdoll-box/v2/browser-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rb2-native-render-evidence
+          path: ragdoll-box/v2/qa-output/
+          if-no-files-found: warn
