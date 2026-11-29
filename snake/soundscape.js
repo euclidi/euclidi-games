@@ -15,7 +15,7 @@ function makeSoundscape(){
  if(c.organicAudio===false){if(bed){try{bed.source.stop()}catch{}bed=null}return}
  if(c.ambience!==false&&!bed)ambient(habitat);else if(c.ambience===false&&bed){try{bed.source.stop()}catch{}bed=null}
  if(c.ambience!==false&&t-lastCue>1.9){lastCue=t;const n=habitat==="wetlands"?57:habitat==="desert"?80:88;note(n,t,.09,.011,"sine");note(n+3,t+.13,.10,.007,"sine")}
- if(c.preyAudio!==false&&t-lastPrey>.15){lastPrey=t;const targets=g.s.food.filter(p=>p.type!=="pellet").map(p=>({p,...preyAcoustics(g.s.head,p,480,320,g.cfg.boundary==="wrap")})).sort((a,b)=>b.gain-a.gain).slice(0,3);for(const {p,gain,pan,cutoff} of targets)rustle(t,gain*.22,pan,cutoff,p.type==="frog"?.25:.14,p.type)}
+ if(c.preyAudio!==false&&t-lastPrey>.15){lastPrey=t;const targets=g.s.food.filter(p=>p.type!=="pellet").map(p=>({p,...preyAcoustics(g.s.head,p,480,320,g.cfg.boundary==="wrap")})).sort((a,b)=>b.gain-a.gain).slice(0,3);for(const {p,gain,pan,cutoff} of targets){const movement=p.activity==="hide"?0:p.activity==="groom"?.32:Math.min(1,(p.v||0)/28);rustle(t,gain*.22*movement,pan,cutoff,p.type==="frog"?.25:.14,p.type)}}
  if(c.ambience!==false&&g.s.grassContact>.08&&t-grassTime>.17){grassTime=t;rustle(t,g.s.grassContact*.12,0,1400,.20)}
  }
  return{update,stop};
