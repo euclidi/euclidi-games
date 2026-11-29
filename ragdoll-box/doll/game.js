@@ -16,9 +16,9 @@ limbs[s]={h,kn,an,toe,sh,el,wr,ha,th,ca,fo,up,fr,pa,fingers};}
 brace(limbs.L.h,limbs.R.h);brace(limbs.L.sh,limbs.R.sh);brace(limbs.L.h,limbs.R.sh);brace(limbs.R.h,limbs.L.sh);if(partMap.size!==Object.keys(parts).length)throw Error('Unmapped source meshes');
 // All rigid links have one exact length constraint. Additional cross braces stabilize torso and palm.
 const constraints=links.map(l=>({a:l.a,b:l.b,length:l.length,soft:0})).concat(braces),adj=new Set(constraints.map(c=>[Math.min(c.a.i,c.b.i),Math.max(c.a.i,c.b.i)].join(':')));
-let active=true,paused=false,gravity=9.81,phase=0,heading=0,rootX=0,goal=null,walkSpeed=0,stun=0,simTime=0,grabs=new Map(),last=0,acc=0,steps=0,taps=0,walkRequests=0,releaseCount=0,mode='idle',camX=0,frameCount=0,autoAt=4,autoDir=1,settled=0,assist=1,recoverTime=0,fallTime=0,peakRebound=0,landedY=null,recoveryStage='none',stageAge=0,recoveryAttempts=0,proxyPenetration=0,unsupportedRise=0;const DT=1/120;let viewW=3,viewH=2.25;const pitch=.12;
+let active=true,paused=false,gravity=9.81,phase=0,heading=0,rootX=0,goal=null,walkSpeed=0,stun=0,simTime=0,grabs=new Map(),last=0,acc=0,steps=0,taps=0,walkRequests=0,releaseCount=0,mode='idle',camX=0,frameCount=0,autoAt=4,autoDir=1,settled=0,assist=1,recoverTime=0,fallTime=0,peakRebound=0,landedY=null,recoveryStage='none',stageAge=0,recoveryAttempts=0,proxyPenetration=0,unsupportedRise=0,recoveryForward=null,retryRecovery=false;const DT=1/120;let viewW=3,viewH=2.25;const pitch=.12;
 function baseTransform(p){return add(qr(qa([0,1,0],heading),p),[rootX,0,0]);}
-function reset(){for(const p of points){p.p=p.rest.slice();p.prev=p.rest.slice();p.target=p.rest.slice();}active=true;paused=false;phase=0;heading=0;rootX=0;goal=null;walkSpeed=0;stun=0;simTime=0;steps=0;taps=0;walkRequests=0;releaseCount=0;mode='idle';autoAt=4;autoDir=1;settled=0;assist=1;recoverTime=0;fallTime=0;peakRebound=0;landedY=null;recoveryStage='none';stageAge=0;recoveryAttempts=0;proxyPenetration=0;unsupportedRise=0;grabs.clear();camX=0;updateButtons();}
+function reset(){for(const p of points){p.p=p.rest.slice();p.prev=p.rest.slice();p.target=p.rest.slice();}active=true;paused=false;phase=0;heading=0;rootX=0;goal=null;walkSpeed=0;stun=0;simTime=0;steps=0;taps=0;walkRequests=0;releaseCount=0;mode='idle';autoAt=4;autoDir=1;settled=0;assist=1;recoverTime=0;fallTime=0;peakRebound=0;landedY=null;recoveryStage='none';stageAge=0;recoveryAttempts=0;proxyPenetration=0;unsupportedRise=0;recoveryForward=null;retryRecovery=false;grabs.clear();camX=0;updateButtons();}
 function updateButtons(){document.querySelector('#active').setAttribute('aria-pressed',String(active));document.querySelector('#active').textContent=active?'Active':'Limp';document.querySelector('#pause').setAttribute('aria-pressed',String(paused));document.querySelector('#pause').textContent=paused?'Resume':'Pause';}
 function ik(a,b,l1,l2,forward){const delta=sub(b,a),d=clamp(len(delta),.015,l1+l2-.0005),u=unit(delta),along=(l1*l1-l2*l2+d*d)/(2*d),off=Math.sqrt(Math.max(0,l1*l1-along*along)),bend=unit(sub(forward,mul(u,dot(forward,u))));return add(a,add(mul(u,along),mul(bend,off)));}
 function targets(dt){const moving=goal!==null&&Math.abs(goal-rootX)>.045,desired=moving?Math.sign(goal-rootX)*.48:0;walkSpeed+=(desired-walkSpeed)*Math.min(1,dt*6);rootX=clamp(rootX+walkSpeed*dt,-1.8,1.8);if(!moving&&Math.abs(walkSpeed)<.025){goal=null;walkSpeed=0;}if(moving){const target=desired>0?Math.PI/2:-Math.PI/2;heading+=Math.atan2(Math.sin(target-heading),Math.cos(target-heading))*dt*6;phase=(phase+dt/1.24)%1;}const blend=clamp(Math.abs(walkSpeed)/.48,0,1),yaw=qa([0,1,0],heading),fwd=qr(yaw,[0,0,1]),bob=-.022*blend*(.5+.5*Math.cos(phase*4*Math.PI));for(const p of points)p.target=add(baseTransform(p.rest),[0,bob,0]);for(const [s,L] of Object.entries(limbs)){const ph=(phase+(s==='L'?0:.5))%1,duty=.62,stride=.48*1.24*duty,along=ph<duty?stride*(.5-ph/duty):stride*(-.5+(1-Math.cos(Math.PI*(ph-duty)/(1-duty)))/2),lift=ph<duty?0:.105*Math.sin(Math.PI*(ph-duty)/(1-duty));
@@ -74,12 +74,13 @@ function recoveryMotors(){
  // Cross-body constraints resist limb crossing while keeping a free root.
  const O=L===s[0]?s[1]:s[0];motor(O.h,L.an,Math.hypot(tuck?leg*.57:bracePhase?leg*.64:leg*.95,.20),85);
  }
- const horizontal=unit([up[0],0,up[2]]),forward=len(horizontal)>.1?mul(horizontal,-1):[Math.sin(heading),0,Math.cos(heading)];
+ const horizontal=unit([up[0],0,up[2]]),forward=recoveryForward||(len(horizontal)>.1?mul(horizontal,-1):[Math.sin(heading),0,Math.cos(heading)]);
  const side=unit(cross([0,1,0],forward)),feet=s.filter(L=>floorTouch(L.toe)||floorTouch(L.an));
  // Sit up from the fallen orientation by flexing at the supported hip.
  if((recoveryStage==='tuck'||recoveryStage==='sit')&&floorTouch(pelvis)){
    drivePair(pelvis,chest,add(mul(forward,-.08),[0,.28,0]),420);
    drivePair(chest,neck,[0,.16,0],85);
+   if(recoveryForward&&recoveryStage==='sit'){for(const [i,L] of s.entries())drivePair(pelvis,L.an,add(add(mul(side,i===0?-.12:.12),mul(forward,.28)),[0,-.08,0]),100);}
  }
  if(recoveryStage==='brace'||recoveryStage==='rise'||recoveryStage==='balance'){
    for(const [i,L] of s.entries()){
@@ -103,8 +104,8 @@ function recoveryDecision(dt,upright,speed){
  else if(recoveryStage==='sit'&&stageAge>.35&&chest.p[1]>pelvis.p[1]+.14){recoveryStage='brace';stageAge=0;}
  else if(recoveryStage==='brace'&&stageAge>.55&&feet.length&&pelvis.p[1]>.30&&chest.p[1]>pelvis.p[1]+.12){recoveryStage='rise';stageAge=0;}
  else if(recoveryStage==='rise'&&upright&&feet.length&&speed<.55){recoveryStage='balance';stageAge=0;}
- else if(recoveryStage==='balance'&&stageAge>.40&&upright&&feet.length&&speed<.45){mode='idle';assist=0;rootX=clamp(pelvis.p[0],-1.8,1.8);autoAt=simTime+2;recoveryStage='none';}
- if(mode==='recover'&&(stageAge>4.5||recoverTime>14)){mode='limp';assist=0;settled=0;stun=simTime+1;recoveryStage='none';}
+ else if(recoveryStage==='balance'&&stageAge>.40&&upright&&feet.length&&speed<.45){mode='idle';assist=0;rootX=clamp(pelvis.p[0],-1.8,1.8);autoAt=simTime+2;recoveryStage='none';retryRecovery=false;}
+ if(mode==='recover'&&(stageAge>4.5||recoverTime>14)){mode='limp';assist=0;settled=0;stun=simTime+1;recoveryStage='none';retryRecovery=!retryRecovery;}
 }
 function selfCollision(){for(let i=0;i<major.length;i++)for(let j=i+1;j<major.length;j++){const a=major[i],b=major[j];if(adj.has([Math.min(a.i,b.i),Math.max(a.i,b.i)].join(':')))continue;if(len(sub(a.rest,b.rest))<(a.r+b.r)*1.05)continue;const d=sub(b.p,a.p),l=len(d),r=(a.r+b.r)*.87;if(l<r&&l>1e-6){const f=mul(d,(r-l)/(l*(a.inv+b.inv)));a.p=sub(a.p,mul(f,a.inv));b.p=add(b.p,mul(f,b.inv));}}}
 function step(){
@@ -119,7 +120,7 @@ function step(){
  }
  if(mode==='held'&&!held){mode='limp';settled=0;}
  if(mode==='limp'&&grounded){if(landedY===null)landedY=pelvis.p[1];else peakRebound=Math.max(peakRebound,pelvis.p[1]-landedY);}
- if(mode==='limp'&&enabled){settled=grounded&&speed<.32?settled+DT:0;if(settled>.85){rootX=clamp(pelvis.p[0],-1.8,1.8);mode='recover';recoverTime=0;assist=0;landedY=null;recoveryStage='tuck';stageAge=0;recoveryAttempts++;}}
+ if(mode==='limp'&&enabled){settled=grounded&&speed<.32?settled+DT:0;if(settled>.85){rootX=clamp(pelvis.p[0],-1.8,1.8);mode='recover';recoverTime=0;assist=0;landedY=null;recoveryStage='tuck';stageAge=0;recoveryAttempts++;orientations();const front=qr(chestLink.q,[0,0,1]),horizontal=[front[0],0,front[2]],axis=unit(sub(chest.p,pelvis.p));recoveryForward=retryRecovery?(len(horizontal)>.45?unit(horizontal):unit([-axis[0],0,-axis[2]])):null;if(recoveryForward&&len(recoveryForward)<.1)recoveryForward=[0,0,1];}}
  const recovering=mode==='recover';
  const powered=enabled&&(recovering||mode!=='limp'&&mode!=='held');
  if(powered){

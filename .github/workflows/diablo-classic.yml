@@ -44,3 +44,94 @@ jobs:
           name: diablo-classic-wasm
           path: diablo-classic/dist/
           if-no-files-found: error
+  gameplay:
+    needs: [launcher, wasm]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: diablo-classic-wasm
+          path: diablo-classic/dist/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0 Pillow==11.3.0 && python -m playwright install --with-deps chromium
+      - name: Acquire temporary upstream shareware fixture
+        run: |
+          curl --fail --location --retry 3 https://github.com/diasurgical/devilutionx-assets/releases/download/v5/spawn.mpq -o "$RUNNER_TEMP/spawn.mpq"
+          echo "64427cd7c1ba904eaa2e0031c16a6b136d0ecef9abc888c5ff8344b459356e38  $RUNNER_TEMP/spawn.mpq" | sha256sum -c -
+      - run: python diablo-classic/gameplay-smoke.py "$RUNNER_TEMP/spawn.mpq"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diablo-gameplay-evidence
+          path: |
+            diablo-classic/qa-gameplay/
+            diablo-classic/qa-shared/
+          if-no-files-found: warn
+  shared-profile:
+    needs: [wasm]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: diablo-classic-wasm
+          path: diablo-classic/dist/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0 Pillow==11.3.0 && python -m playwright install --with-deps chromium
+      - run: python diablo-classic/playtest-profile.py --out diablo-classic/qa-shared
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diablo-shared-profile
+          path: diablo-classic/qa-shared/
+  publish:
+    needs: [launcher, wasm, gameplay, shared-profile]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pages: write
+    concurrency:
+      group: diablo-classic-publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: diablo-classic-wasm
+          path: "${{ runner.temp }}/diablo-release"
+      - uses: actions/download-artifact@v4
+        with:
+          name: diablo-gameplay-evidence
+          path: "${{ runner.temp }}/diablo-evidence"
+      - name: Publish only the tested compatibility build
+        env:
+          TESTED_SOURCE: "${{ github.sha }}"
+          RUN_ID: "${{ github.run_id }}"
+        run: |
+          git fetch origin main
+          git merge --ff-only origin/main
+          git diff --exit-code "$TESTED_SOURCE" HEAD -- diablo-classic .github/workflows/diablo-classic.yml
+          python3 diablo-classic/publish.py "$RUNNER_TEMP/diablo-release" "$RUNNER_TEMP/diablo-evidence" "$TESTED_SOURCE" "$RUN_ID"
+          git add -f diablo-classic/index.html diablo-classic/devilutionx.js diablo-classic/devilutionx.wasm diablo-classic/devilutionx.data diablo-classic/LICENSE.md diablo-classic/BUILD.txt diablo-classic/NOTICES diablo-classic/RELEASE.json
+          git add diablo-classic/STATUS.md
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Publish tested Diablo Classic compatibility build"
+            git push origin HEAD:main
+          fi
+      - name: Request rebuild of existing Pages site
+        env:
+          GH_TOKEN: "${{ github.token }}"
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

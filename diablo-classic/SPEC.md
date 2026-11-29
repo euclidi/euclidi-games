@@ -5,3 +5,5 @@
 - Save files and config via IDBFS with explicit flush, periodic fallback and visibility flush; show failures. Save in engine before flushing. No multiplayer promise; build uses NONET for initial browser compatibility.
 - Desktop and mobile responsive launch screen; upstream game input must be tested on real browser/controller. No claimed hardware compatibility without testing.
 - Free noncommercial distribution only; retain upstream license/notices and identify modifications. User-owned data separate from build. No cover or catalog listing until permitted genuine screenshot or approved art; verify site size and route.
+
+- Threaded WASM requires cross-origin isolation. Supply COOP/COEP headers using a scoped worker on static Pages; no site-wide interference. Fail visibly if isolation/storage unavailable.
