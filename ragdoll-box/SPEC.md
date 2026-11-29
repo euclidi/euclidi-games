@@ -1,4 +1,4 @@
-# Ragdoll Box — current release specification (v0.8.2)
+# Ragdoll Box — current release specification (v0.8.5)
 
 Owner clarification, 2026-11-29: the articulated ball-joint doll is the replacement primary character and sandbox, not an independent experiment. Preserve its native geometry, minimalist chamber and direct controls. The existing ball-joint implementation is promoted without changing its physics code. Any future production solver migration must preserve the approved articulated appearance and interaction, and be evaluated separately. Earlier silicone/fluid features are not present in this release; their original scope is preserved below for historical reference, not represented as implemented.
 
@@ -14,3 +14,6 @@ Reference feel: Kick the Buddy / Interactive Buddy. Preserve the existing chambe
 
 ## Owner clarification — autonomous anatomical character
 Interactive Buddy is the interaction and presentation reference, not the body design. Maintain one uncluttered chamber, an anatomically proportioned seamless humanoid with articulated extremities, natural standing and spontaneous locomotion. Use actual licensed skeletal locomotion clips from the master library where compatible; blend idle, walk starts/stops, turns, direction changes, reactive steps and recovery, with foot contact IK and physics-aware pose targets. Avoid a limp default, floating, cyclic limb swings detached from travel, foot sliding, or snapping between animated and physical states. Physics controls the body during grabs, impacts and falls; recover from measured body orientation, contact and velocity with appropriate prone/supine transitions. Keep tool controls unobtrusive; advanced settings optional and collapsed. Preserve existing material systems as optional, secondary to responsive intact character behavior. Maintain approved Three.js/Rapier stack unless stability evidence warrants an explicitly approved replacement.
+
+## v0.8.5 contact and weight refinement
+Preserve the 66 authored parts, canonical route and existing interactions. The 68 kg point-mass model now uses limited axial inertia on major links, offset grip forces and swept sphere contacts plus sampled authored surface wall contacts. This is not a full six-degree-of-freedom rigid-body solver or continuous mesh collision certification. Validate rapid throws, ground settlement, supported recovery and actual mouse/touch input.
