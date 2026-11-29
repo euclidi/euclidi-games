@@ -2,7 +2,7 @@
 
 Observe an autonomous articulated humanoid from a furnished laboratory, inspect its behavior and interact with it from the observation area.
 
-**Status:** W1.12 adds native-resolution rendering, pointer lock and three real-time surveillance feeds; browser and visual verification pending. Existing URL retained.
+**Status:** W1.15.2 development revision: passive joint excursion resistance, corrected torso collision placement and whole-body settling before recovery; runtime/visual verification pending. Existing URL retained.
 
 [Open browser build](https://euclidi.github.io/euclidi-games/dummy-lab-w18/) · [Game catalog](https://euclidi.github.io/euclidi-games/)
 
