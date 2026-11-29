@@ -1,13 +1,30 @@
 import {facing,characterFrame} from './sprite-art.js?v=051';
-import {ART_VERSION,actorFrame,preloadArt,installWorldBackdrop,installRoomBackdrop,installActor,actorPortrait,installVehicles,VEHICLES,installCrate,installEffects} from './reconstruction.js?v=090';
+import {ART_VERSION,actorFrame,preloadArt,installWorldBackdrop,installRoomBackdrop,installActor,actorPortrait,installVehicles,VEHICLES,installCrate,installEffects} from './reconstruction.js?v=0100';
 import {TownSound} from './town-sound.js?v=070';
 import {FACADES,INTERIORS,MOOD_TINT} from './world-art.js';
+import {STREET,streetPlan,streetBlocks} from './layout.js?v=0100';
+import {makeWorldLabels} from './world-labels.js?v=0100';
 import {ensureTownAI,advanceTownAI,townContacts,residentStatus} from './town-ai.js?v=060';
 import {witnessIncident,spreadRumors,rumorText} from './social.js';
 import {SHOPS,RESIDENTS,INCIDENTS,isOpen,moneyFor,pathfind} from './content.js';
 const $=id=>document.getElementById(id),T=16,KEY='euclidi.innuendo.v3',defaultState={version:3,cash:40,rep:0,calm:100,minute:540,day:0,x:264,y:232,look:0,style:'Witty',owned:[],home:false,relations:{},lastTalk:{},rumors:[],news:['Welcome to town. Find a job or meet your neighbors.'],shifts:0};
 let S={...defaultState};try{let s=JSON.parse(localStorage.getItem(KEY));if(s?.version===3&&Number.isFinite(s.cash)&&Array.isArray(s.owned))S={...defaultState,...s}}catch{}
 S.townAI=ensureTownAI(S.townAI,S.day*1440+S.minute,SHOPS,RESIDENTS);
+const site=streetPlan(SHOPS),siteBlocks=streetBlocks(SHOPS);
+const routeTown=(cols,rows,blocked,start,end)=>pathfind(cols,rows,new Set([...blocked,...siteBlocks]),start,end);
+if(S.townAI.layoutRevision!=='0100'){
+ for(const a of S.townAI.agents){
+  if(a.place===-1&&siteBlocks.has(Math.floor(a.y/16)*72+Math.floor(a.x/16))){
+   const old={x:Math.floor(a.x/16),y:Math.floor(a.y/16)};
+   outer:for(let r=1;r<8;r++)for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){
+    const x=old.x+dx,y=old.y+dy;if(x<0||x>=72||y<0||y>=42||siteBlocks.has(y*72+x)||SHOPS.some(b=>x>=b.x&&x<b.x+b.w&&y>=b.y&&y<b.y+b.h))continue;
+    a.x=(x+.5)*16;a.y=(y+.5)*16;break outer
+   }
+  }
+  if(a.goal){a.goal=null;a.route=[];a.until=S.townAI.time}
+ }
+ S.townAI.layoutRevision='0100'
+}
 const soundscape=new TownSound();
 let world,room=-1,job=null,dialogue=false,muted=true,run=false,held={},toastTimer,game,tab='directory',saveTimer=0,timeAcc=0,rumorTimer=0,bumpAt=0;
 const d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),F=(x,y)=>y*27+x,door=b=>({x:(b.x+Math.floor(b.w/2)+.5)*T,y:(b.y+b.h+.5)*T});
@@ -15,7 +32,7 @@ const clock=()=>String(Math.floor(S.minute/60)).padStart(2,'0')+':'+String(S.min
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
 function log(t){S.news.unshift(clock()+'  '+t);S.news=S.news.slice(0,50);save();if(tab==='news')showTab('news')}
 function syncTown(){
- const events=advanceTownAI(S.townAI,S.day*1440+S.minute+timeAcc,SHOPS,RESIDENTS,pathfind);
+ const events=advanceTownAI(S.townAI,S.day*1440+S.minute+timeAcc,SHOPS,RESIDENTS,routeTown);
  for(const e of events){if(e.kind==='awkward')witnessIncident(S,e.actor,e.witness,'remark');log(e.text)}
 }
 function registerText(n){const a=S.townAI.agents[n.id];return n.mood+' · '+residentStatus(S.townAI,n.id,SHOPS)+' · $'+a.cash+' · Hunger '+Math.round(a.needs.hunger)+' / Fatigue '+Math.round(a.needs.fatigue)+' / Social '+Math.round(a.needs.social)}
@@ -39,7 +56,7 @@ if(name==='style'){p.append(node('p','Personality: '+S.style),button('Change per
 function drawTownMap(){
  const canvas=$('town-map');if(!canvas)return;const c=canvas.getContext('2d'),k=3;
  c.fillStyle='#344343';c.fillRect(0,0,216,126);
- c.fillStyle='#1d2932';for(const x of [17,35,53])c.fillRect(x*k,0,9,126);for(const y of [16,36])c.fillRect(0,y*k,216,9);
+ c.fillStyle='#1d2932';for(const x of STREET.vertical)c.fillRect(x*k,0,9,126);for(const y of STREET.horizontal)c.fillRect(0,y*k,216,9);
  c.fillStyle='#586a62';for(const y of [15,19,35,39])c.fillRect(0,y*k,216,3);
  for(const b of SHOPS){c.fillStyle=isOpen(b,S.minute)?'#8b9c95':'#4d5e64';c.fillRect(b.x*k,b.y*k,b.w*k,b.h*k);c.fillStyle='#202e33';c.fillRect(b.x*k,b.y*k+b.h*k-2,b.w*k,2);c.fillStyle='#d6c7a5';c.fillRect((b.x+Math.floor(b.w/2))*k,b.y*k+b.h*k-2,3,2)}
  for(const a of S.townAI.agents)if(a.place===-1){c.fillStyle='#c4cebd';c.fillRect(Math.round(a.x/16*k),Math.round(a.y/16*k),2,2)}
@@ -78,18 +95,18 @@ function launch(){class Town extends Phaser.Scene{
 constructor(){super('Town')}
 preload(){preloadArt(this);this.load.on('loaderror',file=>{$('boot').textContent='Local bitmap asset failed: '+file.key})}
 create(){world=this;this.effects=installEffects(this);this.crateKey=installCrate(this);this.carKey=installVehicles(this);this.shadows=[];this.cols=room===-1?72:26;this.rows=room===-1?42:19;this.blocked=new Set();this.walls=this.physics.add.staticGroup();this.props=this.physics.add.group();this.people=[];this.route=[];this.arrive=null;this.cargo=[];this.carry=null;this.goal=null;this.vehicles=[];this.owner=null;this.marker=null;this.lastLabel=null;this.lastLabelId=null;this.bay=null;this.bayMark=null;this.bayLabel=null;
-this.physics.world.setBounds(0,0,this.cols*T,this.rows*T);if(room===-1)this.buildTown();else this.buildRoom();
+this.labels=makeWorldLabels(this);this.physics.world.setBounds(0,0,this.cols*T,this.rows*T);if(room===-1)this.buildTown();else this.buildRoom();
 let x=room===-1?clamp(S.x,10,this.cols*T-10):216,y=room===-1?clamp(S.y,10,this.rows*T-10):272;
 if(this.blocked.has(Math.floor(y/T)*this.cols+Math.floor(x/T))){x=264;y=232}
 this.player=this.person(x,y,S.look);this.player.body.setMass(5);this.physics.add.collider(this.player,this.walls);this.physics.add.collider(this.player,this.props,(_,obj)=>{if(job||performance.now()-bumpAt<2500||Math.hypot(obj.body.velocity.x,obj.body.velocity.y)<10)return;let w=this.people.find(q=>q.sprite.visible&&d(q.sprite,obj)<42);if(w){bumpAt=performance.now();S.calm=Math.max(0,S.calm-4);witnessIncident(S,-1,w.n.id,'collision');log(w.n.name+' witnessed an awkward collision.');toast('Oops. '+w.n.name+' saw that.');hud()}});this.physics.add.collider(this.props,this.walls);this.physics.add.collider(this.props,this.props);
 for(let n of this.people){this.physics.add.collider(n.sprite,this.walls)}
-this.cam=this.cameras.main;this.cam.roundPixels=true;this.cam.setBackgroundColor('#292d30');const mobile=this.scale.width<600;if(room===-1){this.cam.setBounds(0,0,this.cols*T,this.rows*T);this.cam.setZoom(mobile?2:1.8);this.cam.startFollow(this.player,true,.18,.18)}else{this.cam.stopFollow();this.cam.removeBounds();this.cam.setZoom(Math.min(this.scale.width/(this.cols*T+12),this.scale.height/(this.rows*T+12)));this.cam.centerOn(this.cols*T/2,this.rows*T/2)}
-this.tint=this.add.rectangle(0,0,this.cols*T,this.rows*T,0x24304f,0).setOrigin(0).setDepth(9999);this.lightMarks=[];if(room===-1){for(const b of SHOPS){let x=(b.x+Math.floor(b.w/2)+.5)*T,y=(b.y+b.h+.5)*T;let light=this.add.image(x,y+1,this.effects.light).setAlpha(0).setDepth(10001);this.lightMarks.push(light);let lamp=this.add.image((b.x+b.w)*T-10,(b.y+b.h)*T+31,this.effects.light).setAlpha(0).setDepth(10001);this.lightMarks.push(lamp)}}
+this.cam=this.cameras.main;this.cam.roundPixels=true;this.cam.setBackgroundColor('#292d30');const mobile=this.scale.width<600;if(room===-1){this.cam.setBounds(0,0,this.cols*T,this.rows*T);this.cam.setZoom(mobile?1.75:1.5);this.cam.startFollow(this.player,true,.18,.18)}else{this.cam.stopFollow();this.cam.removeBounds();this.cam.setZoom(Math.min(this.scale.width/(this.cols*T+12),this.scale.height/(this.rows*T+12)));this.cam.centerOn(this.cols*T/2,this.rows*T/2)}
+this.tint=this.add.rectangle(0,0,this.cols*T,this.rows*T,0x24304f,0).setOrigin(0).setDepth(9999);this.lightMarks=[];if(room===-1){for(const b of SHOPS){let x=(b.x+Math.floor(b.w/2)+.5)*T,y=(b.y+b.h+.5)*T;let light=this.add.image(x,y+1,this.effects.light).setAlpha(0).setDepth(10001);this.lightMarks.push(light);}for(const p of site.props.filter(p=>p.pack==='city-kit-roads'))this.lightMarks.push(this.add.image((p.x+.5)*T,(p.y+.5)*T,this.effects.light).setAlpha(0).setDepth(10001))}
 this.input.on('pointerdown',p=>{if(dialogue)return;let v=this.cam.getWorldPoint(p.x,p.y);if(job?.b.kind==='cargo'&&!this.carry){const crate=this.cargo.filter(c=>c.active&&d(c,v)<16).sort((a,b)=>d(a,v)-d(b,v))[0];if(crate){this.approachCrate(crate);return}}if(room===-1){let b=SHOPS.find(b=>v.x>=b.x*T&&v.x<(b.x+b.w)*T&&v.y>=b.y*T&&v.y<(b.y+b.h)*T);if(b){this.navigateDoor(b);return}let n=this.people.find(n=>n.sprite.visible&&d(n.sprite,v)<11);if(n){this.navigate(n.sprite.x,n.sprite.y+17,()=>{if(d(n.sprite,this.player)<32)talk(n.n);else toast('They have moved. Try again.')});return}}this.navigate(v.x,v.y)});
-$('district').textContent=room===-1?'MAIN STREET':room===8?'APARTMENT':SHOPS[room].name.toUpperCase();$('boot').hidden=true;soundscape.ambience(room===-1?(S.minute>=1200||S.minute<360?'night':'street'):'interior');if(new URLSearchParams(location.search).has('qa'))window.townQA=()=>({player:{x:this.player.x,y:this.player.y,dir:this.player.dir,frame:Number(this.player.frame.name),phase:this.player.phase,look:S.look},vehicles:this.vehicles.map(({v,dir,color})=>({frame:v.frame.name,width:v.frame.cutWidth,height:v.frame.cutHeight,angle:v.angle,x:v.x,y:v.y,dir,color,cutX:v.frame.cutX,cutY:v.frame.cutY})),room,routeRemaining:this.route.length,job:job?{kind:job.b.kind,score:job.score,step:job.step}:null,cargo:this.cargo.filter(c=>c.active).map(c=>({x:c.x,y:c.y,carried:c===this.carry})),art:{version:ART_VERSION,shipment:[this.textures.get('baked-town').getSourceImage().width,this.textures.get('baked-town').getSourceImage().height],actorTexture:this.player.texture.key,actorWidth:this.player.frame.cutWidth,actorHeight:this.player.frame.cutHeight,backdrop:room===-1?'town-backdrop-'+ART_VERSION:'room-backdrop-'+ART_VERSION+'-'+room,sound:soundscape.info()},town:{time:S.townAI.time,decisions:S.townAI.decisions,trades:S.townAI.trades,conversations:S.townAI.conversations,agents:S.townAI.agents.map(a=>({id:a.id,x:a.x,y:a.y,activity:a.activity,place:a.place,cash:a.cash,visits:a.visits,decisions:a.decisionCount,needs:{...a.needs}})),shops:S.townAI.shops.map(s=>({...s}))}});if(new URLSearchParams(location.search).has('qa'))window.townQAPoint=(x,y)=>{const c=this.cam,r=this.game.canvas.getBoundingClientRect();return {x:r.left+(x-c.worldView.x)*c.zoom*r.width/this.scale.width,y:r.top+(y-c.worldView.y)*c.zoom*r.height/this.scale.height}};if(new URLSearchParams(location.search).has('qa'))window.townArtPreview=()=>({player:this.textures.get(this.player.texture.key).getSourceImage().toDataURL('image/png'),cars:this.textures.get(this.carKey).getSourceImage().toDataURL('image/png'),residents:RESIDENTS.map(n=>this.textures.get(installActor(this,n.look,n.id)).getSourceImage().toDataURL('image/png'))});showTab(tab);hud();if(afterRoom){let cb=afterRoom;afterRoom=null;cb()}}
+$('district').textContent=room===-1?'MAIN STREET':room===8?'APARTMENT':SHOPS[room].name.toUpperCase();$('boot').hidden=true;soundscape.ambience(room===-1?(S.minute>=1200||S.minute<360?'night':'street'):'interior');if(new URLSearchParams(location.search).has('qa'))window.townQA=()=>({player:{x:this.player.x,y:this.player.y,dir:this.player.dir,frame:Number(this.player.frame.name),phase:this.player.phase,look:S.look},vehicles:this.vehicles.map(({v,dir,color})=>({frame:v.frame.name,width:v.frame.cutWidth,height:v.frame.cutHeight,angle:v.angle,x:v.x,y:v.y,dir,color,cutX:v.frame.cutX,cutY:v.frame.cutY})),room,routeRemaining:this.route.length,layout:{blocked:[...this.blocked],labels:document.querySelectorAll('.world-labels span').length},job:job?{kind:job.b.kind,score:job.score,step:job.step}:null,cargo:this.cargo.filter(c=>c.active).map(c=>({x:c.x,y:c.y,carried:c===this.carry})),art:{version:ART_VERSION,shipment:[this.textures.get('baked-town').getSourceImage().width,this.textures.get('baked-town').getSourceImage().height],actorTexture:this.player.texture.key,actorWidth:this.player.frame.cutWidth,actorHeight:this.player.frame.cutHeight,backdrop:room===-1?'town-backdrop-'+ART_VERSION:'room-backdrop-'+ART_VERSION+'-'+room,sound:soundscape.info()},town:{time:S.townAI.time,decisions:S.townAI.decisions,trades:S.townAI.trades,conversations:S.townAI.conversations,agents:S.townAI.agents.map(a=>({id:a.id,x:a.x,y:a.y,activity:a.activity,place:a.place,cash:a.cash,visits:a.visits,decisions:a.decisionCount,needs:{...a.needs}})),shops:S.townAI.shops.map(s=>({...s}))}});if(new URLSearchParams(location.search).has('qa'))window.townQAPoint=(x,y)=>{const c=this.cam,r=this.game.canvas.getBoundingClientRect();return {x:r.left+(x-c.worldView.x)*c.zoom*r.width/this.scale.width,y:r.top+(y-c.worldView.y)*c.zoom*r.height/this.scale.height}};if(new URLSearchParams(location.search).has('qa'))window.townArtPreview=()=>({player:this.textures.get(this.player.texture.key).getSourceImage().toDataURL('image/png'),cars:this.textures.get(this.carKey).getSourceImage().toDataURL('image/png'),residents:RESIDENTS.map(n=>this.textures.get(installActor(this,n.look,n.id)).getSourceImage().toDataURL('image/png'))});showTab(tab);hud();if(afterRoom){let cb=afterRoom;afterRoom=null;cb()}}
 tile(x,y,c,r,z=0){return this.add.image(x*T+8,y*T+8,'urban',F(c,r)).setDepth(z)}
 rect(x,y,w,h,col,z=0,a=1){return this.add.rectangle(x,y,w,h,col,a).setOrigin(0).setDepth(z)}
-label(x,y,t,z=20){return this.add.text(x,y,t,{fontFamily:'monospace',fontSize:'7px',color:'#fff0cc',backgroundColor:'#242a2d',padding:{x:3,y:2}}).setOrigin(.5).setDepth(z)}
+label(x,y,t,z=20){return this.labels.add(x,y,t)}
 solid(x,y,w,h){let a=this.add.zone((x+w/2)*T,(y+h/2)*T,w*T,h*T);this.physics.add.existing(a,true);this.walls.add(a);for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++)this.blocked.add(yy*this.cols+xx)}
 // Composition uses the original atlas for roofs, props, actors and ground detail;
 // custom pixel-aligned structural trims provide continuous walls and shopfronts.
@@ -102,7 +119,7 @@ buildTown(){
   const beam=this.add.image(v.x+dir*33,v.y,this.effects.beam).setFlipX(dir<0).setDepth(10000).setAlpha(0);this.vehicles.push({v,shadow,beam,lane:lane*T,speed:36+i%3*5,cruise:36+i%3*5,dir,color:model});
  }
  for(const n of RESIDENTS){const a=S.townAI.agents[n.id],sp=this.person(a.x,a.y,n.look,n.id);sp.body.enable=false;sp.setVisible(a.place===-1);sp.shadow.setVisible(sp.visible);this.people.push({n,sprite:sp})}
- for(const b of SHOPS.filter(b=>b.id%2===0)){let p=door(b);this.prop(p.x-39,p.y+13)}
+ for(const p of site.delivery)this.prop((p.x+.5)*T,(p.y+.5)*T)
 }
 buildRoom(){
  const b=SHOPS[room];installRoomBackdrop(this,room,SHOPS,INTERIORS);

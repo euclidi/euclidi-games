@@ -1,14 +1,15 @@
 // v0.9: offline-rendered source bitmap library, no runtime Three.js.
 import {characterFrame} from './sprite-art.js?v=051';
 import {installEffects as legacyEffects} from './presentation.js?v=080';
-export const ART_VERSION='090',VEHICLES=['sedan','taxi','hatch','wagon','coupe','van'];
+import {streetPlan,shopSign,roomPlan} from './layout.js?v=0100';
+export const ART_VERSION='0100',VEHICLES=['sedan','taxi','hatch','wagon','coupe','van'];
 export const ACTOR_W=32,ACTOR_H=40,ACTOR_ROWS=9;
 const COL={left:23,down:24,up:25,right:26};
 export function actorFrame(look,dir,phase=0){return phase===0?characterFrame(look,dir,0):2700+look*270+Math.min(8,Math.floor(phase))*27+COL[dir]}
 const prefix='./assets/reconstruction/';
 export function preloadArt(scene){
  const files=['town','traffic','crate',...Array.from({length:9},(_,i)=>'room-'+i),...Array.from({length:16},(_,i)=>'npc-'+i),...Array.from({length:6},(_,i)=>'player-'+i)];
- for(const n of files)if(!scene.textures.exists('baked-'+n))scene.load.image('baked-'+n,prefix+n+'.png');
+ for(const n of files)if(!scene.textures.exists('baked-'+n))scene.load.image('baked-'+n,prefix+n+'.png?v=0100');
 }
 function copy(scene,key,source,w,h){
  if(scene.textures.exists(key))return scene.textures.get(key);
@@ -17,13 +18,14 @@ function copy(scene,key,source,w,h){
 }
 export function installWorldBackdrop(scene,shops){
  scene.add.image(0,0,'baked-town').setOrigin(0).setDepth(0);
- for(const b of shops)scene.solid(b.x,b.y,b.w,b.h)
+ for(const b of shops){scene.solid(b.x,b.y,b.w,b.h);const s=shopSign(b);scene.labels.add(s.x,s.y,s.text,{sign:true,w:s.w,color:['#813b32','#2b5364','#705137','#28645d','#76522e','#315c75','#674657','#713d50'][b.id]})}
+ for(const p of streetPlan(shops).props)if(p.solid)scene.solid(p.x,p.y,p.w,p.h)
 }
 export function installRoomBackdrop(scene,room,shops,layouts){
  scene.add.image(0,0,'baked-room-'+room).setOrigin(0).setDepth(0);
- scene.solid(0,0,26,2);scene.solid(0,2,1,16);scene.solid(25,2,1,16);scene.solid(0,18,26,1);
- for(const [x,y,c,r,w,h] of layouts[room]||layouts[8])scene.solid(x,y,w,h);
- if(shops[room])scene.solid(10,4,6,1)
+ scene.solid(0,0,26,2);scene.solid(0,2,1,16);scene.solid(25,2,1,16);scene.solid(0,18,12,1);scene.solid(15,18,11,1);
+ for(const p of roomPlan(room))scene.solid(p.x,p.y,p.w,p.h);
+ if(shops[room])scene.labels.add(208,23,shops[room].sign,{sign:true,w:150,color:'#514537'})
 }
 export function installActor(scene,look,id=null){
  const src=id===null?'player-'+look:'npc-'+id,key='baked-actor-'+src+'-'+look;
