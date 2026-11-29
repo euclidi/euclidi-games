@@ -1,6 +1,6 @@
 # Kinetic∆
-Development branch — unpublished, not a playable release.
+Development branch — internal courtyard playable in the QA environment; no public release yet.
 
 Approved fictional medieval projectile/life sandbox. See SPEC.md, ROADMAP.md, STATUS.md and ASSETS.md. The committed ES module is a renderer-independent mathematical simulation/progression foundation, not a substitute for the approved Babylon.js + Havok game.
 
-Run `node kinetic/tests/core.test.mjs` from the repository root. No dependencies required for core tests. Runtime integration, visual benchmark, package lock, browser tests, catalog registration and deployment remain required.
+Run `npm test` from `kinetic/` for dependency-free domain and motion-weight checks. The Babylon/Havok browser integration requires `npm install`, `python3 qa/prepare-assets.py`, `npm run qa:prepare`, and the Vite QA server; run `npm run qa:browser` and `npm run qa:gameplay` against it. Runtime integration, visual benchmark, package lock, browser tests, catalog registration and deployment remain required.

@@ -26,9 +26,10 @@ export async function createMotion(scene,body,base){
  }
  for(const name of requested)if(!groups[name])throw Error('Quaternius retarget missing '+name+' '+JSON.stringify(audit));
  let weights=desiredWeights(0),throwClock=0;
+ const animatedNodes=[...new Set(groups.Walk_Loop.targetedAnimations.map(a=>a.target))].filter(n=>n.rotationQuaternion||n.rotation);
  for(const [key,name] of Object.entries(loopClips)){const g=groups[name];g.start(true);g.setWeightForAllAnimatables(weights[key]);}
  const throwing=groups.OverhandThrow;
- return {audit,update(speed,crouch,dt){
+ return {audit,pose(){return animatedNodes.flatMap(n=>{const q=n.rotationQuaternion;return q?[q.x,q.y,q.z,q.w]:[n.rotation.x,n.rotation.y,n.rotation.z]})},update(speed,crouch,dt){
   weights=smoothWeights(weights,desiredWeights(speed,crouch),dt);
   throwClock=Math.max(0,throwClock-dt);const action=throwClock>0?Math.min(1,throwClock/.18):0;
   for(const [key,name] of Object.entries(loopClips))groups[name].setWeightForAllAnimatables(weights[key]*(1-action));

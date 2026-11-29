@@ -16,8 +16,8 @@ function material(name,color){const m=new StandardMaterial(name,scene);m.diffuse
 function bounds(meshes){let min=new Vector3(Infinity,Infinity,Infinity),max=new Vector3(-Infinity,-Infinity,-Infinity);for(const m of meshes){if(!m.getTotalVertices())continue;m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;min=Vector3.Minimize(min,b.minimumWorld);max=Vector3.Maximize(max,b.maximumWorld)}return {min,max,size:max.subtract(min),center:min.add(max).scale(.5)}}
 async function model(name,url,height,{centered=false,axisFit=false}={}){
  const data=await ImportMeshAsync(url,scene);const root=data.meshes[0],pivot=new TransformNode(name,scene);
- root.parent=pivot;const b=bounds(data.meshes);const span=axisFit?Math.max(b.size.x,b.size.y,b.size.z):b.size.y;if(!Number.isFinite(span)||span<1e-5)throw Error('Invalid geometry '+name);
- const scale=height/span;root.scaling.scaleInPlace(scale);root.position.subtractInPlace(new Vector3(b.center.x,centered?b.center.y:b.min.y,b.center.z).scale(scale));pivot.computeWorldMatrix(true);
+ const fit=new TransformNode(name+'-fit',scene);fit.parent=pivot;root.parent=fit;const b=bounds(data.meshes);const span=axisFit?Math.max(b.size.x,b.size.y,b.size.z):b.size.y;if(!Number.isFinite(span)||span<1e-5)throw Error('Invalid geometry '+name);
+ const scale=height/span;fit.scaling.setAll(scale);fit.position.copyFrom(new Vector3(-b.center.x,centered?-b.center.y:-b.min.y,-b.center.z).scale(scale));pivot.computeWorldMatrix(true);
  const mesh=data.meshes.filter(m=>m.getTotalVertices()>0);const ext=bounds(mesh);for(const m of mesh){m.receiveShadows=true;shadow?.addShadowCaster(m)}
  state.assets.push({name,vertices:mesh.reduce((n,m)=>n+m.getTotalVertices(),0)});
  const axis=b.size.x>=b.size.y&&b.size.x>=b.size.z?new Vector3(1,0,0):b.size.y>=b.size.z?new Vector3(0,1,0):new Vector3(0,0,1);
@@ -73,31 +73,32 @@ function update(dt){
  velocity=Vector3.Lerp(velocity,move.scale(speed),1-Math.exp(-dt*12));
  const before=actor.position.clone();actor.moveWithCollisions(velocity.scale(dt));actor.position.y=.86;actor.position.x=limit(actor.position.x,-8.5,8.5);actor.position.z=limit(actor.position.z,-4.5,17.5);
  const actual=actor.position.subtract(before);actual.y=0;state.motion=motion.update(dt>0?actual.length()/dt:0,crouch,dt);
- body.pivot.position.copyFrom(actor.position.subtract(new Vector3(0,.86,0)));body.pivot.rotation.y=yaw;body.pivot.setEnabled(!first);
+ body.pivot.position.copyFrom(actor.position.subtract(new Vector3(0,.86,0)));body.pivot.rotation.y=yaw;body.pivot.setEnabled(!first);state.bodyPose=motion.pose();
  const eye=actor.position.add(new Vector3(0,.68,0)),d=direction();
- const desired=first?eye:eye.subtract(d.scale(3.4)).add(new Vector3(0,.5,0));cam.position.copyFrom(desired);cam.setTarget(eye.add(d.scale(18)));
  const side=new Vector3(Math.cos(yaw),0,-Math.sin(yaw));
- bow.pivot.position.copyFrom(eye.add(d.scale(.65)).add(side.scale(.28)).add(new Vector3(0,-.31,0)));bow.pivot.rotation.set(-pitch,yaw+Math.PI/2,0);
- heldStone.position.copyFrom(eye.add(d.scale(.55)).add(side.scale(.28)).add(new Vector3(0,-.3,0)));
- if(charging){charge=limit(charge+dt/1.0,0,1);$('draw').value=charge}
+ const desired=first?eye:eye.subtract(forward.scale(3.1)).add(side.scale(.82)).add(new Vector3(0,.8,0));cam.position.copyFrom(desired);cam.setTarget(eye.add(d.scale(9)));
+ const grip=first?eye.add(d.scale(.72)).subtract(side.scale(.28)).add(new Vector3(0,-.36,0)):body.pivot.position.add(new Vector3(0,1.15,0)).add(forward.scale(.27)).subtract(side.scale(.34));
+ bow.pivot.position.copyFrom(grip);bow.pivot.rotationQuaternion=Quaternion.RotationYawPitchRoll(yaw,-pitch,0).multiply(fromAxis(bow.axis,Vector3.Up()));
+ heldStone.position.copyFrom(first?eye.add(d.scale(.6)).add(side.scale(.3)).add(new Vector3(0,-.4,0)):body.pivot.position.add(new Vector3(0,1,0)).add(side.scale(.32)));
+ if(charging){charge=limit(charge+dt/1.0,0,1);$('draw').value=charge}state.charge=charge;
  const completed=session.update(dt,{ground:0,targets:[...targets,...obstacles]});
  for(const p of session.liveShots()){const a=shots.get(p.id);if(a){a.visual.position.copyFrom(vec(p.position));if(a.kind==='shortbow')a.visual.rotationQuaternion=fromAxis(a.axis,vec(p.velocity).normalize())}}
  for(const r of completed){const a=shots.get(r.id),sample=r.samples.at(-1);if(a&&sample){a.visual.position.copyFrom(vec(sample.p));if(a.kind==='stone')recoveries.set(r.id,a);else{a.visual.dispose()}}shots.delete(r.id);const hit=r.events.find(e=>e.kind==='target');if(hit){state.hit++;tell('Target struck · +'+(r.xp?.specialization||0)+' XP')}else tell('Miss · adjust aim and timing');state.lastImpact=hit?.target||'miss';refresh()}
  if(performance.now()>noticeUntil&&notice){notice='';$('notice').textContent='Aim freely. No automatic hit correction.'}
- state.position=arr(actor.position);
+ state.position=arr(actor.position);state.visual={bowExtent:Math.max(...arr(bow.size)),camera:arr(cam.position),body:arr(body.pivot.position)};
 }
 async function init(){
- engine=new Engine(canvas,true,{preserveDrawingBuffer:true,stencil:true});scene=new Scene(engine);scene.clearColor=new Color4(.64,.72,.76,1);scene.ambientColor=new Color3(.24,.22,.18);scene.collisionsEnabled=true;
+ engine=new Engine(canvas,true,{preserveDrawingBuffer:true,stencil:true});scene=new Scene(engine);scene.clearColor=new Color4(.49,.59,.64,1);scene.ambientColor=new Color3(.10,.095,.085);scene.collisionsEnabled=true;
  cam=new UniversalCamera('player-camera',new Vector3(0,1.54,0),scene);cam.minZ=.05;cam.maxZ=120;cam.fov=1.05;scene.activeCamera=cam;
- new HemisphericLight('sky',new Vector3(0,1,0),scene).intensity=.8;const sun=new DirectionalLight('sun',new Vector3(-.4,-1,.5),scene);sun.position.set(8,15,-8);sun.intensity=1.8;
+ const sky=new HemisphericLight('sky',new Vector3(0,1,0),scene);sky.intensity=.54;sky.groundColor=new Color3(.25,.24,.20);const sun=new DirectionalLight('sun',new Vector3(-.4,-1,.5),scene);sun.position.set(8,15,-8);sun.intensity=.92;
  shadow=new ShadowGenerator(1024,sun);shadow.useBlurExponentialShadowMap=true;shadow.blurKernel=16;
- const hk=await HavokPhysics({locateFile:()=>new URL('./generated/HavokPhysics.wasm',import.meta.url).href});scene.enablePhysics(new Vector3(0,-9.81,0),new HavokPlugin(true,hk));
- const ground=MeshBuilder.CreateGround('courtyard surface',{width:22,height:26},scene);ground.position.z=6;ground.material=material('packed earth','#82755d');ground.receiveShadows=true;ground.checkCollisions=true;new PhysicsAggregate(ground,PhysicsShapeType.BOX,{mass:0},scene);
+ const hk=await HavokPhysics({locateFile:()=>new URL('./generated/HavokPhysics.wasm',import.meta.url).href});scene.enablePhysics(new Vector3(0,-9.81,0),new HavokPlugin(false,hk));scene.getPhysicsEngine().setTimeStep(1/60);
+ const ground=MeshBuilder.CreateGround('courtyard surface',{width:22,height:26},scene);ground.position.z=6;ground.material=material('packed earth','#82755d');ground.receiveShadows=true;ground.checkCollisions=true;const slab=MeshBuilder.CreateBox('courtyard collision slab',{width:22,depth:26,height:.5},scene);slab.position.set(0,-.25,6);slab.isVisible=false;slab.computeWorldMatrix(true);new PhysicsAggregate(slab,PhysicsShapeType.BOX,{mass:0},scene);
  actor=MeshBuilder.CreateBox('hidden collision hull',{width:.65,height:1.72,depth:.65},scene);actor.isVisible=false;actor.position.set(0,.86,0);actor.ellipsoid=new Vector3(.325,.86,.325);actor.ellipsoidOffset=Vector3.Zero();
  const ual=lib+'quaternius/animation-libraries/';
  body=await model('quaternius-female-mannequin',ual+'v2/Mannequin_F.glb',1.72);
  for(const g of body.animations)g.stop();motion=await createMotion(scene,body,ual);state.motionAudit=motion.audit;
- bow=await model('bow',lib+'fps-and-archery/kaykit/Assets/gltf/bow_withString.gltf',1.05,{centered:true});
+ bow=await model('bow',lib+'fps-and-archery/kaykit/Assets/gltf/bow_withString.gltf',1.05,{centered:true,axisFit:true});
  arrowTemplate=await model('arrow-template',lib+'fps-and-archery/kaykit/Assets/gltf/arrow_bow.gltf',.65,{centered:true,axisFit:true});arrowTemplate.pivot.setEnabled(false);
  rockTemplate=await model('stone-template',models+'nature-kit/rock-smalla.glb',.18,{centered:true,axisFit:true});rockTemplate.pivot.setEnabled(false);heldStone=cloneVisual(rockTemplate,'held-stone');heldStone.setEnabled(false);
  // Checked-in model assets, not generated substitutes. The courtyard is an integration environment, not the final town.

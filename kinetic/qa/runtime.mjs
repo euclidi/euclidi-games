@@ -13,10 +13,11 @@ async function run(){
   new HemisphericLight('sky',new Vector3(0,1,0),scene).intensity=1;
   const sun=new DirectionalLight('sun',new Vector3(-1,-2,1),scene);sun.intensity=2;
   const hk=await HavokPhysics({locateFile:()=>new URL('./generated/HavokPhysics.wasm',import.meta.url).href});
-  scene.enablePhysics(new Vector3(0,-9.81,0),new HavokPlugin(true,hk));
+  scene.enablePhysics(new Vector3(0,-9.81,0),new HavokPlugin(false,hk));scene.getPhysicsEngine().setTimeStep(1/60);
   // Diagnostic colliders only; no primitive placeholder is intended for game assets.
   const floor=MeshBuilder.CreateGround('QA ground',{width:16,height:16},scene);
-  new PhysicsAggregate(floor,PhysicsShapeType.BOX,{mass:0},scene);
+  const slab=MeshBuilder.CreateBox('QA solid floor',{width:16,depth:16,height:.5},scene);slab.position.y=-.25;slab.isVisible=false;slab.computeWorldMatrix(true);
+  new PhysicsAggregate(slab,PhysicsShapeType.BOX,{mass:0},scene);
   const ball=MeshBuilder.CreateSphere('QA physics probe',{diameter:.4},scene);ball.position.set(0,3,-2);
   new PhysicsAggregate(ball,PhysicsShapeType.SPHERE,{mass:1,restitution:.1},scene);
   const list=[
@@ -28,7 +29,7 @@ async function run(){
     ['tree','@qa/nature-kit/tree-default.glb',5],
     ['barrel','@qa/food-kit/barrel.glb',1]
   ];
-  engine.runRenderLoop(()=>scene.render());addEventListener('resize',()=>engine.resize());
+  addEventListener('resize',()=>engine.resize());
   for(const [id,url,x] of list){
     const imported=await ImportMeshAsync(url.startsWith('@qa/')?new URL('./generated/models/'+url.slice(4),import.meta.url).href:lib+url,scene);
     const visible=imported.meshes.filter(m=>m.getTotalVertices()>0);
@@ -38,10 +39,10 @@ async function run(){
     const data={id,meshes:visible.length,vertices:visible.reduce((a,m)=>a+m.getTotalVertices(),0),animations:groups.map(a=>a.name),skeletons:imported.skeletons.length};
     report.assets.push(data);if(groups.length)groups[0].start(true);
   }
-  const start=3;
-  await new Promise(resolve=>setTimeout(resolve,1500));
-  report.physics=ball.position.y<2.9&&ball.position.y>-.5&&ball.position.y<=start+.1;
-  report.ballY=ball.position.y;report.engine=engine.webGLVersion;
+  // Advance a fixed number of simulation frames, independent of asset-load or GPU wall time.
+  const samples=[];for(let i=0;i<180;i++){scene.render();if(i>=150)samples.push(ball.position.y);}
+  report.ballY=ball.position.y;report.settledRange=[Math.min(...samples),Math.max(...samples)];report.physics=samples.every(y=>Number.isFinite(y)&&Math.abs(y-.2)<.08)&&report.settledRange[1]-report.settledRange[0]<.03;
+  report.engine=engine.webGLVersion;engine.runRenderLoop(()=>scene.render());
   // Browser exercise of the same character session, including actual IndexedDB persistence.
   const session=createSession();session.begin('hunter');session.aimShot({uid:'origin-0',position:[0,1,0],velocity:[10,3,0]});
   const field={ground:-100,targets:[{id:'qa-target',center:[5,1.3,0],radius:1,score:true}]};

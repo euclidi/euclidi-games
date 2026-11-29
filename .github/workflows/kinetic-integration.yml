@@ -35,8 +35,11 @@ jobs:
       - run: |
           npm run qa:serve > /tmp/kinetic-vite.log 2>&1 &
           for i in $(seq 1 45); do curl -fsS http://127.0.0.1:8765/kinetic/qa/runtime.html > /dev/null && break; sleep 1; done
-          npm run qa:browser
-          npm run qa:gameplay
+          runtime_rc=0; gameplay_rc=0
+          npm run qa:browser || runtime_rc=$?
+          npm run qa:gameplay || gameplay_rc=$?
+          echo "Runtime exit: $runtime_rc; gameplay exit: $gameplay_rc"
+          test "$runtime_rc" -eq 0 && test "$gameplay_rc" -eq 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
