@@ -21,3 +21,7 @@
 ## 0.1.12 follow-up
 - Validate feeding presentation and collision visually in browser; improve full silhouette and contact solver, shelter navigation and animation.
 - Prioritize approved renderer migration and genuinely differentiated higher-fidelity classic styles. Verify public release and device performance.
+
+## 0.1.13 follow-up
+- 64-bit and Modern initial volumetric tiers exist; improve mesh topology at turns, surface materials, scenery, frame pacing, animation and actual visual differentiation. Measure browser/device rendering performance and verify Pages.
+- Retain exact classic grid rules and organic behavior; continue approved renderer and physics migration rather than calling the initial 480×320 CPU mesh implementation final.
