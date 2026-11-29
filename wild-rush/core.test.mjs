@@ -14,7 +14,11 @@ check("endurance does not refill stamina",()=>{let s=core.create({mode:"enduranc
 check("free roam unlimited",()=>{let s=core.create({mode:"free"});s.elapsed=1000;core.step(s,{});return s.status==="running"});
 check("time limit",()=>{let s=core.create({mode:"time"});s.elapsed=120;core.step(s);return s.status==="lost"});
 check("prey changes position",()=>{let s=core.create();let z=s.prey.z;for(let i=0;i<60;i++)core.step(s);return s.prey.z!==z});
-check("gait weights sum to one",()=>[0,2,4,8,15,28].every(v=>{const g=core.gait(v);return Math.abs(g.idle+g.walk+g.run+g.jump-1)<1e-8}));
+check("gait weights sum to one",()=>[0,2,4,8,15,28].every(v=>{const g=core.gait(v);return Math.abs(g.idle+g.walk+g.trot+g.run+g.jump-1)<1e-8}));
 check("stable finite state",()=>{let s=core.create({mode:"free",biome:"rocks"});for(let i=0;i<7200;i++)core.step(s,{steer:Math.sin(i*.03),sprint:i%100<60,pounce:i%180===0});return [s.p.x,s.p.z,s.p.speed,s.p.stamina,s.prey.x,s.prey.z].every(Number.isFinite)&&s.p.stamina>=0&&s.p.stamina<=1});
 check("terrain varies by biome",()=>core.height(40,80,core.biomes.rocks)!==core.height(40,80,core.biomes.plains));
+check("trot is distinct",()=>core.gait(8).trot>.9&&core.gait(8).run===0);
+check("jump one-hot",()=>core.gait(20,true,true).jump===1);
+check("all biome combinations stay finite",()=>Object.keys(core.modes).every(mode=>Object.keys(core.biomes).every(biome=>{const s=core.create({mode,biome});for(let i=0;i<300;i++)core.step(s,{steer:Math.sin(i/30),sprint:i<100});return Number.isFinite(s.p.x+s.prey.z+s.elapsed)})));
+check("spawn near world edge stays inside",()=>{let s=core.create({mode:"circuit"});s.p.x=180;s.p.z=180;s.p.speed=15;s.prey.x=180;s.prey.z=181.4;s.prey.yaw=0;core.step(s,{pounce:true});return Math.max(Math.abs(s.prey.x),Math.abs(s.prey.z))<190});
 console.log(tests.length+" WILD RUSH core checks passed");
