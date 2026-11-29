@@ -6,9 +6,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -19,7 +20,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: node --check above-the-avenue/game.mjs && node --check above-the-avenue/worker.mjs && node above-the-avenue/test.mjs
-      - run: python above-the-avenue/acquire.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: avenue-geography-assets-and-evidence
+          run-id: 46245812946
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: above-the-avenue
+      - run: node above-the-avenue/data-test.mjs
       - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
       - run: python above-the-avenue/qa.py
       - uses: actions/upload-artifact@v4
