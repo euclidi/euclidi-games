@@ -2,8 +2,9 @@
 const stage=document.querySelector('#stage'), status=document.querySelector('#status');
 let W=5.4,H=3.2;const D=1.44,DT=1/120;
 let simAge=0,damageWindow=0,roomObjects=[];
+let interaction='hand', autonomous=true, fragile=false, gravityScale=1, paused=false; const pointerFields=new Map();
 let actor=null,knockUntil=0,walkGoal=null,hitCount=0,impactAt=-1,noiseBuffer=null;
-const activeDamage=()=>simAge>1.5&&damageWindow>0;
+const activeDamage=()=>fragile&&simAge>1.5&&damageWindow>0;
 function chamberDimensions(){const a=stage.clientWidth/Math.max(1,stage.clientHeight);return a<.93?[2.45,Math.min(4.9,2.45/Math.max(.50,a))]:[Math.min(8.4,Math.max(5.4,3.2*a)),3.2];}
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 let THREE,R,renderer,scene,camera,world,events,skin,geo,fluidMesh,boneMat,parts=[],joints=[],grabs=new Map(),drops=[],reserve=0,acc=0,last=0,ac=null,frameCount=0,breaks=0;
@@ -101,13 +102,13 @@ function makePart(p,i){
 }
 function boundary(x,y,z,sx,sy,sz){world.createCollider(R.ColliderDesc.cuboid(sx,sy,sz).setTranslation(x,y,z).setFriction(.85).setRestitution(.09));}
 function reset(){
- grabs.clear();acc=0;simAge=0;damageWindow=0;breaks=0;drops=[];reserve=480;knockUntil=0;walkGoal=null;hitCount=0;actor={mode:'standing',blend:1,x:0,z:0,yaw:0,dir:1,phase:0,timer:1.4,walk:false,lastGround:0};impactAt=-1;
+ grabs.clear();pointerFields.clear();acc=0;last=0;simAge=0;damageWindow=0;breaks=0;drops=[];reserve=480;knockUntil=0;walkGoal=null;hitCount=0;actor={mode:'standing',blend:1,x:0,z:0,yaw:0,dir:1,phase:0,timer:1.4,walk:false,lastGround:0};impactAt=-1;
  const [nw,nh]=chamberDimensions();if(nw!==W||nh!==H){W=nw;H=nh;buildRoom();resize();}
  if(skin){scene.remove(skin);geo.dispose();skin.material.dispose();}
  for(const p of parts){scene.remove(p.bone);p.bone.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material!==boneMat)o.material.dispose();});}
  if(fluidMesh){scene.remove(fluidMesh);fluidMesh.geometry.dispose();fluidMesh.material.dispose();}
  if(events)events.free();if(world)world.free();
- world=new R.World({x:0,y:-9.81,z:0});world.timestep=DT;events=new R.EventQueue(true);
+ world=new R.World({x:0,y:-9.81*gravityScale,z:0});world.timestep=DT;events=new R.EventQueue(true);
  boundary(0,-.1,0,W/2+.1,.1,D/2+.1);boundary(0,H+.1,0,W/2+.1,.1,D/2+.1);boundary(-W/2-.1,H/2,0,.1,H/2,D/2);boundary(W/2+.1,H/2,0,.1,H/2,D/2);boundary(0,H/2,-D/2-.1,W/2,H/2,.1);boundary(0,H/2,D/2+.1,W/2,H/2,.1);
  parts=data();parts.forEach(makePart);joints=[];
  for(const p of parts){if(!p.parent)continue;const parent=parts.find(a=>a.n===p.parent),anchor=p.av.clone();const a=anchor.clone().sub(parent.center).applyQuaternion(parent.inv),b=anchor.clone().sub(p.center).applyQuaternion(p.inv);
@@ -223,7 +224,7 @@ function stepFluid(){
  for(const d of drops){
   d.old=d.x.clone();d.hit=null;
   if(d.attached){const p=d.attached;d.x.copy(d.local).applyQuaternion(p.q).add(p.pos);d.v.copy(p.body.linvel());if(d.v.length()>2.4||Math.random()<.002){d.attached=null;d.wall=null;}else continue;}
-  d.v.y-=9.81*DT;d.v.multiplyScalar(.995);d.x.addScaledVector(d.v,DT);d.wall=null;
+  d.v.y-=9.81*gravityScale*DT;d.v.multiplyScalar(.995);d.x.addScaledVector(d.v,DT);d.wall=null;
  }
  fluidNeighbors();
  for(let iter=0;iter<3;iter++){
@@ -287,11 +288,11 @@ function updateActor(){
  const a=actor;if(!a)return;
  const pelvis=parts[0],pos=cv(pelvis.body.translation()),vel=cv(pelvis.body.linvel());
  const legsIntact=joints.every(j=>!j.broken||!(/thigh|shin|foot|pelvis|abdomen|chest/.test(parts[j.b].n)));
- const held=grabs.size>0,grounded=parts.some(p=>{const t=p.body.translation(),q=Q().copy(p.body.rotation()),axis=V(0,1,0).applyQuaternion(q);return t.y-Math.abs(axis.y)*p.len*.38-Math.min(p.rx,p.rz)*.68<.075;});
+ const held=[...grabs.values()].some(g=>g.active)||pointerFields.size>0,grounded=parts.some(p=>{const t=p.body.translation(),q=Q().copy(p.body.rotation()),axis=V(0,1,0).applyQuaternion(q);return t.y-Math.abs(axis.y)*p.len*.38-Math.min(p.rx,p.rz)*.68<.075;});
  if(grounded)a.lastGround=simAge;
  const speed=vel.length(),down=pos.y<.62;
  if(held){a.mode='held';a.blend=0;a.walk=false;a.x=pos.x;a.z=pos.z;knockUntil=Math.max(knockUntil,simAge+.32);return;}
- if(!legsIntact){a.mode='disabled';a.blend=0;return;}
+ if(!legsIntact||!autonomous||gravityScale!==1){a.mode='ragdoll';a.blend=0;a.walk=false;a.x=pos.x;a.z=pos.z;return;}
  if(simAge<knockUntil||(!grounded&&(simAge-a.lastGround>.16||down||speed>1.4))){a.mode='ragdoll';a.blend=0;a.walk=false;a.x=pos.x;a.z=pos.z;return;}
  if(down&&speed>.85){a.mode='ragdoll';a.blend=0;a.x=pos.x;a.z=pos.z;return;}
  if(down&&a.blend<.98){a.mode='recovering';a.walk=false;a.x=clamp(pos.x,-W/2+.38,W/2-.38);a.z=clamp(pos.z,-.28,.28);}
@@ -314,7 +315,7 @@ function updateActor(){
   const t=targets.get(p.n),b=p.body,here=cv(b.translation()),v=cv(b.linvel());
   const accel=t.pos.clone().sub(here).multiplyScalar(a.mode==='recovering'?30:56).addScaledVector(v,-(a.mode==='recovering'?9:12));
   // Floor-supported servo includes gravity compensation, capped so grabs and impacts overpower it.
-  accel.y+=grounded?9.81:0;if(accel.length()>38)accel.setLength(38);
+  accel.y+=grounded?9.81*gravityScale:0;if(accel.length()>38)accel.setLength(38);
   b.applyImpulse(accel.multiplyScalar(p.m*DT*strength),true);angularServo(p,t.rot,strength);
  }
 }
@@ -322,21 +323,32 @@ function rayXY(e){const r=renderer.domElement.getBoundingClientRect();return V((
 function pick(e){
  const r=renderer.domElement.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},camera);
  const hit=ray.intersectObject(skin,false)[0];if(hit){const face=hit.face,rank=[face.a,face.b,face.c].map(i=>bindings[i].a),i=rank.find(n=>rank.filter(x=>x===n).length>1)??rank[0];return {p:parts[i],point:hit.point};}
- const pos=rayXY(e);let best=null,dist=.16;for(const p of parts){const a=p.pos.clone(),d=Math.hypot(a.x-pos.x,a.y-pos.y);if(d<dist){dist=d;best=p;}}return best?{p:best,point:V(pos.x,pos.y,best.pos.z)}:null;
+ const pos=rayXY(e);let best=null,dist=.15;for(const p of parts){const axis=V(0,1,0).applyQuaternion(p.q).multiplyScalar(p.len*.5),a=p.pos.clone().sub(axis),b=p.pos.clone().add(axis),dx=b.x-a.x,dy=b.y-a.y,t=clamp(((pos.x-a.x)*dx+(pos.y-a.y)*dy)/Math.max(1e-8,dx*dx+dy*dy),0,1),d=Math.max(0,Math.hypot(a.x+t*dx-pos.x,a.y+t*dy-pos.y)-p.rx);if(d<dist){dist=d;best=p;}}return best?{p:best,point:V(pos.x,pos.y,best.pos.z)}:null;
+}
+function installControls(){
+ const bar=document.createElement('section');bar.className='buddy-tools';bar.setAttribute('aria-label','Sandbox tools');
+ const add=(label,fn,pressed)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(pressed!==undefined)b.setAttribute('aria-pressed',String(pressed));b.onclick=()=>{fn(b);};bar.append(b);return b;};
+ const modeButtons=[];for(const [id,label] of [['hand','Hand'],['push','Push'],['pull','Pull']]){const b=add(label,()=>{interaction=id;grabs.clear();pointerFields.clear();modeButtons.forEach(([k,o])=>o.setAttribute('aria-pressed',String(k===id)));},id===interaction);modeButtons.push([id,b]);}
+ add('Active',b=>{autonomous=!autonomous;b.setAttribute('aria-pressed',String(autonomous));walkGoal=null;},true);
+ add('Gravity: normal',b=>{gravityScale=gravityScale===1?.25:gravityScale===.25?0:1;world.gravity={x:0,y:-9.81*gravityScale,z:0};b.textContent='Gravity: '+(gravityScale===1?'normal':gravityScale===0?'off':'low');},false);
+ add('Breakable',b=>{fragile=!fragile;damageWindow=0;b.setAttribute('aria-pressed',String(fragile));},false);
+ add('Pause',b=>{paused=!paused;grabs.clear();pointerFields.clear();acc=0;last=0;b.textContent=paused?'Resume':'Pause';b.setAttribute('aria-pressed',String(paused));},false);
+ const help=document.createElement('div');help.className='buddy-help';help.textContent='Tap to bump · Hold and drag to throw · Push or pull anywhere';stage.append(help);document.body.append(bar);
 }
 function pointer(){
  const c=renderer.domElement;
- c.addEventListener('pointerdown',e=>{e.preventDefault();try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(_){}const hit=pick(e);if(!hit){walkGoal=clamp(rayXY(e).x,-W/2+.4,W/2-.4);return;}walkGoal=null;c.setPointerCapture(e.pointerId);const {p,point}=hit,t=rayXY(e);t.z=point.z;grabs.set(e.pointerId,{part:p,local:point.clone().sub(p.pos).applyQuaternion(p.q.clone().invert()),target:t,last:t.clone(),velocity:V(),time:performance.now(),active:false,moved:0});});
- c.addEventListener('pointermove',e=>{const g=grabs.get(e.pointerId);if(!g)return;e.preventDefault();const p=rayXY(e);p.z=g.target.z;const now=performance.now(),dt=Math.max(.012,(now-(g.moveTime||g.time))/1000);g.moveTime=now;g.moved+=p.distanceTo(g.target);g.velocity.lerp(p.clone().sub(g.target).multiplyScalar(1/dt),.6);g.target.copy(p);if(g.moved>.035)g.active=true;});
- const end=(e,cancel=false)=>{const g=grabs.get(e.pointerId);if(!g)return;grabs.delete(e.pointerId);if(cancel)return;const p=g.part,pt=g.local.clone().applyQuaternion(p.q).add(p.pos);if(!g.active&&performance.now()-g.time<220){const dir=V((p.pos.x-pt.x)*12,(p.pos.y-pt.y)*7,-.32);if(Math.abs(dir.x)<.15)dir.x=(pt.x<parts[0].pos.x?1:-1)*.45;const impulse=dir.normalize().multiplyScalar(Math.min(18,5+p.m*.65));knockUntil=simAge+.65;hitCount++;p.body.applyImpulseAtPoint(impulse,pt,true);for(const n of p.nodes)n.x.addScaledVector(impulse,-.002);damageWindow=Math.max(damageWindow,.45);p.stress+=activeDamage()?1:0;sound(13);}else if(performance.now()-(g.moveTime||g.time)<100){const v=g.velocity.clone();if(v.length()>12)v.setLength(12);if(v.length()>5){damageWindow=2.5;knockUntil=simAge+1.1;}const impulse=v.multiplyScalar(Math.min(4,1+p.m*.2));if(impulse.length()>40)impulse.setLength(40);p.body.applyImpulseAtPoint(impulse,pt,true);}};
+ c.addEventListener('pointerdown',e=>{e.preventDefault();try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(_){}if(paused)return;if(interaction!=='hand'){c.setPointerCapture(e.pointerId);pointerFields.set(e.pointerId,{position:rayXY(e),mode:interaction});knockUntil=simAge+.5;return;}const hit=pick(e);if(!hit){if(autonomous&&gravityScale===1)walkGoal=clamp(rayXY(e).x,-W/2+.4,W/2-.4);return;}walkGoal=null;c.setPointerCapture(e.pointerId);const {p,point}=hit,t=rayXY(e);t.z=point.z;grabs.set(e.pointerId,{part:p,local:point.clone().sub(p.pos).applyQuaternion(p.q.clone().invert()),target:t,last:t.clone(),velocity:V(),time:performance.now(),active:false,moved:0});});
+ c.addEventListener('pointermove',e=>{const field=pointerFields.get(e.pointerId);if(field){field.position.copy(rayXY(e));return;}const g=grabs.get(e.pointerId);if(!g)return;e.preventDefault();const p=rayXY(e);p.z=g.target.z;const now=performance.now(),dt=Math.max(.012,(now-(g.moveTime||g.time))/1000);g.moveTime=now;g.moved=Math.max(g.moved,p.distanceTo(g.start||g.last));g.velocity.lerp(p.clone().sub(g.target).multiplyScalar(1/dt),.6);g.target.copy(p);if(g.moved>.035)g.active=true;});
+ const end=(e,cancel=false)=>{pointerFields.delete(e.pointerId);const g=grabs.get(e.pointerId);if(!g)return;grabs.delete(e.pointerId);if(cancel)return;const p=g.part,pt=g.local.clone().applyQuaternion(p.q).add(p.pos);if(!g.active&&performance.now()-g.time<220){const dir=V(p.pos.x-pt.x,(p.pos.y-pt.y)*.65,0);if(dir.lengthSq()<.0025)dir.set(pt.x<=parts[0].pos.x?1:-1,.18,0);const impulse=dir.normalize().multiplyScalar(Math.min(20,4+p.m*.85));knockUntil=simAge+.65;hitCount++;p.body.applyImpulseAtPoint(impulse,pt,true);for(const n of p.nodes)n.x.addScaledVector(impulse,-.002);damageWindow=Math.max(damageWindow,.45);p.stress+=activeDamage()?1:0;sound(13);}else if(performance.now()-(g.moveTime||g.time)<100){const v=g.velocity.clone();if(v.length()>9)v.setLength(9);if(v.length()>5){damageWindow=2.5;knockUntil=simAge+1.1;}const impulse=v.multiplyScalar(Math.min(4,1+p.m*.2));if(impulse.length()>25)impulse.setLength(25);p.body.applyImpulseAtPoint(impulse,pt,true);}};
  c.addEventListener('pointerup',e=>end(e));c.addEventListener('pointercancel',e=>end(e,true));c.addEventListener('lostpointercapture',e=>end(e,true));
- document.querySelector('#reset').onclick=reset;document.querySelector('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){status.textContent='Fullscreen unavailable in this browser.';status.hidden=false;setTimeout(()=>status.hidden=true,1800);}};
- window.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r')reset();});new ResizeObserver(resize).observe(stage);
+ document.querySelector('#reset').onclick=()=>{const stopped=!status.hidden;reset();paused=false;status.hidden=true;if(stopped)requestAnimationFrame(loop);};document.querySelector('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){status.textContent='Fullscreen unavailable in this browser.';status.hidden=false;setTimeout(()=>status.hidden=true,1800);}};
+ window.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='r'&&!e.repeat)reset();});const release=()=>{grabs.clear();pointerFields.clear();acc=0;last=0;};window.addEventListener('blur',release);document.addEventListener('visibilitychange',release);new ResizeObserver(resize).observe(stage);installControls();
 }
 function tick(){
  simAge+=DT;damageWindow=Math.max(0,damageWindow-DT);
+ for(const field of pointerFields.values()){for(const p of parts){const d=cv(p.body.translation()).sub(field.position);d.z=0;const distance=d.length();if(distance>1.25)continue;if(distance<.015)d.set(0,1,0);const a=(1-distance/1.25)*28*(field.mode==='pull'?-1:1);p.body.applyImpulse(d.normalize().multiplyScalar(p.m*DT*a),true);}knockUntil=simAge+.35;}
  for(const g of grabs.values()){if(performance.now()-g.time>135)g.active=true;if(!g.active)continue;
- const p=g.part,q=Q().copy(p.body.rotation()),offset=g.local.clone().applyQuaternion(q),pt=offset.clone().add(cv(p.body.translation())),pointVel=cv(p.body.linvel()).add(cv(p.body.angvel()).cross(offset));const force=g.target.clone().sub(pt).multiplyScalar(1550).addScaledVector(pointVel,-105);const limit=1200/Math.sqrt(Math.max(1,grabs.size));if(force.length()>limit)force.setLength(limit);p.body.applyImpulseAtPoint(force.multiplyScalar(DT),pt,true);
+ const p=g.part,q=Q().copy(p.body.rotation()),offset=g.local.clone().applyQuaternion(q),pt=offset.clone().add(cv(p.body.translation())),pointVel=cv(p.body.linvel()).add(cv(p.body.angvel()).cross(offset));const stiffness=clamp(p.m*85,160,1200),damping=2*Math.sqrt(stiffness*p.m)*.85;const force=g.target.clone().sub(pt).multiplyScalar(stiffness).addScaledVector(pointVel,-damping);const limit=clamp(p.m*100,180,1200)/Math.sqrt(Math.max(1,grabs.size));if(force.length()>limit)force.setLength(limit);p.body.applyImpulseAtPoint(force.multiplyScalar(DT),pt,true);
  if((performance.now()-(g.moveTime||g.time)<130&&g.velocity.length()>5)||g.target.distanceTo(pt)>.4)damageWindow=2.5;
  if(activeDamage())p.stress+=Math.max(0,g.target.distanceTo(pt)-.3)*DT*5;
  }
@@ -347,9 +359,9 @@ function tick(){
  events.drainContactForceEvents(e=>{const f=e.totalForceMagnitude(),p=parts.find(p=>p.collider.handle===e.collider1()||p.collider.handle===e.collider2());if(!p||!Number.isFinite(f))return;const impulse=f*DT;if(impulse>5){if(impulse>8&&simAge-impactAt>.085){sound(impulse,p.bone.visible);impactAt=simAge;}if(impulse>24&&damageWindow>0)knockUntil=Math.max(knockUntil,simAge+.75);if(activeDamage()&&impulse>18){p.stress+=Math.min(10,(impulse-18)*.16);if(p.stress>55&&p.leak===0){p.leak=16;splatter(p,12,cv(p.body.linvel()));}}}});
  updateJoints();for(const p of parts)stepSoft(p);if(drops.length)stepFluid();
 }
-function loop(t){requestAnimationFrame(loop);if(!last)last=t;acc+=Math.min(.045,(t-last)/1000);last=t;let count=0;while(acc>=DT&&count<5){tick();acc-=DT;count++;}if(count===5)acc=0;updateSkin();renderFluid();renderer.render(scene,camera);frameCount++;}
+function loop(t){if(!last)last=t;acc+=paused?0:Math.min(.05,(t-last)/1000);last=t;let count=0;try{while(acc>=DT&&count<6){tick();acc-=DT;count++;}if(count===6)acc=Math.min(acc,DT);updateSkin();renderFluid();renderer.render(scene,camera);frameCount++;}catch(e){console.error(e);paused=true;grabs.clear();pointerFields.clear();status.textContent='Simulation stopped. Reset chamber to recover.';status.hidden=false;return;}requestAnimationFrame(loop);}
 async function boot(){
- try{[THREE,R]=await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js'),import('https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.17.3/+esm')]);R=R.default||R;await Promise.all([R.init(),loadMannequin()]);lightAndRoom();reset();pointer();resize();status.hidden=true;requestAnimationFrame(loop);window.ragdollBox={get metrics(){return{parts:parts.length,vertices:rest.length,meshSource:mannequinAsset.source,triangles:originalIndex.length/3,joints:joints.length,breaks,droplets:drops.length,reserve,frames:frameCount,simAge,damageWindow,chamber:[W,H,D],pixelRatio:renderer.getPixelRatio(),tetrahedra:parts.reduce((n,p)=>n+p.tets.length,0),actorMode:actor?.mode,actorBlend:actor?.blend,hitCount,mass:parts.reduce((n,p)=>n+p.m,0),meanVolumeRatio:parts.reduce((n,p)=>n+p.volumeRatio,0)/parts.length}},reset};}
+ try{[THREE,R]=await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js'),import('https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.17.3/+esm')]);R=R.default||R;await Promise.all([R.init(),loadMannequin()]);lightAndRoom();reset();pointer();resize();status.hidden=true;requestAnimationFrame(loop);window.ragdollBox={get metrics(){return{parts:parts.length,vertices:rest.length,meshSource:mannequinAsset.source,triangles:originalIndex.length/3,joints:joints.length,breaks,droplets:drops.length,reserve,frames:frameCount,simAge,damageWindow,chamber:[W,H,D],pixelRatio:renderer.getPixelRatio(),tetrahedra:parts.reduce((n,p)=>n+p.tets.length,0),interaction,autonomous,fragile,gravityScale,paused,activeGrips:grabs.size,activeFields:pointerFields.size,actorMode:actor?.mode,actorBlend:actor?.blend,hitCount,mass:parts.reduce((n,p)=>n+p.m,0),meanVolumeRatio:parts.reduce((n,p)=>n+p.volumeRatio,0)/parts.length}},reset};}
  catch(e){console.error(e);status.textContent='Simulation failed to initialize. Check WebGL and your connection, then reload.';status.hidden=false;}
 }
 boot();
