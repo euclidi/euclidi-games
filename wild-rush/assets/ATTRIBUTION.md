@@ -3,3 +3,5 @@ David OReilly, [Everything Library 01 — Animals](https://davidoreilly.itch.io/
 
 # Environment
 Quaternius [Stylized Nature MegaKit](https://quaternius.itch.io/stylized-nature-megakit), [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Selected owner-library derivatives Rock_Medium_1 and Grass_Common_Tall, with texture dependencies. glTF documents repackaged, original geometry preserved.
+
+Development 0.2: Quaternius CC0 Stylized Nature MegaKit owner-library derivatives TwistedTree_1, Grass_Wispy_Tall and Rock_Medium_3 with original binary geometry and texture dependencies. Raw REEBOO Labs and JDSherbert footstep samples not committed (redistribution restrictions/uncertain separate license); original synthesized sound retained.

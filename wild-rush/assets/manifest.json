@@ -50,5 +50,29 @@
     "calibration": {
       "scale": 1
     }
+  },
+  "tree": {
+    "source": "https://quaternius.itch.io/stylized-nature-megakit",
+    "credit": "Quaternius, CC0",
+    "file": "TwistedTree_1.gltf",
+    "calibration": {
+      "scale": 1
+    }
+  },
+  "wispy": {
+    "source": "https://quaternius.itch.io/stylized-nature-megakit",
+    "credit": "Quaternius, CC0",
+    "file": "Grass_Wispy_Tall.gltf",
+    "calibration": {
+      "scale": 1
+    }
+  },
+  "rock3": {
+    "source": "https://quaternius.itch.io/stylized-nature-megakit",
+    "credit": "Quaternius, CC0",
+    "file": "Rock_Medium_3.gltf",
+    "calibration": {
+      "scale": 1
+    }
   }
 }

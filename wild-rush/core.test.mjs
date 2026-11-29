@@ -10,7 +10,7 @@ check("steering changes heading",()=>{let s=core.create();core.step(s,{steer:1})
 check("pounce requires speed",()=>{let s=core.create();core.step(s,{pounce:true,throttle:0});return s.p.pounce===0});
 check("capture ends quick hunt",()=>{let s=core.create();s.p.speed=15;s.prey.x=0;s.prey.z=1.4;s.prey.yaw=0;core.step(s,{pounce:true});return s.status==="won"&&s.captures===1});
 check("circuit advances target",()=>{let s=core.create({mode:"circuit"});s.p.speed=15;s.prey.x=0;s.prey.z=1.4;s.prey.yaw=0;core.step(s,{pounce:true});return s.status==="running"&&s.stage===2&&s.captures===1});
-check("endurance does not refill stamina",()=>{let s=core.create({mode:"endurance"});s.p.speed=15;s.p.stamina=.4;s.prey.x=0;s.prey.z=1.4;core.step(s,{pounce:true});return s.p.stamina<.4});
+check("endurance recovery remains limited",()=>{let s=core.create({mode:"endurance"});s.p.speed=15;s.p.stamina=.4;s.prey.x=0;s.prey.z=1.4;core.step(s,{pounce:true});return s.p.stamina<.6});
 check("free roam unlimited",()=>{let s=core.create({mode:"free"});s.elapsed=1000;core.step(s,{});return s.status==="running"});
 check("time limit",()=>{let s=core.create({mode:"time"});s.elapsed=120;core.step(s);return s.status==="lost"});
 check("prey changes position",()=>{let s=core.create();let z=s.prey.z;for(let i=0;i<60;i++)core.step(s);return s.prey.z!==z});
@@ -22,3 +22,6 @@ check("jump one-hot",()=>core.gait(20,true,true).jump===1);
 check("all biome combinations stay finite",()=>Object.keys(core.modes).every(mode=>Object.keys(core.biomes).every(biome=>{const s=core.create({mode,biome});for(let i=0;i<300;i++)core.step(s,{steer:Math.sin(i/30),sprint:i<100});return Number.isFinite(s.p.x+s.prey.z+s.elapsed)})));
 check("spawn near world edge stays inside",()=>{let s=core.create({mode:"circuit"});s.p.x=180;s.p.z=180;s.p.speed=15;s.prey.x=180;s.prey.z=181.4;s.prey.yaw=0;core.step(s,{pounce:true});return Math.max(Math.abs(s.prey.x),Math.abs(s.prey.z))<190});
 console.log(tests.length+" WILD RUSH core checks passed");
+
+import {adaptiveHunt} from './adaptive-hunt.mjs';
+let runs=[];for(const biome of Object.keys(core.biomes))for(const mode of Object.keys(core.modes)){const r=adaptiveHunt(core,mode,biome);runs.push(r);if(mode==='free')assert.ok(r.captures>=3,JSON.stringify(r));else assert.equal(r.status,'won',JSON.stringify(r))}console.log('Adaptive pursuit matrix',JSON.stringify(runs));

@@ -2,6 +2,9 @@ name: WILD RUSH browser and asset checks
 on:
   pull_request:
     paths: ['wild-rush/**', '.github/workflows/wild-rush-check.yml']
+  push:
+    branches: [main]
+    paths: ['wild-rush/**', '.github/workflows/wild-rush-check.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,3 +29,40 @@ jobs:
         with:
           name: wild-rush-gameplay
           path: wild-rush/qa/
+  publish-catalog:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: wild-rush
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow==11.3.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: wild-rush-gameplay
+          path: /tmp/wild-rush-qa
+      - name: Publish actual tested gameplay capture and catalog card
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull --ff-only origin main
+          test "$(git rev-parse HEAD:wild-rush)" = "$(git rev-parse "$GITHUB_SHA:wild-rush")"
+          python wild-rush/publish-catalog.py /tmp/wild-rush-qa/plains.png "$GITHUB_SHA"
+          python tools/publish-covers.py --check
+          python tools/check_project_docs.py
+          git add index.html README.md covers/manifest.json covers/wild-rush-gameplay.webp
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Catalog Wild Rush with actual 0.2 gameplay screenshot"
+            git push origin HEAD:main
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
