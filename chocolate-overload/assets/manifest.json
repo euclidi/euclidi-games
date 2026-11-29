@@ -14,6 +14,22 @@
       "name": "LowPolyCartoonWoman",
       "status": "acquired, not redistributed",
       "reason": "license and rig unverified"
+    },
+    {
+      "name": "Quaternius Universal Base Characters female + Hair_Buns",
+      "license": "CC0-1.0",
+      "source": "shared repository base-characters-standard",
+      "joints": 65,
+      "transform": "matching skin; merged glTF, original buffers, recolored chef, mesh morphs",
+      "runtime": "chef.gltf, chef-rig.js",
+      "status": "source integrated, runtime unverified"
+    },
+    {
+      "name": "Quaternius UAL1 Standard",
+      "license": "CC0-1.0",
+      "source": "shared repository animation-libraries/v1/UAL1_Standard.glb",
+      "transform": "retargeted rotation track blends, hand IK",
+      "status": "source integrated, runtime unverified"
     }
   ]
 }

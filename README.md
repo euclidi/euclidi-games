@@ -12,7 +12,7 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 
 | Project / release | Status | Documentation |
 |---|---|---|
-| [Chocolate Overload](chocolate-overload/README.md) | Development v0.2.0 — desktop/mobile smoke passed | [Spec](chocolate-overload/SPEC.md) · [Roadmap](chocolate-overload/ROADMAP.md) · [Status](chocolate-overload/STATUS.md) |
+| [Chocolate Overload](chocolate-overload/README.md) | Development source v0.3.0 — browser verification pending | [Spec](chocolate-overload/SPEC.md) · [Roadmap](chocolate-overload/ROADMAP.md) · [Status](chocolate-overload/STATUS.md) |
 | [Udder Descent](udder-descent/README.md) | Reconstructed development build | [Spec](udder-descent/SPEC.md) · [Roadmap](udder-descent/ROADMAP.md) · [Status](udder-descent/STATUS.md) |
 | [Earthbound — legacy route](earthbound/README.md) | Redirect to Udder Descent | [Spec](earthbound/SPEC.md) · [Roadmap](earthbound/ROADMAP.md) · [Status](earthbound/STATUS.md) |
 | [ECHO](echo/README.md) | Voice worlds v0.8.0 | [Spec](echo/SPEC.md) · [Roadmap](echo/ROADMAP.md) · [Status](echo/STATUS.md) |
