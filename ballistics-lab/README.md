@@ -22,3 +22,5 @@ Optional Rust/WASM relaxation build: `rustup target add wasm32-unknown-unknown`,
 0.7 replaces custom geometry with the authored Stein Games CC0 AK47 cosmetic asset. Fictional semi mode uses one shot per trigger press and a five-shot virtual range magazine. Model orientation/hand contact pending rendered validation.
 
 0.8: synchronized controls, isolated model inspection, diagnostic screenshots even on failed browser checks. No change to fictional material equations.
+
+0.9: reversed cosmetic model orientation in response to owner playtest, explicit texture and UV validation, reduced inspection lighting washout. Render verification pending.

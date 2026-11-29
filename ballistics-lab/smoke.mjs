@@ -10,9 +10,12 @@ try {
   try{
   assert((await p.goto(base)).ok());
   await p.waitForFunction(()=>window.BallisticsLab?.snapshot().ready,null,{timeout:60000});
-  assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().revision),'0.8');
+  assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().revision),'0.9');
   assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().gunAsset),'Stein AK47 FBX loaded');
-  assert((await p.evaluate(()=>window.BallisticsLab.snapshot().viewmodelMeshes))>0);
+  const asset=await p.evaluate(()=>window.BallisticsLab.snapshot());
+  assert(asset.viewmodelMeshes>0);assert(asset.textureAudit.width>=64&&asset.textureAudit.height>=64&&asset.textureAudit.contrast>=8);
+  assert.equal(asset.textureAudit.uvMeshes,asset.viewmodelMeshes);assert.equal(asset.textureAudit.texturedMeshes,asset.viewmodelMeshes);
+  assert.equal(asset.displayYaw,Math.PI);console.log('Asset texture diagnostics',JSON.stringify(asset.textureAudit));
   if(process.env.REQUIRE_WASM==='1')assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().materialBackend),'Rust/WASM');
   await p.waitForFunction(()=>window.BallisticsLab.snapshot().armAsset!=='loading',null,{timeout:30000});
   assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().armAsset),'CC0 rig loaded');

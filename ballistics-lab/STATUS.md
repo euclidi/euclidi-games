@@ -1,4 +1,4 @@
-# Status — 2026-11-28 — development 0.8
+# Status — 2026-11-28 — development 0.9
 
 Source implementation commits: material d3a1bff12c9c3b092df30455f88c8e66efbf003f, worker 8462f9506aae5d091bdf77be417955b7991b4bf9, material test b586c05b56c2de8f9c3e905582ea50de6c4986f2, range 35e52ddfe8ab09949596265d23557bc2bb6a40d3.
 
@@ -43,3 +43,8 @@ Owner selected the existing Stein Games CC0 AK47 FBX model with single-shot game
 ## Revision 0.8 — control synchronization and presentation
 
 V0.7 Actions run 46208144762 confirmed compiled WASM, reference/parity tests, actual authored FBX/arm loading and magazine depletion, then failed desktop smoke at immediate Fire disabled assertion after final shot. Publication skipped. V0.8 synchronizes control state in event handlers, verifies empty-state keyboard lockout, centers the authored model with an independent transform, corrects parent-matrix updates for cosmetic arm posing, and uses a separate neutral-lit scene for model inspection. Diagnostic artifacts upload even when smoke fails, including first-person and isolated model frames when reached. Gel solver unchanged; hand contact, model orientation and visual quality remain unverified. Source and smoke syntax parsed. Updated runtime tests and deployment pending.
+
+
+## Revision 0.9 — owner-reported backwards and untextured model
+
+Owner reported that the authored prop faces the player and looks untextured. Reversed the cosmetic model wrapper relative to v0.8, explicitly assigned albedo/normal maps per mesh, verified decoded albedo contrast and UV availability at runtime, and reduced studio lighting/material glare. The unused packed map is no longer required for loading; its channel convention remains unverified. Source syntax checks passed for runtime and smoke. Browser tests assert texture diagnostics and the orientation transform, but these are not proof of correct visual appearance. Actual screenshots, orientation and surface appearance remain pending verification. No changes to fictional impact, reload, or gel solver.
