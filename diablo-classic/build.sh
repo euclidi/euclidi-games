@@ -15,7 +15,7 @@ cmake --build "$work/build" -j 2
 mkdir -p "$work/out"
 for f in devilutionx.js devilutionx.wasm devilutionx.data; do test -s "$work/build/$f"; cp "$work/build/$f" "$work/out/"; done
 cp shell.html "$work/out/index.html"
-cp bootstrap.mjs core.mjs "$work/out/"
+cp bootstrap.mjs core.mjs coi-sw.js "$work/out/"
 cp "$work/upstream/LICENSE.md" "$work/out/"
 # Preserve all upstream top-level notices where present.
 find "$work/upstream" -maxdepth 1 -type f \( -iname '*license*' -o -iname '*copying*' -o -iname '*notice*' -o -iname '*authors*' \) -exec cp {} "$work/out/" \;

@@ -21,13 +21,12 @@ Module.preRun.push(function () {
     };
     window.EGDiablo.flush=()=>Module.saveToIndexedDB();
     await Module.saveToIndexedDB();
+    window.EGDiablo.saveInfo=()=>FS.readdir('/libsdl/diasurgical/devilution').filter(n=>/\.(sv|hsv)$/i.test(n)).map(name=>({name,size:FS.stat('/libsdl/diasurgical/devilution/'+name).size})).sort((a,b)=>a.name.localeCompare(b.name));
+    window.EGDiablo.restoredSaves=window.EGDiablo.saveInfo();
+    window.EGDiablo.ready();
+    const flush=()=>Module.saveToIndexedDB().catch(window.EGDiablo.fail);
+    setInterval(flush,30000);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();});
     Module.removeRunDependency('euclidi-storage');
   })().catch(e=>{window.EGDiablo.fail(e); /* keep run dependency: do not launch without data/saves */});
-});
-Module.postRun=Module.postRun||[];
-Module.postRun.push(function(){
-  const flush=()=>Module.saveToIndexedDB().catch(window.EGDiablo.fail);
-  setInterval(flush,30000);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();});
-  window.EGDiablo.ready();
 });
