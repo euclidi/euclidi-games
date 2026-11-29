@@ -48,7 +48,7 @@
   const shades=[0,65,120,185,240];
   function sprite(mask,x,y,a=0,scale=1,flip=false){let h=mask.length,w=mask[0].length,c=Math.cos(a),s=Math.sin(a);for(let j=0;j<h;j++)for(let i=0;i<w;i++){let v=Number(mask[j][i]);if(!v)continue;let xx=(i-(w-1)/2)*scale,yy=(j-(h-1)/2)*scale*(flip?-1:1);for(let oy=0;oy<scale;oy++)for(let ox=0;ox<scale;ox++)put(Math.round(x+c*xx-s*yy)+ox,Math.round(y+s*xx+c*yy)+oy,shades[v])}}
   function presentation(g){if(g.cfg.mode==="classic")return "classic";if(g.cfg.mode==="organic")return "organic";return g.cfg.presentation==="classic"||g.cfg.presentation==="organic"?g.cfg.presentation:g.classic?"classic":"organic"}
-  function currentPalette(mode){let k=cfg.palette==="auto"?(mode==="classic"?(cfg.classicArt==="64-bit"?"graphite":cfg.classicArt==="Modern"?"ice":"gameboy"):"olive"):cfg.palette;return k==="custom"?[cfg.paper,cfg.ink]:palettes[k]||palettes.olive}
+  function currentPalette(mode){let k=cfg.palette==="auto"?(mode==="classic"?(cfg.classicArt==="64-bit"?"graphite":cfg.classicArt==="Modern"?"ice":cfg.classicArt==="16-bit"?"amber":"gameboy"):"olive"):cfg.palette;return k==="custom"?[cfg.paper,cfg.ink]:palettes[k]||palettes.olive}
   function ground(s,c,style){pixels.fill(0);depth.fill(1e5);for(let i=0;i<4800;i++){let x=(i*137+Math.floor(i/11)*19)%W,y=(i*71+Math.floor(i/7)*29)%H;if(style!=="classic"&&c.habitat!=="arcade")put(x,y,10+(i%4)*4)}
     if(style!=="classic"&&c.habitat==="wetlands")for(let y=12;y<H;y+=13)for(let x=(y*13)%24;x<W;x+=24){line(x,y,x+7,y,24);put(x+9,y+1,20)}
     if(style!=="classic")for(const p of s.plants){if(c.habitat==="desert"){sprite(masks.cactus,p.x,p.y,(p.v-1.5)*.19,1)}else{grassTuft(p,s.age,true);grassTuft(p,s.age,false)}}
@@ -128,7 +128,24 @@
     for(const side of [-1,1]){const x=head.x+co*3-si*side*3.2,y=head.y+si*3+co*side*3.2;ball(x,y,8,1.35,1.35,1.25,241);if(modern)ball(x+co*.55,y+si*.55,9,.65,.65,.5,68)}
   }
   function classicSnake(g){if(volumetricArt(g.cfg)){classicVolume(g);return}if((g.cfg.classicArt||"8-bit")!=="8-bit"){classicIllustrated(g);return}const pts=g.classic?g.s.cells.map(p=>({x:p.x*16+8,y:p.y*16+8})):g.visualBody().filter((_,i)=>i%3===0);for(let i=pts.length-1;i>=0;i--){let p=pts[i],x=Math.round(p.x)-6,y=Math.round(p.y)-6;rect(x,y,13,13,226);if(i>0&&g.classic){const q=pts[i-1],dx=gridDelta(q.x-p.x,W,g.cfg),dy=gridDelta(q.y-p.y,H,g.cfg);if(Math.abs(dx)+Math.abs(dy)===16){for(let k=0;k<=16;k++)for(let j=-3;j<=3;j++)put(gridCoord(Math.round(p.x+dx*k/16+(dy?j:0)),W,g.cfg),gridCoord(Math.round(p.y+dy*k/16+(dx?j:0)),H,g.cfg),226)}}if(i===0){const a=g.s.head.a||0;for(const sign of [-1,1]){const ex=Math.round(p.x+Math.cos(a)*3-Math.sin(a)*sign*3),ey=Math.round(p.y+Math.sin(a)*3+Math.cos(a)*sign*3);replace(ex,ey,0);replace(ex+1,ey,0)}}}}
+  function classicRibbon(g){
+    const s=g.s,c=g.cfg,pts=s.cells.map(p=>({x:p.x*16+8,y:p.y*16+8})),r=5.5;
+    const plot=(x,y,v)=>replace(gridCoord(x,W,c),gridCoord(y,H,c),v);
+    for(let i=1;i<pts.length;i++){
+      const p=pts[i-1],q=pts[i],dx=gridDelta(q.x-p.x,W,c),dy=gridDelta(q.y-p.y,H,c),d=Math.hypot(dx,dy);if(!d||d>24)continue;
+      for(let y=Math.floor(Math.min(p.y,p.y+dy)-7);y<=Math.ceil(Math.max(p.y,p.y+dy)+7);y++)for(let x=Math.floor(Math.min(p.x,p.x+dx)-7);x<=Math.ceil(Math.max(p.x,p.x+dx)+7);x++){
+        const u=clamp(((x-p.x)*dx+(y-p.y)*dy)/(d*d),0,1),xx=x-p.x-u*dx,yy=y-p.y-u*dy,rr=r*(i===pts.length-1?1-.55*u:1),dist=Math.hypot(xx,yy)/rr,px=gridCoord(x,W,c),py=gridCoord(y,H,c);if(px<0||px>=W||py<0||py>=H||dist>1)continue;
+        const k=py*W+px;if(dist>=depth[k])continue;depth[k]=dist;
+        const side=(-xx*dy+yy*dx)/d/rr,band=(Math.floor((i*16+u*d)/4)%3===0);
+        plot(x,y,dist>.84?242:side<-.44?92:side>.45?192:band?164:137);
+      }
+    }
+    const p=pts[0],a=s.head.a||0,co=Math.cos(a),si=Math.sin(a);
+    for(let y=-7;y<=7;y++)for(let x=-7;x<=7;x++){const u=x*co+y*si,v=-x*si+y*co;if(u>=-5&&u<=7&&Math.abs(v)<=Math.min(6,7-Math.max(0,u-3)))plot(p.x+x,p.y+y,Math.abs(v)>=5||u===7?239:v<-2?91:148)}
+    for(const side of [-1,1]){const x=Math.round(p.x+co*3-si*side*3),y=Math.round(p.y+si*3+co*side*3);plot(x,y,28);plot(x+Math.round(co),y+Math.round(si),245)}
+  }
   function classicIllustrated(g){
+    if(g.cfg.classicArt==="16-bit"&&g.classic){classicRibbon(g);return}
     if(g.cfg.classicArt==="32-bit"&&g.classic){
       const s=g.s,c=g.cfg,points=[];
       // Grid rules remain exact; interpolate only the visual path along each occupied cell.
