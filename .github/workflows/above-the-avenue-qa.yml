@@ -1,0 +1,33 @@
+name: Above the Avenue geographic build and browser QA
+on:
+  push:
+    branches: [above-the-avenue-development]
+    paths: ['above-the-avenue/**', '.github/workflows/above-the-avenue-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --check above-the-avenue/game.mjs && node --check above-the-avenue/worker.mjs && node above-the-avenue/test.mjs
+      - run: python above-the-avenue/acquire.py
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - run: python above-the-avenue/qa.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: avenue-geography-assets-and-evidence
+          path: |
+            above-the-avenue/data/
+            above-the-avenue/assets/
+            above-the-avenue/qa-*.png
+            above-the-avenue/qa-*.json
