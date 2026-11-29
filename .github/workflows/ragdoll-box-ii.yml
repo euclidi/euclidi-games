@@ -30,6 +30,14 @@ jobs:
           trap 'kill "$SERVER" 2>/dev/null || true' EXIT
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ragdoll-box/v2/seam-preview.html >/dev/null 2>&1 && break; sleep 1; done
           node ragdoll-box/v2/browser-audit.mjs
+      - name: Real pointer and touch physics audit
+        if: always()
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/ragdoll-box-server.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/ragdoll-box/v2/ >/dev/null 2>&1 && break; sleep 1; done
+          node ragdoll-box/v2/physics-audit.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
