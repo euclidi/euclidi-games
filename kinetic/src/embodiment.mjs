@@ -1,3 +1,4 @@
+import {solveTwoBone} from './shared-ik.mjs';
 import {Vector3,Quaternion,MeshBuilder} from '@babylonjs/core';
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 function joint(nodes,part,side){
@@ -28,7 +29,14 @@ export function createEmbodiment(body,scene){
  }
  if(!arms.left||!arms.right)throw Error('Missing mannequin arm chain: '+nodes.map(n=>n.name).join(','));
  function solve(arm,goal,strength){
-  for(let i=0;i<4;i++){turn(arm.forearm,arm.hand,goal,.34*strength);turn(arm.upper,arm.hand,goal,.34*strength);}
+  // Bound the CCD goal to measured limb reach; retain existing mixer and correction.
+  const a=pos(arm.upper),b=pos(arm.forearm),c=pos(arm.hand);
+  let bounded=goal;
+  if(Vector3.Distance(a,b)>1e-7&&Vector3.Distance(b,c)>1e-7){
+   const solution=solveTwoBone(a.asArray(),b.asArray(),c.asArray(),goal.asArray(),b.asArray());
+   bounded=Vector3.FromArray(solution.end);
+  }
+  for(let i=0;i<4;i++){turn(arm.forearm,arm.hand,bounded,.34*strength);turn(arm.upper,arm.hand,bounded,.34*strength);}
   return Vector3.Distance(pos(arm.hand),goal);
  }
  // Small overlapping joint sleeves, not a replacement character. Use the mannequin's own material.
