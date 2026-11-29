@@ -9,7 +9,7 @@ try{
  page.on('pageerror',e=>errors.push(e.message));
  await page.route('https://cdn.jsdelivr.net/npm/three@0.160.1/**',async route=>{const relative=new URL(route.request().url()).pathname.split('three@0.160.1/')[1];if(!relative||relative.includes('..'))return route.abort();await route.fulfill({path:resolve('node_modules/three',relative),contentType:'text/javascript',headers:{'access-control-allow-origin':'*'}});});
  await page.goto('http://127.0.0.1:8765/ragdoll-box/v2/seam-preview.html');
- await page.waitForFunction(()=>!!window.ragdollSeams,{timeout:120000});
+ await page.waitForFunction(()=>!!window.ragdollSeams,undefined,{timeout:120000});
  const metrics=await page.evaluate(()=>window.ragdollSeams.metrics);
  assert.ok(metrics.clipNames.includes('Idle_Loop'));
  for(const filled of [false,true]){await page.evaluate(f=>window.ragdollSeams.inspect('Idle_Loop',.35,f),filled);await page.screenshot({path:out+'/idle-'+(filled?'filled':'original')+'.png'});}
