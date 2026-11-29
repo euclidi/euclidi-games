@@ -1,0 +1,14 @@
+# Character rig studies — revision 25
+Pre-production, not a playable release or finished visual assets.
+## Evidence
+![Actual source mesh clay raster: Margaret top, Arthur bottom; front and three-quarter](head-studies.png)
+The PNG is a 600×600 CPU orthographic raster of actual deformed source OBJ geometry, not an engine screenshot, not generated concept art, and not evidence of animation fidelity. The glTF studies use the same body geometry.
+- Per study: 14,517 exported vertices after UV seam splitting, 26,756 triangles, 163 joints, 34 sparse source-expression morphs, 14 provisional composite speech morphs; 1,323,160-byte binary; no missing weights or invalid triangle indices.
+- Margaret 1.7018m; Arthur 1.8542m. Height is normalized to the body extent and floor is set to Y=0.
+- Every source body vertex has weights; top-four influences normalized. Maximum discarded original weight fraction 0.30; corrective weighting is necessary before final use.
+- Global-aligned rest joint axes, local translations and inverse-bind translations, not a verified MakeHuman orientation or Quaternius retarget. No motion clips, eyes, teeth, tongue, hair, garments, final material or skin shading. No runtime loader, deformation or lip-sync tests.
+- Complete 34-source-unit set from the pinned MakeHuman expression/units/caucasian directory, 12,702 validated sparse delta entries. Preserve source metadata and CC0 provenance. 14 speech shapes are approximate linear composites, silence is neutral; not authored phoneme-accurate visemes.
+## Wardrobe sourcing
+Official MakeHuman Community CC0 packs: https://static.makehumancommunity.org/assets/assetpacks/ . Candidate tailored suit: https://www.makehumancommunity.org/assets/assetpacks/suits01.html ; candidate dresses: https://www.makehumancommunity.org/assets/assetpacks/dress01.html ; official system assets (eyes, hair, formal wear): https://www.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html . Individual mesh/fitting files not retrieved because the external download host is inaccessible from the execution environment. No acquisition claim. Select a suitable tailored dress and suit by visual and license review, preserve MHCLO mapping and material files, fit to each character, then custom-style burgundy dress/pearls and tweed suit/tie plus sculpted hair.
+## Next
+Acquire verified wardrobe and hair geometry, fit and weight them; author remaining 26+ expression channels, validate every morph, improve four-weight loss or support eight weights, restore bone axes, add eyes and mouth interior, retarget motions and build graphic novel lighting. Do not use bare anatomy as game content. The current Blender expression-study script covers the earlier 16 targets only; the glTF studies carry all 34 plus provisional speech shapes.

@@ -1,0 +1,39 @@
+{
+  "stage": "pre-production rig studies",
+  "sourcePin": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+  "sourceLicense": "CC0 core asset data",
+  "blobs": {
+    "makehuman/face-complete.json": "d100b7d6996a5d00a33b1b8d337c4f870877f292",
+    "rig-studies/margaret-rig-study.gltf": "8852575ecceea8f2f10660c23d1c0cf09575b3dc",
+    "rig-studies/margaret-rig-study.bin": "2d59e82de818df53aefd2c3c927010b42845ae0b",
+    "rig-studies/arthur-rig-study.gltf": "c8278d99ede3df1e1ae32210b225171ab6fd3ddc",
+    "rig-studies/arthur-rig-study.bin": "6d861127a6b8c77a556607436079e8c2bd1eb596",
+    "rig-studies/head-studies.png": "44b2b7d7131063fd7dbb89ba39c92a911a5ff236"
+  },
+  "perModel": {
+    "sourceBodyVertices": 13380,
+    "exportVertices": 14517,
+    "triangles": 26756,
+    "joints": 163,
+    "sourceExpressions": 34,
+    "provisionalSpeechMorphs": 14,
+    "bufferBytes": 1323160,
+    "missingWeights": 0,
+    "maxDiscardedWeightFraction": 0.3
+  },
+  "heightsMeters": {
+    "margaret": 1.7018,
+    "arthur": 1.8542
+  },
+  "sourceDeltaRows": 12702,
+  "verification": {
+    "sourceIndexValidation": true,
+    "weightNormalization": true,
+    "staticBufferConstruction": true,
+    "sourceMeshRaster": true,
+    "engineLoad": false,
+    "animation": false,
+    "wardrobe": false,
+    "blender": false
+  }
+}
