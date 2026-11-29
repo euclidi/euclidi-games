@@ -62,6 +62,8 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 
 | [Kinetic Hands](kinetic-hands/README.md) | Stage 1 development — direct route; catalog cover pending | [Spec](kinetic-hands/SPEC.md) · [Roadmap](kinetic-hands/ROADMAP.md) · [Status](kinetic-hands/STATUS.md) |
 
+| [KINEMATICA](kinematica/README.md) | 0.1.0-dev — initial themed sandbox; catalog capture pending | [Spec](kinematica/SPEC.md) · [Roadmap](kinematica/ROADMAP.md) · [Status](kinematica/STATUS.md) |
+
 ## Development
 
 - [Reusable art and development resources](assets/resource-library/README.md)

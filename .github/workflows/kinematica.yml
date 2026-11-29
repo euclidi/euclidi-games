@@ -1,0 +1,41 @@
+name: Kinematica development
+on:
+  push:
+    paths: ['kinematica/**', '.github/workflows/kinematica.yml']
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check kinematica/game.mjs && node kinematica/test.mjs
+      - name: Verify original binary assets
+        run: |
+          python3 - <<'PY'
+          import json, hashlib, pathlib, struct
+          root=pathlib.Path('assets/resource-library/foundations-3d/quaternius/animation-libraries')
+          for v in ('v1','v2'):
+              record=json.loads((root/v/'source-record.json').read_text())
+              for item in record['included_files']:
+                  f=root/v/item['path']
+                  assert hashlib.sha256(f.read_bytes()).hexdigest()==item['sha256'],f
+                  if f.suffix=='.glb':
+                      b=f.read_bytes(); assert b[:4]==b'glTF'; n=struct.unpack_from('<I',b,12)[0]; j=json.loads(b[20:20+n]); print(f.name,'skins',len(j.get('skins',[])),'clips',len(j.get('animations',[])))
+          PY
+      - name: Project documentation and return audits
+        run: python3 tools/check_project_docs.py && python3 tools/check_catalog_returns.py
+        continue-on-error: true
+      - run: npm install --no-save @playwright/test && npx playwright install --with-deps chromium
+      - run: python3 -m http.server 8000 > /tmp/kinematica-server.log 2>&1 &
+      - run: npx playwright test kinematica/browser.spec.mjs --workers=1 --timeout=180000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kinematica-render-evidence
+          path: |
+            kinematica-*.png
+            test-results/
