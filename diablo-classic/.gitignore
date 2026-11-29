@@ -1,3 +1,5 @@
 dist/
 launcher-smoke.png
 __pycache__/
+qa-gameplay/
+qa-shared/

@@ -21,6 +21,14 @@ cp "$work/upstream/LICENSE.md" "$work/out/"
 find "$work/upstream" -maxdepth 1 -type f \( -iname '*license*' -o -iname '*copying*' -o -iname '*notice*' -o -iname '*authors*' \) -exec cp {} "$work/out/" \;
 printf 'Upstream %s\nModified browser integration; noncommercial only.\n' "$pin" > "$work/out/BUILD.txt"
 test -z "$(find "$work/out" -iname '*.mpq' -o -iname '*.sv')"
+python3 - "$work/out/devilutionx.js" <<'PY'
+import pathlib,re,sys
+s=pathlib.Path(sys.argv[1]).read_text()
+paths=re.findall(r'filename:\s*"([^"]+)"\s*,\s*start:',s)
+assert paths,'Packaged data manifest not found'
+assert not any(p.lower().endswith(('.mpq','.sv','.hsv')) for p in paths), 'Original archive or save packaged'
+print('Audited',len(paths),'preloaded data entries; no MPQ or character saves')
+PY
 rm -rf dist
 mv "$work/out" dist
 du -sh dist
