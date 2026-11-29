@@ -8,6 +8,9 @@ on:
       - 'meeting-seam/game.mjs'
       - 'meeting-seam/core.mjs'
       - 'meeting-seam/index.html'
+      - 'meeting-seam/interface.css'
+      - 'meeting-seam/audio.mjs'
+      - 'meeting-seam/audio/**'
   workflow_run:
     workflows: ['Meeting Seam asset bake']
     types: [completed]
@@ -57,7 +60,17 @@ jobs:
               });
               assert.equal(state.mode,'baked');
               assert(state.track);
-              assert(state.layers.indexOf('foregroundActors')<state.layers.indexOf('backgroundLighting'));
+              const frames=await page.evaluate(()=>({...window.meetingSeam.renderAudit}));
+              assert(frames.validFrames>400,'too few decoded atlas frames');
+              assert.equal(frames.invalidFrames,0,'invalid or empty sprite frames');
+              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow');
+              await page.locator('#sound').click();
+              await page.waitForFunction(()=>window.meetingSeam.audio.ctx?.state==='running');
+              await page.locator('.mix').locator('..').evaluate(el=>el.open=true);
+              await page.locator('#volume').fill('40');
+              assert.equal(await page.evaluate(()=>window.meetingSeam.audio.settings.volume),.4);
+              await page.locator('.mix').locator('..').evaluate(el=>el.open=false);
+              assert(state.layers.indexOf('backgroundLighting')<state.layers.indexOf('foregroundActors'));
               if(process.env.REQUIRE_FRESH==='true'){
                 assert(state.clips.every(x=>x.walk===24),'rebake did not publish 24-frame walk cycles');
                 assert.equal(state.clips[0].mine,36);assert.equal(state.clips[0].mine_high,36);assert.equal(state.clips[0].mine_low,36);assert.equal(state.clips[1].mine,30);assert.equal(state.clips[1].mine_high,30);assert.equal(state.clips[1].mine_low,30);
@@ -66,6 +79,7 @@ jobs:
               await page.waitForFunction(()=>window.meetingSeam.state.removed>70,{},{timeout:30000});
               await page.locator('#pause').click();
               assert(await page.evaluate(()=>window.meetingSeam.paused));
+              await page.locator('[data-view="both"]').click();
               await page.screenshot({path:'meeting-seam-qa/'+name+'-both.png',fullPage:true});
               for(const view of ['west','east','map']){
                 await page.locator('[data-view="'+view+'"]').click();
@@ -74,7 +88,7 @@ jobs:
               await page.locator('#reset').click();
               assert.equal(await page.evaluate(()=>window.meetingSeam.state.removed),0);
               assert.equal(errors.length,0,errors.join('; '));
-              results.push({name,...state,errors});
+              results.push({name,...state,frames,audio:{context:await page.evaluate(()=>window.meetingSeam.audio.ctx?.state),samples:await page.evaluate(()=>window.meetingSeam.audio.sampleCount)},errors});
               await context.close();
             }
           } finally {

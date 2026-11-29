@@ -1,0 +1,30 @@
+name: Meeting Seam audio assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'meeting-seam/audio-src/**'
+      - '.github/workflows/meeting-seam-audio.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract licensed audio
+        run: python3 meeting-seam/audio-src/extract.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meeting-seam-audio
+          path: meeting-seam/audio
+      - name: Publish audio
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add meeting-seam/audio/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish selected Meeting Seam CC0 audio samples"
+          git pull --rebase origin main
+          git push origin HEAD:main
