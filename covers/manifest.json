@@ -47,6 +47,22 @@
       800
     ]
   },
+  "chocolate overload": {
+    "file": "covers/chocolate-overload-gameplay.webp",
+    "kind": "gameplay",
+    "original_size": [
+      1280,
+      850
+    ],
+    "route": "./chocolate-overload/",
+    "selector": "body",
+    "sha256": "448f12e04745b1e7083535aad960fbe349ddd4a5b72dc2f95d950bb06aea23e1",
+    "source": "8bf3ad7de1faa582c3a99d2e2c04e54d43c4aa55",
+    "viewport": [
+      1280,
+      850
+    ]
+  },
   "creatture": {
     "file": "covers/creatture-gameplay.webp",
     "kind": "gameplay",
