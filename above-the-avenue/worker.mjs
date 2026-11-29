@@ -1,0 +1,11 @@
+import {route,trafficStep} from './core.mjs';
+let g,agents=[],clock=0,serial=0,last=0,paused=false,target=250,seed=8126;
+function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+let starts=[],goals=[];
+function spawn(){for(let i=0;i<20;i++){let a=starts[Math.floor(rnd()*starts.length)],b=goals[Math.floor(rnd()*goals.length)],p=route(g,a,b);if(p.length<3||agents.some(v=>v.edge===p[0]&&v.s<9))continue;agents.push({id:serial++,edge:p[0],path:p,pi:0,s:0,v:0,kind:Math.floor(rnd()*4)});return;}}
+let walking=[],pedEdges=[];
+function startPed(){let e=pedEdges[Math.floor(rnd()*pedEdges.length)];if(!e)return;walking.push({id:serial++,edge:e.id,s:rnd()*e.len,dir:rnd()<.5?-1:1,speed:0.8+rnd()*.7,side:rnd()<.5?-1:1});}
+onmessage=({data:m})=>{if(m.g){g=m.g;starts=Object.keys(g.out);goals=Object.keys(g.incoming);pedEdges=g.edges;for(let i=0;i<300;i++)startPed();last=performance.now();setInterval(tick,100);}if(m.target!=null)target=Math.min(1000,Math.max(10,m.target));if(m.paused!=null)paused=m.paused;};
+function tick(){if(!g)return;let now=performance.now(),dt=Math.min(.2,(now-last)/1000);last=now;if(!paused){clock+=dt;for(let i=0;i<5&&agents.length<target;i++)spawn();trafficStep(g,agents,dt,clock);agents=agents.filter(a=>!a.done);if(agents.length>target)agents.splice(target);for(let p of walking){let e=g.edges[p.edge];p.s+=p.speed*p.dir*dt;if(p.s>=e.len||p.s<=0){const node=p.dir>0?e.b:e.a;const next=g.out[node]||[];if(next.length&&(!g.signals[node]||!((clock+Number(node)%29)%64<29))){p.edge=next[Math.floor(rnd()*next.length)];p.s=0;p.dir=1;}else{p.s=Math.max(0,Math.min(e.len,p.s));if(!g.signals[node]&&!next.length)p.dir*=-1;}}}}
+function pose(a,ped){const e=g.edges[a.edge],dx=(e.q[0]-e.p[0])/e.len,dz=(e.q[1]-e.p[1])/e.len,off=ped?(e.width/2+1.3)*a.side:2;return {id:a.id,kind:a.kind||0,x:e.p[0]+dx*a.s-dz*off,z:e.p[1]+dz*a.s+dx*off,yaw:Math.atan2(dx,dz)+(ped&&a.dir<0?Math.PI:0),v:a.v||0};}
+postMessage({cars:agents.map(a=>pose(a,false)),people:walking.map(a=>pose(a,true)),clock,completed:serial-agents.length-walking.length});}
