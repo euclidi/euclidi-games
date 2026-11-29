@@ -6,10 +6,11 @@ try {
  for(const viewport of [{width:1280,height:800},{width:822,height:370}]){
   const mobile=viewport.width===822;
   const p=await browser.newPage({viewport,hasTouch:mobile,deviceScaleFactor:1});
-  const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  const errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')console.log('Browser console: '+m.text());});
+  try{
   assert((await p.goto(base)).ok());
   await p.waitForFunction(()=>window.BallisticsLab?.snapshot().ready,null,{timeout:60000});
-  assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().revision),'0.7');
+  assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().revision),'0.8');
   assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().gunAsset),'Stein AK47 FBX loaded');
   assert((await p.evaluate(()=>window.BallisticsLab.snapshot().viewmodelMeshes))>0);
   if(process.env.REQUIRE_WASM==='1')assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().materialBackend),'Rust/WASM');
@@ -18,7 +19,8 @@ try {
   await p.locator('#weapon').click();await p.waitForTimeout(300);
   assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().mode),'weapon');
   if(!mobile)await p.locator('#view canvas').screenshot({path:'ballistics-lab-rifle.png'});
-  await p.locator('#range').click();
+  await p.locator('#range').click();await p.waitForTimeout(200);
+  if(!mobile)await p.locator('#view canvas').screenshot({path:'ballistics-lab-viewmodel.png'});
   assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().loaded),false);
   await p.locator('#cycle').click();
   await p.waitForFunction(()=>window.BallisticsLab.snapshot().loaded);
@@ -29,6 +31,7 @@ try {
   for(let i=0;i<4;i++)await p.locator('#fire').click();
   assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().ammo),0);
   assert(await p.locator('#fire').isDisabled());
+  const before=await p.evaluate(()=>window.BallisticsLab.snapshot().shots);await p.keyboard.press('Space');assert.equal(await p.evaluate(()=>window.BallisticsLab.snapshot().shots),before);
   await p.locator('#cycle').click();await p.waitForFunction(()=>window.BallisticsLab.snapshot().loaded);
   await p.locator('#inspect').click();
   await p.locator('#tools').click();
@@ -46,6 +49,7 @@ try {
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),viewport.width);
   await p.locator('#view canvas').screenshot({path:mobile?'ballistics-lab-mobile.png':'ballistics-lab-gameplay.png'});
   assert.deepEqual(errors,[]);
-  await p.close();console.log('Browser smoke passed at '+viewport.width+'x'+viewport.height);
+  console.log('Browser smoke passed at '+viewport.width+'x'+viewport.height);
+  }catch(e){await p.screenshot({path:'ballistics-lab-failure-'+viewport.width+'.png'}).catch(()=>{});throw e;}finally{await p.close();}
  }
 }finally{await browser.close();}

@@ -1,4 +1,4 @@
-# Status — 2026-11-28 — development 0.7
+# Status — 2026-11-28 — development 0.8
 
 Source implementation commits: material d3a1bff12c9c3b092df30455f88c8e66efbf003f, worker 8462f9506aae5d091bdf77be417955b7991b4bf9, material test b586c05b56c2de8f9c3e905582ea50de6c4986f2, range 35e52ddfe8ab09949596265d23557bc2bb6a40d3.
 
@@ -38,3 +38,8 @@ Owner requested continued model improvement. Cosmetic sculpt now uses subdivided
 ## Revision 0.7 — authored model replacement
 
 Owner selected the existing Stein Games CC0 AK47 FBX model with single-shot gameplay via semi-automatic mode. Removed custom primitive rifle meshes and fake bolt geometry. Loads shared authored mesh plus albedo and normal map; packed RMAO texture is loaded but not assigned because channel order is unverified. Bounding-box normalization and approximate wrist targets are provisional until actual browser render inspection; no real-world mechanism or weapon behavior is simulated. Semi mode fires one fictional projectile per activation, with a deliberately small five-shot virtual range magazine and reload when empty. Gel physics unchanged. Browser QA requires the actual FBX, nonzero authored mesh count, correct one-shot decrement, empty-magazine lockout and reload. Source syntax passed; new browser results and deployment pending.
+
+
+## Revision 0.8 — control synchronization and presentation
+
+V0.7 Actions run 46208144762 confirmed compiled WASM, reference/parity tests, actual authored FBX/arm loading and magazine depletion, then failed desktop smoke at immediate Fire disabled assertion after final shot. Publication skipped. V0.8 synchronizes control state in event handlers, verifies empty-state keyboard lockout, centers the authored model with an independent transform, corrects parent-matrix updates for cosmetic arm posing, and uses a separate neutral-lit scene for model inspection. Diagnostic artifacts upload even when smoke fails, including first-person and isolated model frames when reached. Gel solver unchanged; hand contact, model orientation and visual quality remain unverified. Source and smoke syntax parsed. Updated runtime tests and deployment pending.
