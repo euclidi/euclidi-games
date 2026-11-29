@@ -11,4 +11,11 @@ test('beam collects an aligned cow',()=>{run('reset(); state.x=346; state.y=260;
 test('safe landing wins',()=>{run('reset();state.x=800;state.y=353.9;state.vx=0;state.vy=1;update(.05)');assert.equal(run('state.won'),true);assert.equal(run('playing'),false)});
 test('hard landing fails',()=>{run('reset();state.x=800;state.y=353.9;state.vx=0;state.vy=100;update(.05)');assert.equal(run('state.won'),false);assert.equal(run('playing'),false)});
 test('landing outside pad fails',()=>{run('reset();state.x=500;state.y=353.9;state.vx=0;state.vy=1;update(.05)');assert.equal(run('state.won'),false);assert.equal(run('playing'),false)});
+test('low beam capture never sinks a cow below the ground',()=>{run('reset();state.x=346;state.y=332;keys.beam=true;update(.05)');assert(run('state.cows[0].up')>=0)});
+test('empty fuel cannot accelerate the pod',()=>{run('reset();state.fuel=0;keys.thrust=true;keys.right=true;update(.05)');assert(run('state.vy')>0);assert.equal(run('state.vx'),0)});
+test('complete three-cow mission from spawn using only flight controls',()=>{
+ run('reset();clock=0');
+ for(let i=0;i<120*90&&run('playing');i++)run(`{const a=state,c=a.cows.find(c=>c.active),goalX=c?c.walk:813,dx=goalX-a.x,goalY=c?258:(Math.abs(dx)<16&&Math.abs(a.vx)<16?360:258),goalVx=Math.max(-80,Math.min(80,dx*1.9)),goalVy=Math.max(-45,Math.min(c?42:18,(goalY-a.y)*2));keys.right=a.vx<goalVx-3;keys.left=a.vx>goalVx+3;keys.thrust=a.vy>goalVy;keys.beam=!!c&&Math.abs(dx)<27&&a.y>188&&a.y<335;clock+=1/120;update(1/120)}`);
+ assert.equal(run('state.count'),3);assert.equal(run('state.won'),true);assert(run('state.fuel')>0);
+});
 for(const r of results)console.log('PASS',r);console.log(`${results.length} physics and gameplay checks passed`);
