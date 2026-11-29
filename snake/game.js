@@ -49,14 +49,17 @@
   function sprite(mask,x,y,a=0,scale=1,flip=false){let h=mask.length,w=mask[0].length,c=Math.cos(a),s=Math.sin(a);for(let j=0;j<h;j++)for(let i=0;i<w;i++){let v=Number(mask[j][i]);if(!v)continue;let xx=(i-(w-1)/2)*scale,yy=(j-(h-1)/2)*scale*(flip?-1:1);for(let oy=0;oy<scale;oy++)for(let ox=0;ox<scale;ox++)put(Math.round(x+c*xx-s*yy)+ox,Math.round(y+s*xx+c*yy)+oy,shades[v])}}
   function presentation(g){if(g.cfg.mode==="classic")return "classic";if(g.cfg.mode==="organic")return "organic";return g.cfg.presentation==="classic"||g.cfg.presentation==="organic"?g.cfg.presentation:g.classic?"classic":"organic"}
   function currentPalette(mode){let k=cfg.palette==="auto"?(mode==="classic"?(cfg.classicArt==="64-bit"?"graphite":cfg.classicArt==="Modern"?"ice":cfg.classicArt==="16-bit"?"amber":"gameboy"):"olive"):cfg.palette;return k==="custom"?[cfg.paper,cfg.ink]:palettes[k]||palettes.olive}
+  // Draw only nearby periodic copies; avoid nine full renders per object.
+  function terrainCopies(p,c,pad,draw){const xs=[0],ys=[0];if(c.boundary==="wrap"){if(p.x<pad)xs.push(W);if(p.x>W-pad)xs.push(-W);if(p.y<pad)ys.push(H);if(p.y>H-pad)ys.push(-H)}for(const dx of xs)for(const dy of ys)draw(dx||dy?{...p,x:p.x+dx,y:p.y+dy,sourceX:p.x}:p)}
   function ground(s,c,style){pixels.fill(0);depth.fill(1e5);for(let i=0;i<4800;i++){let x=(i*137+Math.floor(i/11)*19)%W,y=(i*71+Math.floor(i/7)*29)%H;if(style!=="classic"&&c.habitat!=="arcade")put(x,y,10+(i%4)*4)}
     if(style!=="classic"&&c.habitat==="wetlands")for(let y=12;y<H;y+=13)for(let x=(y*13)%24;x<W;x+=24){line(x,y,x+7,y,24);put(x+9,y+1,20)}
-    if(style!=="classic")for(const p of s.plants){if(c.habitat==="desert"){sprite(masks.cactus,p.x,p.y,(p.v-1.5)*.19,1)}else{grassTuft(p,s.age,true);grassTuft(p,s.age,false)}}
+    if(style!=="classic")for(const plant of s.plants)terrainCopies(plant,c,32,p=>{if(c.habitat==="desert"){sprite(masks.cactus,p.x,p.y,(p.v-1.5)*.19,1)}else{grassTuft(p,s.age,true);grassTuft(p,s.age,false)}});
     if(style!=="classic"&&cfg.tracks!==false)for(const p of s.marks||[]){
       const age=s.age-p.born,fade=clamp(1-age/10,0,1),ink=Math.round(fade*(c.habitat==="desert"?100:c.habitat==="wetlands"?83:73));
-      if(ink<3)continue;const co=Math.cos(p.a),si=Math.sin(p.a);
+      if(ink<3)continue;const co=Math.cos(p.a),si=Math.sin(p.a);terrainCopies(p,c,8,p=>{
       if(p.type==="snake"){line(p.x-co*4,p.y-si*4,p.x+co*3,p.y+si*3,ink);for(const side of [-1,1])line(p.x-co*3-si*side*2,p.y-si*3+co*side*2,p.x+co*3-si*side*2,p.y+si*3+co*side*2,ink*.54)}
       else{put(p.x,p.y,ink);for(const side of [-1,0,1])put(p.x+co*1.6-si*side,p.y+si*1.6+co*side,ink*.83);if(p.type==="lizard"||p.type==="frog")put(p.x+co*3,p.y+si*3,ink*.65)}
+      });
     }
     for(const r of s.rocks){
       if(style==="classic"&&volumetricArt(c))continue;
@@ -75,7 +78,7 @@
     if(c.boundary==="wall"){const ornate=style==="classic"&&c.classicArt==="32-bit";for(let x=0;x<W;x+=3){put(x,1,130);put(x,H-2,130);if(ornate){put(x,3,76);put(x,H-4,76)}}for(let y=0;y<H;y+=3){put(1,y,130);put(W-2,y,130);if(ornate){put(3,y,76);put(W-4,y,76)}}}
   }
   function grassTuft(p,time,shadow=false,front=false){
-    const size=p.size||7,bx=p.bx||0,by=p.by||0;for(let i=0;i<5;i++){if(front&&i%2===0)continue;const a=(p.v||0)*.73+i*2.399,rootX=p.x+Math.cos(a)*1.9,rootY=p.y+Math.sin(a)*1.7,h=size*(.52+.11*i),sway=cfg.reduced?0:Math.sin(time*1.6+p.x*.09+i)*.65,dx=Math.cos(a)*h*.54+bx+sway,dy=Math.sin(a)*h*.44-h*.57+by;let px=rootX,py=rootY;for(let t=1;t<=5;t++){let q=t/5,x=rootX+dx*q*q,y=rootY+dy*q;if(shadow){line(px+2,py+2,x+2+q*3,y+2+q*2,28+Math.round(q*15))}else{line(px,py,x,y,Math.round((front?93:115)+i*11-q*25));if(t<3&&i%2===0)put(x+1,y,86)}px=x;py=y}}}
+    const size=p.size||7,bx=p.bx||0,by=p.by||0;for(let i=0;i<5;i++){if(front&&i%2===0)continue;const a=(p.v||0)*.73+i*2.399,rootX=p.x+Math.cos(a)*1.9,rootY=p.y+Math.sin(a)*1.7,h=size*(.52+.11*i),sway=cfg.reduced?0:Math.sin(time*1.6+(p.sourceX??p.x)*.09+i)*.65,dx=Math.cos(a)*h*.54+bx+sway,dy=Math.sin(a)*h*.44-h*.57+by;let px=rootX,py=rootY;for(let t=1;t<=5;t++){let q=t/5,x=rootX+dx*q*q,y=rootY+dy*q;if(shadow){line(px+2,py+2,x+2+q*3,y+2+q*2,28+Math.round(q*15))}else{line(px,py,x,y,Math.round((front?93:115)+i*11-q*25));if(t<3&&i%2===0)put(x+1,y,86)}px=x;py=y}}}
   function gridDelta(d,n,c){return c.boundary==="wrap"?((d+n/2)%n+n)%n-n/2:d}
   function gridCoord(x,n,c){return c.boundary==="wrap"?((x%n)+n)%n:x}
   function volumetricArt(c){return c.classicArt==="64-bit"||c.classicArt==="Modern"}
@@ -294,12 +297,12 @@
         else sprite(masks.pellet,f.x,f.y,0,1);continue
       }
       prey(f,c);
-      if(f.activity==="hide")for(const p of s.plants)if(Math.hypot(p.x-f.x,p.y-f.y)<8)grassTuft(p,s.age,false,true);
+      if(f.activity==="hide")for(const p of s.plants)if(Math.hypot(gridDelta(p.x-f.x,W,c),gridDelta(p.y-f.y,H,c))<8)terrainCopies(p,c,32,q=>grassTuft(q,s.age,false,true));
     }
     if(style==="classic")classicSnake(g);
     else{const pts=g.visualBody();
       if(!c.reduced&&s.capture&&s.capture.type!=="pellet"&&s.capture.age<.30){const f=s.capture,q=clamp(f.age/.30,0,1),d=snakeDimensions(c.species),mx=s.head.x+Math.cos(s.head.a)*d.hl*.8,my=s.head.y+Math.sin(s.head.a)*d.hl*.8;prey({...f,x:gridCoord(f.x+gridDelta(mx-f.x,W,c)*q,W,c),y:gridCoord(f.y+gridDelta(my-f.y,H,c)*q,H,c),scale:Math.max(.12,1-q),z:0,v:0,swallowing:true},c)}
-      snake(pts,s.head.a,s,c);if(c.habitat==="grassland"||c.habitat==="wetlands")for(const p of s.plants)if(Math.abs(p.bx||0)+Math.abs(p.by||0)>.65&&Math.hypot(gridDelta(p.x-s.head.x,W,c),gridDelta(p.y-s.head.y,H,c))>snakeDimensions(c.species).hl+5)grassTuft(p,s.age,false,true)}
+      snake(pts,s.head.a,s,c);if(c.habitat==="grassland"||c.habitat==="wetlands")for(const p of s.plants)if(Math.abs(p.bx||0)+Math.abs(p.by||0)>.65&&Math.hypot(gridDelta(p.x-s.head.x,W,c),gridDelta(p.y-s.head.y,H,c))>snakeDimensions(c.species).hl+5)terrainCopies(p,c,32,q=>grassTuft(q,s.age,false,true))}
   }
   function render(g){drawScene(g);
     let p=currentPalette(presentation(g)),hex=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];

@@ -32,3 +32,6 @@
 
 ## 0.1.15 follow-up
 - Verify the direct setup flow on desktop and mobile, including actual play launch and cancellation. Compare motion captures and visual quality with v0.1.14; keep prioritizing feel and art over feature expansion.
+
+## 0.1.16 follow-up
+- Capture periodic vegetation and snake contact in browser, audit corner crossing and natural obstacles, and continue locomotion, art and setup refinements. Validate deployment and mobile performance.

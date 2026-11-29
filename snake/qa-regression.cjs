@@ -1,5 +1,5 @@
 function run(model,game,audio){
- const api=new Function(model+";return {createGame,rockField,snakeDimensions,snakeRadius,snakeModeConfig}")();
+ const api=new Function(model+";return {createGame,rockField,snakeDimensions,snakeRadius,snakeModeConfig,bendGrass}")();
  new Function(game);new Function(audio);
  const base={mode:"organic",movement:"organic",food:"prey",habitat:"grassland",growth:"biological",boundary:"wall",obstacles:0,speed:80,sensitivity:1,difficulty:"normal",species:"grass",pattern:"diamond",reduced:false,classicArt:"8-bit"};
  const tests=[];function check(name,v){if(!v)throw Error("FAIL "+name);tests.push(name)}
@@ -65,6 +65,26 @@ function run(model,game,audio){
  check("muscle phase follows travel speed",Math.abs(qfast.s.travelPhase-2*qslow.s.travelPhase)<.001);
  check("initial classic size applied by model",make({mode:"classic",movement:"grid",initialSize:9}).s.cells.length===9);
  check("initial organic size visible before stepping",make({initialSize:9}).s.body.length===25);
+ // Periodic habitat continuity and save/resume simulation equivalence.
+ const plant={x:2,y:2,size:8,v:0}, actor={x:478,y:318};
+ const wrapped={...plant}, wall={...plant};
+ api.bendGrass([wrapped],[actor],[],.05,true);api.bendGrass([wall],[actor],[],.05,false);
+ check("grass bends across both wrap seams",wrapped.bx>0&&wrapped.by>0);
+ check("solid-wall grass ignores opposite edge",wall.bx===0&&wall.by===0);
+ let savedGame=make({boundary:"wrap",habitat:"grassland"});
+ for(let i=0;i<3;i++)savedGame.step(1/120);
+ let restored=api.createGame(savedGame.cfg,42,savedGame.serialize());
+ for(let i=0;i<9;i++){savedGame.step(1/120);restored.step(1/120)}
+ check("save resume preserves grass update phase",JSON.stringify(savedGame.s)===JSON.stringify(restored.s));
+ let seam=make({habitat:"grassland",boundary:"wrap"});
+ seam.s.body=[];seam.s.food=[];seam.s.rocks=[];seam.s.plants=[];seam.s.marks=[{x:1,y:160,a:0,type:"snake",born:0}];r.drawScene(seam);
+ check("slither raster crosses horizontal seam",r.pixels[160*480+479]>50);
+ seam.s.marks=[{x:240,y:1,a:Math.PI/2,type:"snake",born:0}];r.drawScene(seam);
+ check("slither raster crosses vertical seam",r.pixels[319*480+240]>50);
+ seam.s.marks=[];seam.s.plants=[{x:1,y:160,v:0,size:10,bx:-7,by:0}];r.drawScene(seam);
+ check("grass raster crosses seam",r.pixels.slice(150*480,170*480).some((v,i)=>i%480>470&&v>75));
+ seam.s.food=[{type:"mouse",x:100,y:1,a:0,t:1,v:48,frame:7.99,phase:1,idleWait:10}];seam.s.plants=[];seam.s.head={x:240,y:160,a:0};seam.s.trail=Array.from({length:260},(_,i)=>({x:(240-i*2+480)%480,y:160,a:0}));seam.step(1/120);
+ check("terrain marks use canonical coordinates",seam.s.marks.length>0&&seam.s.marks.some(p=>p.type==="mouse"&&p.y>317)&&seam.s.marks.every(p=>p.x>=0&&p.x<480&&p.y>=0&&p.y<320));
  return tests;
 }
 const fs=require("node:fs"),path=require("node:path");
