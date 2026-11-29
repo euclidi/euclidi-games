@@ -31,3 +31,10 @@ Owner playtest is the next step. Treat the flight model as an approximation and 
 - `node --check udder-descent/game.js` and all seven `udder-descent/tests/physics.cjs` checks passed on the renamed source.
 - Local browser opened the renamed title, started gameplay and followed the legacy URL to the new route. Direct catalog return links passed for both entries.
 - The cover audit produced no Udder Descent error; 14 pre-existing unrelated catalog cover records still fail. Full repository docs and return audits remain incomplete in the sparse checkout.
+
+## Flight fidelity refinement — 2026-11-28
+
+- Gameplay commit: `bf7d4ac30c16f793395d05d975c9c243fb20fb91`. Existing farm, cow and pod artwork retained; no asset or architecture replacement.
+- Fixed 120 Hz physics, smooth thrust/steering/beam power, speed limits and predictable boundary handling; coherent HUD values and capture progress. Cow lift is nonnegative, capture footprint matches the beam ground width, and cow locomotion reacts to proximity. Soft shadows, ground illumination, animated exhaust, dust, capture and impact particles; independent pointer/keyboard input tracking, continuous engine/beam audio, Auto theme honors system preference. Mobile landscape and focus styles refined.
+- Current source evaluated in a simulated DOM: 9 isolated checks passed. A scripted controller using normal input flags completed all three captures and safe landing from spawn in 20.83 s with 48.16% fuel remaining. This is simulation evidence, not a browser render or manual playtest. Regression source includes the full-mission controller.
+- No new gameplay screenshots, actual device audio/visual checks or physical multitouch verification were available. No live Pages deployment verification. Existing catalog capture is historical. Keep partial-cargo landings as allowed by the existing specification; no new mandatory collection rule. Optional Three.js remains a 2D presentation, not real 3D geometry.
