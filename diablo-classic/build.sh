@@ -19,6 +19,24 @@ cp bootstrap.mjs core.mjs coi-sw.js "$work/out/"
 cp "$work/upstream/LICENSE.md" "$work/out/"
 # Preserve all upstream top-level notices where present.
 find "$work/upstream" -maxdepth 1 -type f \( -iname '*license*' -o -iname '*copying*' -o -iname '*notice*' -o -iname '*authors*' \) -exec cp {} "$work/out/" \;
+# Include source/dependency license and notice files for the redistributed engine.
+python3 - "$work/upstream" "$work/build" "$work/out" <<'PY'
+import pathlib,shutil,sys
+src,bld,out=map(pathlib.Path,sys.argv[1:])
+dest=out/'NOTICES'
+count=0
+for root,label in ((src,'upstream'),(bld/'_deps','dependencies')):
+    if not root.is_dir(): continue
+    for p in root.rglob('*'):
+        if not p.is_file() or p.is_symlink() or '.git' in p.parts: continue
+        name=p.name.lower()
+        if not name.startswith(('license','copying','copyright','notice','authors')): continue
+        if p.stat().st_size>2_000_000 or p.suffix.lower() in ('.png','.jpg','.bin','.exe','.mpq','.sv'): continue
+        target=dest/label/p.relative_to(root)
+        target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,target);count+=1
+assert count>0,'No license/notice files found'
+print('Preserved',count,'source/dependency notice files')
+PY
 printf 'Upstream %s\nModified browser integration; noncommercial only.\n' "$pin" > "$work/out/BUILD.txt"
 test -z "$(find "$work/out" -iname '*.mpq' -o -iname '*.sv')"
 python3 - "$work/out/devilutionx.js" <<'PY'
