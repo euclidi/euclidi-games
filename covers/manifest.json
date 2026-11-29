@@ -112,6 +112,23 @@
       800
     ]
   },
+  "harvest 96": {
+    "file": "covers/harvest-96-gameplay.webp",
+    "kind": "gameplay",
+    "note": "Actual v0.5 Chromium QA capture, run 46208595138; aspect-preserving letterbox.",
+    "original_size": [
+      503,
+      440
+    ],
+    "route": "./harvest-96/",
+    "selector": "#screen canvas",
+    "sha256": "2e74f9ff6571ab9941c2247360448fde0d26d715957ba43af47724a6c1902ed9",
+    "source": "eb34ae8cc137d3c0f52856a23bed2c198be75c10",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
   "innuendo town": {
     "file": "covers/innuendo-town-gameplay.webp",
     "kind": "gameplay",
@@ -303,22 +320,5 @@
       1280,
       800
     ]
-  },
-  "harvest 96": {
-    "file": "covers/harvest-96-gameplay.webp",
-    "kind": "gameplay",
-    "original_size": [
-      503,
-      440
-    ],
-    "route": "./harvest-96/",
-    "selector": "#screen canvas",
-    "sha256": "2e74f9ff6571ab9941c2247360448fde0d26d715957ba43af47724a6c1902ed9",
-    "source": "eb34ae8cc137d3c0f52856a23bed2c198be75c10",
-    "viewport": [
-      1280,
-      800
-    ],
-    "note": "Actual v0.5 Chromium QA capture, run 46208595138; aspect-preserving letterbox."
   }
 }
