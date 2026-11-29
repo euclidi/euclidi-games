@@ -68,7 +68,7 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 | [KINEMATICA](kinematica/README.md) | 0.1.0-dev — initial themed sandbox; catalog capture pending | [Spec](kinematica/SPEC.md) · [Roadmap](kinematica/ROADMAP.md) · [Status](kinematica/STATUS.md) |
 
 | [Harvest '96](harvest-96/README.md) | v0.5 — browser-tested development playtest | [Spec](harvest-96/SPEC.md) · [Roadmap](harvest-96/ROADMAP.md) · [Status](harvest-96/STATUS.md) |
-| [Ragdoll Box](ragdoll-box/README.md) | v0.8.4 | [Spec](ragdoll-box/SPEC.md) · [Roadmap](ragdoll-box/ROADMAP.md) · [Status](ragdoll-box/STATUS.md) |
+| [Ragdoll Box](ragdoll-box/README.md) | v0.8.5 | [Spec](ragdoll-box/SPEC.md) · [Roadmap](ragdoll-box/ROADMAP.md) · [Status](ragdoll-box/STATUS.md) |
 
 | [Diablo Classic](diablo-classic/README.md) | Source integration — WASM build and release unverified | [Spec](diablo-classic/SPEC.md) · [Roadmap](diablo-classic/ROADMAP.md) · [Status](diablo-classic/STATUS.md) |
 
