@@ -10,3 +10,8 @@
 - Reconstruct continuous liquid surfaces; improve contact, conservation and transfer.
 - Verify actual browser boot, touch interactions, frame times, stability, and lighting on mobile and desktop.
 - Vendor or bundle pinned dependencies for more reliable loading.
+
+## Character-first priority (owner clarification)
+1. Qualify licensed authored humanoid rigs and locomotion clips; inspect actual archive contents, rest transforms, skeleton mappings and foot contacts. Candidates: Human Character Dummy, existing MakeHuman surface, Human Basic Motions FREE, Locomotion Pack, Free Essential Animation CC0, Mixamo locomotion, Humane-Basics, DirectionalMovement (Unreal conversion constraints). Compare with shared motion core and actual assets already integrated elsewhere. Do not claim clip coverage from filenames alone.
+2. Implement retargeted animation pose sampling and explicit physics authority, including idle variation, natural gait, turning, bracing, balance loss and orientation-aware recovery; foot IK and root displacement synchronized to contacts. Use shared motion interpolation and rig calibration where compatible.
+3. Keep minimal sandbox presentation and direct manipulation; collapse secondary controls. Validate standing, walking, turning, release, falls and recovery with actual rendered gameplay, stress tests and mobile layouts. Record foot slip, joint separation and recovery failures; isolate or replace unstable controller systems before feature expansion.
