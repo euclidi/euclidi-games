@@ -116,13 +116,13 @@
     "file": "covers/innuendo-town-gameplay.webp",
     "kind": "gameplay",
     "original_size": [
-      929,
-      581
+      1085,
+      678
     ],
     "route": "./innuendo-town/",
     "selector": "#canvas canvas",
-    "sha256": "a32857190a7479c7e0b82186a83651254bc49c0605320314f2feceb2c4914c06",
-    "source": "367d7ebb4d9a5941c8fa54dff0e2b991b7be0efd",
+    "sha256": "85779a24c69e985efd2e23622845baafbb57f6818669ac396d68ec5cf661493a",
+    "source": "9d83f34654b47150454e2dc6de4df86dfcdda512",
     "viewport": [
       1280,
       800
