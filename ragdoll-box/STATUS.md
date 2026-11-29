@@ -47,3 +47,6 @@ The tetrahedra are coarse local proxies, not a continuous anatomical tetrahedral
 
 ## Deployment
 Files committed to main and catalog updated. The Pages route could not be accessed in the available web tool; public availability is not independently confirmed. Browser initialization and real-device playtesting have not been performed.
+
+## Latest owner direction (design record, not implemented)
+Interactive Buddy minimalism with a naturally moving anatomical humanoid is now the core acceptance target. Master catalog rechecked: six directional locomotion packages (717.10 MB combined catalog total), five dummy/mannequin entries; candidate list in ROADMAP.md. Shared motion documentation inspected; its existing interpolation and IK components are useful but not a ready-made active-ragdoll controller. No new archive extracted, retargeted or integrated in this design pass. Existing v0.6 source and deployment remain unchanged. Prioritize actual asset qualification, motion/physics handoff and rendered gait/recovery tests next.
