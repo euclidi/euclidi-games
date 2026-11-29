@@ -1,5 +1,7 @@
 # Earthbound development status
 
+> Legacy route: the current game is [Udder Descent](../udder-descent/README.md). This path redirects to the renamed game.
+
 ## 2026-11-28 — recovered development build
 
 The last in-chat source file was removed by workspace maintenance. The build was reconstructed from source and implementation steps recorded in the same conversation, with the original generated farm and sprite sheets recovered from the Library. The new repository build is not a byte-for-byte recovered copy. The miniature art, four cow poses, three pod/pilot poses, facing, tilt, fuel, beam and landing logic are included.

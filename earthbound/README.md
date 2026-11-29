@@ -1,5 +1,7 @@
 # Earthbound
 
+> Legacy route: the current game is [Udder Descent](../udder-descent/README.md). This path redirects to the renamed game.
+
 A side-view alien lander visits a miniature farm: beam up three cows and touch down gently on the marked strip. This is a reconstructed development build recovered from the in-chat implementation and the original generated sprite sheets after the workspace was pruned.
 
 [Play Earthbound](https://euclidi.github.io/euclidi-games/earthbound/) · [Specification](SPEC.md) · [Roadmap](ROADMAP.md) · [Status and checks](STATUS.md)

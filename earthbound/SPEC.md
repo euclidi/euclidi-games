@@ -1,5 +1,7 @@
 # Earthbound specification
 
+> Legacy route: the current game is [Udder Descent](../udder-descent/README.md). This path redirects to the renamed game.
+
 ## Approved direction
 
 The user requested an alien pod landing game, first playable in chat, then chose a photographed miniature-diorama look, animated pilot and cows, visible pod tilt and facing changes, and requested the current game be added to Euclidi Games. The original in-chat file was removed during workspace maintenance; this build reconstructs its recorded logic and appearance using the original generated sprite sheets and background. It is a reconstruction, not the recovered original file.

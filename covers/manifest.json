@@ -95,22 +95,6 @@
       800
     ]
   },
-  "earthbound": {
-    "file": "covers/earthbound-gameplay.webp",
-    "kind": "gameplay",
-    "original_size": [
-      844,
-      422
-    ],
-    "route": "./earthbound/",
-    "selector": ".scene",
-    "sha256": "72c314fd7552a8617407d6f7c7c94ac71b4f3c31c94ef02a2cce901073d530f4",
-    "source": "local reconstruction on d033217c96c4a3e2558302cf401b3b9700dcdb46; game.js sha256 d6440969203d77fa82df920efde942908e2d42eae76cea371e8f90d18070b468",
-    "viewport": [
-      1363,
-      936
-    ]
-  },
   "echo": {
     "file": "covers/echo-gameplay.webp",
     "kind": "gameplay",
@@ -270,6 +254,22 @@
     "viewport": [
       1280,
       800
+    ]
+  },
+  "udder descent": {
+    "file": "covers/earthbound-gameplay.webp",
+    "kind": "gameplay",
+    "original_size": [
+      844,
+      422
+    ],
+    "route": "./udder-descent/",
+    "selector": ".scene",
+    "sha256": "72c314fd7552a8617407d6f7c7c94ac71b4f3c31c94ef02a2cce901073d530f4",
+    "source": "local reconstruction on d033217c96c4a3e2558302cf401b3b9700dcdb46; game.js sha256 d6440969203d77fa82df920efde942908e2d42eae76cea371e8f90d18070b468",
+    "viewport": [
+      1363,
+      936
     ]
   },
   "voidrunner": {
