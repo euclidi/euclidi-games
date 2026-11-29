@@ -11,3 +11,7 @@ Steer left and right, thrust, use a tractor beam, manage fuel, and land within t
 ## Architecture and limitations
 
 A 960×480 raster canvas combines generated miniature artwork with hand-coded simulation and is optionally displayed as a Three.js canvas texture. It is a 2D sprite game; Three.js does not supply independent 3D geometry. An offline canvas fallback is retained. No invented levels, saves or autonomous AI are claimed. Cross-device behavior and subjective play feel remain for owner playtesting.
+
+## Flight fidelity refinement
+
+Preserve the approved miniature artwork and side-view architecture. Use fixed-step flight simulation, smoothed engine/steering response, nonnegative cow lift, visible beam progress, particle effects, soft contact shadows and proximity-responsive cows. Maintain partial-cargo safe landing behavior and independent simultaneous input tracking. New effects are procedural 2D overlays, not new geometry or sprite sheets.
