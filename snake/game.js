@@ -1,6 +1,6 @@
 /* SNAKE LCD Organic v0.1 — direct WebGL 2 pixel renderer */
 (function boot(){
-  const $=id=>document.getElementById(id),W=480,H=320,version="0.1.11",key="snake-lcd-v1",clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),fmt=n=>String(Math.floor(n)).padStart(4,"0");
+  const $=id=>document.getElementById(id),W=480,H=320,version="0.1.12",key="snake-lcd-v1",clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),fmt=n=>String(Math.floor(n)).padStart(4,"0");
   const palettes={olive:["#aab77c","#25351f"],gameboy:["#9bbc0f","#0f380f"],graphite:["#c0c3bc","#252a28"],amber:["#ceba82","#4b341d"],ice:["#b5cdd5","#274353"],inverse:["#26332b","#b8d3af"]};
   const base={mode:"classic",classicArt:"8-bit",tracks:true,movement:"grid",food:"pellets",habitat:"arcade",growth:"instant",boundary:"wall",obstacles:0,speed:96,sensitivity:1,difficulty:"normal",species:"grass",pattern:"diamond",initialSize:5,palette:"auto",grid:.16,presentation:"auto",paper:"#aab77c",ink:"#25351f",contrast:1,ghost:.02,pixel:1,control:"pad",sound:true,music:true,organicAudio:true,ambience:true,preyAudio:true,volume:.35,reduced:matchMedia("(prefers-reduced-motion: reduce)").matches};
   let store={};try{store=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{}
@@ -115,11 +115,15 @@
       if(((xx-x)/rx)**2+((yy-y)/ry)**2<=1)put(xx,yy,ink);
   }
   function prey(f,c){
-    const frog=f.type==="frog",mouse=f.type==="mouse",z=f.z||0,a=f.a||0,co=Math.cos(a),si=Math.sin(a),phase=(f.frame||0)*Math.PI*2,pace=c.reduced?0:Math.min(1,(f.v||0)/40),cx=f.x,cy=f.y-z;
-    const local=(u,v)=>[cx+u*co-v*si,cy+u*si+v*co];
+    const copies=c.boundary==="wrap"?[-1,0,1].flatMap(i=>[-1,0,1].map(j=>({...f,x:f.x+i*W,y:f.y+j*H}))).filter(p=>p.x>-26&&p.x<W+26&&p.y>-26&&p.y<H+26):[f];
+    for(const p of copies)preySprite(p,c);
+  }
+  function preySprite(f,c){
+    const frog=f.type==="frog",mouse=f.type==="mouse",z=f.z||0,a=f.a||0,co=Math.cos(a),si=Math.sin(a),phase=(f.frame||0)*Math.PI*.5,pace=c.reduced?0:Math.min(1,(f.v||0)/40),cx=f.x,cy=f.y-z,scale=f.scale??1;
+    const local=(u,v)=>[cx+(u*co-v*si)*scale,cy+(u*si+v*co)*scale];
     const dot=(u,v,k)=>{let [x,y]=local(u,v);replace(Math.round(x),Math.round(y),k)};
     function shape(u,v,rx,ry,ink,tilt=0){
-      const [x,y]=local(u,v),ang=a+tilt,cc=Math.cos(ang),ss=Math.sin(ang),rr=Math.ceil(Math.max(rx,ry)+1);
+      rx*=scale;ry*=scale;const [x,y]=local(u,v),ang=a+tilt,cc=Math.cos(ang),ss=Math.sin(ang),rr=Math.ceil(Math.max(rx,ry)+1);
       for(let yy=Math.floor(y)-rr;yy<=Math.ceil(y)+rr;yy++)for(let xx=Math.floor(x)-rr;xx<=Math.ceil(x)+rr;xx++){
         const dx=xx-x,dy=yy-y,lu=dx*cc+dy*ss,lv=-dx*ss+dy*cc,k=(lu/rx)**2+(lv/ry)**2;
         if(k<=1)replace(xx,yy,k>.76?218:clamp(Math.round(ink+lv/ry*22+k*18),0,255));
@@ -127,9 +131,9 @@
     }
     function limb(u,v,ku,kv,fu,fv,ink=205){
       const p=local(u,v),k=local(ku,kv),q=local(fu,fv);
-      line(...p,...k,ink);line(...k,...q,ink);ellipse(q[0],q[1],1.1,.9,216);
+      line(...p,...k,ink);line(...k,...q,ink);ellipse(q[0],q[1],Math.max(.4,1.1*scale),Math.max(.4,.9*scale),216);
     }
-    ellipse(f.x+3,f.y+3,frog?7:9,frog?5:3,z?32:49);
+    if(!f.swallowing)ellipse(f.x+3,f.y+3,frog?7:9,frog?5:3,z?32:49);
     if(mouse){
       let old=local(-7,0);for(let k=1;k<=10;k++){let q=local(-7-k*1.22,Math.sin(k*.42+phase*.30)*k*.38);line(...old,...q,135);old=q}
       for(const side of [-1,1]){let sw=Math.sin(phase+side*1.57)*pace;limb(-4,side*2,-5+sw*2,side*4,-7+sw*2,side*5);limb(3,side*2,3-sw*2,side*3,5-sw*2,side*4)}
@@ -165,7 +169,9 @@
     const h=points[0],co=Math.cos(angle),si=Math.sin(angle),viper=c.species==="viper";
     let total=0,seg=[];
     for(let i=1;i<points.length;i++){let a=points[i-1],b=points[i],dx=axis(b.x-a.x,W),dy=axis(b.y-a.y,H),d=Math.hypot(dx,dy);if(d>.01&&d<40){seg.push({a,dx,dy,d,along:total});total+=d}}
-    const rawRadius=z=>snakeRadius(c.species,z<0?z*dims.hl/hl:z,total,s.bolus||[]);
+    const feeding=!c.gridArt&&s.capture&&s.capture.type!=="pellet"&&s.capture.age<.38&&!c.reduced;
+    const gape=feeding?Math.sin(Math.PI*clamp(s.capture.age/.38,0,1)):0;
+    const rawRadius=z=>snakeRadius(c.species,z<0?z*dims.hl/hl:z,total,s.bolus||[])+(z<0?gape*width*.42*Math.sin(Math.PI*clamp(-z/hl,0,1)):0);
     const step=.5,start=-hl,n=Math.ceil((total-start)/step)+2,radii=new Float32Array(n);
     for(let i=0;i<n;i++)radii[i]=rawRadius(start+i*step);
     const radius=z=>{const f=clamp((z-start)/step,0,n-1),i=Math.floor(f),t=f-i;return radii[i]*(1-t)+radii[Math.min(i+1,n-1)]*t};
@@ -201,14 +207,17 @@
       mark(hl*.73,side*hw*.19,245);
       if(viper)mark(hl*.48,side*hw*.31,212);
     }
-    // Short swallowing pulse follows the mouth, not a disconnected sprite.
-    if(s.capture&&s.capture.type!=="pellet"&&s.capture.age<.24){
-      const open=Math.sin(s.capture.age/.24*Math.PI);
-      for(let i=-2;i<=2;i++)mark(hl*.78, i*open, 210);
+    // A dark central gape and shaded jaw margins articulate during swallowing.
+    if(feeding){
+      for(let u=hl*.44;u<hl*.99;u+=.65){
+        const opening=Math.max(.4,gape*hw*.46*Math.sin(Math.PI*(u/hl-.35)/.65));
+        for(let v=-opening;v<=opening;v+=.7)mark(u,v,252);
+        mark(u,-opening-1,105);mark(u,opening+1,151);
+      }
     }
     const flick=!c.reduced&&((s.age*1.17)%1)<.11&&!s.capture;
     if(flick){let n=4+Math.sin((s.age*1.17%1)/.11*Math.PI)*6;line(...local(hl,0),...local(hl+n,0),220);line(...local(hl+n,0),...local(hl+n+3,-2),220);line(...local(hl+n,0),...local(hl+n+3,2),220)}
-    if(!c.reduced&&s.capture&&s.capture.age<.24){const q=s.capture.age/.24,rr=3+q*8;for(let i=0;i<6;i++){const a=i*Math.PI/3;put(s.capture.x+Math.cos(a)*rr,s.capture.y+Math.sin(a)*rr,Math.round(150*(1-q)))}}
+    
   }
   function drawScene(g){
     const s=g.s,c=g.cfg,style=presentation(g);ground(s,c,style);
@@ -221,7 +230,9 @@
       if(f.activity==="hide")for(const p of s.plants)if(Math.hypot(p.x-f.x,p.y-f.y)<8)grassTuft(p,s.age,false,true);
     }
     if(style==="classic")classicSnake(g);
-    else{const pts=g.visualBody();snake(pts,s.head.a,s,c);if(c.habitat==="grassland"||c.habitat==="wetlands")for(const p of s.plants)if(Math.abs(p.bx||0)+Math.abs(p.by||0)>.65)grassTuft(p,s.age,false,true)}
+    else{const pts=g.visualBody();
+      if(!c.reduced&&s.capture&&s.capture.type!=="pellet"&&s.capture.age<.30){const f=s.capture,q=clamp(f.age/.30,0,1),d=snakeDimensions(c.species),mx=s.head.x+Math.cos(s.head.a)*d.hl*.8,my=s.head.y+Math.sin(s.head.a)*d.hl*.8;prey({...f,x:gridCoord(f.x+gridDelta(mx-f.x,W,c)*q,W,c),y:gridCoord(f.y+gridDelta(my-f.y,H,c)*q,H,c),scale:Math.max(.12,1-q),z:0,v:0,swallowing:true},c)}
+      snake(pts,s.head.a,s,c);if(c.habitat==="grassland"||c.habitat==="wetlands")for(const p of s.plants)if(Math.abs(p.bx||0)+Math.abs(p.by||0)>.65&&Math.hypot(gridDelta(p.x-s.head.x,W,c),gridDelta(p.y-s.head.y,H,c))>snakeDimensions(c.species).hl+5)grassTuft(p,s.age,false,true)}
   }
   function render(g){drawScene(g);
     let p=currentPalette(presentation(g)),hex=h=>[parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255];
@@ -299,5 +310,5 @@
   }
   function frame(ms){requestAnimationFrame(frame);let dt=Math.min(.05,(ms-(last||ms))/1000);last=ms;gamepad();if(running&&game&&bootTime>0){bootTime=Math.max(0,bootTime-dt);$("bootTitle").textContent=bootTime>.48?"SNAKE":"READY";$("bootHint").textContent=bootTime>.48?"LCD-01 / CLASSIC":"GET READY";$("classicBoot").hidden=bootTime<=0;}else if(running&&game){acc+=dt;while(acc>=1/120){game.step(1/120);acc-=1/120;let event=game.consume();if(event&&event!=="death")tone(event);if(game.s.dead){finish();break}}if(running){best[game.cfg.mode]=Math.max(best[game.cfg.mode]||0,game.s.score);if(game.s.age-saveAt>4){saveAt=game.s.age;snapshot();save()}}updateHUD()}soundscape.update(ctx,game,cfg,running&&bootTime===0&&!settingOpen());if(settingOpen()&&!$("settingsPreview").hidden){if(ms-previewLast>32||!previewGame)renderPreview(ms)}else render(game||idle);window.__snake={version,mode:game?.cfg.mode,presentation:game?presentation(game):null,booting:bootTime>0,running,score:game?.s.score||0,state:game?.s,renderer}}
   requestAnimationFrame(frame);
-  if(location.protocol==="https:"&&"serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=0.1.11").catch(()=>{});
+  if(location.protocol==="https:"&&"serviceWorker"in navigator)navigator.serviceWorker.register("sw.js?v=0.1.12").catch(()=>{});
 })();
