@@ -27,25 +27,29 @@ export function createPhysicalLab(scene,R,world){
 }
 export function createFallRig(R,world,r){
  let parts=[],joints=[];
+ // Passive angular stops preserve the initial joint frame, not a standing pose.
+ // Resist only excess rotation; no position drive or upright force is applied.
+ function limitJoints(dt){for(const l of joints){const qa=quat(l.parent.b.rotation()),qb=quat(l.child.b.rotation());const rel=qa.clone().invert().multiply(qb),err=l.rest.clone().multiply(rel.clone().invert());if(err.w<0)err.set(-err.x,-err.y,-err.z,-err.w);const n=Math.hypot(err.x,err.y,err.z);if(n<1e-7)continue;const angle=2*Math.atan2(n,Math.max(0,err.w));if(angle<=l.limit)continue;const axis=V(err.x/n,err.y/n,err.z/n).applyQuaternion(qa);const relative=vec(l.child.b.angvel()).sub(vec(l.parent.b.angvel()));const torque=Math.max(0,Math.min(l.maxTorque,(angle-l.limit)*l.stiffness-relative.dot(axis)*l.damping));const impulse=axis.multiplyScalar(torque*dt);l.child.b.applyTorqueImpulse(impulse,true);l.parent.b.applyTorqueImpulse(impulse.clone().negate(),true);}}
+
  const writeWorld=(g,p,q)=>{if(g.parent){g.parent.updateWorldMatrix(true,false);g.position.copy(g.parent.worldToLocal(p.clone()));g.quaternion.copy(g.parent.getWorldQuaternion(Q()).invert().multiply(q))}else{g.position.copy(p);g.quaternion.copy(q)}g.updateMatrixWorld(true)};
  function start(velocity,shove){
   if(parts.length)return;
   r.root.updateWorldMatrix(true,true);for(const l of r.legs)for(const g of [l.thigh,l.shin,l.foot])g.updateWorldMatrix(true,true);
   const add=(g,shape,offset,mass,parent=null,anchor=null)=>{const p=g.getWorldPosition(V()),q=g.getWorldQuaternion(Q());const b=world.createRigidBody(R.RigidBodyDesc.dynamic().setTranslation(p.x,p.y,p.z).setRotation(q).setLinearDamping(.32).setAngularDamping(1.1).setCcdEnabled(true));
    const c=shape.setTranslation(offset.x,offset.y,offset.z).setMass(mass).setFriction(.68).setRestitution(.06).setCollisionGroups(0x0002fffd);world.createCollider(c,b);
-   const part={g,b};parts.push(part);b.setLinvel(velocity,true);
-   if(parent){const wp=anchor||p,pa=vec(parent.b.translation()),pb=vec(b.translation()),qa=quat(parent.b.rotation()).invert(),qb=quat(b.rotation()).invert();const joint=world.createImpulseJoint(R.JointData.spherical(wp.clone().sub(pa).applyQuaternion(qa),wp.clone().sub(pb).applyQuaternion(qb)),parent.b,b,true);joint.setContactsEnabled?.(false);joints.push(joint)}
+   const part={g,b,mass};parts.push(part);b.setLinvel(velocity,true);
+   if(parent){const wp=anchor||p,pa=vec(parent.b.translation()),pb=vec(b.translation()),qa=quat(parent.b.rotation()).invert(),qb=quat(b.rotation()).invert();const joint=world.createImpulseJoint(R.JointData.spherical(wp.clone().sub(pa).applyQuaternion(qa),wp.clone().sub(pb).applyQuaternion(qb)),parent.b,b,true);joint.setContactsEnabled?.(false);const leg=r.legs.find(l=>g===l.thigh||g===l.shin||g===l.foot),arm=r.arms.find(a=>g===a.a||g===a.b||g===a.h);const limit=leg?(g===leg.shin?1.65:g===leg.foot?.68:1.35):arm?(g===arm.b?1.65:g===arm.h?.72:1.55):.62;joints.push({joint,parent,child:part,rest:quat(parent.b.rotation()).invert().multiply(q.clone()),limit,stiffness:mass*9,damping:mass*1.2,maxTorque:mass*12})}
    return part;
   };
   const cap=(h,rad)=>R.ColliderDesc.capsule(h,rad),box=(x,y,z)=>R.ColliderDesc.cuboid(x,y,z);
   const pelvis=add(r.root,box(.18,.115,.105),V(0,.075,0),9);
-  const lumbar=add(r.spine,box(.16,.105,.105),V(0,.055,0),5,pelvis,r.spine.getWorldPosition(V()));const torso=add(r.body,box(.205,.19,.115),V(0,.48,0),13,lumbar,r.thorax.getWorldPosition(V()));
+  const lumbar=add(r.spine,box(.16,.105,.105),V(0,.055,0),5,pelvis,r.spine.getWorldPosition(V()));const torso=add(r.body,box(.205,.20,.115),V(0,.35,0),13,lumbar,r.thorax.getWorldPosition(V()));
   const head=add(r.head,R.ColliderDesc.ball(.127),V(0,.156,0),4.5,torso,r.head.getWorldPosition(V()));
   for(const a of r.arms){const upper=add(a.a,cap(.078,.065),V(0,-.145,0),2.4,torso,a.a.getWorldPosition(V()));const lower=add(a.b,cap(.064,.052),V(0,-.125,0),1.6,upper,a.b.getWorldPosition(V()));add(a.h,box(.060,.08,.032),V(0,-.075,0),.55,lower,a.h.getWorldPosition(V()))}
   for(const l of r.legs){const hip=r.pelvis.localToWorld(V(l.s*.137,0,0)),thigh=add(l.thigh,cap(.118,.082),V(0,.21,0),6.4,pelvis,hip),shin=add(l.shin,cap(.123,.066),V(0,.21,0),3.5,thigh,l.thigh.getWorldPosition(V()));add(l.foot,box(.071,.045,.12),V(0,-.028,.034),1,shin,l.foot.getWorldPosition(V()))}
   torso.b.applyImpulse(shove,true);
  }
- function sync(){for(const p of parts)writeWorld(p.g,vec(p.b.translation()),quat(p.b.rotation()))}
- function stop(){sync();for(const p of parts)world.removeRigidBody(p.b);parts=[];joints=[]}
- return {start,sync,stop,get active(){return !!parts.length},get speed(){return parts[0]?vec(parts[0].b.linvel()).length():0},get count(){return parts.length}};
+ function sync(dt=1/120){if(dt>0)limitJoints(dt);for(const p of parts)writeWorld(p.g,vec(p.b.translation()),quat(p.b.rotation()))}
+ function stop(){sync(0);for(const p of parts)world.removeRigidBody(p.b);parts=[];joints=[]}
+ return {start,sync,stop,get active(){return !!parts.length},get speed(){let energy=0,mass=0;for(const p of parts){energy+=p.mass*(vec(p.b.linvel()).lengthSq()+.04*vec(p.b.angvel()).lengthSq());mass+=p.mass}return mass?Math.sqrt(energy/mass):0},get count(){return parts.length}};
 }
