@@ -53,6 +53,14 @@ jobs:
                           errors=[math.dist(a[:2],b[:2]) for a,b in zip(sockets['shaft_grip'],sockets['support_wrist'])]
                           print(clip,direction,'support grip max error',round(max(errors),2),'atlas px')
                           assert len(errors)==36
+              if name == 'elias':
+                  import math
+                  for clip in ('mine','mine_high','mine_low'):
+                      for direction,v in d['spritekiln']['animations'][clip]['directions'].items():
+                          assert len(v['frames'])==30
+                          sockets=v['sockets']
+                          assert len(sockets['drill_tip'])==30
+                          print(clip,direction,'drill grip max error',round(max(math.dist(a[:2],b[:2]) for a,b in zip(sockets['drill_grip'],sockets['support_wrist'])),2))
               assert im.width>=128 and im.height>=128 and im.mode=='RGBA'
           for name in ('cart','barrow','fixture','rock','timber','steelpost','rail'):
               p=Path('meeting-seam/assets')
