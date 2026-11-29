@@ -18,3 +18,6 @@
 
 ### v0.7 follow-up
 - Qualify a publicly redistributable detailed humanoid skeleton including finger bones and a true walking animation. The current CC0 channels are only secondary layers; slow walking is authored contact gait. Verify actual rendered gait and orientation-specific recoveries, add true foot contact telemetry and stress tests. Keep the minimal default interface.
+
+### v0.8 verification follow-up
+- Measure actual stance foot slip, upright time, gait continuity and joint anchor errors in browser; use failed checks to isolate the pose-assist controller and soft coupling. Current retarget is partial sagittal limb data from idle and run, not a full walking or get-up animation; continue qualifying true walk/turn/recovery clips with public redistribution permission. Preserve the optional materials and minimal controls.
