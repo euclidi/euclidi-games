@@ -15,7 +15,7 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 | [Chocolate Overload](chocolate-overload/README.md) | Development v0.3.0 — desktop/mobile smoke passed | [Spec](chocolate-overload/SPEC.md) · [Roadmap](chocolate-overload/ROADMAP.md) · [Status](chocolate-overload/STATUS.md) |
 | [Udder Descent](udder-descent/README.md) | Reconstructed development build | [Spec](udder-descent/SPEC.md) · [Roadmap](udder-descent/ROADMAP.md) · [Status](udder-descent/STATUS.md) |
 | [Earthbound — legacy route](earthbound/README.md) | Redirect to Udder Descent | [Spec](earthbound/SPEC.md) · [Roadmap](earthbound/ROADMAP.md) · [Status](earthbound/STATUS.md) |
-| [ECHO](echo/README.md) | Voice worlds v0.8.0 | [Spec](echo/SPEC.md) · [Roadmap](echo/ROADMAP.md) · [Status](echo/STATUS.md) |
+| [ECHO](echo/README.md) | Moved to [Euclidi Labs](https://euclidi.github.io/euclidi-labs/echo/); archived source | [Spec](echo/SPEC.md) · [Roadmap](echo/ROADMAP.md) · [Status](echo/STATUS.md) |
 | [Sector Zero](sector-zero/README.md) | Active — city simulation | [Spec](sector-zero/SPEC.md) · [Roadmap](sector-zero/ROADMAP.md) · [Status](sector-zero/STATUS.md) |
 | [Dummy Lab — W1.8](dummy-lab-w18/README.md) | Active — current catalog release | [Spec](dummy-lab-w18/SPEC.md) · [Roadmap](dummy-lab-w18/ROADMAP.md) · [Status](dummy-lab-w18/STATUS.md) |
 | [Dummy Lab — W1.7](dummy-lab/README.md) | Archived — predecessor to W1.8 | [Spec](dummy-lab/SPEC.md) · [Roadmap](dummy-lab/ROADMAP.md) · [Status](dummy-lab/STATUS.md) |
