@@ -1,0 +1,23 @@
+# Earthbound development status
+
+## 2026-11-28 — recovered development build
+
+The last in-chat source file was removed by workspace maintenance. The build was reconstructed from source and implementation steps recorded in the same conversation, with the original generated farm and sprite sheets recovered from the Library. The new repository build is not a byte-for-byte recovered copy. The miniature art, four cow poses, three pod/pilot poses, facing, tilt, fuel, beam and landing logic are included.
+
+## Verification
+
+- `node earthbound/tests/physics.cjs`: seven checks passed for initialization, thrust/fuel, steering/tilt/facing, beam collection, safe landing, hard landing and off-pad landing.
+- Browser smoke by direct interaction: page opened, start triggered live altitude/speed values, game over appeared after an uncontrolled fall, settings opened. A real gameplay frame was captured for the catalog cover. These were checks in the available cloud browser, not physical Android testing.
+- Unverified: sustained simultaneous multitouch, full hands-on beam-to-landing run, sound playback on user hardware, mobile layout across devices, and optional WebGL/Three.js rendering on the user's device. The browser could use the canvas fallback; no unsupported renderer performance claim is made.
+- The capture is from the local reconstruction on repository base d033217c96c4a3e2558302cf401b3b9700dcdb46, with the game.js SHA-256 recorded in `covers/manifest.json`.
+
+## Next
+
+Owner playtest is the next step. Treat the flight model as an approximation and tune it after feedback. Existing catalog-wide audit results are reported separately when run; no claim is made that unrelated games were tested.
+
+## Catalog audit at reconstruction
+
+- `python3 tools/check_catalog_returns.py`: Earthbound passed. Repository-wide result was incomplete because the checkout was sparse and unrelated game entries were absent locally.
+- `python3 tools/check_project_docs.py`: Earthbound was present with four documents; repository-wide audit could not be evaluated from the sparse checkout because unrelated game directories were absent.
+- `python3 tools/publish-covers.py --check`: Earthbound produced no error; 14 unrelated pre-existing catalog cover/route records failed. No unrelated games were modified.
+- `earthbound/tests/browser-smoke.mjs` is included for future automation; it was not run in this session. The browser interaction observations above were performed separately.

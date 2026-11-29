@@ -12,6 +12,7 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 
 | Project / release | Status | Documentation |
 |---|---|---|
+| [Earthbound](earthbound/README.md) | Reconstructed development build | [Spec](earthbound/SPEC.md) · [Roadmap](earthbound/ROADMAP.md) · [Status](earthbound/STATUS.md) |
 | [ECHO](echo/README.md) | Voice worlds v0.8.0 | [Spec](echo/SPEC.md) · [Roadmap](echo/ROADMAP.md) · [Status](echo/STATUS.md) |
 | [Sector Zero](sector-zero/README.md) | Active — city simulation | [Spec](sector-zero/SPEC.md) · [Roadmap](sector-zero/ROADMAP.md) · [Status](sector-zero/STATUS.md) |
 | [Dummy Lab — W1.8](dummy-lab-w18/README.md) | Active — current catalog release | [Spec](dummy-lab-w18/SPEC.md) · [Roadmap](dummy-lab-w18/ROADMAP.md) · [Status](dummy-lab-w18/STATUS.md) |
