@@ -9,3 +9,6 @@
 Validate actual sprite sheets and every storefront/interior on desktop and mobile. Extend unique character silhouettes, environmental storytelling, dynamic physical comedy, richer animations and business-specific interactions as playtesting warrants. Audit sound levels by listening and ensure browser performance across lower-end devices.
 
 - v0.8: source-library selection integrated; verify gameplay captures, mobile landscape controls and register toggle. Additional modern furniture and more varied silhouettes remain future quality work.
+
+### v0.9 corrective checkpoint
+Source-based reconstruction replaces v0.8's generic rectangle art. Pending actual visual review of rendered model orientation, proportions, collision and all room captures; audio listening and real-device performance remain manual playtest requirements. Continue expanding unique resident models, animated props and gameplay feedback based on owner feedback.

@@ -1,0 +1,66 @@
+[
+  {
+    "shop": "The Meat Market",
+    "id": 0,
+    "kind": "sort",
+    "entry": "pass",
+    "shift": "pass",
+    "wage": 28
+  },
+  {
+    "shop": "Stiff Competition",
+    "id": 1,
+    "kind": "timing",
+    "entry": "pass",
+    "shift": "pass",
+    "wage": 34
+  },
+  {
+    "shop": "Happy Endings",
+    "id": 2,
+    "kind": "sort",
+    "entry": "pass",
+    "shift": "pass",
+    "wage": 25
+  },
+  {
+    "shop": "Deep & Tight",
+    "id": 3,
+    "kind": "pressure",
+    "entry": "pass",
+    "shift": "pass",
+    "wage": 38
+  },
+  {
+    "shop": "The Morning Wood",
+    "id": 4,
+    "kind": "cargo",
+    "entry": "pass",
+    "shift": "pass",
+    "wage": 30
+  },
+  {
+    "shop": "The Wet Spot",
+    "id": 5,
+    "kind": "wash",
+    "entry": "pass",
+    "shift": "pass",
+    "wage": 29
+  },
+  {
+    "shop": "Well Hung",
+    "id": 6,
+    "kind": "timing",
+    "entry": "pass",
+    "shift": "pass",
+    "wage": 31
+  },
+  {
+    "shop": "The Thirst Trap",
+    "id": 7,
+    "kind": "sort",
+    "entry": "pass",
+    "shift": "pass",
+    "wage": 37
+  }
+]

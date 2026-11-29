@@ -1,0 +1,210 @@
+{
+  "version": "090",
+  "projectionDegrees": 40,
+  "modelSources": [
+    "car-kit/hatchback-sports",
+    "car-kit/sedan",
+    "car-kit/sedan-sports",
+    "car-kit/suv",
+    "car-kit/taxi",
+    "car-kit/van",
+    "city-kit-commercial/building-a",
+    "city-kit-commercial/building-c",
+    "city-kit-commercial/building-e",
+    "city-kit-commercial/building-g",
+    "city-kit-commercial/building-i",
+    "city-kit-commercial/building-k",
+    "city-kit-commercial/building-m",
+    "city-kit-commercial/building-n",
+    "city-kit-commercial/detail-awning-wide",
+    "food-kit/bacon-raw",
+    "food-kit/lemon",
+    "food-kit/meat-patty",
+    "food-kit/meat-raw",
+    "food-kit/meat-ribs",
+    "food-kit/meat-sausage",
+    "food-kit/soda-glass",
+    "furniture-kit/bathroomsinksquare",
+    "furniture-kit/beddouble",
+    "furniture-kit/bench",
+    "furniture-kit/benchcushion",
+    "furniture-kit/benchcushionlow",
+    "furniture-kit/bookcaseclosed",
+    "furniture-kit/bookcaseclosedwide",
+    "furniture-kit/bookcaseopen",
+    "furniture-kit/bookcaseopenlow",
+    "furniture-kit/cabinetbed",
+    "furniture-kit/cabinettelevision",
+    "furniture-kit/cardboardboxclosed",
+    "furniture-kit/cardboardboxopen",
+    "furniture-kit/computerscreen",
+    "furniture-kit/desk",
+    "furniture-kit/dryer",
+    "furniture-kit/kitchenbar",
+    "furniture-kit/kitchencabinet",
+    "furniture-kit/kitchencabinetdrawer",
+    "furniture-kit/kitchencoffeemachine",
+    "furniture-kit/kitchenfridgelarge",
+    "furniture-kit/kitchensink",
+    "furniture-kit/lampsquarefloor",
+    "furniture-kit/loungechair",
+    "furniture-kit/loungesofa",
+    "furniture-kit/pottedplant",
+    "furniture-kit/rugrectangle",
+    "mini-characters/character-female-a",
+    "mini-characters/character-female-b",
+    "mini-characters/character-female-c",
+    "mini-characters/character-female-d",
+    "mini-characters/character-female-e",
+    "mini-characters/character-female-f",
+    "mini-characters/character-male-a",
+    "mini-characters/character-male-b",
+    "mini-characters/character-male-c",
+    "mini-characters/character-male-d",
+    "mini-characters/character-male-e",
+    "mini-characters/character-male-f"
+  ],
+  "actors": {
+    "npc-0.png": {
+      "model": "character-male-a",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "npc-1.png": {
+      "model": "character-male-b",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "npc-2.png": {
+      "model": "character-female-a",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "npc-3.png": {
+      "model": "character-female-b",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "npc-4.png": {
+      "model": "character-male-c",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "npc-5.png": {
+      "model": "character-female-c",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "npc-6.png": {
+      "model": "character-male-d",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "npc-7.png": {
+      "model": "character-female-d",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "npc-8.png": {
+      "model": "character-female-e",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "npc-9.png": {
+      "model": "character-male-e",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "npc-10.png": {
+      "model": "character-male-f",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "npc-11.png": {
+      "model": "character-female-f",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "npc-12.png": {
+      "model": "character-male-b",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "npc-13.png": {
+      "model": "character-female-a",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "npc-14.png": {
+      "model": "character-female-c",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "npc-15.png": {
+      "model": "character-male-d",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "player-0.png": {
+      "model": "character-male-a",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "player-1.png": {
+      "model": "character-female-a",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "player-2.png": {
+      "model": "character-male-c",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "player-3.png": {
+      "model": "character-female-c",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "player-4.png": {
+      "model": "character-female-e",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    },
+    "player-5.png": {
+      "model": "character-male-f",
+      "idle": "idle",
+      "walk": "walk",
+      "walkDuration": 0.6666666865348816
+    }
+  },
+  "traffic": [
+    "sedan",
+    "taxi",
+    "hatchback-sports",
+    "suv",
+    "sedan-sports",
+    "van"
+  ],
+  "source": "assets/resource-library/foundations-3d/kenney-full/manifest.json"
+}
