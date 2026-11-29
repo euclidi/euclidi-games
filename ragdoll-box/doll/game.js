@@ -40,7 +40,7 @@ function step(){
  const grounded=major.some(p=>p.p[1]<=p.r+.018),footed=[limbs.L,limbs.R].some(L=>L.toe.p[1]<=L.toe.r+.035);
  if(!enabled||(!upright&&mode!=='recover')||(!grounded&&!footed&&mode!=='recover')||speed>2.5&&mode!=='recover'){
   if(mode!=='limp'&&mode!=='held'){fallTime=simTime;landedY=null;}
-  mode=held?'held':'limp';assist=0;settled=0;recoverTime=0;goal=null;walkSpeed=0;
+  if(mode!=='limp'||!enabled)settled=0;mode=held?'held':'limp';assist=0;recoverTime=0;goal=null;walkSpeed=0;
  }
  if(mode==='held'&&!held){mode='limp';settled=0;}
  if(mode==='limp'&&grounded){if(landedY===null)landedY=pelvis.p[1];else peakRebound=Math.max(peakRebound,pelvis.p[1]-landedY);}
