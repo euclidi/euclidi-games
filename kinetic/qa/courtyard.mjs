@@ -1,16 +1,17 @@
-import {Engine,Scene,Vector3,Color3,Color4,UniversalCamera,HemisphericLight,DirectionalLight,MeshBuilder,StandardMaterial,PhysicsAggregate,PhysicsShapeType,HavokPlugin,ImportMeshAsync,TransformNode,Quaternion,ShadowGenerator} from '@babylonjs/core';
+import {Engine,Scene,Vector3,Color3,Color4,UniversalCamera,HemisphericLight,DirectionalLight,MeshBuilder,StandardMaterial,PhysicsAggregate,PhysicsShapeType,HavokPlugin,ImportMeshAsync,TransformNode,Quaternion,ShadowGenerator,Ray} from '@babylonjs/core';
 import '@babylonjs/loaders/glTF';
 import HavokPhysics from '@babylonjs/havok';
+import {createEmbodiment} from '../src/embodiment.mjs';
 import {createMotion} from '../src/motion.mjs';
 import {createSession} from '../src/session.mjs';
 import {saveSession,loadSession} from '../src/storage.mjs';
 const $=id=>document.getElementById(id), canvas=$('view'), state={phase:'loading',errors:[],shots:0,hit:0,position:[0,0,0],camera:'first',assets:[]};window.kineticPlay=state;
-const lib='/assets/resource-library/foundations-3d/', models='/kinetic/qa/generated/models/';
+const lib=new URL(import.meta.env.PROD?'../assets/resource-library/foundations-3d/':'../../assets/resource-library/foundations-3d/',location.href).href, models=new URL('./generated/models/',location.href).href;
 const vec=(a)=>new Vector3(...a), arr=p=>[p.x,p.y,p.z], limit=(n,a,b)=>Math.max(a,Math.min(b,n));
 const session=createSession(), keys=new Set(), shots=new Map(), recoveries=new Map();
-let motion, velocity=Vector3.Zero();
+let motion, embodiment, velocity=Vector3.Zero(),cameraReady=false,poseFrame=null,marketSign;
 let engine,scene,cam,actor,body,bow,arrowTemplate,rockTemplate,heldStone,shadow,selected=null,origin='hunter',started=false,first=true,yaw=0,pitch=0,charge=0,charging=false,look=null,clock=0,notice='',noticeUntil=0;
-const targets=[], obstacles=[];
+const targets=[], obstacles=[],cameraObstacles=new Set();const marketPoint=new Vector3(-5,0,2);
 function tell(message){notice=message;noticeUntil=performance.now()+4500;$('notice').textContent=message}
 function material(name,color){const m=new StandardMaterial(name,scene);m.diffuseColor=Color3.FromHexString(color);m.specularColor=new Color3(.06,.06,.06);return m}
 function bounds(meshes){let min=new Vector3(Infinity,Infinity,Infinity),max=new Vector3(-Infinity,-Infinity,-Infinity);for(const m of meshes){if(!m.getTotalVertices())continue;m.computeWorldMatrix(true);const b=m.getBoundingInfo().boundingBox;min=Vector3.Minimize(min,b.minimumWorld);max=Vector3.Maximize(max,b.maximumWorld)}return {min,max,size:max.subtract(min),center:min.add(max).scale(.5)}}
@@ -39,10 +40,13 @@ function choose(type){
  if(!gear){tell('Equipment unavailable. Recover a thrown item or obtain supplies.');return false}
  selected=gear.uid;charging=false;charge=0;refresh();return true
 }
+function nearMarket(){return Math.hypot(actor.position.x-marketPoint.x,actor.position.z-marketPoint.z)<2.6}
+function marketSupply(){if(!nearMarket()){tell('Visit the market stall to resupply.');return}if(session.buySupply('arrow',3)){refresh();tell('Purchased three arrows')}else tell('Insufficient coins')}
+function marketWork(){if(!nearMarket()){tell('Visit the market stall for work.');return}if(session.work('delivery')){session.advance(60);refresh();tell('Delivery completed · 6 coins')}else tell('Work unavailable')}
 function refresh(){if(!started)return;const v=session.view(),item=v.character.inventory.find(x=>x.uid===selected),id=item?.type;
  $('gear').textContent=(id||'Unarmed')+' · Arrows '+(v.world.items.arrow||0)+' · Coins '+v.world.coins;
  const skill=id?v.character.skills[id]:null;$('progress').textContent=(id?'Level '+session.core.xpLevel(skill?.xp||0)+' · XP '+(skill?.xp||0):'Acquire a weapon to practice')+' · Hits '+state.hit;
- state.ammo=v.world.items.arrow||0;state.xp=v.character.skills.shortbow?.xp||0;state.stoneXP=v.character.skills.stone?.xp||0;state.selected=id||null;
+ $('life').textContent='Day '+(Math.floor(v.world.minute/1440)+1)+' · '+String(Math.floor(v.world.minute/60)%24).padStart(2,'0')+':'+String(v.world.minute%60).padStart(2,'0')+' · Hunger '+Math.round(v.world.hunger)+'%';state.coins=v.world.coins;state.ammo=v.world.items.arrow||0;state.xp=v.character.skills.shortbow?.xp||0;state.stoneXP=v.character.skills.stone?.xp||0;state.selected=id||null;
  $('draw').value=charge;bow?.pivot.setEnabled(id==='shortbow'&&item.available!==false);heldStone?.setEnabled(id==='stone'&&item.available!==false)
 }
 function startCharge(){if(!started||!selected||charging)return;charge=0;charging=true;}
@@ -63,7 +67,7 @@ function recover(){const near=[...recoveries].filter(([,p])=>Vector3.Distance(p.
  if(!near){tell('Move closer to a recoverable thrown stone.');return}
  if(session.recoverGear(near[1].item)){near[1].visual.dispose();recoveries.delete(near[0]);tell('Stone recovered');refresh()}
 }
-function switchCamera(){first=!first;state.camera=first?'first':'third';$('perspective').textContent=first?'Third person':'First person'}
+function switchCamera(){first=!first;cameraReady=false;state.camera=first?'first':'third';$('perspective').textContent=first?'Third person':'First person'}
 function update(dt){
  if(!started)return;
  const crouch=keys.has('c'),speed=crouch?1.6:keys.has('shift')?5.4:3.4,forward=new Vector3(Math.sin(yaw),0,Math.cos(yaw)),right=new Vector3(Math.cos(yaw),0,-Math.sin(yaw));
@@ -76,11 +80,16 @@ function update(dt){
  body.pivot.position.copyFrom(actor.position.subtract(new Vector3(0,.86,0)));body.pivot.rotation.y=yaw;body.pivot.setEnabled(!first);state.bodyPose=motion.pose();
  const eye=actor.position.add(new Vector3(0,.68,0)),d=direction();
  const side=new Vector3(Math.cos(yaw),0,-Math.sin(yaw));
- const desired=first?eye:eye.subtract(forward.scale(3.1)).add(side.scale(.82)).add(new Vector3(0,.8,0));cam.position.copyFrom(desired);cam.setTarget(eye.add(d.scale(9)));
+ const mobile=engine.getRenderWidth()/engine.getRenderHeight()<.9;
+ const focus=actor.position.add(new Vector3(0,.18,0));const desired=first?eye:focus.subtract(forward.scale(mobile?4.7:3.5)).add(side.scale(mobile?.35:.72)).add(new Vector3(0,mobile?1.25:1.2,0));
+ const rayDir=desired.subtract(focus);const rayLength=rayDir.length();if(!first){const hit=scene.pickWithRay(new Ray(focus,rayDir.normalize(),rayLength),m=>cameraObstacles.has(m));if(hit?.hit)desired.copyFrom(focus.add(rayDir.normalize().scale(Math.max(.45,hit.distance-.18))));}
+ if(!cameraReady||first)cam.position.copyFrom(desired);else cam.position.copyFrom(Vector3.Lerp(cam.position,desired,1-Math.exp(-dt*15)));cameraReady=true;
+ cam.setTarget(first?eye.add(d.scale(9)):focus.add(forward.scale(mobile?1.2:2.3)).add(new Vector3(0,.32+pitch*1.1,0)));
  const grip=first?eye.add(d.scale(.72)).subtract(side.scale(.28)).add(new Vector3(0,-.36,0)):body.pivot.position.add(new Vector3(0,1.15,0)).add(forward.scale(.27)).subtract(side.scale(.34));
+ poseFrame={active:state.selected==='shortbow',aim:charging&&!first,leftGoal:body.pivot.position.add(new Vector3(0,1.30,0)).add(forward.scale(.43)).subtract(side.scale(.23)),rightGoal:body.pivot.position.add(new Vector3(0,1.39,0)).add(forward.scale(.08)).add(side.scale(.15)),visible:!first};
  bow.pivot.position.copyFrom(grip);bow.pivot.rotationQuaternion=Quaternion.RotationYawPitchRoll(yaw,-pitch,0).multiply(fromAxis(bow.axis,Vector3.Up()));
  heldStone.position.copyFrom(first?eye.add(d.scale(.6)).add(side.scale(.3)).add(new Vector3(0,-.4,0)):body.pivot.position.add(new Vector3(0,1,0)).add(side.scale(.32)));
- if(charging){charge=limit(charge+dt/1.0,0,1);$('draw').value=charge}state.charge=charge;
+ if(charging){charge=limit(charge+dt/1.0,0,1);$('draw').value=charge}state.charge=charge;state.nearMarket=nearMarket();$('market').hidden=!state.nearMarket;
  const completed=session.update(dt,{ground:0,targets:[...targets,...obstacles]});
  for(const p of session.liveShots()){const a=shots.get(p.id);if(a){a.visual.position.copyFrom(vec(p.position));if(a.kind==='shortbow')a.visual.rotationQuaternion=fromAxis(a.axis,vec(p.velocity).normalize())}}
  for(const r of completed){const a=shots.get(r.id),sample=r.samples.at(-1);if(a&&sample){a.visual.position.copyFrom(vec(sample.p));if(a.kind==='stone')recoveries.set(r.id,a);else{a.visual.dispose()}}shots.delete(r.id);const hit=r.events.find(e=>e.kind==='target');if(hit){state.hit++;tell('Target struck · +'+(r.xp?.specialization||0)+' XP')}else tell('Miss · adjust aim and timing');state.lastImpact=hit?.target||'miss';refresh()}
@@ -96,7 +105,7 @@ async function init(){
  const ground=MeshBuilder.CreateGround('courtyard surface',{width:22,height:26},scene);ground.position.z=6;ground.material=material('packed earth','#82755d');ground.receiveShadows=true;ground.checkCollisions=true;const slab=MeshBuilder.CreateBox('courtyard collision slab',{width:22,depth:26,height:.5},scene);slab.position.set(0,-.25,6);slab.isVisible=false;slab.computeWorldMatrix(true);new PhysicsAggregate(slab,PhysicsShapeType.BOX,{mass:0},scene);
  actor=MeshBuilder.CreateBox('hidden collision hull',{width:.65,height:1.72,depth:.65},scene);actor.isVisible=false;actor.position.set(0,.86,0);actor.ellipsoid=new Vector3(.325,.86,.325);actor.ellipsoidOffset=Vector3.Zero();
  const ual=lib+'quaternius/animation-libraries/';
- body=await model('quaternius-female-mannequin',ual+'v2/Mannequin_F.glb',1.72);
+ body=await model('quaternius-female-mannequin',ual+'v2/Mannequin_F.glb',1.72);embodiment=createEmbodiment(body,scene);state.rig=embodiment.rig;
  for(const g of body.animations)g.stop();motion=await createMotion(scene,body,ual);state.motionAudit=motion.audit;
  bow=await model('bow',lib+'fps-and-archery/kaykit/Assets/gltf/bow_withString.gltf',1.05,{centered:true,axisFit:true});
  arrowTemplate=await model('arrow-template',lib+'fps-and-archery/kaykit/Assets/gltf/arrow_bow.gltf',.65,{centered:true,axisFit:true});arrowTemplate.pivot.setEnabled(false);
@@ -104,13 +113,17 @@ async function init(){
  // Checked-in model assets, not generated substitutes. The courtyard is an integration environment, not the final town.
  const barrel=await model('practice-barrel',models+'food-kit/barrel.glb',1.7);place(barrel,0,6);physicalObstacle(barrel,{score:true,bounce:0,id:'practice-barrel'});
  for(const [x,z,h] of [[-4,10,1.4],[4,12,1.4]]){const m=await model('barrel-'+x,models+'food-kit/barrel.glb',h);place(m,x,z);physicalObstacle(m,{score:true,bounce:0,id:'barrel-'+x})}
- for(const [x,z,rot] of [[-7,10,Math.PI/2],[7,10,Math.PI/2],[-3.2,15,0],[3.2,15,0]]){const m=await model('castle-wall-'+x+'-'+z,models+'castle-kit/wall.glb',3.7);place(m,x,z,0,rot);for(const mesh of m.mesh)mesh.checkCollisions=true;}
+ for(const [x,z,rot] of [[-7,10,Math.PI/2],[7,10,Math.PI/2],[-3.2,15,0],[3.2,15,0]]){const m=await model('castle-wall-'+x+'-'+z,models+'castle-kit/wall.glb',3.7);place(m,x,z,0,rot);for(const mesh of m.mesh){mesh.checkCollisions=true;cameraObstacles.add(mesh)}}
  for(const [x,z] of [[-7,-2],[7,-2],[-7,15],[7,16]]){const m=await model('tree-'+x+'-'+z,models+'nature-kit/tree-default.glb',4.2);place(m,x,z)}
  for(const [x,z] of [[-6,16],[6,16]]){const m=await model('tower-'+x,models+'castle-kit/tower-square.glb',5);place(m,x,z)}
+ const gate=await model('gate',models+'castle-kit/gate.glb',3.5);place(gate,0,15);
+ for(const [x,z] of [[-6,2],[-5,3.5],[-6,4]]){const m=await model('market-crate-'+x+'-'+z,models+'food-kit/barrel.glb',.8);place(m,x,z);physicalObstacle(m);for(const mesh of m.mesh)cameraObstacles.add(mesh);}
+ const apple=await model('market-produce',models+'food-kit/apple.glb',.22,{axisFit:true});place(apple,-6,2,.8);
+ scene.onAfterAnimationsObservable.add(()=>{if(!started||!poseFrame)return;const p=embodiment.update(poseFrame);if(!first){bow.pivot.position.copyFrom(p.left);heldStone.position.copyFrom(p.right);}state.ik={left:p.left.asArray(),right:p.right.asArray(),error:p.error,sleeves:p.sleeves};});
  state.phase='ready';$('start').showModal();engine.runRenderLoop(()=>{const dt=Math.min(.05,engine.getDeltaTime()/1000);update(dt);scene.render()});addEventListener('resize',()=>engine.resize());
 }
 $('begin').onclick=()=>{origin=$('origin').value;session.begin(origin);started=true;selected=null;const firstGear=session.view().character.inventory[0];if(firstGear)choose(firstGear.type);else refresh();$('start').close();state.phase='playing';tell('Training courtyard — internal build');canvas.focus()};
-$('bow').onclick=()=>choose('shortbow');$('stone').onclick=()=>choose('stone');$('perspective').onclick=switchCamera;$('recover').onclick=recover;
+$('buyArrows').onclick=marketSupply;$('delivery').onclick=marketWork;$('bow').onclick=()=>choose('shortbow');$('stone').onclick=()=>choose('stone');$('perspective').onclick=switchCamera;$('recover').onclick=recover;
 $('save').onclick=async()=>{try{await saveSession('courtyard',session);tell('Character saved')}catch(e){tell(e.message)}};
 $('load').onclick=async()=>{try{if(shots.size){tell('Finish the current shot first');return}const v=await loadSession('courtyard',session);if(!v){tell('No save');return}for(const r of recoveries.values())r.visual.dispose();recoveries.clear();selected=v.character.inventory.find(x=>x.available!==false)?.uid||null;refresh();tell('Character loaded')}catch(e){tell(e.message)}};
 addEventListener('keydown',e=>{if(!started||e.target?.tagName==='SELECT')return;const k=e.key.toLowerCase();if(['w','a','s','d',' ','v','e','shift','c'].includes(k))e.preventDefault();keys.add(k);if(k===' '&&!e.repeat)startCharge();if(k==='v'&&!e.repeat)switchCamera();if(k==='e'&&!e.repeat)recover()});

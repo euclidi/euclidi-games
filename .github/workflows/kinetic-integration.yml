@@ -40,6 +40,11 @@ jobs:
           npm run qa:gameplay || gameplay_rc=$?
           echo "Runtime exit: $runtime_rc; gameplay exit: $gameplay_rc"
           test "$runtime_rc" -eq 0 && test "$gameplay_rc" -eq 0
+      - run: npm run build:release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kinetic-static-release
+          path: kinetic/release/kinetic/
       - uses: actions/upload-artifact@v4
         if: always()
         with:
