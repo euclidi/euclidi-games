@@ -88,7 +88,7 @@
           for(let k=1;k<=4;k++)points.push({x:q.x+dx*k/4,y:q.y+dy*k/4});
         }
       }
-      if(points.length>1)snake(points,s.head.a,{...s,bolus:[],capture:null},{...c,species:"grass",pattern:"diamond",reduced:true});
+      if(points.length>1)snake(points,s.head.a,{...s,bolus:[],capture:null},{...c,species:"grass",pattern:"diamond",reduced:true,gridArt:true});
       return;
     }
     const advanced=g.cfg.classicArt==="32-bit",pts=g.classic?g.s.cells.map(p=>({x:p.x*16+8,y:p.y*16+8})):g.visualBody().filter((_,i)=>i%3===0),radius=advanced?6.6:6;
@@ -159,11 +159,11 @@
   function snake(points,angle,s,c){
     if(points.length<2)return;
     const wrapping=c.boundary==="wrap",axis=(d,m)=>wrapping?(d>m/2?d-m:d< -m/2?d+m:d):d,wrap=(v,m)=>(v%m+m)%m;
-    const {width,hl,hw}=snakeDimensions(c.species);
+    const dims=snakeDimensions(c.species),{width,hw}=dims,hl=c.gridArt?Math.min(6.5,dims.hl):dims.hl;
     const h=points[0],co=Math.cos(angle),si=Math.sin(angle),viper=c.species==="viper";
     let total=0,seg=[];
     for(let i=1;i<points.length;i++){let a=points[i-1],b=points[i],dx=axis(b.x-a.x,W),dy=axis(b.y-a.y,H),d=Math.hypot(dx,dy);if(d>.01&&d<40){seg.push({a,dx,dy,d,along:total});total+=d}}
-    const radius=z=>snakeRadius(c.species,z,total,s.bolus||[]);
+    const radius=z=>snakeRadius(c.species,z<0?z*dims.hl/hl:z,total,s.bolus||[]);
     const snout={x:h.x+co*hl,y:h.y+si*hl};
     seg.unshift({a:snout,dx:-co*hl,dy:-si*hl,d:hl,along:-hl});
     function plot(x,y,v){if(wrapping){x=wrap(x,W);y=wrap(y,H)}replace(x,y,v)}
