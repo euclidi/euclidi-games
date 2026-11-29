@@ -56,13 +56,16 @@ const massCenter=()=>{let sum=v(),m=0;for(const p of points){sum=add(sum,mul(p.p
 // Internal actuator distances. Each correction is an equal/opposite central
 // impulse analogue, so it cannot directly translate the center of mass.
 const motors=[];function motor(a,b,goal,force){const d=sub(b.p,a.p),l=len(d);if(l<1e-7)return;const w=a.inv+b.inv,dl=clamp((l-goal)/w,-force*DT*DT,force*DT*DT),f=mul(d,dl/l);a.p=add(a.p,mul(f,a.inv));b.p=sub(b.p,mul(f,b.inv));}
+// A contact-conditioned internal drive acts on two masses equally and oppositely.
+// It is a reduced point-mass approximation of a muscle/joint reaction, not a world-space pose spring.
+function drivePair(a,b,delta,force){const err=sub(delta,sub(b.p,a.p)),w=a.inv+b.inv,n=len(err);if(n<1e-6)return;const f=mul(err,Math.min(.055/w,force*DT*DT/n));a.p=sub(a.p,mul(f,a.inv));b.p=add(b.p,mul(f,b.inv));}
 function recoveryMotors(){
  const s=Object.values(limbs),up=unit(sub(chest.p,pelvis.p)),com=massCenter(),support=supports();
  // First flex elbows/knees and bring feet beneath the hips. Then extend
  // against existing floor contact; no absolute position or height targets.
  for(const L of s){
  const kneeRest=len(sub(L.h.rest,L.an.rest)),elbowRest=len(sub(L.sh.rest,L.wr.rest)),arm=L.up.length+L.fr.length,leg=L.th.length+L.ca.length;
- const tuck=recoveryStage==='tuck',bracePhase=recoveryStage==='brace',rise=recoveryStage==='rise';
+ const tuck=recoveryStage==='tuck'||recoveryStage==='sit',bracePhase=recoveryStage==='brace',rise=recoveryStage==='rise';
  motor(L.h,L.an,tuck?leg*.57:bracePhase?leg*.64:rise?leg*.93:kneeRest,220);
  motor(L.sh,L.wr,tuck?arm*.60:bracePhase?arm*.91:elbowRest,95);
  motor(pelvis,L.wr,tuck?.34:bracePhase?.41:len(sub(pelvis.rest,L.wr.rest)),110);
@@ -71,15 +74,37 @@ function recoveryMotors(){
  // Cross-body constraints resist limb crossing while keeping a free root.
  const O=L===s[0]?s[1]:s[0];motor(O.h,L.an,Math.hypot(tuck?leg*.57:bracePhase?leg*.64:leg*.95,.20),85);
  }
+ const horizontal=unit([up[0],0,up[2]]),forward=len(horizontal)>.1?mul(horizontal,-1):[Math.sin(heading),0,Math.cos(heading)];
+ const side=unit(cross([0,1,0],forward)),feet=s.filter(L=>floorTouch(L.toe)||floorTouch(L.an));
+ // Sit up from the fallen orientation by flexing at the supported hip.
+ if((recoveryStage==='tuck'||recoveryStage==='sit')&&floorTouch(pelvis)){
+   drivePair(pelvis,chest,add(mul(forward,-.08),[0,.28,0]),420);
+   drivePair(chest,neck,[0,.16,0],85);
+ }
+ if(recoveryStage==='brace'||recoveryStage==='rise'||recoveryStage==='balance'){
+   for(const [i,L] of s.entries()){
+     const sign=i===0?-1:1,ankle=L.an;
+     // Draw the feet under the hips by internal hip/knee effort, not by a floor anchor.
+     if(recoveryStage==='brace')drivePair(pelvis,ankle,add(add(mul(side,sign*.12),mul(forward,.11)),[0,-.30,0]),125);
+     if(feet.includes(L)){
+       const crouch=recoveryStage==='brace',desired=add(add(mul(side,-sign*.12),mul(forward,-.07)),[0,crouch?.36:.88,0]);
+       drivePair(ankle,pelvis,desired,crouch?230:450);
+     }
+     if(floorTouch(L.ha)&&recoveryStage==='brace')drivePair(L.ha,L.sh,[0,.32,0],125);
+   }
+   drivePair(pelvis,chest,[0,.29,0],210);
+   drivePair(chest,neck,[0,.16,0],80);
+ }
  if(recoveryStage==='rise'||recoveryStage==='balance'){for(const L of s){motor(L.sh,L.an,len(sub(L.sh.rest,L.an.rest)),175);motor(pelvis,L.sh,len(sub(pelvis.rest,L.sh.rest)),130);}}
 }
 function recoveryDecision(dt,upright,speed){
  stageAge+=dt;const support=supports(),feet=Object.values(limbs).filter(L=>floorTouch(L.toe)||floorTouch(L.an)),hands=Object.values(limbs).filter(L=>floorTouch(L.ha)||floorTouch(L.wr)),knees=Object.values(limbs).filter(L=>floorTouch(L.kn)),com=massCenter();
- if(recoveryStage==='tuck'&&stageAge>.75){recoveryStage='brace';stageAge=0;}
- else if(recoveryStage==='brace'&&stageAge>.35&&feet.length&&hands.length+knees.length>0){recoveryStage='rise';stageAge=0;}
+ if(recoveryStage==='tuck'&&stageAge>.75){recoveryStage='sit';stageAge=0;}
+ else if(recoveryStage==='sit'&&stageAge>.35&&chest.p[1]>pelvis.p[1]+.14){recoveryStage='brace';stageAge=0;}
+ else if(recoveryStage==='brace'&&stageAge>.55&&feet.length&&pelvis.p[1]>.30&&chest.p[1]>pelvis.p[1]+.12){recoveryStage='rise';stageAge=0;}
  else if(recoveryStage==='rise'&&upright&&feet.length&&speed<.55){recoveryStage='balance';stageAge=0;}
  else if(recoveryStage==='balance'&&stageAge>.40&&upright&&feet.length&&speed<.45){mode='idle';assist=0;rootX=clamp(pelvis.p[0],-1.8,1.8);autoAt=simTime+2;recoveryStage='none';}
- if(mode==='recover'&&(stageAge>3.5||recoverTime>9)){mode='limp';assist=0;settled=0;stun=simTime+1;recoveryStage='none';}
+ if(mode==='recover'&&(stageAge>4.5||recoverTime>14)){mode='limp';assist=0;settled=0;stun=simTime+1;recoveryStage='none';}
 }
 function selfCollision(){for(let i=0;i<major.length;i++)for(let j=i+1;j<major.length;j++){const a=major[i],b=major[j];if(adj.has([Math.min(a.i,b.i),Math.max(a.i,b.i)].join(':')))continue;if(len(sub(a.rest,b.rest))<(a.r+b.r)*1.05)continue;const d=sub(b.p,a.p),l=len(d),r=(a.r+b.r)*.87;if(l<r&&l>1e-6){const f=mul(d,(r-l)/(l*(a.inv+b.inv)));a.p=sub(a.p,mul(f,a.inv));b.p=add(b.p,mul(f,b.inv));}}}
 function step(){
