@@ -23,5 +23,7 @@ run.PROFILES["chocolate-overload"]={"route":"chocolate-overload/","ready":"!!win
 {"op":"expect","js":"!chocolateAudit.snapshot().paused"},
 {"op":"hold","key":"ArrowLeft","ms":650},
 {"op":"expect","js":"chocolateAudit.snapshot().x < 1.3"},
-{"op":"checkpoint","name":"movement","sample":"chocolateAudit.snapshot()"}]}
+{"op":"checkpoint","name":"movement","sample":"chocolateAudit.snapshot()"},
+{"op":"expect","js":"chocolateAudit.snapshot().puddles > 0 || chocolateAudit.snapshot().hit > 0","timeout":60000},
+{"op":"checkpoint","name":"frosting-interaction","sample":"chocolateAudit.snapshot()"}]}
 run.main()

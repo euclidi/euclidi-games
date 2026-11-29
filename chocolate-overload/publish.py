@@ -39,7 +39,7 @@ else:
     s=s.replace(anchor,card+anchor)
 index.write_text(s)
 status=root/"chocolate-overload"/"STATUS.md"
-status.write_text(status.read_text()+f"\nVerified CI run {run_id} for source {source}: desktop and mobile-emulated shared scenarios passed (65-joint skin, motion mapping, first catch, synthetic stick movement, work action, pause/resume); cover from actual desktop checkpoint. Catalog card generated; Pages request follows publication. Physical devices, all departments, animation fidelity and visual regression baseline remain unverified.\n")
+status.write_text(status.read_text()+f"\nVerified CI run {run_id} for source {source}: desktop and mobile-emulated shared scenarios passed (65-joint skin, motion mapping, first catch, synthetic stick movement, work action, pause/resume and frosting interaction); cover from actual desktop checkpoint. Catalog card generated; Pages request follows publication. Physical devices, all departments, animation fidelity and visual regression baseline remain unverified.\n")
 readme=root/"README.md";readme.write_text(readme.read_text().replace("Development source v0.3.0 — browser verification pending","Development v0.3.0 — desktop/mobile smoke passed"))
 # Audit the new card specifically; old pre-existing invalid covers are not silently repaired.
 import importlib.util
