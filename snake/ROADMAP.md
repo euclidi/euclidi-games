@@ -17,3 +17,7 @@
 ## 0.1.11 follow-up
 - Add browser screenshots and automated launch/device checks to the persistent regression suite; verify actual Pages release.
 - Improve full-body contact, vegetation occlusion, jaw articulation, and shelter routing; validate long-body performance. Finish higher-fidelity classic modes without conflating monochrome raster art with volumetric rendering.
+
+## 0.1.12 follow-up
+- Validate feeding presentation and collision visually in browser; improve full silhouette and contact solver, shelter navigation and animation.
+- Prioritize approved renderer migration and genuinely differentiated higher-fidelity classic styles. Verify public release and device performance.
