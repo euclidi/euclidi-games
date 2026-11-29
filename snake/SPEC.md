@@ -23,3 +23,6 @@ User requested complete removal of tilt, maximum aspect-preserving playfield, an
 ## Mode presentation and preview amendment
 
 Visual settings must have an on-LCD live preview. Classic has distinct segmented model, faint grid, vintage startup and retro music; organic survival has atmosphere, spatial proximity cues for prey, grass bend/recovery and directional contact shadows. No tilt; retain 3:2 fit. Original retro-inspired music and boot rather than copyrighted historical recordings.
+
+## Quality pursuit amendment
+Seamless snake anatomy, fading slither and prey footprints, natural idle and escape behavior, habitat-specific obstacles with matching collision, and distinct classic 8/16/32/64-bit and higher fidelity art directions. Keep original classic and core rules. Era names describe visual directions, not hardware emulation.
