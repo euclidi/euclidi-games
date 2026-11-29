@@ -1,5 +1,5 @@
 function run(model,game,audio){
- const api=new Function(model+";return {createGame,rockField,snakeDimensions,snakeRadius}")();
+ const api=new Function(model+";return {createGame,rockField,snakeDimensions,snakeRadius,snakeModeConfig}")();
  new Function(game);new Function(audio);
  const base={mode:"organic",movement:"organic",food:"prey",habitat:"grassland",growth:"biological",boundary:"wall",obstacles:0,speed:80,sensitivity:1,difficulty:"normal",species:"grass",pattern:"diamond",reduced:false,classicArt:"8-bit"};
  const tests=[];function check(name,v){if(!v)throw Error("FAIL "+name);tests.push(name)}
@@ -57,6 +57,12 @@ function run(model,game,audio){
  const flat=still.s.body.at(-1);check("tail sway preserved",maxSway>3);
  check("reduced motion straight tail",Math.abs(flat.y-still.s.head.y)<.01);
  check("tail finite",swim.s.body.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)));
+ const classicCfg=api.snakeModeConfig({...base,habitat:"desert",food:"prey"},"classic"),organicCfg=api.snakeModeConfig({...base,habitat:"arcade",food:"pellets"},"organic");
+ check("classic preview uses launch rules",classicCfg.movement==="grid"&&classicCfg.food==="pellets"&&classicCfg.habitat==="arcade");
+ check("organic preview uses launch rules",organicCfg.movement==="organic"&&organicCfg.food==="prey"&&organicCfg.habitat==="grassland");
+ check("custom preview preserves choices",api.snakeModeConfig({...base,habitat:"desert",food:"mixed"},"custom").food==="mixed");
+ let qslow=make({habitat:"arcade",boundary:"wrap",speed:45}),qfast=make({habitat:"arcade",boundary:"wrap",speed:90});for(let i=0;i<30;i++){qslow.step(1/120);qfast.step(1/120)}
+ check("muscle phase follows travel speed",Math.abs(qfast.s.travelPhase-2*qslow.s.travelPhase)<.001);
  return tests;
 }
 const fs=require("node:fs"),path=require("node:path");
