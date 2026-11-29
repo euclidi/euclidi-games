@@ -59,7 +59,7 @@
       else{put(p.x,p.y,ink);put(p.x+co-si,p.y+si+co,ink*.72);put(p.x+co+si,p.y+si-co,ink*.72);if(p.type==="lizard")put(p.x+co*2,p.y+si*2,ink*.65)}
     }
     for(const r of s.rocks){
-      if(style==="classic"&&c.movement==="grid"){for(let y=0;y<r.h;y++)for(let x=0;x<r.w;x++){let edge=x<2||y<2||x>=r.w-2||y>=r.h-2;let n=((x*19+y*43+r.x*7)^((x+y)*13))&15;put(r.x+x,r.y+y,edge?145:y<4?185:55+n*4)}continue}
+      if(c.mode==="classic"||c.movement==="grid"){for(let y=0;y<r.h;y++)for(let x=0;x<r.w;x++){let edge=x<2||y<2||x>=r.w-2||y>=r.h-2;let n=((x*19+y*43+r.x*7)^((x+y)*13))&15;put(r.x+x,r.y+y,edge?145:y<4?185:55+n*4)}continue}
       for(let y=r.y-4;y<=r.y+r.h+7;y++)for(let x=r.x-4;x<=r.x+r.w+7;x++)if(rockField(r,x-3,y-3)<1.05)put(x,y,44);
       for(let y=r.y-4;y<=r.y+r.h+4;y++)for(let x=r.x-4;x<=r.x+r.w+4;x++){
         const f=rockField(r,x,y);if(f>=1)continue;const lx=(x-r.x)/r.w,ly=(y-r.y)/r.h,n=((x*19+y*43+r.x*7)^((x+y)*13))&7;
