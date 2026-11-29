@@ -9,6 +9,14 @@ with tempfile.TemporaryDirectory() as tmp:
     for f in ['bootstrap.mjs','core.mjs']: shutil.copy(root/f,p/f)
     server=subprocess.Popen([sys.executable,'-m','http.server','8765','--bind','127.0.0.1','--directory',tmp],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     try:
+        import time, urllib.request
+        for attempt in range(50):
+            try:
+                urllib.request.urlopen('http://127.0.0.1:8765/',timeout=1).close()
+                break
+            except OSError:
+                time.sleep(.1)
+        else: raise RuntimeError('Local test server did not start')
         with sync_playwright() as pw:
             browser=pw.chromium.launch()
             page=browser.new_page(viewport={'width':390,'height':844})

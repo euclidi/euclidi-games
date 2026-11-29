@@ -13,13 +13,16 @@ permissions:
   contents: read
 jobs:
   launcher:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - run: node --test diablo-classic/core.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: pip install playwright==1.51.0 && python -m playwright install --with-deps chromium
       - run: python diablo-classic/browser-smoke.py
       - uses: actions/upload-artifact@v4
@@ -27,7 +30,7 @@ jobs:
           name: diablo-launcher-evidence
           path: diablo-classic/launcher-smoke.png
   wasm:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
