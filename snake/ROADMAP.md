@@ -5,3 +5,7 @@
 3. Replace arc-length guide/projection with validated specialized XPBD, anisotropic friction, broadphase and swept collision. Test stability, body-obstacle contact, wrap seams, long bodies, prey shelter behaviors and biological growth in both modes.
 4. Improve audio with organic samples/ambient beds and independent profile/music controls, remapping, IndexedDB and accessibility scaling, offline tests. Validate 120 Hz physics and desktop/mobile 60+ FPS.
 5. Complete scope acceptance against SPEC.md; iterate from playtesting. No automatic approval gates.
+
+## Quality pursuit priorities
+- Verify curved/wrapped anatomy and jaw animation, expanded terrain details and animal escape behavior.
+- Expand natural obstacles beyond boulders, add era-specific audio and richer classic presentation. Genuine 64-bit/modern volumetric styles remain pending; do not relabel a raster upscale as 3D.
