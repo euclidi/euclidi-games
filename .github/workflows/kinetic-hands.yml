@@ -1,0 +1,25 @@
+name: Kinetic Hands stage 1
+on:
+  push:
+    paths: ['kinetic-hands/**', '.github/workflows/kinetic-hands.yml']
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check kinetic-hands/game.mjs && node kinetic-hands/test.mjs && python3 tools/check_catalog_returns.py
+      - run: npm install --no-save @playwright/test && npx playwright install --with-deps chromium
+      - run: python3 -m http.server 8000 > /tmp/kinetic-server.log 2>&1 &
+      - run: npx playwright test kinetic-hands/browser.spec.mjs --workers=1 --timeout=150000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kinetic-hands-stage1-evidence
+          path: |
+            kinetic-hands-stage1.png
+            test-results/

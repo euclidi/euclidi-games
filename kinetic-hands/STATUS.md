@@ -1,0 +1,5 @@
+# Status — 2026-11-28 — 0.1.0-dev
+
+Initial Stage 1 implementation: original model and local animation/pistol assets; grid scene; skeletal track masking and weighted movement/aim; kinematic jump and virtual shot/reload; third-person, orbit and view-only first-person camera; inspector and touch controls; partial controller input. Source and motion math tests plus browser workflow supplied.
+
+Verification: repository asset names and female 65-joint GLTF metadata checked. Actual browser rendering, texture load, clip retargeting and deployment not independently verified at commit creation. CI evidence: https://github.com/euclidi/euclidi-games/actions/workflows/kinetic-hands.yml . No claims of polished visual fidelity. Grip transform is initial, no dedicated hand/foot IK, and camera-relative lateral/backward movement uses forward locomotion clips; first-person mode has no arms. Catalog card/cover pending actual screenshot. Direct route intended for development handoff.

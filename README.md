@@ -60,6 +60,8 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 
 | [Ballistics Lab](ballistics-lab/README.md) | Development 0.3 — Rust source and conditional publication workflow; deployment unverified | [Spec](ballistics-lab/SPEC.md) · [Roadmap](ballistics-lab/ROADMAP.md) · [Status](ballistics-lab/STATUS.md) |
 
+| [Kinetic Hands](kinetic-hands/README.md) | Stage 1 development — direct route; catalog cover pending | [Spec](kinetic-hands/SPEC.md) · [Roadmap](kinetic-hands/ROADMAP.md) · [Status](kinetic-hands/STATUS.md) |
+
 ## Development
 
 - [Reusable art and development resources](assets/resource-library/README.md)
