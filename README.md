@@ -68,6 +68,7 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 
 | [Harvest '96](harvest-96/README.md) | v0.5 — browser-tested development playtest | [Spec](harvest-96/SPEC.md) · [Roadmap](harvest-96/ROADMAP.md) · [Status](harvest-96/STATUS.md) |
 | [Ragdoll Box](ragdoll-box/README.md) | See project status | [Spec](ragdoll-box/SPEC.md) · [Roadmap](ragdoll-box/ROADMAP.md) · [Status](ragdoll-box/STATUS.md) |
+| [Ragdoll Box — Ball Joint Study](ragdoll-box/doll/README.md) | Experimental | [Spec](ragdoll-box/doll/SPEC.md) · [Roadmap](ragdoll-box/doll/ROADMAP.md) · [Status](ragdoll-box/doll/STATUS.md) |
 
 | [Diablo Classic](diablo-classic/README.md) | Source integration — WASM build and release unverified | [Spec](diablo-classic/SPEC.md) · [Roadmap](diablo-classic/ROADMAP.md) · [Status](diablo-classic/STATUS.md) |
 
