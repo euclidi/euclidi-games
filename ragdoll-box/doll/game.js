@@ -109,9 +109,9 @@ for(const l of links){if(!l.meshes.length)continue;const sample=new Map();for(co
  const m=parts[name],a=decode(m.v,Float32Array),best=dirs.map(()=>({score:-Infinity,p:null}));
  for(let i=0;i<a.length;i+=6){const x=a[i],y=a[i+1],z=a[i+2];for(let j=0;j<dirs.length;j++){const d=dirs[j],score=x*d[0]+y*d[1]+z*d[2];if(score>best[j].score)best[j]={score,p:[x,y,z]};}}
  for(const b of best)if(b.p){const rest=b.p,key=rest.map(x=>x.toFixed(5)).join(',');sample.set(key,{l,rest,t:clamp(dot(sub(rest,l.a.rest),l.rest)/Math.max(1e-8,l.length*l.length),0,1)});}
- }surfaces.push({l,samples:[...sample.values()]});}
+ }const samples=[...sample.values()];surfaces.push({l,samples,radius:Math.max(...samples.map(p=>len(sub(p.rest,l.a.rest))))});}
 let surfaceDepth=0,sweptHits=0,maxSurfaceDepth=0;
-function surfaceContacts(measure=false){let peak=0;for(const group of surfaces){const limits=[[-2.4,2.4],[0,2.5],[-.82,.82]],deep=Array.from({length:6},()=>({depth:0}));
+function surfaceContacts(measure=false){let peak=0;for(const group of surfaces){const a=group.l.a.p,r=group.radius;if(a[1]>r&&a[1]<2.5-r&&Math.abs(a[0])<2.4-r&&Math.abs(a[2])<.82-r)continue;const limits=[[-2.4,2.4],[0,2.5],[-.82,.82]],deep=Array.from({length:6},()=>({depth:0}));
  for(const p of group.samples){const q=proxyWorld(p);for(let i=0;i<3;i++){const lo=limits[i][0]-q[i],hi=q[i]-limits[i][1];if(lo>deep[2*i].depth)deep[2*i]={depth:lo,p,i,sign:1};if(hi>deep[2*i+1].depth)deep[2*i+1]={depth:hi,p,i,sign:-1};}}
  for(const h of deep){if(h.depth<=0)continue;peak=Math.max(peak,h.depth);if(measure)continue;const n=v();n[h.i]=h.sign;const weight=proxyWeight(h.p,n);if(weight<1e-9)continue;proxyMove(h.p,mul(n,Math.min(h.depth,.045)/weight));for(const node of [group.l.a,group.l.b]){if(h.i===1){if(h.sign>0)node.contact=true;else node.ceilingContact=true;}else node.wallContact[h.i]=-h.sign;}}
  }if(measure){surfaceDepth=peak;maxSurfaceDepth=Math.max(maxSurfaceDepth,peak);}}
@@ -129,7 +129,12 @@ function shellCollision(sweep=false){
  for(const [a,b] of proxyPairs){
   const dx=b.world[0]-a.world[0],dy=b.world[1]-a.world[1],dz=b.world[2]-a.world[2],radius=a.r+b.r;
   const dist2=dx*dx+dy*dy+dz*dz;
-  if(dist2>=radius*radius&&!sweep)continue;
+  if(dist2>=radius*radius){
+   if(!sweep||!a.oldWorld||!b.oldWorld)continue;
+   // Cheap relative swept AABB rejection avoids quadratic work on far pairs.
+   const ox=b.oldWorld[0]-a.oldWorld[0],oy=b.oldWorld[1]-a.oldWorld[1],oz=b.oldWorld[2]-a.oldWorld[2];
+   if((ox>radius&&dx>radius)||(ox<-radius&&dx<-radius)||(oy>radius&&dy>radius)||(oy<-radius&&dy<-radius)||(oz>radius&&dz>radius)||(oz<-radius&&dz<-radius))continue;
+  }
   const d=[dx,dy,dz],dist=Math.sqrt(dist2);let depth=radius-dist,normal=dist>1e-7?mul(d,1/dist):unit(sub(b.rest,a.rest));
   // Swept relative sphere collision. A separated pair that crosses during
   // this substep is restored to the entry side instead of the exit side.
