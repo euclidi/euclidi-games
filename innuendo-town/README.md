@@ -1,5 +1,5 @@
 # Innuendo Town
-A standalone top-down urban comedy sandbox for adult fictional characters. Development playtest build 0.9.
+A standalone top-down urban comedy sandbox for adult fictional characters. Development playtest build 0.10.
  
 Run from an HTTP server, not file://. The game uses Phaser 3.90 with native Arcade Physics, a vendored original 432×288 Kenney RPG Urban atlas, and separate simulation content. Controls: WASD/arrows, Shift, E; touch D-pad, ACT, and destination selection.
 
@@ -24,3 +24,6 @@ The original [Roguelike RPG Pack](https://kenney.nl/assets/roguelike-rpg-pack) a
 
 ## v0.9 presentation reconstruction
 The game now consumes local PNGs baked at native resolution from the shared Kenney commercial city, furniture, car and animated mini-character GLB library. Build-time Three.js is used only as an orthographic asset renderer; Phaser remains the shipped game engine. Four source archives are SHA-256/CRC verified by qa/prepare-art.py. Character frames sample actual idle/walk animation clips. The bake manifest records model and clip names. See [asset provenance](assets/reconstruction/CREDITS.md). The game-first viewport and optional field guide replace the permanently visible dashboard. All resident, economic, relationship, employment and save systems remain in place.
+
+## v0.10 spatial alignment
+Native browser text overlays replace baked store lettering and low-resolution world labels. Shared street and room plans drive rendered placement, static collisions, resident pathfinding and signage. Existing positions, business IDs, jobs, save schema and underlying asset families are retained.

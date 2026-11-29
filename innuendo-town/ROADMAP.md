@@ -12,3 +12,6 @@ Validate actual sprite sheets and every storefront/interior on desktop and mobil
 
 ### v0.9 corrective checkpoint
 Source-based reconstruction replaces v0.8's generic rectangle art. Pending actual visual review of rendered model orientation, proportions, collision and all room captures; audio listening and real-device performance remain manual playtest requirements. Continue expanding unique resident models, animated props and gameplay feedback based on owner feedback.
+
+### v0.10
+Verify native-resolution world text and street/fixture collision alignment across viewports. Capture all room and street compositions. Continue environmental identity, animation and audio polish based on owner feedback.
