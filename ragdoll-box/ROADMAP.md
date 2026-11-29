@@ -1,8 +1,8 @@
 # Ragdoll Box — roadmap
 
-## Current priority: v0.8.2 articulated release
+## Current priority: v0.8.4 articulated release
 - Verify the canonical route, model rendering, desktop/touch interactions and redirect from the former study URL.
-- Improve contact, inertia, gait, recovery, joint alignment and visual fidelity using the existing authored doll. Resolve side-fall recovery retries and proxy penetration. Evaluate a physically rigorous articulated rigid-body implementation before a consequential solver change.
+- Validate v0.8.4 force-limited grip and shell contact in rendered throws; improve true rotational inertia, continuous collision detection, gait, recovery and joint alignment using the existing authored doll. Resolve side-fall recovery retries and proxy penetration. Evaluate a physically rigorous articulated rigid-body implementation before a consequential solver change.
 - Capture a genuine current gameplay cover; the catalog currently retains the historical cover.
 
 ## Historical mannequin roadmap (retained for reference)
