@@ -22,7 +22,14 @@ async function boot(){
  appearance();select.onchange=()=>play(select.value);document.querySelector('#seams').onclick=()=>{filled=!filled;appearance();};document.querySelector('#pause').onclick=e=>{paused=!paused;e.currentTarget.textContent=paused?'Play':'Pause';};document.querySelector('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
  play(result.animations.find(c=>c.name==='Idle_Loop')?.name||result.animations[0]?.name);
  document.querySelector('#detail').textContent=seams.seams.length+' joint fillers · '+result.animations.length+' native clips'+(seams.missing.length?' · '+seams.missing.length+' unmatched joints':'');
- status.hidden=true;let last=0;window.ragdollSeams={get metrics(){return {clips:result.animations.length,active:select.value,fillers:seams.seams.length,missing:seams.missing,fitSamples:seams.seams.map(s=>({joint:s.name,samples:s.fitSamples,radius:s.radius})),finite:seams.seams.every(s=>s.mesh.geometry.attributes.position.array.every(Number.isFinite)),filled};}};
+ status.hidden=true;let last=0;
+ function snapshot(){let invalidBones=[];model.traverse(o=>{if(o.isBone&&!o.matrixWorld.elements.every(Number.isFinite))invalidBones.push(o.name);});return {invalidBones,invalidFillers:seams.seams.filter(s=>!s.valid).map(s=>s.name),resolved:seams.seams.length};}
+ function seek(name,fraction=.5){const clip=result.animations.find(c=>c.name===name);if(!clip)throw Error('Unknown native clip '+name);mixer.stopAllAction();active=mixer.clipAction(clip);active.reset().setLoop(T.LoopOnce,1).setEffectiveWeight(1).setEffectiveTimeScale(1);active.clampWhenFinished=true;active.play();active.time=clip.duration*Math.max(0,Math.min(.999,fraction));mixer.update(0);model.updateMatrixWorld(true);seams.update();select.value=name;renderer.render(scene,camera);return snapshot();}
+ window.ragdollSeams={
+  get metrics(){return {clips:result.animations.length,clipNames:result.animations.map(c=>c.name),active:select.value,bones:seams.bones,fillers:seams.seams.length,missing:seams.missing,fitSamples:seams.seams.map(s=>({joint:s.name,samples:s.fitSamples,radius:s.radius,startRadius:s.r0,endRadius:s.r1})),finite:seams.seams.every(s=>s.valid),filled};},
+  inspect(name,fraction=.5,withFillers=true){paused=true;filled=withFillers;appearance();return seek(name,fraction);},
+  sweep(){const original=select.value,wasPaused=paused,rows=[];paused=true;for(const clip of result.animations)for(const t of [0,.25,.5,.75,.99])rows.push({clip:clip.name,t,...seek(clip.name,t)});seek(original,0);paused=wasPaused;return {rows,missing:seams.missing,bones:seams.bones};}
+ };
  function loop(now){requestAnimationFrame(loop);const dt=last?Math.min(.05,(now-last)/1000):0;last=now;if(!paused)mixer.update(dt);model.updateMatrixWorld(true);if(filled)seams.update();controls.update();renderer.render(scene,camera);}requestAnimationFrame(loop);
 }
 boot().catch(e=>{console.error(e);status.textContent='Unable to load native mannequin: '+e.message;});
