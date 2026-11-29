@@ -9,3 +9,7 @@
 ## Quality pursuit priorities
 - Verify curved/wrapped anatomy and jaw animation, expanded terrain details and animal escape behavior.
 - Expand natural obstacles beyond boulders, add era-specific audio and richer classic presentation. Genuine 64-bit/modern volumetric styles remain pending; do not relabel a raster upscale as 3D.
+
+## 0.1.10 follow-up
+- Validate full silhouette contact and browser/device behavior; expand prey shelter state, obstacle interaction, jaw articulation and locomotion.
+- Develop genuine 64-bit and modern visual modes under an approved rendering architecture; retain 8/16/32-bit gameplay and distinct presentation. Finish UI/accessibility/audio verification.
