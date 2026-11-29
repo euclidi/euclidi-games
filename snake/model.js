@@ -89,7 +89,7 @@ function createGame(cfg, seed=123456, saved=null) {
   function mark(x,y,a,type){if(cfg.habitat==="arcade"||solid(x,y,0))return;s.marks.push({x,y,a,type,born:s.age});if(s.marks.length>580)s.marks.splice(0,s.marks.length-580)}
   function emit(e){s.event=e}
   function die(reason){s.dead=reason;emit("death")}
-  function eat(i){let f=s.food[i];if(!f)return;s.food.splice(i,1);s.capture={x:f.x,y:f.y,type:f.type,age:0,a:f.a||0};const prey=f.type!=="pellet",amount=prey?2:1;s.score+=prey?25:10;s.caught++;s.hunger=clamp(s.hunger+(prey?30:12),0,100);s.bolus.push({age:0,size:prey?1:.35});if(classic)s.pending+=amount;else s.goal+=amount*12;if(cfg.growth==="instant"&&!classic)s.length=s.goal;emit(prey?"prey":"eat");newFood()}
+  function eat(i){let f=s.food[i];if(!f)return;s.food.splice(i,1);s.capture={x:f.x,y:f.y,type:f.type,age:0,a:f.a||0,frame:f.frame||0};const prey=f.type!=="pellet",amount=prey?2:1;s.score+=prey?25:10;s.caught++;s.hunger=clamp(s.hunger+(prey?30:12),0,100);s.bolus.push({age:0,size:prey?1:.35});if(classic)s.pending+=amount;else s.goal+=amount*12;if(cfg.growth==="instant"&&!classic)s.length=s.goal;emit(prey?"prey":"eat");newFood()}
   function steer(x,y){if(Math.hypot(x,y)<.15)return;if(classic){let d=Math.abs(x)>Math.abs(y)?{x:Math.sign(x),y:0}:{x:0,y:Math.sign(y)},last=s.queue.at(-1)||s.dir;if(d.x===-last.x&&d.y===-last.y||d.x===last.x&&d.y===last.y)return;if(s.queue.length<2)s.queue.push(d)}else{s.target=Math.atan2(y,x)}}
   function preyStep(dt){
     const difficulty=cfg.difficulty==="easy"?.75:cfg.difficulty==="hard"?1.25:1;
@@ -100,6 +100,9 @@ function createGame(cfg, seed=123456, saved=null) {
       let desired=f.a;
       if(!classic){
         f.hideLeft=Math.max(0,(f.hideLeft||0)-dt);
+        f.shelterTTL=Math.max(0,(f.shelterTTL||0)-dt);
+        if(f.type==="frog"||f.shelterTTL===0&&f.shelter&&!f.shelter.legacy&&f.shelterTTLInitialized)f.shelter=null;
+        if(f.shelter&&!f.shelterTTLInitialized){f.shelterTTL=3;f.shelterTTLInitialized=true;}
         if(d<32){f.hideLeft=0;f.shelter=null}
         if(f.shelter&&distance(f,f.shelter)<6&&d>38&&f.type!=="frog"){
           f.hideLeft=Math.max(f.hideLeft,.9+(f.type==="mouse"?.55:0));f.shelter=null;f.v=0;
@@ -113,7 +116,7 @@ function createGame(cfg, seed=123456, saved=null) {
         desired=best?away+delta(Math.atan2(axisDelta(best.y-f.y,H),axisDelta(best.x-f.x,W)),away)*.62:away;
         if(!classic){
           if(f.shelter&&(distance(f,f.shelter)>65||distance(f.shelter,s.head)<d-4||solid(f.shelter.x,f.shelter.y,5)))f.shelter=null;
-          if(!f.shelter&&best&&!solid(best.x,best.y,5))f.shelter={x:best.x,y:best.y};
+          if(f.type!=="frog"&&!f.shelter&&best&&!solid(best.x,best.y,5)){f.shelter={x:best.x,y:best.y};f.shelterTTL=3;f.shelterTTLInitialized=true;}
           if(f.shelter&&d>40)desired=Math.atan2(axisDelta(f.shelter.y-f.y,H),axisDelta(f.shelter.x-f.x,W));
           // A stable side preference prevents frame-to-frame indecision and permits evasive turns.
           if(!f.escapeSide)f.escapeSide=((Math.floor(f.x)+Math.floor(f.y))%2?1:-1);
@@ -151,17 +154,19 @@ function createGame(cfg, seed=123456, saved=null) {
       if(resting){desired=f.a;if(hiding){f.v=0;continue}}
       let chosen=desired,best=-Infinity;
       for(const offset of [0,.4,-.4,.8,-.8,1.2,-1.2,1.7,-1.7,2.3,-2.3,Math.PI]){
-        const a=desired+offset,co=Math.cos(a),si=Math.sin(a),x=f.x+co*12,y=f.y+si*12;
-        if(x<8||x>W-8||y<8||y>H-8||solid(x,y,4)||solid(f.x+co*6,f.y+si*6,4))continue;
-        const fx=f.x+co*28,fy=f.y+si*28,clear=fx>=8&&fx<=W-8&&fy>=8&&fy<=H-8&&!solid(fx,fy,4);
+        const a=desired+offset,co=Math.cos(a),si=Math.sin(a);
+        const free=(dist)=>{let x=f.x+co*dist,y=f.y+si*dist;if(cfg.boundary==="wrap"){x=wrap(x,W);y=wrap(y,H)}else if(x<8||x>W-8||y<8||y>H-8)return false;return !solid(x,y,4)};
+        if(!free(6)||!free(12))continue;
+        const clear=free(20)&&free(28);
         const away=Math.atan2(axisDelta(f.y-s.head.y,H),axisDelta(f.x-s.head.x,W));
-        const merit=-Math.abs(offset)*.7+(clear?.58:0)+(fear?Math.cos(delta(a,away))*.85+.06*Math.sign(offset)*(f.escapeSide||1):0);
+        const merit=-Math.abs(offset)*.7+(clear?.58:0)+(fear?Math.cos(delta(a,away))*(f.shelter&&d>40?.25:.85)+.06*Math.sign(offset)*(f.escapeSide||1):0);
         if(merit>best){best=merit;chosen=a}
       }
       f.a+=clamp(delta(chosen,f.a),-turn*dt,turn*dt);
       f.v=(f.v||0)+(speed-(f.v||0))*Math.min(1,dt*18);
       let x=f.x+Math.cos(f.a)*f.v*dt,y=f.y+Math.sin(f.a)*f.v*dt;
-      if(x<8||x>W-8||y<8||y>H-8||solid(x,y,4)){f.v=0;f.a+=clamp(delta(chosen,f.a),-dt*10,dt*10);continue}
+      if(cfg.boundary==="wrap"){x=wrap(x,W);y=wrap(y,H)}
+      if((cfg.boundary!=="wrap"&&(x<8||x>W-8||y<8||y>H-8))||solid(x,y,4)){f.v=0;f.a+=clamp(delta(chosen,f.a),-dt*10,dt*10);continue}
       const oldFrame=f.frame||0;f.x=x;f.y=y;f.frame=oldFrame+dt*f.v/3.8;
       if(!resting&&f.v>8&&Math.floor(f.frame/2)!==Math.floor(oldFrame/2)){
         const side=Math.floor(f.frame/2)%2?1:-1,off=frog?4:lizard?3:2.5;
@@ -197,8 +202,11 @@ function createGame(cfg, seed=123456, saved=null) {
       if(d>150){last=p;continue}
       while(d>0&&along+d>=want&&body.length<count){
         let t=(want-along)/d,px=last.x+dx*t,py=last.y+dy*t;
-        const w=cfg.reduced?0:Math.sin(s.age*8-body.length*.52)*Math.min(2.8,body.length*.29),a=Math.atan2(dy,dx);
-        body.push(place(px+Math.sin(a)*w,py-Math.cos(a)*w));want+=5;
+        const w=cfg.reduced?0:Math.sin(s.age*8-body.length*.52)*Math.min(2.8,body.length*.29),a=Math.atan2(dy,dx),r=snakeRadius(cfg.species,want,s.length,s.bolus);
+        // Suppress decorative muscle displacement into solid terrain; preserve the actual trail.
+        let q=place(px+Math.sin(a)*w,py-Math.cos(a)*w);
+        if(solid(q.x,q.y,r*.8))q=place(px,py);
+        body.push(q);want+=5;
       }
       along+=d;last=p;
     }
@@ -212,12 +220,15 @@ function createGame(cfg, seed=123456, saved=null) {
       const p=body[i],rad=snakeRadius(cfg.species,i*5,s.length,s.bolus);
       if(i>=8&&distance(p,mouth)<rad+dimensions.width*.56){die("Self collision");return}
       if(solid(p.x,p.y,rad*.82))injury=true;
+      const prev=body[i-1],mid=place(prev.x+axis(p.x-prev.x,W)*.5,prev.y+axis(p.y-prev.y,H)*.5),mr=snakeRadius(cfg.species,(i-.5)*5,s.length,s.bolus);
+      if(solid(mid.x,mid.y,mr*.82))injury=true;
+      if(cfg.boundary!=="wrap"&&(p.x-rad<0||p.y-rad<0||p.x+rad>W||p.y+rad>H))injury=true;
     }
     if(injury){s.health-=dt*14;if(s.health<=0){die("Body injury");return}}
-    const fi=s.food.findIndex(f=>distance(f,mouth)<(f.type==="pellet"?7:9)&&(f.z||0)<5);if(fi>=0)eat(fi);
+    const fi=s.capture&&s.capture.age<.34?-1:s.food.findIndex(f=>distance(f,mouth)<(f.type==="pellet"?7:9)&&(f.z||0)<5);if(fi>=0)eat(fi);
     if(cfg.mode!=="classic"){s.hunger=Math.max(0,s.hunger-dt*(cfg.difficulty==="hard"?2.1:cfg.difficulty==="easy"?.65:1.15));if(s.hunger===0){s.health-=dt*5;if(s.health<=0)die("Starvation")}}
   }
-  function step(dt){if(s.dead)return;s.age+=dt;if(s.marks.length&&s.age-s.marks[0].born>10)s.marks=s.marks.filter(p=>s.age-p.born<=10);if(s.capture){s.capture.age+=dt;if(s.capture.age>.48)s.capture=null;}s.bolus=s.bolus.filter(b=>(b.age+=dt)<15);preyStep(dt);if(classic){s.acc+=dt;let period=gridPeriod();while(s.acc>=period&&!s.dead){s.acc-=period;gridStep()}if(!s.dead){let fi=s.food.findIndex(f=>Math.floor(f.x/C)===s.cells[0].x&&Math.floor(f.y/C)===s.cells[0].y);if(fi>=0)eat(fi)}}else{organicStep(dt);grassClock+=dt;if(grassClock>=1/30){if(cfg.habitat==="grassland"||cfg.habitat==="wetlands")s.grassContact=bendGrass(s.plants,s.body,s.food,grassClock);grassClock=0}}}
+  function step(dt){if(s.dead)return;s.age+=dt;if(s.marks.length&&s.age-s.marks[0].born>10)s.marks=s.marks.filter(p=>s.age-p.born<=10);if(s.capture){s.capture.age+=dt;if(s.capture.age>.55)s.capture=null;}s.bolus=s.bolus.filter(b=>(b.age+=dt)<15);preyStep(dt);if(classic){s.acc+=dt;let period=gridPeriod();while(s.acc>=period&&!s.dead){s.acc-=period;gridStep()}if(!s.dead){let fi=s.food.findIndex(f=>Math.floor(f.x/C)===s.cells[0].x&&Math.floor(f.y/C)===s.cells[0].y);if(fi>=0)eat(fi)}}else{organicStep(dt);grassClock+=dt;if(grassClock>=1/30){if(cfg.habitat==="grassland"||cfg.habitat==="wetlands")s.grassContact=bendGrass(s.plants,s.body,s.food,grassClock);grassClock=0}}}
   function gridPeriod(){return Math.max(.065,16/(Number(cfg.speed)+Math.min(85,s.score*.11)))}
   function visualBody(){if(!classic)return s.body;let t=clamp(s.acc/gridPeriod(),0,1);return s.cells.map((p,i)=>{let old=s.prevCells[i]||p,dx=p.x-old.x,dy=p.y-old.y;if(Math.abs(dx)>1||Math.abs(dy)>1)return{x:p.x*C+8,y:p.y*C+8};return{x:(old.x+dx*t)*C+8,y:(old.y+dy*t)*C+8}})}
   return {s,cfg,classic,step,steer,visualBody,gridPeriod,solid,headContact,consume:()=>{let e=s.event;s.event="";return e},serialize:()=>JSON.parse(JSON.stringify(s))};
