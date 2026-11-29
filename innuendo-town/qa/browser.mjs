@@ -16,9 +16,9 @@ try {
  await page.waitForFunction(()=>window.townQA().town.decisions>0,null,{timeout:12000});
  const autonomous=await state();assert.ok(autonomous.town.time>first.town.time);assert.equal(autonomous.player.x,first.player.x);assert.equal(autonomous.player.y,first.player.y);
  assert.equal(first.vehicles.length,8);
- assert.equal(first.art.version,'080');assert.deepEqual(first.art.shipment,[968,526]);assert.equal(first.art.actorWidth,20);assert.equal(first.art.actorHeight,28);
+ assert.equal(first.art.version,'090');assert.deepEqual(first.art.shipment,[1152,672]);assert.equal(first.art.actorWidth,32);assert.equal(first.art.actorHeight,40);
  const models=['sedan','taxi','hatch','wagon','coupe','van'];
- for(const c of first.vehicles){assert.ok(models.includes(c.color));assert.equal(c.frame,c.color+(c.dir<0?'-left':'-right'));assert.deepEqual([c.width,c.height,c.angle],[38,18,0]);assert.equal(c.cutX,models.indexOf(c.color)*38);assert.equal(c.cutY,c.dir<0?18:0)}
+ for(const c of first.vehicles){assert.ok(models.includes(c.color));assert.equal(c.frame,c.color+(c.dir<0?'-left':'-right'));assert.deepEqual([c.width,c.height,c.angle],[48,28,0]);assert.equal(c.cutX,models.indexOf(c.color)*48);assert.equal(c.cutY,c.dir<0?28:0)}
  const preview=await page.evaluate(()=>window.townArtPreview());
  for(const [name,url] of [['player',preview.player],['traffic',preview.cars],...preview.residents.map((url,i)=>['resident-'+i,url])])fs.writeFileSync('town-art-'+name+'.png',Buffer.from(url.split(',')[1],'base64'));
  await page.locator('#mute').click();
@@ -32,6 +32,8 @@ try {
  }
  const after=await state();assert.ok(after.vehicles.some((c,i)=>Math.abs(c.x-first.vehicles[i].x)>10));
  await page.locator('#canvas canvas').screenshot({path:'town-cover.png'});
+ assert.equal(await page.locator('#townRegister').isVisible(),false);
+ await page.locator('#registerToggle').click();
  await page.locator('[data-tab=contacts]').click();
  assert.equal(await page.locator('#panel .entry').count(),16);assert.equal(await page.locator('#panel .portrait').count(),16);
  await page.screenshot({path:'town-people.png'});
@@ -40,7 +42,7 @@ try {
  await page.locator('#registerToggle').click();assert.equal(await page.locator('#townRegister').isVisible(),false);await page.locator('#registerToggle').click();assert.equal(await page.locator('#townRegister').isVisible(),true);
  await page.locator('#panel .entry').first().getByRole('button',{name:'Go'}).click();
  await page.waitForFunction(()=>document.querySelector('#district').textContent==='THE MEAT MARKET',{},{timeout:30000});
- assert.equal((await state()).art.backdrop,'room-backdrop-080-0');
+ assert.equal((await state()).art.backdrop,'room-backdrop-090-0');
  await page.waitForFunction(()=>window.townQA().art.sound.loops.includes('interior'),null,{timeout:15000});
  const indoorStart=(await state()).town;
  await page.waitForFunction(t=>window.townQA().town.time>t+1,indoorStart.time,{timeout:5000});

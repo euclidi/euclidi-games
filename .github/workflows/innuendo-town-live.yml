@@ -34,7 +34,7 @@ jobs:
                   assert 'data-name="innuendo town"' in catalog
                   assert 'href="./innuendo-town/"' in catalog
                   assert len(get('innuendo-town/town.js?v='+version))>10000
-                  assert get('innuendo-town/assets/shipment/interior-source.png').startswith(b'\x89PNG')
+                  assert get('innuendo-town/assets/reconstruction/town.png').startswith(b'\x89PNG')
                   print('Live game and catalog verified, asset and JS available; revision '+version)
                   break
               except Exception as exc:
