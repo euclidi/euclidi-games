@@ -1,4 +1,4 @@
-name: Ragdoll Box v0.8.2 QA
+name: Ragdoll Box v0.8.5 QA
 on:
   push:
     branches: [main]
@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --check ragdoll-box/doll/game.js
-      - run: npm install --no-save --no-package-lock playwright@1.56.1
+      - run: npm install --no-save --no-package-lock playwright@1.56.0
       - run: npx playwright install --with-deps chromium
       - name: Actual desktop and portrait input audit
         run: |
