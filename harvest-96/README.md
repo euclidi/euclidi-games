@@ -1,0 +1,3 @@
+# Harvest '96
+
+Original rural-life simulator inspired by the 1996 console farming genre. Phaser 4.2.1, ES modules, dedicated worker and IndexedDB. Development v0.5 includes agriculture, livestock, market and shipping, weather, households, terrain zones and contextual tools. Keyboard: WASD/arrows, Space/Enter (tool), E (interact). Touch: direction pad and Use Tool. Controller: left stick and primary button. Management: Market, Animals, People, Ledger, Build and Rest. Run with an HTTP server. Earlier revisions passed Chromium smoke; v0.5 passed Chromium and world logic QA; published as a development playtest subject to live route verification. See SPEC, ROADMAP and STATUS. CC0 asset credits in assets/CREDITS.md.
