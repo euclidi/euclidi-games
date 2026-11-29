@@ -21,6 +21,22 @@ def diff(current, reference, out):
     return {"status":"compared","changed_pixel_fraction":ratio,"threshold_per_channel":16}
 
 PROFILES = {
+ "wild-rush": {"route":"wild-rush/", "ready":"!!window.wildRush", "steps":[
+  {"op":"click","target":"#start"},
+  {"op":"expect","js":"document.body.dataset.ready==='true' && window.wildRush.state?.animals?.length===2","timeout":90000},
+  {"op":"expect","js":"window.wildRush.state?.elapsed>0.5","timeout":30000},
+  {"op":"hold","key":"Shift","ms":1400},
+  {"op":"expect","js":"window.wildRush.state?.speed>7","timeout":15000},
+  {"op":"hold","key":"d","ms":500},
+  {"op":"click","target":"#pause"},
+  {"op":"expect","js":"window.wildRush.state?.paused===true"},
+  {"op":"checkpoint","name":"grassland-paused","sample":"window.wildRush.state"},
+  {"op":"click","target":"#resume"},
+  {"op":"expect","js":"window.wildRush.state?.paused===false"},
+  {"op":"click","target":"#mute"},
+  {"op":"expect","js":"document.querySelector('#mute').textContent==='Sound off'"},
+  {"op":"checkpoint","name":"chase-resumed","sample":"window.wildRush.state"}
+ ]},
  "snake": {"route":"snake/", "ready":"window.__snake?.renderer", "steps":[
   {"op":"click","target":"#classic"},
   {"op":"expect","js":"document.querySelector('#settingsDone')?.textContent.trim().toUpperCase()==='PLAY'"},
