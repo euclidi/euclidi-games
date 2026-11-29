@@ -1,0 +1,28 @@
+name: WILD RUSH browser and asset checks
+on:
+  pull_request:
+    paths: ['wild-rush/**', '.github/workflows/wild-rush-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wild-rush:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node wild-rush/core.test.mjs && node wild-rush/validate-assets.mjs && node --check wild-rush/game.mjs
+      - run: npm install --no-save playwright@1.51.1 babylonjs@7.54.3 babylonjs-loaders@7.54.3
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8091 > /tmp/wild-rush-server.log 2>&1 &
+          sleep 2
+          node wild-rush/browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wild-rush-gameplay
+          path: wild-rush/qa/

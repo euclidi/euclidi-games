@@ -1,0 +1,115 @@
+{
+  "source": "EverythingLibrary_Animals_002.zip",
+  "sha256": "c21bbd75e922bb1b7d02ada06791690b9850b9cd01fa6fd3fd9bd84c2f58075b",
+  "animalModels": [
+    {
+      "name": "Cheetah",
+      "sourceVertices": 671,
+      "vertices": 2444,
+      "triangles": 1204,
+      "joints": 19,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Trot",
+        "Run",
+        "Jump"
+      ],
+      "bounds": [
+        [
+          -0.22551261901855468,
+          0,
+          -0.9020608520507812
+        ],
+        [
+          0.22551246643066405,
+          1.0959650897979736,
+          0.9192573547363282
+        ]
+      ],
+      "weightError": 2.220446049250313e-16,
+      "bufferBytes": 191036
+    },
+    {
+      "name": "AddraGazelle",
+      "sourceVertices": 820,
+      "vertices": 3240,
+      "triangles": 1580,
+      "joints": 19,
+      "clips": [
+        "Idle",
+        "Walk",
+        "Trot",
+        "Run",
+        "Jump"
+      ],
+      "bounds": [
+        [
+          -0.173207088470459,
+          0,
+          -0.3037201690673828
+        ],
+        [
+          0.173207088470459,
+          1.2527457204634143,
+          0.8709062881469727
+        ]
+      ],
+      "weightError": 2.220446049250313e-16,
+      "bufferBytes": 244236
+    }
+  ],
+  "environment": [
+    {
+      "name": "rock.gltf",
+      "buffers": [
+        {
+          "byteLength": 13284,
+          "uri": "Rock_Medium_1.bin"
+        }
+      ],
+      "images": [
+        {
+          "mimeType": "image/png",
+          "name": "Rocks_Diffuse",
+          "uri": "Rocks_Diffuse.png"
+        }
+      ],
+      "meshes": 1
+    },
+    {
+      "name": "Rock_Medium_1.bin",
+      "bytes": 13284
+    },
+    {
+      "name": "Rocks_Diffuse.png",
+      "bytes": 100120
+    },
+    {
+      "name": "grass.gltf",
+      "buffers": [
+        {
+          "byteLength": 14076,
+          "uri": "Grass_Common_Tall.bin"
+        }
+      ],
+      "images": [
+        {
+          "mimeType": "image/png",
+          "name": "Grass",
+          "uri": "Grass.png"
+        }
+      ],
+      "meshes": 1
+    },
+    {
+      "name": "Grass_Common_Tall.bin",
+      "bytes": 14076
+    },
+    {
+      "name": "Grass.png",
+      "bytes": 7813
+    }
+  ],
+  "visualValidation": false
+}
