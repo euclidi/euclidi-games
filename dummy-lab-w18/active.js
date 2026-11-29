@@ -8,12 +8,12 @@ const v=p=>V(p.x,p.y,p.z),q=p=>Q().set(p.x,p.y,p.z,p.w);
 function rotvec(a,b){const d=a.clone().invert().multiply(b);if(d.w<0)d.set(-d.x,-d.y,-d.z,-d.w);const l=Math.hypot(d.x,d.y,d.z);return l<1e-8?V():V(d.x,d.y,d.z).multiplyScalar(2*Math.atan2(l,Math.max(0,d.w))/l)}
 function bounded(x,max){if(x.length()>max)x.setLength(max);return x}
 export function createActiveRig(R,world,r){
- let parts=[],links=[],feet=[],pelvis=null,torso=null,mode='off',fallAge=0,age=0,badTime=0,totalMass=0,contact=[0,0],com=V(),support=V(),supportCount=0,effort=0,assist=0,maxAnchorError=0,velocity=V();
+ let parts=[],links=[],feet=[],pelvis=null,torso=null,mode='off',fallAge=0,settleAge=0,age=0,badTime=0,totalMass=0,contact=[0,0],com=V(),support=V(),supportCount=0,effort=0,assist=0,maxAnchorError=0,velocity=V();
  const nodes=[r.root,r.pelvis,r.spine,r.thorax,r.body,r.neck,r.atlas,r.head,...r.arms.flatMap(a=>[a.clavicle,a.scapula,a.a,a.b,a.twist,a.h]),...r.legs.flatMap(l=>[l.thigh,l.shin,l.foot,l.toe])];
  const write=(g,p,rot)=>{g.parent.updateWorldMatrix(true,false);g.position.copy(g.parent.worldToLocal(p.clone()));g.quaternion.copy(g.parent.getWorldQuaternion(Q()).invert().multiply(rot));g.updateMatrixWorld(true)};
  function start(initial=V()){
   if(parts.length)return;
-  r.root.updateWorldMatrix(true,true);totalMass=0;contact=[0,0];age=badTime=fallAge=0;effort=assist=maxAnchorError=0;
+  r.root.updateWorldMatrix(true,true);totalMass=0;contact=[0,0];age=badTime=fallAge=settleAge=0;effort=assist=maxAnchorError=0;
   const box=(x,y,z)=>R.ColliderDesc.cuboid(x,y,z),cap=(h,r)=>R.ColliderDesc.capsule(h,r);
   function add(g,shape,offset,mass,parent=null,anchor=null,k=55,d=7,limit=.65,capTorque=70){
    const p=g.getWorldPosition(V()),rot=g.getWorldQuaternion(Q());
@@ -28,7 +28,7 @@ export function createActiveRig(R,world,r){
   }
   pelvis=add(r.pelvis,box(.17,.105,.10),V(0,.075,0),10);
   const lumbar=add(r.spine,box(.155,.09,.10),V(0,.065,0),5,pelvis,r.spine.getWorldPosition(V()),120,12,.30,100);
-  torso=add(r.body,box(.205,.18,.113),V(0,.49,0),17,lumbar,r.thorax.getWorldPosition(V()),155,15,.34,135);
+  torso=add(r.body,box(.205,.20,.113),V(0,.35,0),17,lumbar,r.thorax.getWorldPosition(V()),155,15,.34,135);
   const neck=add(r.neck,cap(.018,.052),V(0,.025,0),1.1,torso,r.neck.getWorldPosition(V()),36,4,.45,25);
   add(r.head,R.ColliderDesc.ball(.123),V(0,.155,0),4.4,neck,r.head.getWorldPosition(V()),28,3,.52,21);
   for(const a of r.arms){
@@ -104,8 +104,8 @@ export function createActiveRig(R,world,r){
   if(age>.35&&badTime>.18)release();
  }
  function sync(){if(!pelvis)return;r.root.position.copy(pelvis.b.translation());r.root.updateMatrixWorld(true);for(const p of parts)write(p.g,v(p.b.translation()),q(p.b.rotation()))}
- function release(){if(mode==='active'){mode='falling';fallAge=0;effort=assist=0}}
- function tickFall(dt){fallAge+=dt;measure(dt);sync();return fallAge>2.5&&velocity.length()<.35||fallAge>7}
+ function release(){if(mode==='active'){mode='falling';fallAge=settleAge=0;effort=assist=0}}
+ function tickFall(dt){fallAge+=dt;measure(dt);sync();let energy=0;for(const p of parts)energy+=p.mass*(v(p.b.linvel()).lengthSq()+.04*v(p.b.angvel()).lengthSq());const rms=Math.sqrt(energy/Math.max(totalMass,1));settleAge=rms<.28?settleAge+dt:0;return fallAge>2.5&&settleAge>.65}
  function nudge(strength,dir){if(mode!=='active')return;torso.b.applyImpulse(dir.clone().multiplyScalar(totalMass*strength*.45),true)}
  function stop(){for(const p of parts)world.removeRigidBody(p.b);parts=[];links=[];feet=[];pelvis=torso=null;mode='off';contact=[0,0];supportCount=0}
  return {start,drive,sync,release,tickFall,nudge,stop,get mode(){return mode},get live(){return parts.length>0},get position(){return pelvis?v(pelvis.b.translation()):r.root.position.clone()},get stats(){return {mode,bodies:parts.length,joints:links.length,groundN:contact.map(n=>Math.round(n)),supportCount,com:com.toArray().map(n=>+n.toFixed(3)),motorNm:Math.round(effort),assistN:Math.round(assist),anchorError:+maxAnchorError.toFixed(3)}}};
