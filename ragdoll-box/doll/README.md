@@ -1,0 +1,3 @@
+# Ragdoll Box — Ball Joint Doll Study
+
+[Play the separate study](https://euclidi.github.io/euclidi-games/ragdoll-box/doll/). Original asset: [Ball Joint Doll Basemesh by ChamberSu1996](https://sketchfab.com/3d-models/ball-joint-doll-basemesh-df21b9e5b2f34283aafb8bacee141496), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source modified by isolating the standing pose, discarding duplicate outline meshes, splitting bilateral parts, transforming coordinates and scaling to 1.70 m. Actual 66 parts, 158224 triangles. Tap empty chamber to walk; drag, release, limp/active, pause, reset and gravity controls. Separate offline-capable constraint-based prototype, not the production Three.js/Rapier game. Read [SPEC](SPEC.md), [ROADMAP](ROADMAP.md), [STATUS](STATUS.md).

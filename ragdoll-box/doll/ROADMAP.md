@@ -1,0 +1,5 @@
+# Roadmap
+
+1. Isolate symmetrical standing source pose and attach every actual part to rigid links. Verify complete mapping and license.
+2. Inspect browser evidence for idle, walking, finger articulation, drag, fall and recovery; correct interpenetration and foot contacts. Validate desktop and emulated mobile, then physical device handoff.
+3. Evaluate port to the approved production Three.js/Rapier architecture, including native collider fitting, angular inertia, twist limits, motor-driven authored animation retargeting, and full self-collision. Obtain approval before replacing the production architecture. Retain material scope separately until resolved.
