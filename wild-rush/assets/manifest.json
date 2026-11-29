@@ -1,0 +1,54 @@
+{
+  "status": "ready",
+  "cheetah": {
+    "source": "https://davidoreilly.itch.io/everything-library-animals",
+    "credit": "David OReilly, Everything Library 01 - Animals, CC BY 4.0; modified: mesh extraction, scaling, skeleton and newly authored motion",
+    "file": "cheetah.gltf",
+    "calibration": {
+      "scale": 1,
+      "yaw": 0,
+      "yOffset": 0,
+      "clips": {
+        "idle": "Idle",
+        "walk": "Walk",
+        "run": "Run",
+        "jump": "Jump",
+        "trot": "Trot"
+      }
+    }
+  },
+  "gazelle": {
+    "source": "https://davidoreilly.itch.io/everything-library-animals",
+    "credit": "David OReilly, Everything Library 01 - Animals, CC BY 4.0; modified: mesh extraction, scaling, skeleton and newly authored motion",
+    "file": "gazelle.gltf",
+    "species": "Addra gazelle",
+    "calibration": {
+      "scale": 1,
+      "yaw": 0,
+      "yOffset": 0,
+      "clips": {
+        "idle": "Idle",
+        "walk": "Walk",
+        "run": "Run",
+        "jump": "Jump",
+        "trot": "Trot"
+      }
+    }
+  },
+  "rock": {
+    "source": "https://quaternius.itch.io/stylized-nature-megakit",
+    "credit": "Quaternius, CC0",
+    "file": "rock.gltf",
+    "calibration": {
+      "scale": 1
+    }
+  },
+  "grass": {
+    "source": "https://quaternius.itch.io/stylized-nature-megakit",
+    "credit": "Quaternius, CC0",
+    "file": "grass.gltf",
+    "calibration": {
+      "scale": 1
+    }
+  }
+}

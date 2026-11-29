@@ -71,6 +71,8 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 
 | [Diablo Classic](diablo-classic/README.md) | Source integration — WASM build and release unverified | [Spec](diablo-classic/SPEC.md) · [Roadmap](diablo-classic/ROADMAP.md) · [Status](diablo-classic/STATUS.md) |
 
+| [WILD RUSH](wild-rush/README.md) | Browser-tested development preview — [direct route](https://euclidi.github.io/euclidi-games/wild-rush/); cover and catalog card pending | [Spec](wild-rush/SPEC.md) · [Roadmap](wild-rush/ROADMAP.md) · [Status](wild-rush/STATUS.md) |
+
 ## Development
 
 - [Reusable art and development resources](assets/resource-library/README.md)
