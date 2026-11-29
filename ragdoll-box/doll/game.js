@@ -15,6 +15,9 @@ const a=link(f+'Anchor'+s,ha,base,[],pa);brace(wr,base);const b=link(f+'1'+s,bas
 limbs[s]={h,kn,an,toe,sh,el,wr,ha,th,ca,fo,up,fr,pa,fingers};}
 brace(limbs.L.h,limbs.R.h);brace(limbs.L.sh,limbs.R.sh);brace(limbs.L.h,limbs.R.sh);brace(limbs.R.h,limbs.L.sh);if(partMap.size!==Object.keys(parts).length)throw Error('Unmapped source meshes');
 // All rigid links have one exact length constraint. Additional cross braces stabilize torso and palm.
+// Scale the authored point masses to a 68 kg (150 lb) humanoid without changing their ratios.
+const totalAuthoredMass=points.reduce((sum,p)=>sum+p.mass,0);
+for(const p of points){p.mass*=68/totalAuthoredMass;p.inv=1/p.mass;}
 const constraints=links.map(l=>({a:l.a,b:l.b,length:l.length,soft:0})).concat(braces),adj=new Set(constraints.map(c=>[Math.min(c.a.i,c.b.i),Math.max(c.a.i,c.b.i)].join(':')));
 let active=true,paused=false,gravity=9.81,phase=0,heading=0,rootX=0,goal=null,walkSpeed=0,stun=0,simTime=0,grabs=new Map(),last=0,acc=0,steps=0,taps=0,walkRequests=0,releaseCount=0,mode='idle',camX=0,frameCount=0,autoAt=4,autoDir=1,settled=0,assist=1,recoverTime=0,fallTime=0,peakRebound=0,landedY=null,recoveryStage='none',stageAge=0,recoveryAttempts=0,proxyPenetration=0,unsupportedRise=0,recoveryForward=null,retryRecovery=false,stance={},gaitSlip=0,stanceSamples=0;const DT=1/120;let viewW=3,viewH=2.25;const pitch=.12;
 function baseTransform(p){return add(qr(qa([0,1,0],heading),p),[rootX,0,0]);}
@@ -58,10 +61,20 @@ function targets(dt){
  }
 }
 function solve(c){const d=sub(c.b.p,c.a.p),l=len(d);if(l<1e-8)return;const w=c.a.inv+c.b.inv,alpha=c.soft/(DT*DT),r=(l-c.length)/(w+alpha);const a=mul(d,r/l);c.a.p=add(c.a.p,mul(a,c.a.inv));c.b.p=sub(c.b.p,mul(a,c.b.inv));}
-function angleLimit(a,b,c,max){const x=sub(a.p,b.p),y=sub(c.p,b.p),lx=len(x),ly=len(y);if(lx<1e-6||ly<1e-6)return;const angle=Math.acos(clamp(dot(x,y)/(lx*ly),-1,1)),min=Math.PI-max;if(angle>=min)return;const axis=unit(cross(x,y));if(len(axis)<.1)return;const desired=qr(qa(axis,min-angle),y),delta=sub(desired,y);c.p=add(c.p,mul(delta,.55));a.p=sub(a.p,mul(delta,.12));}
-function collision(p){if(p.p[1]<p.r){p.p[1]=p.r;p.contact=true;}for(const [i,limit] of [[0,2.4],[2,.82]]){const x=clamp(p.p[i],-limit+p.r,limit-p.r);if(x!==p.p[i]){p.p[i]=x;p.wallContact[i]=true;}}}
+function angleLimit(a,b,c,max){const x=sub(a.p,b.p),y=sub(c.p,b.p),lx=len(x),ly=len(y);if(lx<1e-6||ly<1e-6)return;const angle=Math.acos(clamp(dot(x,y)/(lx*ly),-1,1)),min=Math.PI-max;if(angle>=min)return;const axis=unit(cross(x,y));if(len(axis)<.1)return;const desired=qr(qa(axis,min-angle),y),delta=sub(desired,y);const w=a.inv+c.inv,correction=mul(delta,.45/w);c.p=add(c.p,mul(correction,c.inv));a.p=sub(a.p,mul(correction,a.inv));}
+function collision(p){const y=clamp(p.p[1],p.r,2.5-p.r);if(y!==p.p[1]){if(y===p.r)p.contact=true;else p.ceilingContact=true;p.p[1]=y;}for(const [i,limit] of [[0,2.4],[2,.82]]){const x=clamp(p.p[i],-limit+p.r,limit-p.r);if(x!==p.p[i]){p.p[i]=x;p.wallContact[i]=Math.sign(x);}}}
 // Project contacts during constraint iterations, then remove the artificial velocity ONCE.
-function finishContact(p){if(p.contact){p.prev[1]=p.p[1];for(const i of [0,2])p.prev[i]=p.p[i]-(p.p[i]-p.prev[i])*.72;}for(const i of [0,2])if(p.wallContact[i])p.prev[i]=p.p[i];}
+function finishContact(p){
+ const vel=sub(p.p,p.prev);
+ // Projection must not become an artificial separating impulse. Preserve only
+ // genuine pre-projection outward motion; clamp inward motion to zero.
+ if(p.contact){const incoming=p.predictedVelocity||v();vel[1]=clamp(vel[1],0,Math.max(0,incoming[1]));
+  const tangent=Math.hypot(vel[0],vel[2]),budget=.72*(Math.max(0,-incoming[1])+gravity*DT*DT);
+  const friction=Math.max(0,1-budget/Math.max(1e-8,tangent));vel[0]*=friction;vel[2]*=friction;}
+ if(p.ceilingContact)vel[1]=clamp(vel[1],Math.min(0,(p.predictedVelocity||v())[1]),0);
+ for(const i of [0,2])if(p.wallContact[i]){const sign=p.wallContact[i],pre=(p.predictedVelocity||v())[i];vel[i]=sign*clamp(sign*vel[i],Math.min(0,sign*pre),0);}
+ p.prev=sub(p.p,vel);
+}
 const major=points.filter(p=>p.mass>.25);
 // Rest-space fitted samples cover the actual shell rather than just joint centers.
 // Connected/rest-overlapping shapes are excluded; nonadjacent shells collide.
@@ -69,7 +82,7 @@ const proxies=[];
 for(const l of links){if(!l.meshes.length||l.a.mass<.25)continue;
  for(const name of l.meshes){const m=parts[name];if(!m.min||!m.max)continue;
  const half=mul(sub(m.max,m.min),.5),mid=mix(m.min,m.max,.5),axis=half.indexOf(Math.max(...half)),other=half.filter((_,i)=>i!==axis),r=Math.max(.009,Math.min(...other)*.88);
- const count=clamp(Math.ceil(half[axis]/r),1,4);
+ const count=clamp(Math.ceil(half[axis]/r)+1,1,6);
  for(let j=0;j<count;j++){const rest=mid.slice();rest[axis]+=(count===1?0:(j/(count-1)*2-1)*Math.max(0,half[axis]-r));const t=clamp(dot(sub(rest,l.a.rest),l.rest)/Math.max(1e-8,l.length*l.length),0,1);proxies.push({l,rest,t,r,world:rest.slice()});}
  }}
 const proxyPairs=[];for(let i=0;i<proxies.length;i++)for(let j=i+1;j<proxies.length;j++){const a=proxies[i],b=proxies[j];if(a.l===b.l||a.l.a===b.l.a||a.l.a===b.l.b||a.l.b===b.l.a||a.l.b===b.l.b)continue;if(len(sub(a.rest,b.rest))<(a.r+b.r)*1.10)continue;proxyPairs.push([a,b]);}
@@ -78,10 +91,17 @@ function proxyWeight(p){return p.l.a.inv*(1-p.t)**2+p.l.b.inv*p.t**2;}
 function proxyMove(p,d){p.l.a.p=add(p.l.a.p,mul(d,p.l.a.inv*(1-p.t)));p.l.b.p=add(p.l.b.p,mul(d,p.l.b.inv*p.t));}
 function shellCollision(){
  orientations();for(const p of proxies)p.world=proxyWorld(p);
- for(const p of proxies){const d=p.r-p.world[1];if(d>0){proxyMove(p,[0,Math.min(d,.035)/proxyWeight(p),0]);p.l.a.contact=p.l.b.contact=true;} }
- for(const [a,b] of proxyPairs){const d=sub(b.world,a.world),dist=len(d),depth=a.r+b.r-dist;if(depth<=0||dist<1e-7)continue;const f=mul(d,Math.min(depth,.025)/(dist*(proxyWeight(a)+proxyWeight(b))));proxyMove(a,mul(f,-1));proxyMove(b,f);}
+ for(const p of proxies){
+  const w=proxyWeight(p);if(w<1e-9)continue;
+  const low=[-2.4+p.r,p.r,-.82+p.r],high=[2.4-p.r,2.5-p.r,.82-p.r];
+  for(let i=0;i<3;i++){const x=p.world[i],next=clamp(x,low[i],high[i]),delta=next-x;if(!delta)continue;
+   const correction=v();correction[i]=clamp(delta,-.06,.06)/w;proxyMove(p,correction);
+   for(const n of [p.l.a,p.l.b]){if(i===1){if(delta>0)n.contact=true;else n.ceilingContact=true;}else n.wallContact[i]=-Math.sign(delta);}
+  }
+ }
+ for(const [a,b] of proxyPairs){const d=sub(b.world,a.world),dist=len(d),depth=a.r+b.r-dist;if(depth<=0)continue;const normal=dist>1e-7?mul(d,1/dist):unit(sub(b.rest,a.rest));const f=mul(normal,Math.min(depth,.035)/(proxyWeight(a)+proxyWeight(b)));proxyMove(a,mul(f,-1));proxyMove(b,f);}
 }
-function measureShell(){orientations();for(const p of proxies)p.world=proxyWorld(p);let depth=0;for(const p of proxies)depth=Math.max(depth,p.r-p.world[1]);for(const [a,b] of proxyPairs)depth=Math.max(depth,a.r+b.r-len(sub(a.world,b.world)));proxyPenetration=Math.max(0,depth);}
+function measureShell(){orientations();for(const p of proxies)p.world=proxyWorld(p);let depth=0;for(const p of proxies)depth=Math.max(depth,p.r-p.world[1],p.world[1]+p.r-2.5,Math.abs(p.world[0])+p.r-2.4,Math.abs(p.world[2])+p.r-.82);for(const [a,b] of proxyPairs)depth=Math.max(depth,a.r+b.r-len(sub(a.world,b.world)));proxyPenetration=Math.max(0,depth);}
 const floorTouch=p=>p.contact||p.p[1]<p.r+.025;
 const supports=()=>Object.values(limbs).flatMap(L=>[L.ha,L.wr,L.kn,L.toe,L.an]).filter(floorTouch);
 const massCenter=()=>{let sum=v(),m=0;for(const p of points){sum=add(sum,mul(p.p,p.mass));m+=p.mass;}return mul(sum,1/m);};
@@ -145,7 +165,7 @@ function step(){
  const held=grabs.size>0,enabled=active&&!held&&simTime>=stun&&gravity>5;
  const upright=unit(sub(chest.p,pelvis.p))[1]>.62&&pelvis.p[1]>.72;
  const speed=Math.sqrt(major.reduce((sum,p)=>sum+p.mass*(len(sub(p.p,p.prev))/DT)**2,0)/major.reduce((sum,p)=>sum+p.mass,0));
- const grounded=major.some(p=>p.p[1]<=p.r+.018),footed=[limbs.L,limbs.R].some(L=>L.toe.p[1]<=L.toe.r+.035);
+ const grounded=major.some(p=>p.contact||p.p[1]<=p.r+.012),footed=[limbs.L,limbs.R].some(L=>L.toe.contact||L.an.contact||L.toe.p[1]<=L.toe.r+.012);
  if(!enabled||(!upright&&mode!=='recover')||(!grounded&&!footed&&mode!=='recover')||speed>2.5&&mode!=='recover'){
   if(mode!=='limp'&&mode!=='held'){fallTime=simTime;landedY=null;}
   if(mode!=='limp'||!enabled)settled=0;stance={};mode=held?'held':'limp';assist=0;recoverTime=0;goal=null;walkSpeed=0;
@@ -159,8 +179,23 @@ function step(){
   if(recovering){recoverTime+=DT;assist=0;recoveryDecision(DT,upright,speed);}
   else{assist=Math.min(1,assist+DT);if(goal===null&&simTime>autoAt){goal=clamp(rootX+autoDir*.65,-1.65,1.65);if(Math.abs(goal-rootX)<.2){autoDir*=-1;goal=clamp(rootX+autoDir*.65,-1.65,1.65);}autoAt=simTime+6;}targets(DT);mode=Math.abs(walkSpeed)>.05?'walk':'idle';}
  }
- for(const p of points){p.contact=false;p.wallContact={};const d=mul(sub(p.p,p.prev),powered?.90:.988);p.prev=p.p.slice();p.p=add(p.p,add(d,[0,-gravity*DT*DT,0]));if(powered&&!recovering&&assist>0){const err=sub(p.target,p.p),max=recovering?.0035:p.mass<.1?.006:.009;p.p=add(p.p,mul(err,assist*Math.min(recovering?.025:.085,max/Math.max(.00001,len(err)))));}}
- for(let n=0;n<18;n++){for(const c of constraints)solve(c);for(const L of Object.values(limbs)){angleLimit(L.h,L.kn,L.an,2.40);angleLimit(L.sh,L.el,L.wr,2.50);for(const F of L.fingers){angleLimit(F.base,F.j1,F.j2,1.65);angleLimit(F.j1,F.j2,F.end,1.40);}}if(recovering&&mode==='recover'&&n%3===0)recoveryMotors();if(n%3===0){selfCollision();shellCollision();}for(const g of grabs.values()){const p=g.node,d=sub(g.target,p.p);p.p=add(p.p,mul(d,Math.min(.24,.018/Math.max(1e-5,len(d)))));}for(const p of points)collision(p);}
+ for(const p of points){
+  p.contact=false;p.ceilingContact=false;p.wallContact={};
+  const d=mul(sub(p.p,p.prev),Math.exp(-(powered?5.5:1.1)*DT));
+  p.prev=p.p.slice();p.predictedVelocity=add(d,[0,-gravity*DT*DT,0]);p.p=add(p.p,p.predictedVelocity);
+  // Grounded-only balance assist; never hold a detached body in midair.
+  if(powered&&!recovering&&assist>0&&footed){const err=sub(p.target,p.p),max=p.mass<.1?.0035:.005;
+   p.p=add(p.p,mul(err,assist*Math.min(.065,max/Math.max(.00001,len(err)))));}
+ }
+ // The pointer applies a finite damped force once per timestep, not a position
+ // teleport repeated on every solver iteration. Multiple grips share the budget.
+ for(const g of grabs.values()){const p=g.node,err=sub(g.target,p.p),vel=mul(p.predictedVelocity,1/DT);
+  const targetVelocity=performance.now()-g.lastMove<95?g.velocity:v();
+  const force=mul(add(mul(err,140),mul(sub(targetVelocity,vel),15)),Math.max(2.8,p.mass));
+  const limit=950/Math.max(1,grabs.size),f=mul(force,Math.min(1,limit/Math.max(1e-8,len(force))));
+  p.p=add(p.p,mul(f,p.inv*DT*DT));
+ }
+ for(let n=0;n<18;n++){for(const c of constraints)solve(c);for(const L of Object.values(limbs)){angleLimit(L.h,L.kn,L.an,2.40);angleLimit(L.sh,L.el,L.wr,2.50);for(const F of L.fingers){angleLimit(F.base,F.j1,F.j2,1.65);angleLimit(F.j1,F.j2,F.end,1.40);}}if(recovering&&mode==='recover'&&n%3===0)recoveryMotors();if(n%2===0||n===17){selfCollision();shellCollision();}for(const p of points)collision(p);}
  for(const p of points)finishContact(p);if(steps%12===0)measureShell();
 }
 function frameQ(restUp,restSide,up,side){const q=qbetween(restUp,up),axis=unit(up),a=qr(q,restSide),x=unit(sub(a,mul(axis,dot(a,axis)))),y=unit(sub(side,mul(axis,dot(side,axis))));if(len(x)<.5||len(y)<.5)return q;return qm(qa(axis,Math.atan2(dot(axis,cross(x,y)),dot(x,y))),q);}
@@ -179,7 +214,10 @@ new ResizeObserver(resize).observe(canvas);resize();gl.enable(gl.DEPTH_TEST);gl.
 function project(p){return [(p[0]-camX)/viewW+.5,.5-((p[1]-.97)*Math.cos(pitch)-p[2]*Math.sin(pitch))/viewH];}
 function unproject(e,z){const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;return [camX+(x-.5)*viewW,.97+((.5-y)*viewH+z*Math.sin(pitch))/Math.cos(pitch),z];}
 function pick(e){let best=null,score=Infinity;for(const l of links){if(!l.meshes.length)continue;const p=unproject(e,l.a.p[2]),a=l.a.p,b=l.b.p,d=sub(b,a),t=clamp(dot(sub(p,a),d)/Math.max(.0001,dot(d,d)),0,1),h=mix(a,b,t),dist=Math.hypot(p[0]-h[0],p[1]-h[1]),radius=l.name==='head'?.12:l.name==='chest'||l.name==='pelvis'?.16:l.name.includes('thigh')?.09:l.a.mass<.1?.026:.065;if(dist<radius&&dist/radius<score){score=dist/radius;best=t<.5?l.a:l.b;}}return best;}
-canvas.addEventListener('pointerdown',e=>{e.preventDefault();if(paused)return;const p=pick(e);if(!p){goal=clamp(unproject(e,0)[0],-1.8,1.8);walkRequests++;autoAt=simTime+7;return;}canvas.setPointerCapture(e.pointerId);const target=unproject(e,p.p[2]);grabs.set(e.pointerId,{node:p,target:p.p.slice(),offset:sub(p.p,target),last:target,velocity:v(),start:performance.now()});});
-canvas.addEventListener('pointermove',e=>{const g=grabs.get(e.pointerId);if(!g)return;const pos=unproject(e,g.target[2]),target=add(pos,g.offset);g.velocity=mul(sub(target,g.target),.22);g.target=target;});function release(e,cancel=false){const g=grabs.get(e.pointerId);if(!g)return;grabs.delete(e.pointerId);if(!cancel){const kick=performance.now()-g.start<140?[.012,-.004,-.018]:g.velocity.map(x=>clamp(x,-.028,.028));g.node.prev=sub(g.node.p,kick);stun=simTime+.85;settled=0;releaseCount++;taps++;}}canvas.addEventListener('pointerup',e=>release(e));canvas.addEventListener('pointercancel',e=>release(e,true));canvas.addEventListener('lostpointercapture',e=>release(e,true));window.addEventListener('blur',()=>grabs.clear());document.querySelector('#reset').onclick=reset;document.querySelector('#active').onclick=()=>{active=!active;goal=null;walkSpeed=0;stun=0;updateButtons();};document.querySelector('#pause').onclick=()=>{paused=!paused;grabs.clear();updateButtons();};document.querySelector('#gravity').onchange=e=>gravity=+e.target.value;document.querySelector('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
-function loop(t){if(last&&!paused){acc+=Math.min(.045,(t-last)/1000);let n=0;while(acc>=DT&&n++<6){step();acc-=DT;}if(n>=6)acc=Math.min(acc,DT);}last=t;render();status.textContent=mode.toUpperCase()+' · '+drawParts.length+' AUTHORED PARTS';requestAnimationFrame(loop);}window.dollQA={get metrics(){return {steps,frames:frameCount,mode,settled,assist,recoverTime,recoveryStage,recoveryAttempts,proxyPenetration,proxyCount:proxies.length,gaitSlip,stanceSamples,peakRebound,parts:drawParts.length,links:links.filter(l=>l.meshes.length).length,points:points.length,constraints:constraints.length,rootX:pelvis.p[0],rootY:pelvis.p[1],finite:points.every(p=>p.p.every(Number.isFinite)),maxLinkError:Math.max(...links.map(l=>Math.abs(len(sub(l.a.p,l.b.p))-l.length))),grabs:grabs.size,walkRequests,releaseCount,points2D:Object.fromEntries(points.map(p=>[p.name,project(p.p)])),triangles:Object.values(parts).reduce((s,p)=>s+p.triangles,0)}}};reset();requestAnimationFrame(loop);
+canvas.addEventListener('pointerdown',e=>{e.preventDefault();if(paused)return;const p=pick(e);if(!p){goal=clamp(unproject(e,0)[0],-1.8,1.8);walkRequests++;autoAt=simTime+7;return;}canvas.setPointerCapture(e.pointerId);const target=unproject(e,p.p[2]);grabs.set(e.pointerId,{node:p,target:p.p.slice(),offset:sub(p.p,target),last:target,velocity:v(),start:performance.now(),lastMove:performance.now()});});
+canvas.addEventListener('pointermove',e=>{const g=grabs.get(e.pointerId);if(!g)return;const pos=unproject(e,g.target[2]),target=add(pos,g.offset);const now=performance.now(),dt=clamp((now-g.lastMove)/1000,.008,.10),raw=mul(sub(target,g.target),1/dt);g.velocity=mix(g.velocity,mul(raw,Math.min(1,7/Math.max(.001,len(raw)))),.55);g.target=target;g.lastMove=now;});function release(e,cancel=false){const g=grabs.get(e.pointerId);if(!g)return;grabs.delete(e.pointerId);if(!cancel){// Release keeps the simulated body's momentum. A short tap delivers
+ // a bounded impulse; a fling is driven by the preceding grab force.
+ if(performance.now()-g.start<140&&len(g.velocity)<.45){const p=g.node,impulse=[.8,-.3,-1.2];p.prev=sub(p.prev,mul(impulse,p.inv*DT));}
+ stun=simTime+1.25;settled=0;releaseCount++;taps++;}}canvas.addEventListener('pointerup',e=>release(e));canvas.addEventListener('pointercancel',e=>release(e,true));canvas.addEventListener('lostpointercapture',e=>release(e,true));window.addEventListener('blur',()=>grabs.clear());document.querySelector('#reset').onclick=reset;document.querySelector('#active').onclick=()=>{active=!active;goal=null;walkSpeed=0;stun=0;updateButtons();};document.querySelector('#pause').onclick=()=>{paused=!paused;grabs.clear();updateButtons();};document.querySelector('#gravity').onchange=e=>gravity=+e.target.value;document.querySelector('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
+function loop(t){if(last&&!paused){acc+=Math.min(.045,(t-last)/1000);let n=0;while(acc>=DT&&n++<6){step();acc-=DT;}if(n>=6)acc=Math.min(acc,DT);}last=t;render();status.textContent=mode.toUpperCase()+' · '+drawParts.length+' AUTHORED PARTS';requestAnimationFrame(loop);}window.dollQA={get metrics(){return {steps,frames:frameCount,mode,settled,assist,recoverTime,recoveryStage,recoveryAttempts,proxyPenetration,proxyCount:proxies.length,gaitSlip,stanceSamples,peakRebound,parts:drawParts.length,links:links.filter(l=>l.meshes.length).length,points:points.length,massKg:points.reduce((sum,p)=>sum+p.mass,0),constraints:constraints.length,rootX:pelvis.p[0],rootY:pelvis.p[1],finite:points.every(p=>p.p.every(Number.isFinite)),maxLinkError:Math.max(...links.map(l=>Math.abs(len(sub(l.a.p,l.b.p))-l.length))),grabs:grabs.size,walkRequests,releaseCount,points2D:Object.fromEntries(points.map(p=>[p.name,project(p.p)])),triangles:Object.values(parts).reduce((s,p)=>s+p.triangles,0)}}};reset();requestAnimationFrame(loop);
 })();
