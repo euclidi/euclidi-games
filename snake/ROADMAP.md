@@ -35,3 +35,6 @@
 
 ## 0.1.16 follow-up
 - Capture periodic vegetation and snake contact in browser, audit corner crossing and natural obstacles, and continue locomotion, art and setup refinements. Validate deployment and mobile performance.
+
+## 0.1.17 follow-up
+- Compare actual browser captures per habitat/species and classic tier; refine animation, authored pixel clusters, classic tiers, sound and interface usability. Complete Drive archive/license checks and live release verification.

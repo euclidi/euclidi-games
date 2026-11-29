@@ -51,6 +51,12 @@
   function currentPalette(mode){let k=cfg.palette==="auto"?(mode==="classic"?(cfg.classicArt==="64-bit"?"graphite":cfg.classicArt==="Modern"?"ice":cfg.classicArt==="16-bit"?"amber":"gameboy"):"olive"):cfg.palette;return k==="custom"?[cfg.paper,cfg.ink]:palettes[k]||palettes.olive}
   // Draw only nearby periodic copies; avoid nine full renders per object.
   function terrainCopies(p,c,pad,draw){const xs=[0],ys=[0];if(c.boundary==="wrap"){if(p.x<pad)xs.push(W);if(p.x>W-pad)xs.push(-W);if(p.y<pad)ys.push(H);if(p.y>H-pad)ys.push(-H)}for(const dx of xs)for(const dy of ys)draw(dx||dy?{...p,x:p.x+dx,y:p.y+dy,sourceX:p.x}:p)}
+  // Organic ink hierarchy: paper, substrate, contact, vegetation, living surfaces, accents.
+  // Light is fixed in world space (upper-left); rotating a creature cannot rotate its light source.
+  const organicTones=[0,16,28,40,56,72,88,104,120,136,152,168,184,200,216,232,248,255];
+  function organicInk(v){let best=organicTones[0];for(const k of organicTones)if(Math.abs(k-v)<Math.abs(best-v))best=k;return best}
+  function organicSurface(base,nx,ny,height){return organicInk(clamp(base+24*nx+36*ny-32*height,72,216))}
+  function organicOutline(nx,ny){return organicInk(192+18*nx+22*ny)}
   function ground(s,c,style){pixels.fill(0);depth.fill(1e5);for(let i=0;i<4800;i++){let x=(i*137+Math.floor(i/11)*19)%W,y=(i*71+Math.floor(i/7)*29)%H;if(style!=="classic"&&c.habitat!=="arcade")put(x,y,10+(i%4)*4)}
     if(style!=="classic"&&c.habitat==="wetlands")for(let y=12;y<H;y+=13)for(let x=(y*13)%24;x<W;x+=24){line(x,y,x+7,y,24);put(x+9,y+1,20)}
     if(style!=="classic")for(const plant of s.plants)terrainCopies(plant,c,32,p=>{if(c.habitat==="desert"){sprite(masks.cactus,p.x,p.y,(p.v-1.5)*.19,1)}else{grassTuft(p,s.age,true);grassTuft(p,s.age,false)}});
@@ -67,18 +73,18 @@
       for(let y=r.y-4;y<=r.y+r.h+7;y++)for(let x=r.x-4;x<=r.x+r.w+7;x++)if(rockField(r,x-3,y-3)<1.05)put(x,y,44);
       for(let y=r.y-4;y<=r.y+r.h+4;y++)for(let x=r.x-4;x<=r.x+r.w+4;x++){
         const f=rockField(r,x,y);if(f>=1)continue;const lx=(x-r.x)/r.w,ly=(y-r.y)/r.h,n=((x*19+y*43+r.x*7)^((x+y)*13))&7;
-        let shade=f>.88?179:84+Math.round(ly*74+lx*23)+n*3;
+        let shade=f>.88?organicOutline(lx-.5,ly-.5)-32:organicSurface(139,lx-.5,ly-.5,Math.sqrt(Math.max(0,1-f*f)))+(n%3-1)*8;
         if(r.kind==="log"||r.kind==="root"){shade=f>.88?192:104+Math.round(ly*55)+n*3;if(Math.abs(ly-.35-.11*Math.sin(lx*11))<.075||Math.abs(ly-.64-.07*Math.cos(lx*13))<.055)shade+=43;if(r.kind==="log"&&lx<.23)shade=125+Math.round(35*Math.cos(Math.hypot((lx-.05)*3,ly-.5)*19));}
         if((!r.kind||r.kind==="rock")&&f<.78&&Math.abs(ly-.30-.18*Math.sin(lx*7+r.y))<.07)shade-=31;
         if(c.habitat==="wetlands"&&ly>.62&&f<.87&&n<4)shade+=27;
-        replace(x,y,shade);
+        replace(x,y,organicInk(shade));
       }
     }
     if(style==="classic"){if(c.classicArt==="16-bit"||c.classicArt==="32-bit"){const rich=c.classicArt==="32-bit";for(let y=8;y<H;y+=16)for(let x=8;x<W;x+=16){if(((x+y)/16)%2===0)put(x-5,y-5,rich?28:17);if(rich&&((x*7+y*3)%29)<8){line(x+4,y+5,x+3,y+1,45);line(x+4,y+5,x+7,y+2,39);put(x+4,y+5,66)}else if(rich&&(x+y)%48===0){put(x-5,y+4,47);put(x-4,y+5,33);put(x-3,y+5,26)}}}const shade=Math.round(255*clamp(Number(cfg.grid??.16),0,.5)*(c.classicArt==="16-bit"?.32:.65));if(shade>0){for(let x=0;x<W;x+=16)line(x,0,x,H-1,shade);for(let y=0;y<H;y+=16)line(0,y,W-1,y,shade)}}
     if(c.boundary==="wall"){const ornate=style==="classic"&&c.classicArt==="32-bit";for(let x=0;x<W;x+=3){put(x,1,130);put(x,H-2,130);if(ornate){put(x,3,76);put(x,H-4,76)}}for(let y=0;y<H;y+=3){put(1,y,130);put(W-2,y,130);if(ornate){put(3,y,76);put(W-4,y,76)}}}
   }
   function grassTuft(p,time,shadow=false,front=false){
-    const size=p.size||7,bx=p.bx||0,by=p.by||0;for(let i=0;i<5;i++){if(front&&i%2===0)continue;const a=(p.v||0)*.73+i*2.399,rootX=p.x+Math.cos(a)*1.9,rootY=p.y+Math.sin(a)*1.7,h=size*(.52+.11*i),sway=cfg.reduced?0:Math.sin(time*1.6+(p.sourceX??p.x)*.09+i)*.65,dx=Math.cos(a)*h*.54+bx+sway,dy=Math.sin(a)*h*.44-h*.57+by;let px=rootX,py=rootY;for(let t=1;t<=5;t++){let q=t/5,x=rootX+dx*q*q,y=rootY+dy*q;if(shadow){line(px+2,py+2,x+2+q*3,y+2+q*2,28+Math.round(q*15))}else{line(px,py,x,y,Math.round((front?93:115)+i*11-q*25));if(t<3&&i%2===0)put(x+1,y,86)}px=x;py=y}}}
+    const size=p.size||7,bx=p.bx||0,by=p.by||0;const blade=(x,y,X,Y,ink)=>{if(!front){line(x,y,X,Y,ink);return}const n=Math.max(Math.abs(X-x),Math.abs(Y-y),1);for(let k=0;k<=n;k++){const xx=Math.round(x+(X-x)*k/n),yy=Math.round(y+(Y-y)*k/n);if(xx>=0&&xx<W&&yy>=0&&yy<H&&depth[yy*W+xx]>1)put(xx,yy,ink)}};for(let i=0;i<5;i++){if(front&&i%2===0)continue;const a=(p.v||0)*.73+i*2.399,rootX=p.x+Math.cos(a)*1.9,rootY=p.y+Math.sin(a)*1.7,h=size*(.52+.11*i),sway=cfg.reduced?0:Math.sin(time*1.6+(p.sourceX??p.x)*.09+i)*.65,dx=Math.cos(a)*h*.54+bx+sway,dy=Math.sin(a)*h*.44-h*.57+by;let px=rootX,py=rootY;for(let t=1;t<=5;t++){let q=t/5,x=rootX+dx*q*q,y=rootY+dy*q;if(shadow){line(px+2,py+2,x+2+q*3,y+2+q*2,28+Math.round(q*15))}else{blade(px,py,x,y,organicInk((front?88:104)+i*8-q*24));if(t<3&&i%2===0&&!front)put(x+1,y,88)}px=x;py=y}}}
   function gridDelta(d,n,c){return c.boundary==="wrap"?((d+n/2)%n+n)%n-n/2:d}
   function gridCoord(x,n,c){return c.boundary==="wrap"?((x%n)+n)%n:x}
   function volumetricArt(c){return c.classicArt==="64-bit"||c.classicArt==="Modern"}
@@ -192,11 +198,12 @@
     const frog=f.type==="frog",mouse=f.type==="mouse",z=f.z||0,a=f.a||0,co=Math.cos(a),si=Math.sin(a),phase=(f.frame||0)*Math.PI*.5,pace=c.reduced?0:Math.min(1,(f.v||0)/40),cx=f.x,cy=f.y-z,scale=f.scale??1;
     const local=(u,v)=>[cx+(u*co-v*si)*scale,cy+(u*si+v*co)*scale];
     const dot=(u,v,k)=>{let [x,y]=local(u,v);replace(Math.round(x),Math.round(y),k)};
+    const coverage=new Map();
     function shape(u,v,rx,ry,ink,tilt=0){
       rx*=scale;ry*=scale;const [x,y]=local(u,v),ang=a+tilt,cc=Math.cos(ang),ss=Math.sin(ang),rr=Math.ceil(Math.max(rx,ry)+1);
       for(let yy=Math.floor(y)-rr;yy<=Math.ceil(y)+rr;yy++)for(let xx=Math.floor(x)-rr;xx<=Math.ceil(x)+rr;xx++){
         const dx=xx-x,dy=yy-y,lu=dx*cc+dy*ss,lv=-dx*ss+dy*cc,k=(lu/rx)**2+(lv/ry)**2;
-        if(k<=1)replace(xx,yy,k>.76?218:clamp(Math.round(ink+lv/ry*22+k*18),0,255));
+        if(k<=1&&xx>=0&&xx<W&&yy>=0&&yy<H){const key=yy*W+xx,nx=(lu/rx)*cc-(lv/ry)*ss,ny=(lu/rx)*ss+(lv/ry)*cc;coverage.set(key,{xx,yy,nx,ny});replace(xx,yy,organicSurface(ink,nx,ny,Math.sqrt(Math.max(0,1-k))))}
       }
     }
     function limb(u,v,ku,kv,fu,fv,ink=205){
@@ -231,6 +238,8 @@
       for(const side of [-1,1])dot(7,side*1.7,255);
       dot(10,0,228);
     }
+    // Outline the combined silhouette, not each overlapping anatomical ellipse.
+    for(const [key,p] of coverage){if(p.xx===0||p.xx===W-1||p.yy===0||p.yy===H-1)continue;if([key-1,key+1,key-W,key+W].some(k=>!coverage.has(k))&&pixels[key]<232)replace(p.xx,p.yy,organicOutline(p.nx,p.ny))}
   }
   function snake(points,angle,s,c){
     if(points.length<2)return;
@@ -248,7 +257,7 @@
     const snout={x:h.x+co*hl,y:h.y+si*hl};
     seg.unshift({a:snout,dx:-co*hl,dy:-si*hl,d:hl,along:-hl});
     function plot(x,y,v){if(wrapping){x=wrap(x,W);y=wrap(y,H)}replace(x,y,v)}
-    for(const q of seg){const n=Math.max(1,Math.ceil(q.d/3));for(let k=0;k<=n;k++){const t=k/n,x=q.a.x+q.dx*t,y=q.a.y+q.dy*t,r=radius(q.along+q.d*t);ellipse(gridCoord(x+2,W,c),gridCoord(y+3,H,c),r*.95+1,r*.70+1,39)}}
+    for(const q of seg){const n=Math.max(1,Math.ceil(q.d/3));for(let k=0;k<=n;k++){const t=k/n,x=q.a.x+q.dx*t,y=q.a.y+q.dy*t,r=radius(q.along+q.d*t);terrainCopies({x:gridCoord(x+2,W,c),y:gridCoord(y+3,H,c)},c,r+2,p=>ellipse(p.x,p.y,r*.95+1,r*.70+1,40))}}
     for(let j=seg.length-1;j>=0;j--){
       let {a,dx,dy,d,along}=seg[j],rmax=Math.max(radius(along),radius(along+d*.25),radius(along+d*.5),radius(along+d*.75),radius(along+d))+2;
       for(let y=Math.floor(Math.min(a.y,a.y+dy)-rmax);y<=Math.ceil(Math.max(a.y,a.y+dy)+rmax);y++)for(let x=Math.floor(Math.min(a.x,a.x+dx)-rmax);x<=Math.ceil(Math.max(a.x,a.x+dx)+rmax);x++){
@@ -256,7 +265,8 @@
         const t=clamp(((x-a.x)*dx+(y-a.y)*dy)/(d*d),0,1),rx=x-a.x-t*dx,ry=y-a.y-t*dy,z=along+t*d,r=radius(z),rad=Math.hypot(rx,ry)/r,k=py*W+px;
         if(rad>1||rad>=depth[k])continue;depth[k]=rad;
         const lateral=clamp((-rx*dy+ry*dx)/d/r,-1,1),light=Math.sqrt(Math.max(0,1-rad*rad)),row=Math.floor((lateral+1)*2.4),sc=((z+10000+(row%2)*1.8)%3.6),patternBlend=clamp((z+width*.7)/(width*1.8),0,1);
-        let shade=rad>.89?220:155-light*37+lateral*24;
+        const nx=rx/r,ny=ry/r;
+        let shade=c.gridArt?(rad>.89?220:155-light*37+lateral*24):(rad>.89?organicOutline(nx,ny):organicSurface(155,nx,ny,light));
         if(rad<.89){
           if(c.pattern==="diamond"&&Math.abs(lateral)<.69&&Math.abs((z%18)-9)<(1-Math.abs(lateral)/.69)*8)shade+=(viper?65:48)*patternBlend;
           if(c.pattern==="banded"&&z>=0&&z%18<6)shade+=63*patternBlend;
@@ -265,7 +275,7 @@
           if(sc>2.8&&rad<.5)shade-=12;
           if(z<0&&viper&&Math.abs(lateral)<.30)shade+=21*(1-patternBlend);
         }
-        plot(x,y,clamp(Math.round(shade),0,255));
+        plot(x,y,c.gridArt?clamp(Math.round(shade),0,255):organicInk(clamp(shade,0,255)));
       }
     }
     const local=(u,v)=>[Math.round(h.x+u*co-v*si),Math.round(h.y+u*si+v*co)];
@@ -286,7 +296,7 @@
       }
     }
     const flick=!c.reduced&&((s.age*1.17)%1)<.11&&!s.capture;
-    if(flick){let n=4+Math.sin((s.age*1.17%1)/.11*Math.PI)*6;line(...local(hl,0),...local(hl+n,0),220);line(...local(hl+n,0),...local(hl+n+3,-2),220);line(...local(hl+n,0),...local(hl+n+3,2),220)}
+    if(flick){let n=4+Math.sin((s.age*1.17%1)/.11*Math.PI)*6;const stroke=(a,b)=>{const count=Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]),1);for(let i=0;i<=count;i++)plot(Math.round(a[0]+(b[0]-a[0])*i/count),Math.round(a[1]+(b[1]-a[1])*i/count),216)};stroke(local(hl,0),local(hl+n,0));stroke(local(hl+n,0),local(hl+n+3,-2));stroke(local(hl+n,0),local(hl+n+3,2))}
     
   }
   function drawScene(g){

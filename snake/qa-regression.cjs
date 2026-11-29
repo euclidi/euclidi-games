@@ -21,7 +21,7 @@ function run(model,game,audio){
  check("finite body",p.s.body.every(x=>Number.isFinite(x.x)&&Number.isFinite(x.y)));
  let old=p.serialize();delete old.marks;delete old.markClock;check("legacy saves",Array.isArray(api.createGame(base,1,old).s.marks));
  const src=game.slice(game.indexOf("  const pixels="),game.indexOf("  function render(g)"));
- const r=new Function("W","H","cfg","clamp","rockField","snakeDimensions","snakeRadius",src+";return {drawScene,pixels,depth}")(480,320,{grid:.16,reduced:false},(x,a,b)=>Math.max(a,Math.min(b,x)),api.rockField,api.snakeDimensions,api.snakeRadius);
+ const r=new Function("W","H","cfg","clamp","rockField","snakeDimensions","snakeRadius",src+";return {drawScene,pixels,depth,organicInk,organicSurface,organicOutline}")(480,320,{grid:.16,reduced:false},(x,a,b)=>Math.max(a,Math.min(b,x)),api.rockField,api.snakeDimensions,api.snakeRadius);
  for(const species of ["grass","viper","python"])for(const wrap of [false,true]){
    let z=make({species,habitat:"arcade",boundary:wrap?"wrap":"wall"}),x=wrap?4:240;
    z.s.body=Array.from({length:22},(_,i)=>({x:(x-42*Math.sin(i*.12)+480)%480,y:160+42*(1-Math.cos(i*.12))}));z.s.head={...z.s.body[0],a:0};z.s.food=[];z.s.rocks=[];r.drawScene(z);
@@ -85,6 +85,17 @@ function run(model,game,audio){
  check("grass raster crosses seam",r.pixels.slice(150*480,170*480).some((v,i)=>i%480>470&&v>75));
  seam.s.food=[{type:"mouse",x:100,y:1,a:0,t:1,v:48,frame:7.99,phase:1,idleWait:10}];seam.s.plants=[];seam.s.head={x:240,y:160,a:0};seam.s.trail=Array.from({length:260},(_,i)=>({x:(240-i*2+480)%480,y:160,a:0}));seam.step(1/120);
  check("terrain marks use canonical coordinates",seam.s.marks.length>0&&seam.s.marks.some(p=>p.type==="mouse"&&p.y>317)&&seam.s.marks.every(p=>p.x>=0&&p.x<480&&p.y>=0&&p.y<320));
+ // Organic visual grammar and contact layering.
+ check("world light upper left is lighter than lower right",r.organicSurface(155,-.6,-.6,.5)<r.organicSurface(155,.6,.6,.5));
+ check("organic material uses shared indexed tones",Array.from({length:256},(_,i)=>r.organicInk(i)).every(v=>[0,16,28,40,56,72,88,104,120,136,152,168,184,200,216,232,248,255].includes(v)));
+ check("organic outline is stronger on shadow edge",r.organicOutline(-.5,-.5)<r.organicOutline(.5,.5));
+ let artScene=make({habitat:"grassland",boundary:"wall"});artScene.s.rocks=[];artScene.s.food=[];artScene.s.plants=[];artScene.s.age=.5;
+ artScene.s.head={x:240,y:160,a:0};artScene.s.body=Array.from({length:20},(_,i)=>({x:240-i*5,y:160}));r.drawScene(artScene);const clean=Array.from(r.pixels),mask=Array.from(r.depth);
+ artScene.s.plants=[{x:180,y:163,v:1,size:12,bx:2,by:-4}];r.drawScene(artScene);
+ check("foreground grass does not overpaint snake surface",mask.every((v,i)=>v>1||r.pixels[i]===clean[i]));
+ let tongue=make({habitat:"arcade",boundary:"wrap"});tongue.s.head={x:468,y:160,a:0};tongue.s.body=Array.from({length:16},(_,i)=>({x:468-i*5,y:160}));tongue.s.food=[];tongue.s.rocks=[];tongue.s.age=.04;r.drawScene(tongue);
+ check("tongue crosses wrap seam",r.pixels[160*480]>180);
+ for(const type of ["mouse","frog","lizard"]){let animal=make({habitat:"arcade",boundary:"wall"});animal.s.body=[];animal.s.food=[{type,x:240,y:160,a:0,frame:0,v:0}];animal.s.rocks=[];r.drawScene(animal);check(type+" shared silhouette raster",r.pixels.slice(145*480,175*480).some(v=>v===200||v===216));}
  return tests;
 }
 const fs=require("node:fs"),path=require("node:path");

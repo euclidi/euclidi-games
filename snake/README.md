@@ -1,6 +1,6 @@
 # SNAKE — LCD Organic
 
-Version 0.1.16, experimental compatibility build. [Play](https://euclidi.github.io/euclidi-games/snake/).
+Version 0.1.17, experimental compatibility build. [Play](https://euclidi.github.io/euclidi-games/snake/).
 
 Classic grid Snake and continuous organic hunting/survival share a monochrome dot-matrix display. Custom games mix movement, prey, environment and growth. Prey flees, the snake grows, and hunger affects survival. Original indexed pixel masks, procedural body rasterization and synthesized audio; no third-party assets.
 
@@ -27,3 +27,5 @@ In 0.1.14, choose Classic, Organic or Custom, pick mode-specific options, then p
 Version 0.1.15 uses actual game simulation in setup previews, consistent starting size, distance-driven tail waves, clearer choices and Back cancellation. Regression suite: 53 assertions.
 
 Version 0.1.16 corrects wraparound habitat rendering, grass contact, mark coordinates and saved grass timing. Regression suite: 60 assertions.
+
+Version 0.1.17 harmonizes organic tonal hierarchy and world lighting, unifies prey contours, masks foreground grass and improves LCD typography. Regression suite: 68 assertions.

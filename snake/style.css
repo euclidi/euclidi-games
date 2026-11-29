@@ -261,3 +261,10 @@ html[data-layout] #previewCanvas{max-height:100%;max-width:100%;object-fit:conta
 
 /* 0.1.15: reliable setup hierarchy and small-screen readability */
 .lcd-settings .lcd-settings-top h2{letter-spacing:.015em}.lcd-direct button{min-height:34px;padding:5px 9px;line-height:1.15}.lcd-setting-row{gap:6px;padding:7px 0}.lcd-setting-row>span{font-size:1em}.lcd-direct button[aria-pressed=true]{outline:1px solid var(--ink);outline-offset:1px}.lcd-settings .setup-actions button{min-height:32px}.settings-preview{justify-content:flex-start}.preview-heading{font-size:10px}.menu-actions button span{font-size:10px}.lcd-settings #settingsNote{font-size:10px}.lcd-settings #options{scrollbar-color:var(--ink) transparent}@media(orientation:portrait) and (max-width:480px){.settings-workspace{grid-template-rows:minmax(52px,.5fr) minmax(0,1fr)}.lcd-direct button{font-size:11px;min-height:32px}.lcd-setting-row{padding:4px 0}}
+
+/* 0.1.17: LCD typography and control surface hierarchy; shell layout unchanged. */
+.lcd-unit .hud,.lcd-unit .menu,.lcd-unit .lcd-settings,.lcd-unit .classic-boot{font-family:ui-monospace,"Courier New",monospace;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";letter-spacing:0}
+.lcd-unit .menu-actions button,.lcd-unit .lcd-settings button{border-radius:0;box-shadow:none;text-shadow:none;line-height:1.2}
+.lcd-unit .menu-actions button span{line-height:1.2;opacity:1;font-weight:400}
+.lcd-unit .lcd-direct button[aria-pressed=true]{outline-offset:1px}
+.lcd-unit .preview-heading{font-weight:700;letter-spacing:0}
