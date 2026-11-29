@@ -63,6 +63,8 @@ function run(model,game,audio){
  check("custom preview preserves choices",api.snakeModeConfig({...base,habitat:"desert",food:"mixed"},"custom").food==="mixed");
  let qslow=make({habitat:"arcade",boundary:"wrap",speed:45}),qfast=make({habitat:"arcade",boundary:"wrap",speed:90});for(let i=0;i<30;i++){qslow.step(1/120);qfast.step(1/120)}
  check("muscle phase follows travel speed",Math.abs(qfast.s.travelPhase-2*qslow.s.travelPhase)<.001);
+ check("initial classic size applied by model",make({mode:"classic",movement:"grid",initialSize:9}).s.cells.length===9);
+ check("initial organic size visible before stepping",make({initialSize:9}).s.body.length===25);
  return tests;
 }
 const fs=require("node:fs"),path=require("node:path");
