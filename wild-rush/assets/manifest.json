@@ -1,0 +1,6 @@
+{
+  "status": "blocked-pending-binary-inspection",
+  "cheetah": {"source":"https://animundo.app/animals/cheetah/","credit":"Cheetah by Animundo (animundo.app), CC BY 4.0","file":"cheetah.glb","calibration":null},
+  "gazelle": {"source":"https://animundo.app/animals/gazelle/","credit":"Thomson's gazelle by Animundo (animundo.app), CC BY 4.0","file":"gazelle.glb","calibration":null},
+  "rock": {"file":"rock.glb","calibration":null}
+}
