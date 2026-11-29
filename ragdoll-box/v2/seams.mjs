@@ -2,7 +2,15 @@ import * as T from 'three';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),Q=()=>new T.Quaternion();
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
-const aliases=n=>[norm(n),norm('mixamorig'+n),norm('bip01'+n)];
+const aliases=n=>{
+const k=norm(n),m={neck01:'neck',neck:'neck',head:'head',spine01:'spine001',spine02:'spine002'};
+let d=m[k];
+const limb=k.match(/^(upperarm|lowerarm|hand|thigh|calf|foot|ball)([lr])$/);
+if(limb)d=({upperarm:'upper_arm',lowerarm:'forearm',hand:'hand',thigh:'thigh',calf:'shin',foot:'foot',ball:'toe'})[limb[1]]+limb[2];
+const finger=k.match(/^(thumb|index|middle|ring|pinky)(0[123])([lr])$/);
+if(finger)d=(finger[1]==='thumb'?'':'f_')+finger[1]+finger[2]+finger[3];
+return [k,norm('mixamorig'+n),norm('bip01'+n),...(d?[norm('DEF-'+d)]:[])];
+};
 const keys=(...s)=>s.flatMap(aliases);
 export const specs=[
  ['neck',keys('neck_01','neck'),keys('Head','head'),.030,.045],

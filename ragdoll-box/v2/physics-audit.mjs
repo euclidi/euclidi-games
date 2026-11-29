@@ -19,8 +19,8 @@ for(const [name,viewport,touch] of [['desktop',{width:1280,height:800},false],['
  const first=await record('initial');assert.equal(first.nativeBones,65);assert.equal(first.segments,18);assert.ok(first.skinnedMeshes>0);assert.ok(first.clips.includes('walk'));
  const canvas=page.locator('canvas'),rect=await canvas.boundingBox();assert.ok(rect);
  const at=(x,y)=>({x:rect.x+rect.width*x,y:rect.y+rect.height*y});
- const target=at(.84,.92);events.push({input:'floor tap',...target});if(touch)await page.touchscreen.tap(target.x,target.y);else await page.mouse.click(target.x,target.y);
- await page.waitForFunction(()=>window.ragdollBoxII.metrics.walkTarget!==null,null,{timeout:5000});await page.waitForTimeout(1500);const walking=await record('walk');assert.ok(Math.abs(walking.rootX-first.rootX)>.025,'no measured root travel after walk command');
+ const target=at(.94,.20);events.push({input:'floor tap',...target});if(touch)await page.touchscreen.tap(target.x,target.y);else await page.mouse.click(target.x,target.y);
+ await page.waitForFunction(()=>window.ragdollBoxII.metrics.walkRequests>0,null,{timeout:5000});const gait=[];for(let i=0;i<6;i++){await page.waitForTimeout(250);gait.push(await get());}const walking=await record('walk');const minHeight=Math.min(...gait.map(s=>s.rootHeight)),travel=Math.abs(walking.rootX-first.rootX);samples.push({label:'gait-window',minHeight,travel,walkSamples:gait.filter(s=>s.mode==='walk').length});assert.ok(minHeight>first.rootHeight*.75,'pelvis dropped below upright threshold: '+minHeight);assert.ok(travel>.20,'insufficient measured upright root travel: '+travel);assert.ok(gait.some(s=>s.mode==='walk'),'never entered walking state');
  const chest=walking.bodyPoints.spine_03,hit=at(chest.x,chest.y);assert.ok(chest.x>0&&chest.x<1&&chest.y>0&&chest.y<1,'character outside chamber');
  events.push({input:touch?'touch strike':'mouse hold and drag',...hit});
  if(touch){await page.touchscreen.tap(hit.x,hit.y);await page.waitForTimeout(120);}
