@@ -1,4 +1,12 @@
-# Ragdoll Box — development build 0.5
+# Ragdoll Box — development build 0.6
+
+## v0.6 — interaction-first repair (Buddy-style direction)
+- Retains the approved Three.js/Rapier/XPBD architecture and MakeHuman asset, with no ground-up engine replacement yet. Hand mode uses projected hit direction, segment-distance fallback picking, mass-adjusted damped grip springs and bounded release impulses. Only activated grabs disable balance. Pointer cancellation, lost capture, blur and visibility changes clear grips/fields.
+- Adds direct push/pull fields, active/passive toggle, normal/low/zero gravity, optional breakable behavior (off by default), pause/resume and reset. Gravity is applied to rigid bodies and droplets. Adds responsive toolbar and catalog return marker. Frame exceptions stop the loop and offer reset; restart scheduling is guarded.
+- Verification: full game source parsed with import.meta substituted for syntax-only checking; six source assertions passed at initial interaction commit. Follow-up source parsed after restart corrections. No integrated runtime, touch, visual or performance tests were executed. Public Pages route could not be retrieved; deployment not independently verified. Existing soft-volume/fluid/locomotion limitations remain; perfect functionality is not claimed.
+- Asset discovery: connected master catalog and workflow rules inspected; mannequin candidates include Boldquin, Human Character Dummy, Low Poly Mannequin and Manny F1. Existing authored body retained to isolate interaction defects; no new binary imported. Full manifest/archive/asset qualification not completed.
+- Next: integrated browser smoke and stress tests (idle/hold/tap/throw/multitouch/recovery/reset/orientation); verify Rapier initialization and gravity setter; resolve remaining defects before declaring the overhaul ready. If the active controller/soft coupling cannot pass stability tests, isolate them and propose a replacement architecture, preserving the current version.
+
 
 ## v0.5 — authored mannequin asset
 - Replace procedural isosurface with locally committed CC0 MakeHuman hm08 body mesh: 13,380 vertices, 26,756 triangles, zero nonmanifold edges by edge incidence. Helper geometry excluded; original body topology preserved and facial/central detail smoothed. Fitted to existing 17-part rig using MakeHuman anatomical landmarks, topology-smoothed retarget displacement and four custom skin influences per vertex. Original MakeHuman skin weights are NOT imported. Static mesh preview in catalog is rendered from imported geometry, not gameplay.
