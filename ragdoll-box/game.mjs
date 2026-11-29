@@ -1,3 +1,4 @@
+import {limbs,plant} from './limb-motion.mjs?v=0.8';
 import {layers,step as gaitStep,approach,recovery as recoveryPose} from './motion.mjs?v=0.7';
 
 const stage=document.querySelector('#stage'), status=document.querySelector('#status');
@@ -103,7 +104,7 @@ function makePart(p,i){
 }
 function boundary(x,y,z,sx,sy,sz){world.createCollider(R.ColliderDesc.cuboid(sx,sy,sz).setTranslation(x,y,z).setFriction(.85).setRestitution(.09));}
 function reset(){
- grabs.clear();pointerFields.clear();acc=0;last=0;simAge=0;damageWindow=0;breaks=0;drops=[];reserve=480;knockUntil=0;walkGoal=null;hitCount=0;actor={mode:'standing',blend:1,x:0,z:0,yaw:0,dir:1,phase:0,timer:1.4,walk:false,lastGround:0,speed:0,gait:0,weight:0,recovery:null,recoveries:0};impactAt=-1;
+ grabs.clear();pointerFields.clear();acc=0;last=0;simAge=0;damageWindow=0;breaks=0;drops=[];reserve=480;knockUntil=0;walkGoal=null;hitCount=0;actor={mode:'standing',blend:1,x:0,z:0,yaw:0,dir:1,phase:0,timer:1.4,walk:false,lastGround:0,speed:0,gait:0,weight:0,recovery:null,recoveries:0,feet:{},footSlip:0,footSlipSamples:0,peakJointError:0,contactCount:0};impactAt=-1;
  const [nw,nh]=chamberDimensions();if(nw!==W||nh!==H){W=nw;H=nh;buildRoom();resize();}
  if(skin){scene.remove(skin);geo.dispose();skin.material.dispose();}
  for(const p of parts){scene.remove(p.bone);p.bone.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material!==boneMat)o.material.dispose();});}
@@ -272,15 +273,19 @@ function poseTargets(a){
  for(const side of [-1,1]){
   const thigh=parts.find(p=>p.n==='thigh'+side),shin=parts.find(p=>p.n==='shin'+side),foot=parts.find(p=>p.n==='foot'+side),upper=parts.find(p=>p.n==='upper'+side),lower=parts.find(p=>p.n==='lower'+side),hand=parts.find(p=>p.n==='hand'+side);
   const phase=(a.gait||0)+(side===1?.5:0),stride=(a.speed||0)/Math.max(.65,a.frequency||.85),gait=gaitStep(phase,stride);
-  const hip=tx(thigh.a),ankle=tx(shin.b).addScaledVector(forward,gait.z*w+(.10*side)*crouch);ankle.y=.106+gait.lift*w;
+  const hip=tx(thigh.a),ankle=tx(shin.b).addScaledVector(forward,gait.z*w+(.10*side)*crouch);const lm=limbs(simAge,a.gait||0,w,side);ankle.y=.106+gait.lift*w*(.82+.3*lm.knee);
+  const planted=!a.recovery&&gait.contact&&w>.15&&a.mode==='walking';a.feet[side]=plant(a.feet[side],{x:ankle.x,y:.106,z:ankle.z},planted,hip,thigh.len+shin.len-.02);if(a.feet[side]){ankle.copy(a.feet[side]);const actual=cv(foot.body.linvel());if(foot.body.translation().y<.16){a.footSlip+=Math.hypot(actual.x,actual.z)*DT;a.footSlipSamples++;}}
   // Clamp to reachable distance before solving IK, avoiding a stretched shin.
   const delta=ankle.clone().sub(hip),reach=thigh.len+shin.len-.002;if(delta.length()>reach)ankle.copy(hip).add(delta.setLength(reach));
   const knee=legIK(hip,ankle,thigh.len,shin.len,forward);
   put(thigh,hip,knee);put(shin,knee,ankle);
   const toe=ankle.clone().add(V(foot.b[0]-foot.a[0],foot.b[1]-foot.a[1],foot.b[2]-foot.a[2]).applyQuaternion(yaw));put(foot,ankle,toe);
-  const swing=-Math.cos(phase*2*Math.PI)*.18*w,breath=clip.idle[side===1?3:4]*.22;
-  const sh=tx(upper.a),el=tx(upper.b).addScaledVector(forward,swing*.55+breath+crouch*.10),wr=tx(lower.b).addScaledVector(forward,swing+breath+crouch*.18),ha=tx(hand.b).addScaledVector(forward,swing*1.05+breath+crouch*.18);
-  if(crouch>.3){wr.y-=crouch*.10;ha.y-=crouch*.13;}
+  const breath=clip.idle[side===1?3:4]*.22,sh=tx(upper.a);
+  // Use bone directions instead of independently displaced endpoints, so
+  // elbow and wrist targets retain anatomical segment lengths.
+  const angle=lm.upper+breath+crouch*.40,foreAngle=lm.fore+angle*.45+.12+crouch*.48;
+  const upperDir=V(0,-Math.cos(angle),Math.sin(angle)).addScaledVector(V(1,0,0),side*.22).normalize().applyQuaternion(yaw),foreDir=V(0,-Math.cos(foreAngle),Math.sin(foreAngle)).addScaledVector(V(1,0,0),side*.10).normalize().applyQuaternion(yaw);
+  const el=sh.clone().addScaledVector(upperDir,upper.len),wr=el.clone().addScaledVector(foreDir,lower.len),ha=wr.clone().addScaledVector(foreDir,hand.len);
   put(upper,sh,el);put(lower,el,wr);put(hand,wr,ha);
  }
  return targets;
@@ -297,15 +302,15 @@ function updateActor(){
  const legsIntact=joints.every(j=>!j.broken||!(/thigh|shin|foot|pelvis|abdomen|chest/.test(parts[j.b].n)));
  const held=[...grabs.values()].some(g=>g.active)||pointerFields.size>0;
  const touching=p=>{const t=p.body.translation(),q=Q().copy(p.body.rotation()),axis=V(0,1,0).applyQuaternion(q);return t.y-Math.abs(axis.y)*p.len*.38-Math.min(p.rx,p.rz)*.68<.085;};
- const grounded=parts.some(touching),feetGround=parts.some(p=>p.n.startsWith('foot')&&touching(p));if(grounded)a.lastGround=simAge;
+ const grounded=parts.some(touching),feetGround=parts.some(p=>p.n.startsWith('foot')&&touching(p));if(grounded)a.lastGround=simAge;a.contactCount=parts.filter(touching).length;
  const down=pos.y<.62||up.y<.42,speed=vel.length();
- const release=mode=>{a.mode=mode;a.blend=0;a.walk=false;a.weight=0;a.speed=0;a.recovery=null;a.x=pos.x;a.z=pos.z;};
- if(held){release('held');knockUntil=Math.max(knockUntil,simAge+.32);return;}
+ const release=mode=>{a.mode=mode;a.blend=0;a.walk=false;a.weight=0;a.speed=0;a.recovery=null;a.feet={};a.x=pos.x;a.z=pos.z;};
+ if(held){for(const p of parts)p.lastTarget=null;release('held');knockUntil=Math.max(knockUntil,simAge+.32);return;}
  if(!legsIntact||!autonomous||gravityScale!==1){release('ragdoll');return;}
  if(simAge<knockUntil||(!grounded&&!a.recovery&&(simAge-a.lastGround>.16||down||speed>1.4))){release('ragdoll');return;}
  if(!a.recovery&&down){
   if(!grounded||speed>1.05){release('ragdoll');return;}
-  a.recovery={elapsed:0,back:facing.y>.25};a.x=clamp(pos.x,-W/2+.42,W/2-.42);a.z=clamp(pos.z,-.22,.22);a.yaw=Math.abs(facing.x)+Math.abs(facing.z)>.15?Math.atan2(facing.x,facing.z):a.yaw;
+  a.feet={};a.recovery={elapsed:0,back:facing.y>.25};a.x=clamp(pos.x,-W/2+.42,W/2-.42);a.z=clamp(pos.z,-.22,.22);a.yaw=Math.abs(facing.x)+Math.abs(facing.z)>.15?Math.atan2(facing.x,facing.z):a.yaw;
  }
  if(a.recovery){
   a.mode=a.recovery.back?'recovering-back':'recovering-front';a.walk=false;a.speed=0;a.weight=0;a.recovery.elapsed+=DT;a.blend=Math.min(.95,a.blend+DT*.8);
@@ -318,7 +323,7 @@ function updateActor(){
   else if(a.timer<=0){a.walk=!a.walk;a.timer=a.walk?2.8+Math.random()*2:1.8+Math.random()*3;if(a.walk&&Math.random()<.4)a.dir*=-1;}
   if(a.x>W/2-.5)a.dir=-1;if(a.x< -W/2+.5)a.dir=1;
   const targetYaw=a.walk?a.dir*Math.PI/2:0,turn=wrap(targetYaw-a.yaw);a.yaw+=clamp(turn,-DT*2.8,DT*2.8);
-  const desired=a.walk&&Math.abs(turn)<.55?.62:0;a.speed=approach(a.speed||0,desired,desired?3.4:5.5,DT);a.weight=approach(a.weight||0,Math.min(1,a.speed/.62),5,DT);a.frequency=.72+a.speed*.30;
+  if(Math.abs(turn)>.45)a.feet={};const desired=a.walk&&Math.abs(turn)<.55?.62:0;a.speed=approach(a.speed||0,desired,desired?3.4:5.5,DT);a.weight=approach(a.weight||0,Math.min(1,a.speed/.62),5,DT);a.frequency=.72+a.speed*.30;
   // Advance the gait by distance; no cycling at a stationary idle.
   if(a.speed>.015){a.gait+=DT*a.frequency;a.x=clamp(a.x+Math.sin(a.yaw)*a.speed*DT,-W/2+.42,W/2-.42);}
   // Do not let an obstructed target run away from the physical body.
@@ -327,7 +332,8 @@ function updateActor(){
  const targets=poseTargets(a),strength=a.blend;
  for(const p of parts){
   if(p.comp!==pelvis.comp)continue;const t=targets.get(p.n),b=p.body,here=cv(b.translation()),v=cv(b.linvel()),recovering=!!a.recovery;
-  const accel=t.pos.clone().sub(here).multiplyScalar(recovering?24:48).addScaledVector(v,-(recovering?9:12));
+  const targetVel=t.pos.clone().sub(p.lastTarget||t.pos).multiplyScalar(1/DT);p.lastTarget=t.pos.clone();if(targetVel.length()>1.3)targetVel.setLength(1.3);
+  const accel=t.pos.clone().sub(here).multiplyScalar(recovering?24:48).addScaledVector(v.sub(targetVel),-(recovering?9:12));
   // Gravity assistance is ground-gated; a failed contact releases the actor.
   accel.y+=grounded?9.81:0;if(accel.length()> (recovering?25:32))accel.setLength(recovering?25:32);
   b.applyImpulse(accel.multiplyScalar(p.m*DT*strength),true);angularServo(p,t.rot,strength);
@@ -371,11 +377,11 @@ function tick(){
  for(const p of parts){const z=p.body.translation().z;p.body.applyImpulse({x:0,y:0,z:-z*p.m*DT*3.5},true);}
  world.step(events);
  events.drainContactForceEvents(e=>{const f=e.totalForceMagnitude(),p=parts.find(p=>p.collider.handle===e.collider1()||p.collider.handle===e.collider2());if(!p||!Number.isFinite(f))return;const impulse=f*DT;if(impulse>5){if(impulse>8&&simAge-impactAt>.085){sound(impulse,p.bone.visible);impactAt=simAge;}if(impulse>24&&damageWindow>0)knockUntil=Math.max(knockUntil,simAge+.75);if(activeDamage()&&impulse>18){p.stress+=Math.min(10,(impulse-18)*.16);if(p.stress>55&&p.leak===0){p.leak=16;splatter(p,12,cv(p.body.linvel()));}}}});
- updateJoints();for(const p of parts)stepSoft(p);if(drops.length)stepFluid();
+ updateJoints();for(const j of joints){if(j.broken)continue;const a=parts[j.a],b=parts[j.b],x=j.la.clone().applyQuaternion(Q().copy(a.body.rotation())).add(cv(a.body.translation())),y=j.lb.clone().applyQuaternion(Q().copy(b.body.rotation())).add(cv(b.body.translation()));actor.peakJointError=Math.max(actor.peakJointError,x.distanceTo(y));}for(const p of parts)stepSoft(p);if(drops.length)stepFluid();
 }
 function loop(t){if(!last)last=t;acc+=paused?0:Math.min(.05,(t-last)/1000);last=t;let count=0;try{while(acc>=DT&&count<6){tick();acc-=DT;count++;}if(count===6)acc=Math.min(acc,DT);updateSkin();renderFluid();renderer.render(scene,camera);frameCount++;}catch(e){console.error(e);paused=true;loopStopped=true;grabs.clear();pointerFields.clear();status.textContent='Simulation stopped. Reset chamber to recover.';status.hidden=false;return;}requestAnimationFrame(loop);}
 async function boot(){
- try{[THREE,R]=await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js'),import('https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.17.3/+esm')]);R=R.default||R;await Promise.all([R.init(),loadMannequin()]);lightAndRoom();reset();pointer();resize();status.hidden=true;requestAnimationFrame(loop);window.ragdollBox={get metrics(){return{parts:parts.length,vertices:rest.length,meshSource:mannequinAsset.source,triangles:originalIndex.length/3,joints:joints.length,breaks,droplets:drops.length,reserve,frames:frameCount,simAge,damageWindow,chamber:[W,H,D],pixelRatio:renderer.getPixelRatio(),tetrahedra:parts.reduce((n,p)=>n+p.tets.length,0),interaction,autonomous,fragile,gravityScale,paused,activeGrips:grabs.size,activeFields:pointerFields.size,gaitWeight:actor?.weight,walkSpeed:actor?.speed,recoveries:actor?.recoveries,actorMode:actor?.mode,actorBlend:actor?.blend,hitCount,mass:parts.reduce((n,p)=>n+p.m,0),meanVolumeRatio:parts.reduce((n,p)=>n+p.volumeRatio,0)/parts.length}},reset};}
+ try{[THREE,R]=await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js'),import('https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.17.3/+esm')]);R=R.default||R;await Promise.all([R.init(),loadMannequin()]);lightAndRoom();reset();pointer();resize();status.hidden=true;requestAnimationFrame(loop);window.ragdollBox={get metrics(){return{parts:parts.length,vertices:rest.length,meshSource:mannequinAsset.source,triangles:originalIndex.length/3,joints:joints.length,breaks,droplets:drops.length,reserve,frames:frameCount,simAge,damageWindow,chamber:[W,H,D],pixelRatio:renderer.getPixelRatio(),tetrahedra:parts.reduce((n,p)=>n+p.tets.length,0),interaction,autonomous,fragile,gravityScale,paused,activeGrips:grabs.size,activeFields:pointerFields.size,footSlip:actor?.footSlip,footSlipSamples:actor?.footSlipSamples,peakJointError:actor?.peakJointError,contactCount:actor?.contactCount,pelvis:parts[0]?.body.translation(),gaitWeight:actor?.weight,walkSpeed:actor?.speed,recoveries:actor?.recoveries,actorMode:actor?.mode,actorBlend:actor?.blend,hitCount,mass:parts.reduce((n,p)=>n+p.m,0),meanVolumeRatio:parts.reduce((n,p)=>n+p.volumeRatio,0)/parts.length}},reset};}
  catch(e){console.error(e);status.textContent='Simulation failed to initialize. Check WebGL and your connection, then reload.';status.hidden=false;}
 }
 boot();
