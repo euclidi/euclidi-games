@@ -84,9 +84,11 @@ function buildSkin(){
 const dirs=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
 function makePart(p,i){
  p.av=V(...p.a);p.bv=V(...p.b);p.center=p.av.clone().lerp(p.bv,.5);p.axis=p.bv.clone().sub(p.av).normalize();p.len=p.av.distanceTo(p.bv);p.rot=Q().setFromUnitVectors(V(0,1,0),p.axis);p.inv=p.rot.clone().invert();p.index=i;p.stress=0;p.leak=0;p.comp=0;
- const desc=R.RigidBodyDesc.dynamic().setTranslation(p.center.x,p.center.y-.115,p.center.z).setRotation(p.rot).setLinearDamping(.38).setAngularDamping(1.35).setCcdEnabled(true);
+ const desc=R.RigidBodyDesc.dynamic().setTranslation(p.center.x,p.center.y-.115,p.center.z).setRotation(p.rot).setLinearDamping(.52).setAngularDamping(1.65).setCcdEnabled(true);
  p.body=world.createRigidBody(desc);
- const co=R.ColliderDesc.capsule(Math.max(.006,p.len*.38),Math.min(p.rx,p.rz)*.68).setMass(p.m).setFriction(.72).setRestitution(.08).setActiveEvents(R.ActiveEvents.CONTACT_FORCE_EVENTS).setContactForceEventThreshold(70);
+ const torso=/^(pelvis|abdomen|chest)$/.test(p.n),radius=Math.min(p.rx,p.rz)*(p.n.startsWith('foot')?.74:.87);p.collisionRadius=radius;p.collisionHalf= Math.max(.006,p.len*.38);p.torsoCollider=torso;
+ const shape=torso?R.ColliderDesc.roundCuboid(p.rx*.82,p.len*.39,p.rz*.78,.018):R.ColliderDesc.capsule(p.collisionHalf,radius);
+ const co=shape.setMass(p.m).setFriction(.86).setRestitution(0).setActiveEvents(R.ActiveEvents.CONTACT_FORCE_EVENTS).setContactForceEventThreshold(70);
  p.collider=world.createCollider(co,p.body);
  p.bone=new THREE.Group();const shaft=new THREE.Mesh(new THREE.CylinderGeometry(p.rx*.29,p.rx*.34,p.len,10),boneMat);shaft.castShadow=true;p.bone.add(shaft);
  for(const s of [-1,1]){const end=new THREE.Mesh(new THREE.SphereGeometry(p.rx*.39,12,8),boneMat);end.position.y=s*p.len/2;p.bone.add(end);}
@@ -102,15 +104,15 @@ function makePart(p,i){
  p.volumeRatio=1;
  p.pos=cv(p.body.translation());p.q=Q().copy(p.body.rotation());
 }
-function boundary(x,y,z,sx,sy,sz){world.createCollider(R.ColliderDesc.cuboid(sx,sy,sz).setTranslation(x,y,z).setFriction(.85).setRestitution(.09));}
+function boundary(x,y,z,sx,sy,sz){world.createCollider(R.ColliderDesc.cuboid(sx,sy,sz).setTranslation(x,y,z).setFriction(.9).setRestitution(0));}
 function reset(){
- grabs.clear();pointerFields.clear();acc=0;last=0;simAge=0;damageWindow=0;breaks=0;drops=[];reserve=480;knockUntil=0;walkGoal=null;hitCount=0;actor={mode:'standing',blend:1,x:0,z:0,yaw:0,dir:1,phase:0,timer:1.4,walk:false,lastGround:0,speed:0,gait:0,weight:0,recovery:null,recoveries:0,feet:{},footSlip:0,footSlipSamples:0,peakJointError:0,contactCount:0};impactAt=-1;
+ grabs.clear();pointerFields.clear();acc=0;last=0;simAge=0;damageWindow=0;breaks=0;drops=[];reserve=480;knockUntil=0;walkGoal=null;hitCount=0;actor={mode:'standing',blend:1,x:0,z:0,yaw:0,dir:1,phase:0,timer:1.4,walk:false,lastGround:0,speed:0,gait:0,weight:0,recovery:null,recoveries:0,feet:{},footSlip:0,footSlipSamples:0,peakJointError:0,contactCount:0,settled:0,passiveRebound:0,landedY:null};impactAt=-1;
  const [nw,nh]=chamberDimensions();if(nw!==W||nh!==H){W=nw;H=nh;buildRoom();resize();}
  if(skin){scene.remove(skin);geo.dispose();skin.material.dispose();}
  for(const p of parts){scene.remove(p.bone);p.bone.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material!==boneMat)o.material.dispose();});}
  if(fluidMesh){scene.remove(fluidMesh);fluidMesh.geometry.dispose();fluidMesh.material.dispose();}
  if(events)events.free();if(world)world.free();
- world=new R.World({x:0,y:-9.81*gravityScale,z:0});world.timestep=DT;events=new R.EventQueue(true);
+ world=new R.World({x:0,y:-9.81*gravityScale,z:0});world.timestep=DT;world.numSolverIterations=8;events=new R.EventQueue(true);
  boundary(0,-.1,0,W/2+.1,.1,D/2+.1);boundary(0,H+.1,0,W/2+.1,.1,D/2+.1);boundary(-W/2-.1,H/2,0,.1,H/2,D/2);boundary(W/2+.1,H/2,0,.1,H/2,D/2);boundary(0,H/2,-D/2-.1,W/2,H/2,.1);boundary(0,H/2,D/2+.1,W/2,H/2,.1);
  parts=data();parts.forEach(makePart);joints=[];
  for(const p of parts){if(!p.parent)continue;const parent=parts.find(a=>a.n===p.parent),anchor=p.av.clone();const a=anchor.clone().sub(parent.center).applyQuaternion(parent.inv),b=anchor.clone().sub(p.center).applyQuaternion(p.inv);
@@ -180,7 +182,8 @@ function stepSoft(p){
   }
   for(let i=0;i<7;i++){
    const n=p.nodes[i],before=n.x.clone();projectRoom(n);
-   if(iter===0&&i<6){const c=n.x.clone().sub(before);if(c.lengthSq()>1e-8){c.multiplyScalar(p.m*.75);if(c.length()>.075)c.setLength(.075);p.body.applyImpulseAtPoint(c,n.x,true);}}
+   // XPBD surface projection is visual only for intact bodies: no repeated upward kick against rigid contacts.
+   if(iter===0&&i<6&&fragile){const c=n.x.clone().sub(before);if(c.lengthSq()>1e-8){c.multiplyScalar(p.m*.15);if(c.length()>.015)c.setLength(.015);p.body.applyImpulseAtPoint(c,n.x,true);}}
   }
  }
  let v=0,rv=0;for(const t of p.tets){v+=Math.abs(signedVolume(...t.ids.map(i=>p.nodes[i].x)));rv+=Math.abs(t.v);}p.volumeRatio=v/rv;
@@ -301,21 +304,23 @@ function updateActor(){
  const a=actor;if(!a)return;const pelvis=parts[0],chest=parts.find(p=>p.n==='chest'),pos=cv(pelvis.body.translation()),vel=cv(pelvis.body.linvel()),rot=Q().copy(chest.body.rotation()),up=V(0,1,0).applyQuaternion(rot),facing=V(0,0,1).applyQuaternion(rot);
  const legsIntact=joints.every(j=>!j.broken||!(/thigh|shin|foot|pelvis|abdomen|chest/.test(parts[j.b].n)));
  const held=[...grabs.values()].some(g=>g.active)||pointerFields.size>0;
- const touching=p=>{const t=p.body.translation(),q=Q().copy(p.body.rotation()),axis=V(0,1,0).applyQuaternion(q);return t.y-Math.abs(axis.y)*p.len*.38-Math.min(p.rx,p.rz)*.68<.085;};
+ const touching=p=>{const t=p.body.translation(),q=Q().copy(p.body.rotation()),axis=V(0,1,0).applyQuaternion(q);const extent=p.torsoCollider?Math.abs(axis.y)*p.len*.39+Math.sqrt(Math.max(0,1-axis.y*axis.y))*Math.max(p.rx*.82,p.rz*.78)+.018:Math.abs(axis.y)*p.collisionHalf+p.collisionRadius;return t.y-extent<.045;};
  const grounded=parts.some(touching),feetGround=parts.some(p=>p.n.startsWith('foot')&&touching(p));if(grounded)a.lastGround=simAge;a.contactCount=parts.filter(touching).length;
- const down=pos.y<.62||up.y<.42,speed=vel.length();
+ const down=pos.y<.69||up.y<.52,speed=vel.length(),bodySpeed=Math.sqrt(parts.reduce((s,p)=>s+p.m*cv(p.body.linvel()).lengthSq(),0)/parts.reduce((s,p)=>s+p.m,0));
+ if(a.mode==='ragdoll'&&grounded){if(a.landedY===null)a.landedY=pos.y;else a.passiveRebound=Math.max(a.passiveRebound,pos.y-a.landedY);}
  const release=mode=>{a.mode=mode;a.blend=0;a.walk=false;a.weight=0;a.speed=0;a.recovery=null;a.feet={};for(const p of parts)p.lastTarget=null;a.x=pos.x;a.z=pos.z;};
- if(held){release('held');knockUntil=Math.max(knockUntil,simAge+.32);return;}
- if(!legsIntact||!autonomous||gravityScale!==1){release('ragdoll');return;}
- if(simAge<knockUntil||(!grounded&&!a.recovery&&(simAge-a.lastGround>.16||down||speed>1.4))){release('ragdoll');return;}
- if(!a.recovery&&down){
-  if(!grounded||speed>1.05){release('ragdoll');return;}
-  a.feet={};a.recovery={elapsed:0,back:facing.y>.25};a.x=clamp(pos.x,-W/2+.42,W/2-.42);a.z=clamp(pos.z,-.22,.22);a.yaw=Math.abs(facing.x)+Math.abs(facing.z)>.15?Math.atan2(facing.x,facing.z):a.yaw;
+ if(held){a.settled=0;a.landedY=null;release('held');knockUntil=Math.max(knockUntil,simAge+.32);return;}
+ if(!legsIntact||!autonomous||gravityScale!==1){a.settled=0;release('ragdoll');return;}
+ if(simAge<knockUntil||(!grounded&&!a.recovery&&(simAge-a.lastGround>.16||down||speed>1.4))){a.settled=0;release('ragdoll');return;}
+ if(!a.recovery&&(down||a.mode==='ragdoll'||a.mode==='held')){
+  a.settled=grounded&&bodySpeed<.40?a.settled+DT:0;
+  if(a.settled<.85){release('ragdoll');return;}
+  a.settled=0;a.landedY=null;a.feet={};a.recovery={elapsed:0,back:facing.y>.25,start:new Map(parts.map(p=>[p.n,{pos:cv(p.body.translation()),rot:Q().copy(p.body.rotation())}]))};a.x=clamp(pos.x,-W/2+.42,W/2-.42);a.z=clamp(pos.z,-.22,.22);a.yaw=Math.abs(facing.x)+Math.abs(facing.z)>.15?Math.atan2(facing.x,facing.z):a.yaw;
  }
  if(a.recovery){
-  a.mode=a.recovery.back?'recovering-back':'recovering-front';a.walk=false;a.speed=0;a.weight=0;a.recovery.elapsed+=DT;a.blend=Math.min(.95,a.blend+DT*.8);
-  if(a.recovery.elapsed>1.55&&pos.y>.75&&up.y>.72&&feetGround){a.recovery=null;a.recoveries++;a.timer=1.1;}
-  else if(a.recovery.elapsed>3.5){release('ragdoll');knockUntil=simAge+.4;return;}
+  a.mode=a.recovery.back?'recovering-back':'recovering-front';a.walk=false;a.speed=0;a.weight=0;a.recovery.elapsed+=DT;a.blend=Math.min(.9,a.blend+DT*.55);
+  if(a.recovery.elapsed>3.0&&pos.y>.75&&up.y>.72&&feetGround&&bodySpeed<.6){a.recovery=null;a.recoveries++;a.timer=1.1;}
+  else if(a.recovery.elapsed>5.5){a.settled=0;release('ragdoll');knockUntil=simAge+.8;return;}
  }else{
   if(a.blend<.5){a.x=pos.x;a.z=pos.z;}
   a.timer-=DT;
@@ -330,12 +335,13 @@ function updateActor(){
   a.x=clamp(a.x,pos.x-.22,pos.x+.22);a.mode=a.speed>.06?'walking':Math.abs(turn)>.15?'turning':'standing';a.blend=Math.min(1,a.blend+DT*1.4);
  }
  const targets=poseTargets(a),strength=a.blend;
+ if(a.recovery){const x=clamp(a.recovery.elapsed/3,0,1),t=x*x*(3-2*x);for(const [name,target] of targets){const from=a.recovery.start.get(name);target.pos.copy(from.pos.clone().lerp(target.pos,t));target.rot.copy(from.rot.clone().slerp(target.rot,t));}}
  for(const p of parts){
   if(p.comp!==pelvis.comp)continue;const t=targets.get(p.n),b=p.body,here=cv(b.translation()),v=cv(b.linvel()),recovering=!!a.recovery;
   const targetVel=t.pos.clone().sub(p.lastTarget||t.pos).multiplyScalar(1/DT);p.lastTarget=t.pos.clone();if(targetVel.length()>1.3)targetVel.setLength(1.3);
-  const accel=t.pos.clone().sub(here).multiplyScalar(recovering?24:48).addScaledVector(v.sub(targetVel),-(recovering?9:12));
+  const accel=t.pos.clone().sub(here).multiplyScalar(recovering?16:36).addScaledVector(v.sub(targetVel),-(recovering?10:12));
   // Gravity assistance is ground-gated; a failed contact releases the actor.
-  accel.y+=grounded?9.81:0;if(accel.length()> (recovering?25:32))accel.setLength(recovering?25:32);
+  accel.y+=recovering?9.81*clamp(a.recovery.elapsed/2.5,0,1):feetGround?9.81:0;if(accel.length()>(recovering?15:26))accel.setLength(recovering?15:26);
   b.applyImpulse(accel.multiplyScalar(p.m*DT*strength),true);angularServo(p,t.rot,strength);
  }
 }
@@ -381,7 +387,7 @@ function tick(){
 }
 function loop(t){if(!last)last=t;acc+=paused?0:Math.min(.05,(t-last)/1000);last=t;let count=0;try{while(acc>=DT&&count<6){tick();acc-=DT;count++;}if(count===6)acc=Math.min(acc,DT);updateSkin();renderFluid();renderer.render(scene,camera);frameCount++;}catch(e){console.error(e);paused=true;loopStopped=true;grabs.clear();pointerFields.clear();status.textContent='Simulation stopped. Reset chamber to recover.';status.hidden=false;return;}requestAnimationFrame(loop);}
 async function boot(){
- try{[THREE,R]=await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js'),import('https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.17.3/+esm')]);R=R.default||R;await Promise.all([R.init(),loadMannequin()]);lightAndRoom();reset();pointer();resize();status.hidden=true;requestAnimationFrame(loop);window.ragdollBox={get metrics(){return{parts:parts.length,vertices:rest.length,meshSource:mannequinAsset.source,triangles:originalIndex.length/3,joints:joints.length,breaks,droplets:drops.length,reserve,frames:frameCount,simAge,damageWindow,chamber:[W,H,D],pixelRatio:renderer.getPixelRatio(),tetrahedra:parts.reduce((n,p)=>n+p.tets.length,0),interaction,autonomous,fragile,gravityScale,paused,activeGrips:grabs.size,activeFields:pointerFields.size,footSlip:actor?.footSlip,footSlipSamples:actor?.footSlipSamples,peakJointError:actor?.peakJointError,contactCount:actor?.contactCount,pelvis:parts[0]?.body.translation(),gaitWeight:actor?.weight,walkSpeed:actor?.speed,recoveries:actor?.recoveries,actorMode:actor?.mode,actorBlend:actor?.blend,hitCount,mass:parts.reduce((n,p)=>n+p.m,0),meanVolumeRatio:parts.reduce((n,p)=>n+p.volumeRatio,0)/parts.length}},reset};}
+ try{[THREE,R]=await Promise.all([import('https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js'),import('https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.17.3/+esm')]);R=R.default||R;await Promise.all([R.init(),loadMannequin()]);lightAndRoom();reset();pointer();resize();status.hidden=true;requestAnimationFrame(loop);window.ragdollBox={get metrics(){return{parts:parts.length,vertices:rest.length,meshSource:mannequinAsset.source,triangles:originalIndex.length/3,joints:joints.length,breaks,droplets:drops.length,reserve,frames:frameCount,simAge,damageWindow,chamber:[W,H,D],pixelRatio:renderer.getPixelRatio(),tetrahedra:parts.reduce((n,p)=>n+p.tets.length,0),interaction,autonomous,fragile,gravityScale,paused,activeGrips:grabs.size,activeFields:pointerFields.size,footSlip:actor?.footSlip,footSlipSamples:actor?.footSlipSamples,peakJointError:actor?.peakJointError,contactCount:actor?.contactCount,pelvis:parts[0]?.body.translation(),gaitWeight:actor?.weight,walkSpeed:actor?.speed,recoveries:actor?.recoveries,actorMode:actor?.mode,actorBlend:actor?.blend,settled:actor?.settled,passiveRebound:actor?.passiveRebound,hitCount,mass:parts.reduce((n,p)=>n+p.m,0),meanVolumeRatio:parts.reduce((n,p)=>n+p.volumeRatio,0)/parts.length}},reset};}
  catch(e){console.error(e);status.textContent='Simulation failed to initialize. Check WebGL and your connection, then reload.';status.hidden=false;}
 }
 boot();
