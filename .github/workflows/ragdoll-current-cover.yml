@@ -1,0 +1,55 @@
+name: Ragdoll Box current gameplay cover
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/ragdoll-current-cover.yml'
+      - 'ragdoll-box/doll/game.js'
+      - 'ragdoll-box/index.html'
+permissions:
+  contents: write
+concurrency:
+  group: ragdoll-current-cover
+  cancel-in-progress: true
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-save --package-lock=false playwright@1.56.0
+      - run: npx playwright install --with-deps chromium
+      - run: pip install Pillow==11.3.0
+      - name: Numeric recovery regression
+        run: node ragdoll-box/doll/recovery-test.mjs
+      - name: Capture genuine current game
+        env:
+          COVER_ONLY: ragdoll box
+          REFRESH_COVERS: 'true'
+          COVER_BASE: http://127.0.0.1:8765/
+        run: |
+          python -m http.server 8765 --bind 127.0.0.1 > /tmp/ragdoll-cover-server.log 2>&1 &
+          node tools/capture-covers.mjs
+          python -c "import json; r=json.load(open('cover-captures/captures.json')); assert len(r['records'])==1 and r['records'][0]['name']=='ragdoll box' and not r['failed'],r"
+          python tools/publish-covers.py --captures cover-captures --allow-incomplete
+          python -c "import json,hashlib,os; r=json.load(open('covers/manifest.json'))['ragdoll box']; assert r['source']==os.environ['GITHUB_SHA'] and r['selector']=='#view' and r['sha256']==hashlib.sha256(open(r['file'],'rb').read()).hexdigest(),r"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ragdoll-cover-evidence
+          path: cover-captures/
+          if-no-files-found: ignore
+      - name: Publish verified capture only
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name 'euclidi-cover-capture[bot]'
+          git config user.email 'euclidi-cover-capture[bot]@users.noreply.github.com'
+          git add covers/ragdoll-box-gameplay.webp covers/manifest.json index.html
+          git diff --cached --quiet && exit 0
+          git commit -m 'Capture current Ragdoll Box gameplay cover'
+          git push origin HEAD:main
