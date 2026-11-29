@@ -52,4 +52,6 @@ jobs:
           git add covers/ragdoll-box-gameplay.webp covers/manifest.json index.html
           git diff --cached --quiet && exit 0
           git commit -m 'Capture current Ragdoll Box gameplay cover'
+          git pull --rebase origin main
+          python -c "import re,json; s=open('index.html').read(); card=re.search(r'<article[^>]*data-name=\"ragdoll box\"[^>]*>.*?</article>',s,re.S).group(); r=json.load(open('covers/manifest.json'))['ragdoll box']; assert r['route'] in card"
           git push origin HEAD:main
