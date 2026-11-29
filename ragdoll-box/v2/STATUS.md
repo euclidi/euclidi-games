@@ -1,11 +1,17 @@
-# Ragdoll Box II — engineering inception
+# Ragdoll Box II — v0.1.0 development checkpoint
 
-The v0.5 release remains unchanged. V2 is a separate replacement under development, not yet a launchable release.
+## Implemented
+- Separate launch path /ragdoll-box/v2/, original v0.5 unchanged.
+- Native Quaternius Superhero Male model with unchanged authored topology and 65-bone rig, uniform 1.854 m height target, matte gray material. Eyes/brows hidden by name. Heavyweight morphology is not yet customized.
+- Quaternion bind-offset retargeting, clip crossfade and 18-segment Rapier rigid-body articulation fitted to native bone world transforms. 120 kg configured distributed mass, bounded contact-gated balance assistance, walking targets, idle, recovery target, passive knockdown, tap/hold/drag/flick/multitouch. Motion assets for brace/impact/etc are registered but not yet all state-wired. Existing Rapier used provisionally while evaluating Jolt/volumetric options; no claim of final architecture.
+- Responsive orthographic chamber and native DPR, reset/fullscreen and catalog return.
 
-## Verified source evidence
-- Existing Superhero Male glTF metadata inspected: 65 skin joints, all 21 required articulation landmarks present, three meshes (body, eyes, eyebrows), external 720076-byte buffer declared.
-- Existing UAL1 and UAL2 clip manifests inspected. Idle, walk, alternate walk, jog, crouch, brace, chest/head hit, knockback and recovery named in manifests. Animation binaries not loaded in this run; rig compatibility and motion quality remain unverified.
-- Asset paths and clip assignments stored in assets.json. No new acquisition needed for initial retarget trial.
+## Evidence
+- Source syntax checks: game.mjs and motion.mjs passed after stripping ES module import/export statements.
+- 21/21 required native rig names and 18/18 physical segment landmark sets found in glTF metadata.
+- 10/10 requested clips found in existing manifest text, not decoded/played.
+- Computed mass 120.0 kg; catalog return anchor present.
+- Asset binary loads, actual retarget pose, motor stability, walking, recovery, browser input, mobile performance and live Pages publication remain unverified.
 
-## Next engineering priorities
-Implement actual retarget and clip crossfade, fit physical bodies to native bone transforms, verify standing/walking and contact-driven transitions, then integrate connected volumetric silicone and finite magenta fluid. Evaluate Jolt and existing soft-body libraries before selecting the final coupled implementation. Preserve v0.5 until a replacement launchable build is ready. Do not mistake a preview or numerical check for integrated gameplay. Follow root AGENTS.md and mandatory documentation, smoke tests, cover and catalog rules before publishing.
+## Open gaps
+No connected silicone material volume, topology fracture, internal titanium rendering, or finite liquid in v2 yet. Current active motion uses torque targets plus bounded contact-gated root assistance, not independently verified ground-driven biomechanics. Colliders are provisional capsules and self-collision is disabled via groups. No validated visual fidelity; no new catalog cover or listing until genuine evidence or owner-approved artwork. Direct development path committed, catalog still points to old release.
