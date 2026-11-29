@@ -13,3 +13,7 @@
 ## 0.1.10 follow-up
 - Validate full silhouette contact and browser/device behavior; expand prey shelter state, obstacle interaction, jaw articulation and locomotion.
 - Develop genuine 64-bit and modern visual modes under an approved rendering architecture; retain 8/16/32-bit gameplay and distinct presentation. Finish UI/accessibility/audio verification.
+
+## 0.1.11 follow-up
+- Add browser screenshots and automated launch/device checks to the persistent regression suite; verify actual Pages release.
+- Improve full-body contact, vegetation occlusion, jaw articulation, and shelter routing; validate long-body performance. Finish higher-fidelity classic modes without conflating monochrome raster art with volumetric rendering.
