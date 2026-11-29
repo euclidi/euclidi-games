@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const source=readFileSync(new URL('./seams.mjs',import.meta.url),'utf8');
+const code=source.slice(source.indexOf('export const norm='),source.indexOf('function pointsFor(')).replaceAll('export const','const').replaceAll('export function','function');
+const {specs,norm,resolve}=new Function(code+'return {specs,norm,resolve};')();
+assert.equal(specs.length,34);
+assert.equal(new Set(specs.map(s=>s[0])).size,34);
+const node=(name,parent=null)=>({name,parent,isBone:true});
+let parent=node('upperarm_l'),joint=node('lowerarm_l',parent),unrelated=node('hand_l',parent),valid=node('hand_l',joint);
+const elbow=specs.find(x=>x[0]==='elbow l');
+const map=new Map([[norm(joint.name),joint],[norm(unrelated.name),unrelated]]);
+assert.equal(resolve(map,elbow[1],elbow[2]),null,'non-descendant tip must not resolve');
+map.set(norm(valid.name),valid);
+assert.equal(resolve(map,elbow[1],elbow[2]).c,valid,'explicit descendant endpoint resolves');
+const mixParent=node('mixamorig:LeftArm'),mixJoint=node('mixamorig:LeftForeArm',mixParent),mixTip=node('mixamorig:LeftHand',mixJoint);
+assert.equal(resolve(new Map([mixJoint,mixTip].map(n=>[norm(n.name),n])),elbow[1],elbow[2]).c,mixTip);
+const profile=new Function(source.slice(source.indexOf('export function seamProfile'),source.indexOf('export function makeSeams')).replace('export function','function')+'return seamProfile;')();
+let lo=Infinity,hi=-Infinity,checks=0;
+for(let t=0;t<=100;t++)for(let b=0;b<=100;b++){const x=profile(t/100,b/100);assert.ok(Number.isFinite(x)&&x>0);lo=Math.min(lo,x);hi=Math.max(hi,x);checks++;}
+console.log(JSON.stringify({targets:specs.length,endpointTests:3,profileSamples:checks,lo,hi},null,2));
