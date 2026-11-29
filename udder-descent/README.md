@@ -11,3 +11,7 @@ Hold left/right to steer; hold thrust to brake the descent; hold beam directly a
 ## Running
 
 Serve the repository root with any static HTTP server and open `udder-descent/`. The game draws raster sprites to a canvas; an optional Three.js r160 texture presentation is loaded from jsDelivr and a canvas fallback works without it. Images are local. Run `node udder-descent/tests/physics.cjs` from the repo root. See STATUS for verified and unverified behavior.
+
+## Flight refinement
+
+The flight model now runs at 120 Hz with smoothed thruster response, steering and beam power. The beam shows capture progress, cows react to the pod, and exhaust, dust, shadow and ground light effects accompany flight. Keyboard and touch inputs are tracked independently. The test suite includes a scripted full three-cow mission; actual manual and device testing remains separate.
