@@ -1,3 +1,8 @@
+function snakeModeConfig(cfg,mode){
+  if(mode==="classic")return {...cfg,mode,movement:"grid",food:"pellets",habitat:"arcade",growth:"instant"};
+  if(mode==="organic")return {...cfg,mode,movement:"organic",food:"prey",habitat:cfg.habitat==="arcade"?"grassland":cfg.habitat,growth:"biological"};
+  return {...cfg,mode:"custom"};
+}
 function snakeDimensions(species){
   const width=species==="python"?9.4:species==="viper"?7.2:5.8;
   return {width,hl:width*(species==="viper"?1.55:species==="python"?1.58:1.74),hw:width*(species==="viper"?1.27:species==="python"?1.02:.89)};
@@ -186,7 +191,8 @@ function createGame(cfg, seed=123456, saved=null) {
   function organicStep(dt){
     const speed=Number(cfg.speed)*(s.hunger<15?.65:1),h=s.head,turn=(cfg.species==="viper"?4.7:cfg.species==="python"?2.9:3.8)*Number(cfg.sensitivity);
     h.a+=clamp(delta(s.target,h.a),-turn*dt,turn*dt);
-    const wave=cfg.reduced?0:Math.sin(s.age*7)*.10;
+    s.travelPhase=((s.travelPhase||0)+speed*dt*.083)%(Math.PI*2);
+    const wave=cfg.reduced?0:Math.sin(s.travelPhase)*.075;
     let nx=h.x+Math.cos(h.a+wave)*speed*dt,ny=h.y+Math.sin(h.a+wave)*speed*dt;
     if(cfg.boundary==="wrap"){nx=wrap(nx,W);ny=wrap(ny,H)}
     const contact=headContact(nx,ny,h.a);if(contact){die(contact);return}
@@ -211,11 +217,11 @@ function createGame(cfg, seed=123456, saved=null) {
     const guide=body.map(p=>({...p})),amp=cfg.species==="python"?4.5:cfg.species==="viper"?5.4:6.6;
     if(!cfg.reduced)for(let i=1;i<body.length;i++){
       const p=guide[i],a=guide[i-1],b=guide[Math.min(i+1,guide.length-1)],dx=axis(b.x-a.x,W),dy=axis(b.y-a.y,H),d=Math.hypot(dx,dy)||1;
-      const u=i/Math.max(1,body.length-1),r=snakeRadius(cfg.species,i*5,s.length,s.bolus),wave=Math.sin(s.age*7.2-i*.49)*amp*Math.sin(u*Math.PI/2)*Math.min(1,i/4);
-      for(const gain of [1,.75,.5,.25,0]){
-        const q=place(p.x-dy/d*wave*gain,p.y+dx/d*wave*gain);
-        if((cfg.boundary==="wrap"||q.x>=r&&q.x<=W-r&&q.y>=r&&q.y<=H-r)&&!solid(q.x,q.y,r*.85)){body[i]=q;break}
-      }
+      const u=i/Math.max(1,body.length-1),r=snakeRadius(cfg.species,i*5,s.length,s.bolus),wave=Math.sin(s.travelPhase-i*.39)*amp*Math.sin(u*Math.PI/2)*Math.min(1,i/5);
+      const valid=gain=>{const q=place(p.x-dy/d*wave*gain,p.y+dx/d*wave*gain),prev=body[i-1],mid=place(prev.x+axis(q.x-prev.x,W)*.5,prev.y+axis(q.y-prev.y,H)*.5);return (cfg.boundary==="wrap"||q.x>=r&&q.x<=W-r&&q.y>=r&&q.y<=H-r)&&!solid(q.x,q.y,r*.85)&&!solid(mid.x,mid.y,r*.72)};
+      let gain=1;if(!valid(1)){let low=0,high=1;for(let k=0;k<5;k++){const mid=(low+high)*.5;if(valid(mid))low=mid;else high=mid}gain=low}
+      s.waveClearance??=[];const old=s.waveClearance[i]??1;gain=Math.min(gain,old+dt*4);s.waveClearance[i]=gain;
+      body[i]=place(p.x-dy/d*wave*gain,p.y+dx/d*wave*gain);
     }
     s.body=body;
     s.markClock+=dt;
