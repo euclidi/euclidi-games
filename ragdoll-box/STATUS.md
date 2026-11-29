@@ -1,4 +1,4 @@
-# Ragdoll Box — development build 0.8.2
+# Ragdoll Box — development build 0.8.3
 
 ## v0.6 — interaction-first repair (Buddy-style direction)
 - Retains the approved Three.js/Rapier/XPBD architecture and MakeHuman asset, with no ground-up engine replacement yet. Hand mode uses projected hit direction, segment-distance fallback picking, mass-adjusted damped grip springs and bounded release impulses. Only activated grabs disable balance. Pointer cancellation, lost capture, blur and visibility changes clear grips/fields.
@@ -70,3 +70,8 @@ Interactive Buddy minimalism with a naturally moving anatomical humanoid is now 
 ## v0.8.2 — canonical articulated upgrade
 - Owner clarified the former ball-joint study is the replacement primary release. Canonical entry loads unchanged authored mesh chunks and v0.1.2 solver code; former study entry redirects to canonical. One catalog card and one play link. Earlier mannequin implementation retained in source and history, not launched. Existing cover is historical v0.5 evidence; current cover capture pending.
 - No new asset or solver changes in this routing/version correction. Previous isolated numerical results are recorded in doll/STATUS.md and are not new browser evidence. Canonical browser audit retargeted. Live Pages and rendered current release not verified at commit.
+
+## v0.8.3 — walking/recovery continuity and cover correction
+- Canonical route remains the articulated doll. Turn before walking, slower acceleration, stance-foot targets, reach-limited swing, torso weight-shift targets and preserved recovery facing. Still uses assisted point-mass dynamics, not true rotational rigid bodies or authored recovery clips. No claim of natural rendered motion.
+- Isolated actual 66-part asset test at physics commit 6ed13fe7b9106a01a315e49a023994c8807dbd3e: 4 orientations x 2520 steps and 840-step walking test, finite throughout. Standing times 4.47/4.67/4.48/12.92 seconds (back/front/side/opposite); one retry remains slow. One-meter walking command ended x=1.028 m, pelvis 1.008 m, summed stance ankle horizontal displacement 0.174 m over 632 samples; maximum sampled proxy overlap across falls 13.92 mm. No runtime/browser evidence in this session. Drive catalog and hard rules reviewed; no new clips qualified or imported.
+- Existing cover recipe was still checking old MakeHuman metrics. Updated for canonical #view and 66 articulated parts, added scoped refresh workflow to capture and publish actual gameplay. Capture workflow commit eae6849b6dd27f24a63adb2e5ae2da5db0f0d45f; capture, cover replacement and live deployment not confirmed. Historical cover remains until actual capture succeeds. Shared runner/profile and rendered playtest still pending.
