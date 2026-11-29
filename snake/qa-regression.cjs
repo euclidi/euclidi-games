@@ -52,6 +52,11 @@ function run(model,game,audio){
    z.s.food=[];r.drawScene(z);check(art+" fruit mesh changed raster",r.pixels.reduce((a,b,i)=>(a+b*(i+1))>>>0,0)!==sig);
  }
  check("volumetric tiers distinct raster",new Set(meshSigs).size===2);
+ let swim=make({habitat:"arcade",boundary:"wrap"}),still=make({habitat:"arcade",boundary:"wrap",reduced:true});
+ let maxSway=0;for(let i=0;i<100;i++){swim.step(1/120);still.step(1/120);maxSway=Math.max(maxSway,Math.abs(swim.s.body.at(-1).y-still.s.body.at(-1).y))}
+ const flat=still.s.body.at(-1);check("tail sway preserved",maxSway>3);
+ check("reduced motion straight tail",Math.abs(flat.y-still.s.head.y)<.01);
+ check("tail finite",swim.s.body.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)));
  return tests;
 }
 const fs=require("node:fs"),path=require("node:path");
