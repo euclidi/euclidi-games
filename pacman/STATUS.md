@@ -103,3 +103,21 @@ Compare maze geometry, glyphs, sprites and ghost skirt/death frames against auth
 ## Revision 1.7.1
 
 Removed the unrelated shooter entry and implementation from PAC-MAN. Original maze, Ghost Mode and first-person mode remain intact.
+
+## Revision 1.8.1 — theme quality audit corrections
+
+All 47 packs retained. Four distinct pursuer silhouettes per non-classic pack; 18 hand-authored 16-pixel player masks for the 11 aesthetic worlds and seven franchise homages; themed wall ornaments and exterior, motion-controlled atmosphere, HUD and intermission card, joystick materials, maze previews, controller navigation, cached first-person wall materials. Original synthetic audio uses 18 genre profiles with event-specific pitches, envelopes and siren speeds. Original classic rendering and gameplay core retained.
+
+Validation: 27 existing regression tests passed in JS evaluation; 828/828 themed event samples finite and distinct within their own packs; 0/46 packs failed the sampled 3:1 wall/player/pellet/enemy contrast check. New regression tests added to test.mjs. These are source and numerical checks, not actual browser/device or listening tests. Holiday sprites and many materials remain procedural; dedicated full-screen individual menus, high-detail first-person props, hand-crafted art for every holiday and actual device performance remain outstanding. No official franchise assets or music included.
+
+## Revision 1.8.2 — original arcade visual grammar
+
+Responding to playtest feedback, removed the oversized icon silhouettes, wallpaper-like filled maze blocks and 47-thumbnail gallery. All packs return to the original 224×288 framebuffer, 8-pixel tile lattice, classic wall contours, near-black negative space, native one-pixel sprite drawing, readable ghost eyes and directional Pac-Man mouth. Theme identity is conveyed by native-pixel costumes, ghost crests and hems, colors, collectible motifs, subtle environmental effects and the existing original synthetic soundtrack arrangements. This is a deliberate return to the arcade baseline rather than the previous 18 unrelated character masks. Theme selector uses category tabs, compact list, single full-resolution preview, explicit Apply, and direct Classic selection. Original classic palette, gameplay core and modes retained. 30 existing tests passed in JavaScript evaluation plus 653,976 one-pixel actor draw calls (zero enlarged marks). Browser layout, visual quality and live deployment remain independently unverified; themes are still stylized original homage art, not official franchise sprites.
+
+## Revision 1.8.3-dev — full-theme content pass; playtest gate CLOSED
+
+All 46 non-classic packs now define three named stages, six authored bonus-item choices, a pellet motif, a power-up motif, four named ghosts, a native-pixel Pac-Man costume, powered frames and a melodic phrase. Added continuous original theme music as a separate mixed audio channel, plus opt-in alternate mazes, stage title cards, palette progression and theme-specific score keys. Classic rules and board remain default. Applying a different theme abandons a suspended run (explicitly marked in the selection UI), because maps and scores now differ. The three stage layouts and six bonus choices cycle at later levels.
+
+Validation performed in JS evaluation: 34/34 repository tests passed; 138/138 distinct maps had reachable pellets, intact central spawn, ghost-house and wrap tunnel; 66,240 additional simulated ticks showed no tested movement-through-wall errors; 46/46 continuous music buffers finite and distinct. Earlier 828 event cues and contrast gates remain covered. No real-browser screenshots, listening, Android layout measurements or individual subjective art reviews were obtained in this pass.
+
+**Quality gate is not approved.** Native rendering and content completeness tests do not establish artistic quality. Several packs still share sprite families, small bonus masks, common stage-carving algorithm and synthesized instrumentation. Franchise visual/audio authenticity is not certified; official assets are not bundled. Each pack needs individual visual/audio review against its theme, as well as live browser/mobile checks, before claiming fully fleshed out or requesting user playtesting.

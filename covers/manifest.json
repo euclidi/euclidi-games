@@ -15,6 +15,22 @@
       800
     ]
   },
+  "ballistics lab": {
+    "file": "covers/ballistics-lab-gameplay.webp",
+    "kind": "gameplay",
+    "original_size": [
+      1280,
+      800
+    ],
+    "route": "./ballistics-lab/",
+    "selector": "#view canvas",
+    "sha256": "7d05a2702a73bbe8b1d5a663e782ecc1afa99a152e1ff5fc29bbd6a32c506125",
+    "source": "3f497dd47533a7eeba8ab322e52e7824966969eb",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
   "brick breaker": {
     "file": "covers/brick-breaker-gameplay.webp",
     "kind": "gameplay",
@@ -79,17 +95,50 @@
       800
     ]
   },
+  "earthbound": {
+    "file": "covers/earthbound-gameplay.webp",
+    "kind": "gameplay",
+    "original_size": [
+      844,
+      422
+    ],
+    "route": "./earthbound/",
+    "selector": ".scene",
+    "sha256": "72c314fd7552a8617407d6f7c7c94ac71b4f3c31c94ef02a2cce901073d530f4",
+    "source": "local reconstruction on d033217c96c4a3e2558302cf401b3b9700dcdb46; game.js sha256 d6440969203d77fa82df920efde942908e2d42eae76cea371e8f90d18070b468",
+    "viewport": [
+      1363,
+      936
+    ]
+  },
+  "echo": {
+    "file": "covers/echo-gameplay.webp",
+    "kind": "gameplay",
+    "note": "Actual Chromium rendering with simulated SpeechRecognition input and embedded existing logo; no microphone recording.",
+    "original_size": [
+      1280,
+      800
+    ],
+    "route": "./echo/",
+    "selector": "body",
+    "sha256": "f4158e53f0df9305c1d6dba9ce04a1de93e60ea2432756447d6fbc99299f28eb",
+    "source": "010b264d3e0d78cde11839d2c0c003e3b14da2f4",
+    "viewport": [
+      1280,
+      800
+    ]
+  },
   "innuendo town": {
     "file": "covers/innuendo-town-gameplay.webp",
     "kind": "gameplay",
     "original_size": [
-      951,
-      595
+      929,
+      581
     ],
     "route": "./innuendo-town/",
     "selector": "#canvas canvas",
-    "sha256": "0f2c900c5034c86330dbbc22bc90aa52e02ed595010bc1e5155d0f05e10a3ce1",
-    "source": "bcd33c04a34f0aa232b00a703104148224899bde",
+    "sha256": "a32857190a7479c7e0b82186a83651254bc49c0605320314f2feceb2c4914c06",
+    "source": "367d7ebb4d9a5941c8fa54dff0e2b991b7be0efd",
     "viewport": [
       1280,
       800

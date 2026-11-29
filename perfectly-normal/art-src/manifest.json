@@ -1,0 +1,27 @@
+{
+  "upstream": "makehumancommunity/makehuman",
+  "pin": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+  "license": "CC0-1.0 core data; see included upstream license",
+  "stage": "preproduction source anatomy; no runtime assets",
+  "blobs": {
+    "makehuman/base.obj": "d26635e9326e3cca30778fd7b9c00062b03cce09",
+    "makehuman/LICENSE.md": "5d1a49d31ebdaa46b06c52eae2c005c678a63ffa",
+    "makehuman/default.mhskel": "b02cbecae00143856410d7561adf006d83bf9b3e",
+    "makehuman/default_weights.mhw": "66185806afacf87749be8e5cf6dbf66496b2a6b0",
+    "characters/margaret.obj": "25647c6a165e577edf77be4ab719a5e214151d0d",
+    "characters/margaret-targets.json": "b24c4ae1929741d68824ef923d7c7d882992a815",
+    "characters/arthur.obj": "99bd1157cfdd228a79ee7bc7ee20c3cf0bb3c193",
+    "characters/arthur-targets.json": "ebd7d50fde17ba122347b661f442969de703738a",
+    "makehuman/face-upper.json": "48c45b69fb6b88f1fede339741b494435d87e582",
+    "makehuman/face-mouth.json": "5efcd6bc2115abe9468ff9ea1321459272564c13"
+  },
+  "checks": {
+    "baseVertices": 19158,
+    "baseFaces": 18486,
+    "expressionUnits": 16,
+    "upperDeltas": 974,
+    "mouthDeltas": 6242,
+    "characterRecipes": 2,
+    "blenderExecuted": false
+  }
+}

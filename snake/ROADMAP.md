@@ -5,3 +5,23 @@
 3. Replace arc-length guide/projection with validated specialized XPBD, anisotropic friction, broadphase and swept collision. Test stability, body-obstacle contact, wrap seams, long bodies, prey shelter behaviors and biological growth in both modes.
 4. Improve audio with organic samples/ambient beds and independent profile/music controls, remapping, IndexedDB and accessibility scaling, offline tests. Validate 120 Hz physics and desktop/mobile 60+ FPS.
 5. Complete scope acceptance against SPEC.md; iterate from playtesting. No automatic approval gates.
+
+## Quality pursuit priorities
+- Verify curved/wrapped anatomy and jaw animation, expanded terrain details and animal escape behavior.
+- Expand natural obstacles beyond boulders, add era-specific audio and richer classic presentation. Genuine 64-bit/modern volumetric styles remain pending; do not relabel a raster upscale as 3D.
+
+## 0.1.10 follow-up
+- Validate full silhouette contact and browser/device behavior; expand prey shelter state, obstacle interaction, jaw articulation and locomotion.
+- Develop genuine 64-bit and modern visual modes under an approved rendering architecture; retain 8/16/32-bit gameplay and distinct presentation. Finish UI/accessibility/audio verification.
+
+## 0.1.11 follow-up
+- Add browser screenshots and automated launch/device checks to the persistent regression suite; verify actual Pages release.
+- Improve full-body contact, vegetation occlusion, jaw articulation, and shelter routing; validate long-body performance. Finish higher-fidelity classic modes without conflating monochrome raster art with volumetric rendering.
+
+## 0.1.12 follow-up
+- Validate feeding presentation and collision visually in browser; improve full silhouette and contact solver, shelter navigation and animation.
+- Prioritize approved renderer migration and genuinely differentiated higher-fidelity classic styles. Verify public release and device performance.
+
+## 0.1.13 follow-up
+- 64-bit and Modern initial volumetric tiers exist; improve mesh topology at turns, surface materials, scenery, frame pacing, animation and actual visual differentiation. Measure browser/device rendering performance and verify Pages.
+- Retain exact classic grid rules and organic behavior; continue approved renderer and physics migration rather than calling the initial 480×320 CPU mesh implementation final.

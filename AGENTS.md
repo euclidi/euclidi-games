@@ -8,13 +8,28 @@ Every game directory with an entry index.html, including separately listed relea
 
 ## Project workflow
 
+- Development deployment is the handoff for owner playtesting, not its reward. Run available automated engineering checks and fix known critical launch/security defects; unavailable or unverified manual visual, gameplay, usability, hardware, performance and cross-device checks are NOT deployment prerequisites. Publish the playable development build with honest caveats and direct launch link, then the owner conducts hands-on playtesting. Do not hold deployment for subjective quality approval or lack of access to physical hardware unless the owner explicitly imposes that gate. This explicit owner decision (2026-11-28) supersedes conflicting older workflow, specification and roadmap language across all projects.
+
 - Establish requirements, visual direction, scope and strongest feasible project-specific stack. Evaluate mature reusable engines/assets first. Obtain approval for consequential architectural choices; do not silently substitute low-fidelity fallbacks.
 - Once scope and stack are agreed, implement the complete agreed experience to the maximum feasible extent, then iterate through playtesting. Internal milestones are not approval gates unless explicitly requested (e.g. Dojo X Stage 1). Honor those gates.
 - Use authentic, original or properly licensed assets; record provenance, inspect visual alignment, texture quality, contact and animation. Do not publish new cover art without owner approval.
 - Maintain real gameplay, controls, audio, saves and performance checks as relevant; don't replace a game with a reduced demo. Do not touch unrelated projects, erase archives, or restore delisted games without approval.
 - Run project tests and catalog checks; report actual tested, static-inspected, and unverified features separately. Save failures and corrective evidence. Add project-specific browser smoke coverage for each new launch path; do not claim all games were tested when a check omits one.
-- After playtesting, use the existing GitHub Pages catalog at https://euclidi.github.io/euclidi-games/ unless explicitly instructed otherwise. Keep launch routes, public documentation links, version labels and source records consistent; verify deployed version separately from Git commit. Never allow one project workflow to replace the whole site.
+- Before owner playtesting, use the existing GitHub Pages catalog at https://euclidi.github.io/euclidi-games/ unless explicitly instructed otherwise. Keep launch routes, public documentation links, version labels and source records consistent; verify deployed version separately from Git commit. Never allow one project workflow to replace the whole site.
 - Do not claim future work was completed or a deployment is live until evidence exists. Record blockers and decisions in STATUS.md.
+
+## Mandatory visual development reporting
+
+The owner's reporting standard applies to all new, existing, resumed and archived projects when development resumes, regardless of project type or contributing agent. Every substantive user-facing development update must be visual-first, compact, and evidence-based. It is a reporting requirement, not a substitute for implementation.
+
+- Start with a graphical dashboard showing actual revision/commit, current phase and playtest readiness.
+- Show the development pipeline visually with distinct completed, active, pending and blocked states. Separate implementation from verification and deployment.
+- Show what changed since the previous checkpoint using visual before/after comparisons; include actual gameplay screenshots or rendered output when available. Identify reference images as references, never as actual output.
+- Use real charts or graphical status components for test counts, performance, measured feature coverage and other meaningful quantities. Label denominators, revision and measurement context. Do not fabricate percentages, progress scores, performance data or screenshots; avoid ASCII progress bars and text pretending to be charts. When quantitative data is absent, use categorical status visualization.
+- Show failures, blockers, unresolved decisions and unverified changes separately from completed work. A previous revision's successful test must not be attributed to a newer revision.
+- Show next actions visually in dependency/priority order, with a clear playtest handoff state. Include a prominent clickable Play button linking directly to the specific verified live game on Euclidi Games once its route and catalog entry have been verified. Never substitute the catalog homepage, source link or an unverified route for this button.
+- Keep reports succinct and readily interpretable. Prefer actual visual components in chat-capable interfaces; where the host cannot render them, use a rendered report or supported graphical format when feasible, disclose the limitation and do not simulate graphics with text bars.
+- Preserve verifiable evidence in project STATUS.md and QA artifacts so subsequent agents can reconstruct the dashboard accurately. Do not require the owner to perform engineering or automated QA; the owner provides hands-on playtesting and feedback unless they explicitly request otherwise.
 
 Catalog interface palette: use neutral grayscale for shared backgrounds, panels, borders, text, buttons, focus states and browser theme colors (equal RGB channels). Preserve approved logo assets and project-specific cover art/accents. Do not reintroduce an olive or other color cast into the shared interface without owner approval.
 

@@ -1,0 +1,3 @@
+# Third-party assets
+
+MakeHuman hm08 base mesh — [source](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj), exact blob `d26635e9326e3cca30778fd7b9c00062b03cce09`. CC0 1.0 Universal ([project license](https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md)). Original notice: Copyright (C) 2020 Data Collection AB, Joel Palmius, Jonas Hauquier. Body-only topology retained, landmarks used for retargeting, surface smoothed, four custom skin influences generated; no original rig weights imported. Three.js and Rapier are existing pinned runtime dependencies.

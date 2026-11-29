@@ -1,0 +1,59 @@
+function run(model,game,audio){
+ const api=new Function(model+";return {createGame,rockField,snakeDimensions,snakeRadius}")();
+ new Function(game);new Function(audio);
+ const base={mode:"organic",movement:"organic",food:"prey",habitat:"grassland",growth:"biological",boundary:"wall",obstacles:0,speed:80,sensitivity:1,difficulty:"normal",species:"grass",pattern:"diamond",reduced:false,classicArt:"8-bit"};
+ const tests=[];function check(name,v){if(!v)throw Error("FAIL "+name);tests.push(name)}
+ const make=c=>api.createGame({...base,...c},42);
+ for(const species of ["grass","viper","python"]){
+   let q=make({species,habitat:"arcade"}),d=api.snakeDimensions(species);
+   check(species+" wall",q.headContact(480-d.hl+1,160,0)==="Boundary collision");
+   check(species+" open",q.headContact(240,160,0)==="");
+   q.s.rocks=[{x:240,y:150,w:24,h:20,kind:"rock"}];
+   check(species+" rock",q.headContact(240-d.hl+3,160,0)==="Obstacle collision");
+   check(species+" neck continuity",Math.abs(api.snakeRadius(species,-.0001,80)-api.snakeRadius(species,0,80))<.01);
+ }
+ let q=make({habitat:"arcade"});q.s.head={x:100,y:160,a:0};q.s.trail=Array.from({length:260},(_,i)=>({x:100-i*2,y:160,a:0}));q.s.food=[{type:"mouse",x:154,y:160,a:0,t:1,v:0,shelter:{x:155,y:160},frame:0}];q.step(1/120);
+ check("shelter arrival",q.s.food[0].activity==="hide"&&q.s.food[0].v===0&&q.s.food[0].hideLeft>0);
+ q.s.food[0].x=130;q.s.food[0].y=160;q.step(1/120);check("close predator interrupts hiding",q.s.food[0].hideLeft===0&&q.s.food[0].activity!=="hide");
+ let p=make({boundary:"wrap"}),p2=make({boundary:"wrap"});
+ for(let i=0;i<300;i++){p.steer(Math.cos(i/100),Math.sin(i/100));p2.steer(Math.cos(i/100),Math.sin(i/100));p.step(1/120);p2.step(1/120)}
+ check("determinism",JSON.stringify(p.s)===JSON.stringify(p2.s));
+ check("finite body",p.s.body.every(x=>Number.isFinite(x.x)&&Number.isFinite(x.y)));
+ let old=p.serialize();delete old.marks;delete old.markClock;check("legacy saves",Array.isArray(api.createGame(base,1,old).s.marks));
+ const src=game.slice(game.indexOf("  const pixels="),game.indexOf("  function render(g)"));
+ const r=new Function("W","H","cfg","clamp","rockField","snakeDimensions","snakeRadius",src+";return {drawScene,pixels,depth}")(480,320,{grid:.16,reduced:false},(x,a,b)=>Math.max(a,Math.min(b,x)),api.rockField,api.snakeDimensions,api.snakeRadius);
+ for(const species of ["grass","viper","python"])for(const wrap of [false,true]){
+   let z=make({species,habitat:"arcade",boundary:wrap?"wrap":"wall"}),x=wrap?4:240;
+   z.s.body=Array.from({length:22},(_,i)=>({x:(x-42*Math.sin(i*.12)+480)%480,y:160+42*(1-Math.cos(i*.12))}));z.s.head={...z.s.body[0],a:0};z.s.food=[];z.s.rocks=[];r.drawScene(z);
+   check(species+" "+(wrap?"wrapped":"curved")+" continuity",z.s.body.every(p=>r.depth[Math.round(p.y)*480+Math.round(p.x)%480]<=1));
+ }
+ for(const art of ["8-bit","16-bit","32-bit"]){
+   let z=make({mode:"classic",movement:"grid",habitat:"arcade",food:"pellets",boundary:"wrap",classicArt:art});z.s.cells=[{x:0,y:10},{x:29,y:10},{x:28,y:10},{x:27,y:10},{x:26,y:10}];z.s.head={x:8,y:168,a:0};z.s.food=[];z.s.rocks=[];r.drawScene(z);
+   check(art+" edge bridge",r.pixels[168*480+479]>80&&r.pixels[168*480]>80);
+   z.step(.21);check(art+" grid movement",z.s.cells[0].x===1);
+ }
+ // Shelter lifecycle, wrapped prey, capture cadence and articulated raster.
+ let frog=make({habitat:"arcade"});frog.s.food=[{type:"frog",x:350,y:160,a:0,t:1,v:0,shelter:{x:355,y:160},frame:0}];frog.step(1/120);
+ check("frog clears stale shelter",!frog.s.food[0].shelter);
+ let wrapPrey=make({boundary:"wrap",habitat:"arcade"});wrapPrey.s.head={x:180,y:168,a:0};wrapPrey.s.food=[{type:"mouse",x:479.8,y:70,a:0,t:1,v:48,frame:0,phase:1}];wrapPrey.step(1/120);
+ check("prey wraps without sticking",wrapPrey.s.food[0].x<2);
+ let feeding=make({habitat:"arcade",boundary:"wrap"});feeding.s.food=[{type:"mouse",x:181,y:168,a:0,t:1,v:0,frame:0},{type:"mouse",x:183,y:168,a:0,t:1,v:0,frame:0}];
+ feeding.step(1/120);check("single capture begins feeding",feeding.s.caught===1&&feeding.s.capture.type==="mouse");feeding.step(1/120);check("feeding prevents duplicate rapid capture",feeding.s.caught===1);
+ feeding.s.food=[];feeding.s.capture.age=.16;r.drawScene(feeding);const gape=r.pixels.reduce((a,b,i)=>(a+b*(i+1))>>>0,0);feeding.s.capture=null;r.drawScene(feeding);check("feeding changes actual raster",gape!==r.pixels.reduce((a,b,i)=>(a+b*(i+1))>>>0,0));
+ let edge=make({boundary:"wrap",habitat:"arcade"});edge.s.body=[];edge.s.food=[{type:"mouse",x:1,y:80,a:0,frame:0,v:0}];edge.s.rocks=[];r.drawScene(edge);check("prey sprite crosses edge",r.pixels.slice(75*480,85*480).some((v,i)=>i%480>474&&v>100));
+ const meshSigs=[];
+ for(const art of ["64-bit","Modern"]){
+   let z=make({mode:"classic",movement:"grid",habitat:"arcade",food:"pellets",boundary:"wrap",classicArt:art});
+   z.s.cells=[{x:0,y:10},{x:29,y:10},{x:28,y:10},{x:27,y:10},{x:26,y:10}];z.s.head={x:8,y:168,a:0};z.s.food=[{x:240,y:160,type:"pellet"}];z.s.rocks=[];r.drawScene(z);
+   check(art+" real triangle depth",r.depth.some(v=>v< -5));
+   check(art+" edge continuity",r.pixels[168*480+479]>70&&r.pixels[168*480]>70);
+   const sig=r.pixels.reduce((a,b,i)=>(a+b*(i+1))>>>0,0);meshSigs.push(sig);
+   z.step(.21);check(art+" grid rules",z.s.cells[0].x===1);
+   z.s.food=[];r.drawScene(z);check(art+" fruit mesh changed raster",r.pixels.reduce((a,b,i)=>(a+b*(i+1))>>>0,0)!==sig);
+ }
+ check("volumetric tiers distinct raster",new Set(meshSigs).size===2);
+ return tests;
+}
+const fs=require("node:fs"),path=require("node:path");
+const read=name=>fs.readFileSync(path.join(__dirname,name),"utf8");
+const results=run(read("model.js"),read("game.js"),read("soundscape.js"));for(const name of results)console.log("PASS",name);console.log(results.length+" assertions passed");

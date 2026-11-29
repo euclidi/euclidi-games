@@ -1,0 +1,14 @@
+# Perfectly Normal — character art production source (pre-development)
+2026-11-28. This is not a game release or approved final model. Scope: targeted acquisition and first-pass custom anatomy only.
+## Provenance
+MakeHuman core data, pinned upstream commit a8bc2d54ff0ac92e78ff71431b1023eda42bf482: https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data . Core mesh, targets, rigs and weights are CC0 under section C of the included upstream LICENSE.md. No MakeHuman application code is redistributed. Source base, default skeleton and weights match original Git blob IDs. JSON target packs preserve original text and source blob IDs.
+- Margaret: five source targets blended: female young/old, inverted-triangular head, tapered chin, narrower nose tip.
+- Arthur: five source targets blended: male young/old, rectangular head, vertical head elongation, greater nose depth.
+- Both are baked OBJ anatomy studies with 19,158 source vertices and 18,486 source polygon faces, including MakeHuman helper geometry. Source units and original topology preserved. Age interpolation is artistic, not exact age or height calibration.
+- 16 expression units: eight eyelid/brow and eight lip/mouth; all nonempty sparse delta rows validated for index bounds and finite coordinates. These are not 16 verified in-engine morphs or speech visemes.
+- Rig and weights are source references; binding, joint retargeting, corrective weights, hair, clothes, textures, eyes, mouth interior and custom facial topology still required.
+## Blender authoring
+Open Blender and run build_expression_study.py with the source directory and an output directory as arguments after --. The script constructs the visible body mesh from the body OBJ group and transfers 16 source delta channels by vertex index. Do not delete helpers in the original source files; they are used for later rigging and fitting. The output is a sculpt/shape-key study, not a rigged asset or a final game mesh. Script not executed here because Blender is unavailable. Validate expression deformation on each morphed face before use. Do not ship source files or exposed anatomy as player-facing content.
+## Production remaining
+Create tailored burgundy dress, pearls and sculpted waves for Margaret; tweed suit, tie, receding hair and individually sculpted features for Arthur. Calibrate to approved heights 5'7" and 6'1". Build separate eye, tooth/tongue, eyelid and jaw articulation; add asymmetrical morphs and 15–20 speech shapes; meet 60+ expression-channel target only after deformation validation. Adapt or retarget existing Quaternius locomotion only after skeletal compatibility checks. Create stylized shaders, hand-painted fabrics and lighting. Record actual render/animation/GLB validation, mobile LODs, grip contacts and clipping checks.
+No runtime game, deployment or gameplay tests were performed.

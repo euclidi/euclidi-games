@@ -12,6 +12,8 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 
 | Project / release | Status | Documentation |
 |---|---|---|
+| [Earthbound](earthbound/README.md) | Reconstructed development build | [Spec](earthbound/SPEC.md) · [Roadmap](earthbound/ROADMAP.md) · [Status](earthbound/STATUS.md) |
+| [ECHO](echo/README.md) | Voice worlds v0.8.0 | [Spec](echo/SPEC.md) · [Roadmap](echo/ROADMAP.md) · [Status](echo/STATUS.md) |
 | [Sector Zero](sector-zero/README.md) | Active — city simulation | [Spec](sector-zero/SPEC.md) · [Roadmap](sector-zero/ROADMAP.md) · [Status](sector-zero/STATUS.md) |
 | [Dummy Lab — W1.8](dummy-lab-w18/README.md) | Active — current catalog release | [Spec](dummy-lab-w18/SPEC.md) · [Roadmap](dummy-lab-w18/ROADMAP.md) · [Status](dummy-lab-w18/STATUS.md) |
 | [Dummy Lab — W1.7](dummy-lab/README.md) | Archived — predecessor to W1.8 | [Spec](dummy-lab/SPEC.md) · [Roadmap](dummy-lab/ROADMAP.md) · [Status](dummy-lab/STATUS.md) |
@@ -41,7 +43,7 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 
 | [VOIDRUNNER](voidrunner/README.md) | Development v0.24.0 — Earth traversal migration | [Spec](voidrunner/SPEC.md) · [Roadmap](voidrunner/ROADMAP.md) · [Status](voidrunner/STATUS.md) |
 
-| [Innuendo Town](innuendo-town/README.md) | V0.5.1 — playtest build | [Spec](innuendo-town/SPEC.md) · [Roadmap](innuendo-town/ROADMAP.md) · [Status](innuendo-town/STATUS.md) |
+| [Innuendo Town](innuendo-town/README.md) | V0.8 — resource shipment presentation | [Spec](innuendo-town/SPEC.md) · [Roadmap](innuendo-town/ROADMAP.md) · [Status](innuendo-town/STATUS.md) |
 
 | [Pull It Out](pull-it-out/README.md) | V0.1.2 — browser-tested core loop | [Spec](pull-it-out/SPEC.md) · [Roadmap](pull-it-out/ROADMAP.md) · [Status](pull-it-out/STATUS.md) |
 
@@ -57,6 +59,12 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 | [Through the Boards](through-the-boards/README.md) | See project status | [Spec](through-the-boards/SPEC.md) · [Roadmap](through-the-boards/ROADMAP.md) · [Status](through-the-boards/STATUS.md) |
 | [Throw Lab](throw-lab/README.md) | See project status | [Spec](throw-lab/SPEC.md) · [Roadmap](throw-lab/ROADMAP.md) · [Status](throw-lab/STATUS.md) |
 
+| [Ballistics Lab](ballistics-lab/README.md) | Development 0.3 — Rust source and conditional publication workflow; deployment unverified | [Spec](ballistics-lab/SPEC.md) · [Roadmap](ballistics-lab/ROADMAP.md) · [Status](ballistics-lab/STATUS.md) |
+
+| [Kinetic Hands](kinetic-hands/README.md) | Stage 1 development — direct route; catalog cover pending | [Spec](kinetic-hands/SPEC.md) · [Roadmap](kinetic-hands/ROADMAP.md) · [Status](kinetic-hands/STATUS.md) |
+
+| [KINEMATICA](kinematica/README.md) | 0.1.0-dev — initial themed sandbox; catalog capture pending | [Spec](kinematica/SPEC.md) · [Roadmap](kinematica/ROADMAP.md) · [Status](kinematica/STATUS.md) |
+
 ## Development
 
 - [Reusable art and development resources](assets/resource-library/README.md)
@@ -67,8 +75,9 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 
 Scrap Orbit is retained in source but intentionally excluded from the playable catalog.
 
-## Unpublished development
+
+## Unpublished Harvest development
 
 | Project | Status | Documentation |
 |---|---|---|
-| [Harvest '96](harvest-96/README.md) | Development v0.4 — not catalog-listed | [Spec](harvest-96/SPEC.md) · [Roadmap](harvest-96/ROADMAP.md) · [Status](harvest-96/STATUS.md) |
+| [Harvest '96](harvest-96/README.md) | Development v0.5 — pending verification | [Spec](harvest-96/SPEC.md) · [Roadmap](harvest-96/ROADMAP.md) · [Status](harvest-96/STATUS.md) |

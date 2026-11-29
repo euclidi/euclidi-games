@@ -1,0 +1,5 @@
+# Approved Stage 1 scope
+
+Owner selected Quaternius female base character; neutral grid test area; focus on rendered character, motion blending, pistol animation and basic virtual shooting. No new gameplay systems. Three.js, GLTFLoader, FBXLoader, AnimationMixer, custom kinematic movement and skeletal track masks; no additional physics engine at this stage.
+
+Assets: ../assets/resource-library/foundations-3d/quaternius/base-characters-standard (CC0), quaternius/animation-libraries/v1 (CC0 in-place clips), stein-classic-weapons-1024 (CC0 pistol FBX and textures). Use original mesh, textures and 65-joint rig; never silently substitute a primitive character. Separate lower/upper quaternion track masks, normalized continuous locomotion and aim weights, jump and landing, camera, debug inspector. Acceptance: real assets load, mapped clips, playable movement, no critical errors, user can inspect and test. Visual alignment, feet, finger contact and camera feel require iterative verification.

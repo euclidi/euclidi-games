@@ -1,10 +1,11 @@
+import {mix} from './themes.js?v=184';
 // Four-way arcade control math and local bitmap joystick art.
 export const CONTROL_MODES=['pad','joystick','off'];
 export function nextControl(mode){return CONTROL_MODES[(CONTROL_MODES.indexOf(mode)+1)%CONTROL_MODES.length]}
 export function controlVector(x,y,dead=.12,last=null){if(!Number.isFinite(x)||!Number.isFinite(y)||Math.hypot(x,y)<dead)return {dir:null,x:0,y:0};let ax=Math.abs(x),ay=Math.abs(y),dir=ax>=ay?(x>0?3:1):(y>0?2:0);if(last!==null&&Math.abs(ax-ay)<.055){if((last===1&&x<0)||(last===3&&x>0)||(last===0&&y<0)||(last===2&&y>0))dir=last}let mag=Math.min(1,Math.hypot(x,y)/.40);return {dir,x:[0,-1,0,1][dir]*mag,y:[-1,0,1,0][dir]*mag}}
-export function drawStick(c,dx=0,dy=0,active=null){
+export function drawStick(c,dx=0,dy=0,active=null,theme=null){
  const W=112,H=112;c.clearRect(0,0,W,H);c.imageSmoothingEnabled=false;
- const px=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
+ const custom=theme&&theme.id!=='classic';const tint=new Map();const px=(x,y,w,h,color)=>{if(custom){if(!tint.has(color)){let red=parseInt(color.slice(1,3),16),green=parseInt(color.slice(3,5),16),blue=parseInt(color.slice(5,7),16),light=Math.max(red,green,blue)/255,base=red>green*1.5&&red>blue*1.35?theme.hero:theme.wall;tint.set(color,color==='#ffe552'?theme.accent:mix(mix(theme.bg,base,light), '#ffffff',Math.max(0,(light-.8)*2)))}color=tint.get(color)}c.fillStyle=color;c.fillRect(x,y,w,h)};
  // Top-down arcade gate: circular steel bezel, rubber boot, four inlaid indexes.
  const cx=56,cy=56;
  for(let y=12;y<100;y++)for(let x=12;x<100;x++){

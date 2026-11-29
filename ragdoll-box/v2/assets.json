@@ -1,0 +1,76 @@
+{
+  "model": "../../assets/resource-library/foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
+  "animations": {
+    "v1": "../../assets/resource-library/foundations-3d/quaternius/animation-libraries/v1/UAL1_Standard.glb",
+    "v2": "../../assets/resource-library/foundations-3d/quaternius/animation-libraries/v2/UAL2_Standard.glb"
+  },
+  "referenceRagdoll": "../../assets/resource-library/foundations-3d/fps-and-archery/quaternius-ragdoll.mjs",
+  "rig": {
+    "jointCount": 65,
+    "required": [
+      "root",
+      "pelvis",
+      "spine_01",
+      "spine_02",
+      "spine_03",
+      "neck_01",
+      "Head",
+      "upperarm_l",
+      "lowerarm_l",
+      "hand_l",
+      "thigh_l",
+      "calf_l",
+      "foot_l",
+      "ball_l",
+      "upperarm_r",
+      "lowerarm_r",
+      "hand_r",
+      "thigh_r",
+      "calf_r",
+      "foot_r",
+      "ball_r"
+    ]
+  },
+  "clips": {
+    "idle": [
+      "v1",
+      "Idle_Loop"
+    ],
+    "walk": [
+      "v1",
+      "Walk_Loop"
+    ],
+    "walkAlternate": [
+      "v1",
+      "Walk_Formal_Loop"
+    ],
+    "jog": [
+      "v1",
+      "Jog_Fwd_Loop"
+    ],
+    "crouch": [
+      "v1",
+      "Crouch_Idle_Loop"
+    ],
+    "brace": [
+      "v1",
+      "Push_Loop"
+    ],
+    "hitChest": [
+      "v1",
+      "Hit_Chest"
+    ],
+    "hitHead": [
+      "v1",
+      "Hit_Head"
+    ],
+    "knockback": [
+      "v2",
+      "Hit_Knockback"
+    ],
+    "recover": [
+      "v2",
+      "LayToIdle"
+    ]
+  }
+}

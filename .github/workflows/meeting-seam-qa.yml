@@ -1,0 +1,91 @@
+name: Meeting Seam browser QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/meeting-seam-qa.yml'
+      - 'meeting-seam/game.mjs'
+      - 'meeting-seam/core.mjs'
+      - 'meeting-seam/index.html'
+  workflow_run:
+    workflows: ['Meeting Seam asset bake']
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check meeting-seam/game.mjs
+          node meeting-seam/test.mjs
+          npm install --no-save --ignore-scripts playwright
+          npx playwright install --with-deps chromium
+      - name: Desktop and touch browser regression
+        run: |
+          mkdir -p meeting-seam-qa
+          python3 -m http.server 8765 >meeting-seam-qa/server.log 2>&1 &
+          trap 'kill $!' EXIT
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const browser=await chromium.launch({headless:true});
+          const results=[];
+          try {
+            for(const [name,options] of [['desktop',{viewport:{width:1440,height:900}}],['mobile',{viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true}]]){
+              const context=await browser.newContext(options);
+              const page=await context.newPage(),errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              await page.goto('http://127.0.0.1:8765/meeting-seam/');
+              await page.waitForFunction(()=>document.documentElement.dataset.gameReady==='true');
+              await page.waitForFunction(()=>document.documentElement.dataset.assetMode!=='loading'&&!!document.documentElement.dataset.assetMode);
+              const state=await page.evaluate(()=>{
+                const game=window.meetingSeam, m=game.state;
+                const a=game.baked.miners;
+                return {mode:game.baked.status,clips:a.map(x=>Object.fromEntries(Object.entries(x.meta.spritekiln.animations).map(([k,v])=>[k,Object.values(v.directions)[0].frames.length]))),layers:game.layerOrder,track:m.onTrack(m.miners[0].cart)};
+              });
+              assert.equal(state.mode,'baked');
+              assert(state.track);
+              assert(state.layers.indexOf('foregroundActors')<state.layers.indexOf('backgroundLighting'));
+              if(process.env.REQUIRE_FRESH==='true'){
+                assert(state.clips.every(x=>x.walk===24),'rebake did not publish 24-frame walk cycles');
+                assert.equal(state.clips[0].mine,36);assert.equal(state.clips[0].mine_high,36);assert.equal(state.clips[0].mine_low,36);
+              }
+              await page.locator('[data-speed="12"]').click();
+              await page.waitForFunction(()=>window.meetingSeam.state.removed>70,{},{timeout:30000});
+              await page.locator('#pause').click();
+              assert(await page.evaluate(()=>window.meetingSeam.paused));
+              await page.screenshot({path:'meeting-seam-qa/'+name+'-both.png',fullPage:true});
+              for(const view of ['west','east','map']){
+                await page.locator('[data-view="'+view+'"]').click();
+                await page.screenshot({path:'meeting-seam-qa/'+name+'-'+view+'.png',fullPage:true});
+              }
+              await page.locator('#reset').click();
+              assert.equal(await page.evaluate(()=>window.meetingSeam.state.removed),0);
+              assert.equal(errors.length,0,errors.join('; '));
+              results.push({name,...state,errors});
+              await context.close();
+            }
+          } finally {
+            fs.writeFileSync('meeting-seam-qa/results.json',JSON.stringify(results,null,2));
+            await browser.close();
+          }
+          JS
+        env:
+          REQUIRE_FRESH: ${{ github.event_name == 'workflow_run' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: meeting-seam-browser-evidence
+          path: meeting-seam-qa/

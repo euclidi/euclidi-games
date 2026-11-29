@@ -10,3 +10,25 @@ Wall fixtures now render before the foreground miners, with illumination in a se
 
 ## 0.4 preview — offline 3D-to-pixel-art pipeline
 Nine model sources and a SpriteKiln baking workflow are committed. The runtime loads full-frame 128-pixel atlases, aligns actors using ground pivots and headlamp sockets, and renders at twice the previous backing resolution. Missing assets use a visible labeled legacy fallback. The core excavation simulation is unchanged. The model specifications, generated atlases, workflow execution, browser visuals and Pages deployment have not yet been verified; do not call the new art complete or approved.
+
+## 0.5 — motion, rubble, lighting and track revision
+- Shortened the coat to a fitted hip hem and authored a denser walk and pick sequence in the existing SpriteKiln sources; atlas rebuild required. This is an authored revision, not a physically simulated cloth solver or verified hand/tool contact rig.
+- Scheduled the excavation event during the swing, not at the reset to idle; aligned motion timing and headlamp aim to job and target. 
+- Introduced material-specific, gravity-settled chips and deterministic size-varied, supported piles. Pile contact is approximate rather than a full rigid-body solver.
+- Arthur's rail cart advances on occupied track only, waits for rail installation, changes operator side for return trips, and no longer teleports to base. Elias's wheelbarrow is intentionally off-rail. Wheels are drawn against the track surface.
+- Composited both workers and props into the occluded mine light pass; stronger darkness, narrower direction-aware lamps. 
+- Added deterministic three-seed cart/progression checks and repaired stale browser smoke layer assertion. Shared resource-library animation and material catalogs reviewed; their GLB rigs require retargeting to this distinct pixel-baking pipeline and were not blindly imported. Tests, rebake, Pages publication and visual playtest are not verified at time of source commit.
+
+## 0.5.1 — baked model orientation correction
+Inspected the published 0.5 atlas images: the cart and rail were rendered end-on, and Arthur's wrist-relative pick never reached an overhead pose. Rotated the cart and rail models into the side-view plane, preserved the cart sprite aspect ratio instead of forcing a fixed height, authored an overhead pick windup with a world-oriented wrist tool bone, and added a pick-tip socket for future contact measurement. Cache-busted the atlas loads. 0.5 simulation tests and asset bake passed; 0.5.1 geometry and motion need a fresh bake and visual assessment. No new cloth solver or exact pick-tip IK is claimed.
+
+## 0.6 — weighted overhead swing
+- Authored six full-body pose states per swing, blended at rig-channel level with cosine easing, with high/mid/low contact variants. 36 frames per variant at 40 ms; slower anticipation, compressed impact acceleration, recoil and recovery. No image-opacity crossfade.
+- Increased initial tunnel height from 68 to 104 world pixels and added autonomous roof/face trimming for swing clearance. The core selects a stance using the measured atlas pick-tip socket and only strikes near solid rock. A short trim action handles unreachable extremities. New atlas data requires a successful rebake; fallback profile is approximate.
+- Impact event drives weight-scaled sound, independent of excavation count. Browser and subjective motion quality remain to be verified.
+
+## 0.6.1 — shaft-constrained grip and sampled contact
+Inspected the actual 0.6 atlas and its three 36-frame pick-tip tracks. The nominal 61% frame had widely different heights (approx. 24, 47 and 7 world pixels above floor); a single timing could not fit an irregular face. Runtime now selects a downswing sample by target height and uses its measured x/y for stance, collision and strike time. Preflight checks the measured overhead path. Arthur's support arm is IK-targeted to a shaft socket, with an independently authored primary arm to avoid a cyclic dependency; grip and wrist sockets enable numerical bake QA. The visual result of the new IK requires a fresh atlas. Existing player controls and excavation economy preserved.
+
+## 0.6.2 — localized impact weight
+Added a 64 ms contact-pose hold, smoothly catching up to the baked recovery over 140 ms without extending the simulation cycle. Strike audio gain is modulated by measured incoming pick velocity; a short material-coloured dust burst is localized to the collision point and composited into mine lighting. No global camera shake. Measured 0.6 socket trajectories used for regression; new 0.6.1 grip atlas is a separate pending bake. Browser visual confirmation of impact hold is pending.
