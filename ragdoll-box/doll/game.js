@@ -18,10 +18,19 @@ brace(limbs.L.h,limbs.R.h);brace(limbs.L.sh,limbs.R.sh);brace(limbs.L.h,limbs.R.
 // Scale the authored point masses to a 68 kg (150 lb) humanoid without changing their ratios.
 const totalAuthoredMass=points.reduce((sum,p)=>sum+p.mass,0);
 for(const p of points){p.mass*=68/totalAuthoredMass;p.inv=1/p.mass;}
+// Relative axial rotation adds a physical inertia degree of freedom to major shells.
+// Endpoint masses still supply bending inertia. This is a reduced articulated model,
+// not a replacement six-DOF rigid-body engine.
+const axial=links.filter(l=>l.meshes.length&&/^(head|thigh|calf|foot|upperArm|foreArm|palm)/.test(l.name));
+for(const l of axial){
+ const axis=unit(l.rest);let radius2=0;for(const name of l.meshes){const m=parts[name];const h=mul(sub(m.max,m.min),.5);radius2=Math.max(radius2,h.reduce((a,x,i)=>a+x*x*(1-axis[i]*axis[i]),0));}
+ l.inertia=Math.max(.001,.25*(l.a.mass+l.b.mass)*radius2);l.roll=0;l.prevRoll=0;
+ l.rollLimit=/^(foot|palm)/.test(l.name)?.42:/^head/.test(l.name)?.60:.85;
+}
 const constraints=links.map(l=>({a:l.a,b:l.b,length:l.length,soft:0})).concat(braces),adj=new Set(constraints.map(c=>[Math.min(c.a.i,c.b.i),Math.max(c.a.i,c.b.i)].join(':')));
 let active=true,paused=false,gravity=9.81,phase=0,heading=0,rootX=0,goal=null,walkSpeed=0,stun=0,simTime=0,grabs=new Map(),last=0,acc=0,steps=0,taps=0,walkRequests=0,releaseCount=0,mode='idle',camX=0,frameCount=0,autoAt=4,autoDir=1,settled=0,assist=1,recoverTime=0,fallTime=0,peakRebound=0,landedY=null,recoveryStage='none',stageAge=0,recoveryAttempts=0,proxyPenetration=0,unsupportedRise=0,recoveryForward=null,retryRecovery=false,stance={},gaitSlip=0,stanceSamples=0;const DT=1/120;let viewW=3,viewH=2.25;const pitch=.12;
 function baseTransform(p){return add(qr(qa([0,1,0],heading),p),[rootX,0,0]);}
-function reset(){for(const p of points){p.p=p.rest.slice();p.prev=p.rest.slice();p.target=p.rest.slice();}active=true;paused=false;phase=0;heading=0;rootX=0;goal=null;walkSpeed=0;stun=0;simTime=0;steps=0;taps=0;walkRequests=0;releaseCount=0;mode='idle';autoAt=4;autoDir=1;settled=0;assist=1;recoverTime=0;fallTime=0;peakRebound=0;landedY=null;recoveryStage='none';stageAge=0;recoveryAttempts=0;proxyPenetration=0;unsupportedRise=0;recoveryForward=null;retryRecovery=false;stance={};gaitSlip=0;stanceSamples=0;grabs.clear();camX=0;updateButtons();}
+function reset(){for(const l of axial){l.roll=l.prevRoll=0;}for(const p of points){p.p=p.rest.slice();p.prev=p.rest.slice();p.target=p.rest.slice();}active=true;paused=false;phase=0;heading=0;rootX=0;goal=null;walkSpeed=0;stun=0;simTime=0;steps=0;taps=0;walkRequests=0;releaseCount=0;mode='idle';autoAt=4;autoDir=1;settled=0;assist=1;recoverTime=0;fallTime=0;peakRebound=0;landedY=null;recoveryStage='none';stageAge=0;recoveryAttempts=0;proxyPenetration=0;surfaceDepth=0;maxSurfaceDepth=0;sweptHits=0;unsupportedRise=0;recoveryForward=null;retryRecovery=false;stance={};gaitSlip=0;stanceSamples=0;grabs.clear();camX=0;updateButtons();}
 function updateButtons(){document.querySelector('#active').setAttribute('aria-pressed',String(active));document.querySelector('#active').textContent=active?'Active':'Limp';document.querySelector('#pause').setAttribute('aria-pressed',String(paused));document.querySelector('#pause').textContent=paused?'Resume':'Pause';}
 function ik(a,b,l1,l2,forward){const delta=sub(b,a),d=clamp(len(delta),.015,l1+l2-.0005),u=unit(delta),along=(l1*l1-l2*l2+d*d)/(2*d),off=Math.sqrt(Math.max(0,l1*l1-along*along)),bend=unit(sub(forward,mul(u,dot(forward,u))));return add(a,add(mul(u,along),mul(bend,off)));}
 function targets(dt){
@@ -87,21 +96,51 @@ for(const l of links){if(!l.meshes.length||l.a.mass<.25)continue;
  }}
 const proxyPairs=[];for(let i=0;i<proxies.length;i++)for(let j=i+1;j<proxies.length;j++){const a=proxies[i],b=proxies[j];if(a.l===b.l||a.l.a===b.l.a||a.l.a===b.l.b||a.l.b===b.l.a||a.l.b===b.l.b)continue;if(len(sub(a.rest,b.rest))<(a.r+b.r)*1.10)continue;proxyPairs.push([a,b]);}
 function proxyWorld(p){return add(p.l.a.p,qr(p.l.q,sub(p.rest,p.l.pivot)));}
-function proxyWeight(p){return p.l.a.inv*(1-p.t)**2+p.l.b.inv*p.t**2;}
-function proxyMove(p,d){p.l.a.p=add(p.l.a.p,mul(d,p.l.a.inv*(1-p.t)));p.l.b.p=add(p.l.b.p,mul(d,p.l.b.inv*p.t));}
-function shellCollision(){
+function angularGradient(p,n){const l=p.l;if(!l.inertia)return 0;return dot(n,cross(unit(sub(l.b.p,l.a.p)),sub(proxyWorld(p),l.a.p)));}
+function proxyWeight(p,n){const g=n?angularGradient(p,n):0;return p.l.a.inv*(1-p.t)**2+p.l.b.inv*p.t**2+(p.l.inertia?g*g/p.l.inertia:0);}
+function proxyMove(p,d){const l=p.l;l.a.p=add(l.a.p,mul(d,l.a.inv*(1-p.t)));l.b.p=add(l.b.p,mul(d,l.b.inv*p.t));
+ if(l.inertia){const torque=angularGradient(p,d)/l.inertia;l.roll=clamp(l.roll+clamp(torque,-.035,.035),-l.rollLimit,l.rollLimit);}
+}
+// Real authored vertex extrema sampled once in 26 local directions; shell
+// contacts use these alongside spheres. No box is drawn over the original art.
+const dirs=[];for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++)if(x||y||z)dirs.push([x,y,z]);
+const surfaces=[];
+for(const l of links){if(!l.meshes.length)continue;const sample=new Map();for(const name of l.meshes){
+ const m=parts[name],a=decode(m.v,Float32Array),best=dirs.map(()=>({score:-Infinity,p:null}));
+ for(let i=0;i<a.length;i+=6){const x=a[i],y=a[i+1],z=a[i+2];for(let j=0;j<dirs.length;j++){const d=dirs[j],score=x*d[0]+y*d[1]+z*d[2];if(score>best[j].score)best[j]={score,p:[x,y,z]};}}
+ for(const b of best)if(b.p){const rest=b.p,key=rest.map(x=>x.toFixed(5)).join(',');sample.set(key,{l,rest,t:clamp(dot(sub(rest,l.a.rest),l.rest)/Math.max(1e-8,l.length*l.length),0,1)});}
+ }surfaces.push({l,samples:[...sample.values()]});}
+let surfaceDepth=0,sweptHits=0,maxSurfaceDepth=0;
+function surfaceContacts(measure=false){let peak=0;for(const group of surfaces){const limits=[[-2.4,2.4],[0,2.5],[-.82,.82]],deep=Array.from({length:6},()=>({depth:0}));
+ for(const p of group.samples){const q=proxyWorld(p);for(let i=0;i<3;i++){const lo=limits[i][0]-q[i],hi=q[i]-limits[i][1];if(lo>deep[2*i].depth)deep[2*i]={depth:lo,p,i,sign:1};if(hi>deep[2*i+1].depth)deep[2*i+1]={depth:hi,p,i,sign:-1};}}
+ for(const h of deep){if(h.depth<=0)continue;peak=Math.max(peak,h.depth);if(measure)continue;const n=v();n[h.i]=h.sign;const weight=proxyWeight(h.p,n);if(weight<1e-9)continue;proxyMove(h.p,mul(n,Math.min(h.depth,.045)/weight));for(const node of [group.l.a,group.l.b]){if(h.i===1){if(h.sign>0)node.contact=true;else node.ceilingContact=true;}else node.wallContact[h.i]=-h.sign;}}
+ }if(measure){surfaceDepth=peak;maxSurfaceDepth=Math.max(maxSurfaceDepth,peak);}}
+
+function shellCollision(sweep=false){
  orientations();for(const p of proxies)p.world=proxyWorld(p);
  for(const p of proxies){
-  const w=proxyWeight(p);if(w<1e-9)continue;
+  
   const low=[-2.4+p.r,p.r,-.82+p.r],high=[2.4-p.r,2.5-p.r,.82-p.r];
   for(let i=0;i<3;i++){const x=p.world[i],next=clamp(x,low[i],high[i]),delta=next-x;if(!delta)continue;
-   const correction=v();correction[i]=clamp(delta,-.06,.06)/w;proxyMove(p,correction);
+   const n=v();n[i]=Math.sign(delta);const w=proxyWeight(p,n);if(w<1e-9)continue;const correction=mul(n,Math.min(Math.abs(delta),.06)/w);proxyMove(p,correction);
    for(const n of [p.l.a,p.l.b]){if(i===1){if(delta>0)n.contact=true;else n.ceilingContact=true;}else n.wallContact[i]=-Math.sign(delta);}
   }
  }
- for(const [a,b] of proxyPairs){const d=sub(b.world,a.world),dist=len(d),depth=a.r+b.r-dist;if(depth<=0)continue;const normal=dist>1e-7?mul(d,1/dist):unit(sub(b.rest,a.rest));const f=mul(normal,Math.min(depth,.035)/(proxyWeight(a)+proxyWeight(b)));proxyMove(a,mul(f,-1));proxyMove(b,f);}
+ for(const [a,b] of proxyPairs){
+  const dx=b.world[0]-a.world[0],dy=b.world[1]-a.world[1],dz=b.world[2]-a.world[2],radius=a.r+b.r;
+  const dist2=dx*dx+dy*dy+dz*dz;
+  if(dist2>=radius*radius&&!sweep)continue;
+  const d=[dx,dy,dz],dist=Math.sqrt(dist2);let depth=radius-dist,normal=dist>1e-7?mul(d,1/dist):unit(sub(b.rest,a.rest));
+  // Swept relative sphere collision. A separated pair that crosses during
+  // this substep is restored to the entry side instead of the exit side.
+  if(sweep&&a.oldWorld&&b.oldWorld){const old=sub(b.oldWorld,a.oldWorld),vel=sub(d,old),A=dot(vel,vel),B=dot(old,vel),C=dot(old,old)-radius*radius;
+   if(C>0&&A>1e-10&&B<0&&B*B-A*C>=0){const t=(-B-Math.sqrt(B*B-A*C))/A;if(t>=0&&t<=1){const n=unit(add(old,mul(vel,t))),crossing=radius-dot(d,n);if(crossing>depth+.0001){normal=n;depth=crossing;sweptHits++;}}}}
+  if(depth<=0)continue;const weight=proxyWeight(a,normal)+proxyWeight(b,normal);if(weight<1e-9)continue;
+  const f=mul(normal,Math.min(depth,.05)/weight);proxyMove(a,mul(f,-1));proxyMove(b,f);
+ }
+ orientations();surfaceContacts();
 }
-function measureShell(){orientations();for(const p of proxies)p.world=proxyWorld(p);let depth=0;for(const p of proxies)depth=Math.max(depth,p.r-p.world[1],p.world[1]+p.r-2.5,Math.abs(p.world[0])+p.r-2.4,Math.abs(p.world[2])+p.r-.82);for(const [a,b] of proxyPairs)depth=Math.max(depth,a.r+b.r-len(sub(a.world,b.world)));proxyPenetration=Math.max(0,depth);}
+function measureShell(){orientations();for(const p of proxies)p.world=proxyWorld(p);let depth=0;for(const p of proxies)depth=Math.max(depth,p.r-p.world[1],p.world[1]+p.r-2.5,Math.abs(p.world[0])+p.r-2.4,Math.abs(p.world[2])+p.r-.82);for(const [a,b] of proxyPairs)depth=Math.max(depth,a.r+b.r-len(sub(a.world,b.world)));proxyPenetration=Math.max(0,depth);surfaceContacts(true);}
 const floorTouch=p=>p.contact||p.p[1]<p.r+.025;
 const supports=()=>Object.values(limbs).flatMap(L=>[L.ha,L.wr,L.kn,L.toe,L.an]).filter(floorTouch);
 const massCenter=()=>{let sum=v(),m=0;for(const p of points){sum=add(sum,mul(p.p,p.mass));m+=p.mass;}return mul(sum,1/m);};
@@ -161,7 +200,7 @@ function recoveryDecision(dt,upright,speed){
 }
 function selfCollision(){for(let i=0;i<major.length;i++)for(let j=i+1;j<major.length;j++){const a=major[i],b=major[j];if(adj.has([Math.min(a.i,b.i),Math.max(a.i,b.i)].join(':')))continue;if(len(sub(a.rest,b.rest))<(a.r+b.r)*1.05)continue;const d=sub(b.p,a.p),l=len(d),r=(a.r+b.r)*.87;if(l<r&&l>1e-6){const f=mul(d,(r-l)/(l*(a.inv+b.inv)));a.p=sub(a.p,mul(f,a.inv));b.p=add(b.p,mul(f,b.inv));}}}
 function step(){
- simTime+=DT;steps++;
+ simTime+=DT;steps++;orientations();for(const p of proxies)p.oldWorld=proxyWorld(p);
  const held=grabs.size>0,enabled=active&&!held&&simTime>=stun&&gravity>5;
  const upright=unit(sub(chest.p,pelvis.p))[1]>.62&&pelvis.p[1]>.72;
  const speed=Math.sqrt(major.reduce((sum,p)=>sum+p.mass*(len(sub(p.p,p.prev))/DT)**2,0)/major.reduce((sum,p)=>sum+p.mass,0));
@@ -179,6 +218,7 @@ function step(){
   if(recovering){recoverTime+=DT;assist=0;recoveryDecision(DT,upright,speed);}
   else{assist=Math.min(1,assist+DT);if(goal===null&&simTime>autoAt){goal=clamp(rootX+autoDir*.65,-1.65,1.65);if(Math.abs(goal-rootX)<.2){autoDir*=-1;goal=clamp(rootX+autoDir*.65,-1.65,1.65);}autoAt=simTime+6;}targets(DT);mode=Math.abs(walkSpeed)>.05?'walk':'idle';}
  }
+ for(const l of axial){const velocity=(l.roll-l.prevRoll)*Math.exp(-(powered?9:2.2)*DT);l.prevRoll=l.roll;l.roll=clamp(l.roll+velocity-(powered?l.roll*DT*2:0),-l.rollLimit,l.rollLimit);}
  for(const p of points){
   p.contact=false;p.ceilingContact=false;p.wallContact={};
   const d=mul(sub(p.p,p.prev),Math.exp(-(powered?5.5:1.1)*DT));
@@ -195,11 +235,11 @@ function step(){
   const limit=950/Math.max(1,grabs.size),f=mul(force,Math.min(1,limit/Math.max(1e-8,len(force))));
   p.p=add(p.p,mul(f,p.inv*DT*DT));
  }
- for(let n=0;n<18;n++){for(const c of constraints)solve(c);for(const L of Object.values(limbs)){angleLimit(L.h,L.kn,L.an,2.40);angleLimit(L.sh,L.el,L.wr,2.50);for(const F of L.fingers){angleLimit(F.base,F.j1,F.j2,1.65);angleLimit(F.j1,F.j2,F.end,1.40);}}if(recovering&&mode==='recover'&&n%3===0)recoveryMotors();if(n%2===0||n===17){selfCollision();shellCollision();}for(const p of points)collision(p);}
- for(const p of points)finishContact(p);if(steps%12===0)measureShell();
+ for(let n=0;n<18;n++){for(const c of constraints)solve(c);for(const L of Object.values(limbs)){angleLimit(L.h,L.kn,L.an,2.40);angleLimit(L.sh,L.el,L.wr,2.50);for(const F of L.fingers){angleLimit(F.base,F.j1,F.j2,1.65);angleLimit(F.j1,F.j2,F.end,1.40);}}if(recovering&&mode==='recover'&&n%3===0)recoveryMotors();if(n%2===0||n===17){selfCollision();shellCollision(n===0);}for(const p of points)collision(p);}
+ for(const p of points)finishContact(p);for(const l of axial){if(Math.abs(l.roll)>=l.rollLimit-1e-6)l.prevRoll=l.roll;else l.prevRoll=l.roll-clamp(l.roll-l.prevRoll,-.045,.045);}if(steps%12===0)measureShell();
 }
 function frameQ(restUp,restSide,up,side){const q=qbetween(restUp,up),axis=unit(up),a=qr(q,restSide),x=unit(sub(a,mul(axis,dot(a,axis)))),y=unit(sub(side,mul(axis,dot(side,axis))));if(len(x)<.5||len(y)<.5)return q;return qm(qa(axis,Math.atan2(dot(axis,cross(x,y)),dot(x,y))),q);}
-function orientations(){for(const l of links){const parent=l.parent?.q||I,expected=qr(parent,l.rest),now=sub(l.b.p,l.a.p);if(l===hipLink||l===waistLink||l===chestLink){const a=l===hipLink?limbs.L.h:limbs.L.sh,b=l===hipLink?limbs.R.h:limbs.R.sh;l.q=frameQ(l.rest,sub(b.rest,a.rest),now,sub(b.p,a.p));}else l.q=qm(qbetween(expected,now),parent);}}
+function orientations(){for(const l of links){const parent=l.parent?.q||I,expected=qr(parent,l.rest),now=sub(l.b.p,l.a.p);if(l===hipLink||l===waistLink||l===chestLink){const a=l===hipLink?limbs.L.h:limbs.L.sh,b=l===hipLink?limbs.R.h:limbs.R.sh;l.q=frameQ(l.rest,sub(b.rest,a.rest),now,sub(b.p,a.p));}else{l.q=qm(qbetween(expected,now),parent);if(l.inertia)l.q=qm(qa(unit(now),l.roll),l.q);}}}
 function decode(s,T){const a=atob(s),b=new Uint8Array(a.length);for(let i=0;i<a.length;i++)b[i]=a.charCodeAt(i);return new T(b.buffer);}
 const vs=`#version 300 es
 precision highp float;in vec3 aPos;in vec3 aNormal;uniform vec4 uQ;uniform vec3 uPivot,uAnchor;uniform vec4 uCam;uniform float uPitch,uShadow;out vec3 n;out vec3 w;vec3 rot(vec4 q,vec3 v){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}void main(){w=rot(uQ,aPos-uPivot)+uAnchor;n=rot(uQ,aNormal);if(uShadow>0.5){w.x+=w.y*.42;w.z-=w.y*.52;w.y=.003;}float c=cos(uPitch),s=sin(uPitch);vec3 p=w-vec3(uCam.z,uCam.w,0.);gl_Position=vec4(2.*p.x/uCam.x,2.*(p.y*c-p.z*s)/uCam.y,-(p.z*c+p.y*s)/10.,1.);}`;
@@ -219,5 +259,5 @@ canvas.addEventListener('pointermove',e=>{const g=grabs.get(e.pointerId);if(!g)r
  // a bounded impulse; a fling is driven by the preceding grab force.
  if(performance.now()-g.start<140&&len(g.velocity)<.45){const p=g.node,impulse=[.8,-.3,-1.2];p.prev=sub(p.prev,mul(impulse,p.inv*DT));}
  stun=simTime+1.25;settled=0;releaseCount++;taps++;}}canvas.addEventListener('pointerup',e=>release(e));canvas.addEventListener('pointercancel',e=>release(e,true));canvas.addEventListener('lostpointercapture',e=>release(e,true));window.addEventListener('blur',()=>grabs.clear());document.querySelector('#reset').onclick=reset;document.querySelector('#active').onclick=()=>{active=!active;goal=null;walkSpeed=0;stun=0;updateButtons();};document.querySelector('#pause').onclick=()=>{paused=!paused;grabs.clear();updateButtons();};document.querySelector('#gravity').onchange=e=>gravity=+e.target.value;document.querySelector('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
-function loop(t){if(last&&!paused){acc+=Math.min(.045,(t-last)/1000);let n=0;while(acc>=DT&&n++<6){step();acc-=DT;}if(n>=6)acc=Math.min(acc,DT);}last=t;render();status.textContent=mode.toUpperCase()+' · '+drawParts.length+' AUTHORED PARTS';requestAnimationFrame(loop);}window.dollQA={get metrics(){return {steps,frames:frameCount,mode,settled,assist,recoverTime,recoveryStage,recoveryAttempts,proxyPenetration,proxyCount:proxies.length,gaitSlip,stanceSamples,peakRebound,parts:drawParts.length,links:links.filter(l=>l.meshes.length).length,points:points.length,massKg:points.reduce((sum,p)=>sum+p.mass,0),constraints:constraints.length,rootX:pelvis.p[0],rootY:pelvis.p[1],finite:points.every(p=>p.p.every(Number.isFinite)),maxLinkError:Math.max(...links.map(l=>Math.abs(len(sub(l.a.p,l.b.p))-l.length))),grabs:grabs.size,walkRequests,releaseCount,points2D:Object.fromEntries(points.map(p=>[p.name,project(p.p)])),triangles:Object.values(parts).reduce((s,p)=>s+p.triangles,0)}}};reset();requestAnimationFrame(loop);
+function loop(t){if(last&&!paused){acc+=Math.min(.045,(t-last)/1000);let n=0;while(acc>=DT&&n++<6){step();acc-=DT;}if(n>=6)acc=Math.min(acc,DT);}last=t;render();status.textContent=mode.toUpperCase()+' · '+drawParts.length+' AUTHORED PARTS';requestAnimationFrame(loop);}window.dollQA={get metrics(){return {steps,frames:frameCount,mode,settled,assist,recoverTime,recoveryStage,recoveryAttempts,proxyPenetration,proxyCount:proxies.length,axialLinks:axial.length,surfaceSampleCount:surfaces.reduce((s,g)=>s+g.samples.length,0),surfaceDepth,maxSurfaceDepth,sweptHits,gaitSlip,stanceSamples,peakRebound,parts:drawParts.length,links:links.filter(l=>l.meshes.length).length,points:points.length,massKg:points.reduce((sum,p)=>sum+p.mass,0),constraints:constraints.length,rootX:pelvis.p[0],rootY:pelvis.p[1],finite:points.every(p=>p.p.every(Number.isFinite)),maxLinkError:Math.max(...links.map(l=>Math.abs(len(sub(l.a.p,l.b.p))-l.length))),grabs:grabs.size,walkRequests,releaseCount,points2D:Object.fromEntries(points.map(p=>[p.name,project(p.p)])),triangles:Object.values(parts).reduce((s,p)=>s+p.triangles,0)}}};reset();requestAnimationFrame(loop);
 })();
