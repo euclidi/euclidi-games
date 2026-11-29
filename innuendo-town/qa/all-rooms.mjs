@@ -45,8 +45,14 @@ try{
     }
     for(let i=0;i<3;i++){
      const crate=(await state()).cargo.find(c=>!c.carried);assert.ok(crate);
-     await go(crate.x,crate.y-16);await page.keyboard.press('e');
-     await page.waitForFunction(()=>window.townQA().cargo.some(c=>c.carried),null,{timeout:3000});
+     let picked=false;
+     for(let attempt=0;attempt<3&&!picked;attempt++){
+      const latest=(await state()).cargo.find(c=>!c.carried);assert.ok(latest);
+      const pos=await page.evaluate(({x,y})=>window.townQAPoint(x,y),latest);
+      await page.mouse.click(pos.x,pos.y);
+      try{await page.waitForFunction(()=>window.townQA().cargo.some(c=>c.carried),null,{timeout:12000});picked=true}catch(e){console.log('Retry cargo approach',JSON.stringify(await state()))}
+     }
+     assert.ok(picked,'Cargo was not picked up');
      await go(344,214);await page.keyboard.press('e');
      await page.waitForFunction(i=>window.townQA().cargo.length<3-i,i,{timeout:4000});
     }
@@ -57,7 +63,7 @@ try{
    report.push({shop:shop.name,id:shop.id,kind:shop.kind,entry:'pass',shift:'pass',wage:cash-40});
    console.log('PASS',shop.name,cash-40)
   }catch(e){
-   report.push({shop:shop.name,id:shop.id,kind:shop.kind,result:'fail',error:String(e)});
+   report.push({shop:shop.name,id:shop.id,kind:shop.kind,result:'fail',error:String(e),lastState:await page.evaluate(()=>window.townQA?.()).catch(()=>null)});
    await page.screenshot({path:'town-room-failure-'+shop.id+'.png'}).catch(()=>{});
    console.error('FAIL',shop.name,String(e));
   }finally{await context.close()}

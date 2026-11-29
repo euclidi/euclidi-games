@@ -85,7 +85,7 @@ this.player=this.person(x,y,S.look);this.player.body.setMass(5);this.physics.add
 for(let n of this.people){this.physics.add.collider(n.sprite,this.walls)}
 this.cam=this.cameras.main;this.cam.roundPixels=true;this.cam.setBackgroundColor('#292d30');const mobile=this.scale.width<600;if(room===-1){this.cam.setBounds(0,0,this.cols*T,this.rows*T);this.cam.setZoom(mobile?2:1.8);this.cam.startFollow(this.player,true,.18,.18)}else{this.cam.stopFollow();this.cam.removeBounds();this.cam.setZoom(Math.min(this.scale.width/(this.cols*T+12),this.scale.height/(this.rows*T+12)));this.cam.centerOn(this.cols*T/2,this.rows*T/2)}
 this.tint=this.add.rectangle(0,0,this.cols*T,this.rows*T,0x24304f,0).setOrigin(0).setDepth(9999);this.lightMarks=[];if(room===-1){for(const b of SHOPS){let x=(b.x+Math.floor(b.w/2)+.5)*T,y=(b.y+b.h+.5)*T;let light=this.add.image(x,y+1,this.effects.light).setAlpha(0).setDepth(10001);this.lightMarks.push(light);let lamp=this.add.image((b.x+b.w)*T-10,(b.y+b.h)*T+31,this.effects.light).setAlpha(0).setDepth(10001);this.lightMarks.push(lamp)}}
-this.input.on('pointerdown',p=>{if(dialogue)return;let v=this.cam.getWorldPoint(p.x,p.y);if(room===-1){let b=SHOPS.find(b=>v.x>=b.x*T&&v.x<(b.x+b.w)*T&&v.y>=b.y*T&&v.y<(b.y+b.h)*T);if(b){this.navigateDoor(b);return}let n=this.people.find(n=>n.sprite.visible&&d(n.sprite,v)<11);if(n){this.navigate(n.sprite.x,n.sprite.y+17,()=>{if(d(n.sprite,this.player)<32)talk(n.n);else toast('They have moved. Try again.')});return}}this.navigate(v.x,v.y)});
+this.input.on('pointerdown',p=>{if(dialogue)return;let v=this.cam.getWorldPoint(p.x,p.y);if(job?.b.kind==='cargo'&&!this.carry){const crate=this.cargo.filter(c=>c.active&&d(c,v)<16).sort((a,b)=>d(a,v)-d(b,v))[0];if(crate){this.approachCrate(crate);return}}if(room===-1){let b=SHOPS.find(b=>v.x>=b.x*T&&v.x<(b.x+b.w)*T&&v.y>=b.y*T&&v.y<(b.y+b.h)*T);if(b){this.navigateDoor(b);return}let n=this.people.find(n=>n.sprite.visible&&d(n.sprite,v)<11);if(n){this.navigate(n.sprite.x,n.sprite.y+17,()=>{if(d(n.sprite,this.player)<32)talk(n.n);else toast('They have moved. Try again.')});return}}this.navigate(v.x,v.y)});
 $('district').textContent=room===-1?'MAIN STREET':room===8?'APARTMENT':SHOPS[room].name.toUpperCase();$('boot').hidden=true;soundscape.ambience(room===-1?(S.minute>=1200||S.minute<360?'night':'street'):'interior');if(new URLSearchParams(location.search).has('qa'))window.townQA=()=>({player:{x:this.player.x,y:this.player.y,dir:this.player.dir,frame:Number(this.player.frame.name),phase:this.player.phase,look:S.look},vehicles:this.vehicles.map(({v,dir,color})=>({frame:v.frame.name,width:v.frame.cutWidth,height:v.frame.cutHeight,angle:v.angle,x:v.x,y:v.y,dir,color,cutX:v.frame.cutX,cutY:v.frame.cutY})),room,routeRemaining:this.route.length,job:job?{kind:job.b.kind,score:job.score,step:job.step}:null,cargo:this.cargo.filter(c=>c.active).map(c=>({x:c.x,y:c.y,carried:c===this.carry})),art:{version:ART_VERSION,shipment:[this.textures.get('baked-town').getSourceImage().width,this.textures.get('baked-town').getSourceImage().height],actorTexture:this.player.texture.key,actorWidth:this.player.frame.cutWidth,actorHeight:this.player.frame.cutHeight,backdrop:room===-1?'town-backdrop-'+ART_VERSION:'room-backdrop-'+ART_VERSION+'-'+room,sound:soundscape.info()},town:{time:S.townAI.time,decisions:S.townAI.decisions,trades:S.townAI.trades,conversations:S.townAI.conversations,agents:S.townAI.agents.map(a=>({id:a.id,x:a.x,y:a.y,activity:a.activity,place:a.place,cash:a.cash,visits:a.visits,decisions:a.decisionCount,needs:{...a.needs}})),shops:S.townAI.shops.map(s=>({...s}))}});if(new URLSearchParams(location.search).has('qa'))window.townQAPoint=(x,y)=>{const c=this.cam,r=this.game.canvas.getBoundingClientRect();return {x:r.left+(x-c.worldView.x)*c.zoom*r.width/this.scale.width,y:r.top+(y-c.worldView.y)*c.zoom*r.height/this.scale.height}};if(new URLSearchParams(location.search).has('qa'))window.townArtPreview=()=>({player:this.textures.get(this.player.texture.key).getSourceImage().toDataURL('image/png'),cars:this.textures.get(this.carKey).getSourceImage().toDataURL('image/png'),residents:RESIDENTS.map(n=>this.textures.get(installActor(this,n.look,n.id)).getSourceImage().toDataURL('image/png'))});showTab(tab);hud();if(afterRoom){let cb=afterRoom;afterRoom=null;cb()}}
 tile(x,y,c,r,z=0){return this.add.image(x*T+8,y*T+8,'urban',F(c,r)).setDepth(z)}
 rect(x,y,w,h,col,z=0,a=1){return this.add.rectangle(x,y,w,h,col,a).setOrigin(0).setDepth(z)}
@@ -97,8 +97,8 @@ buildTown(){
  installWorldBackdrop(this,SHOPS);
  for(let i=0;i<8;i++){
   const dir=i%2?-1:1,model=VEHICLES[i%VEHICLES.length],lane=(i<4?16:36)+(dir<0?.75:2.25),x=(5+Math.floor(i/2)*18+(i%2)*7)%this.cols;
-  const v=this.add.image(x*T,lane*T,this.carKey,model+(dir<0?'-left':'-right')).setDepth(100+Math.floor(lane*T));
-  const shadow=this.add.image(v.x+2,v.y+2,this.effects.carShadow).setDepth(v.depth-1);
+  const v=this.add.image(x*T,lane*T,this.carKey,model+(dir<0?'-left':'-right')).setOrigin(.5,19/28).setDepth(100+Math.floor(lane*T));
+  const shadow=this.add.image(v.x+2,v.y+2,this.effects.carShadow).setScale(1.12).setDepth(v.depth-1);
   const beam=this.add.image(v.x+dir*33,v.y,this.effects.beam).setFlipX(dir<0).setDepth(10000).setAlpha(0);this.vehicles.push({v,shadow,beam,lane:lane*T,speed:36+i%3*5,cruise:36+i%3*5,dir,color:model});
  }
  for(const n of RESIDENTS){const a=S.townAI.agents[n.id],sp=this.person(a.x,a.y,n.look,n.id);sp.body.enable=false;sp.setVisible(a.place===-1);sp.shadow.setVisible(sp.visible);this.people.push({n,sprite:sp})}
@@ -121,13 +121,30 @@ stop(){this.route=[];this.arrive=null;this.player?.setVelocity(0);if(this.marker
 navigate(x,y,cb){this.stop();this.route=this.findPath(this.player,x,y);if(!this.route.length){toast('No route available.');return}this.arrive=cb;let t=this.route[this.route.length-1];this.marker=this.add.image(t.x,t.y,this.effects.mark).setDepth(8000).setAlpha(.85)}
 navigateDoor(b){let p=door(b);this.navigate(p.x,p.y,()=>enter(b))}
 follow(p,path,speed){if(!path.length){p.setVelocity(0);return}let a=path[0],len=d(p,a);if(len<3){path.shift();p.setVelocity(0)}else p.setVelocity((a.x-p.x)/len*speed,(a.y-p.y)/len*speed)}
+pickCargo(crate){if(!job||this.carry||!crate?.active||d(this.player,crate)>=30)return false;this.stop();this.carry=crate;crate.body.enable=false;soundscape.play('click');return true}
+approachCrate(crate,retry=0){
+ if(!crate.active||this.carry)return;
+ if(this.pickCargo(crate))return;
+ const blocked=new Set(this.blocked),p=this.player,a={x:Math.floor(p.x/T),y:Math.floor(p.y/T)};
+ for(const obj of this.cargo)if(obj.active&&obj!==this.carry)blocked.add(Math.floor(obj.y/T)*this.cols+Math.floor(obj.x/T));
+ blocked.delete(a.y*this.cols+a.x);
+ let best=null;for(let y=Math.max(1,Math.floor(crate.y/T)-2);y<=Math.min(this.rows-2,Math.floor(crate.y/T)+2);y++)for(let x=Math.max(1,Math.floor(crate.x/T)-2);x<=Math.min(this.cols-2,Math.floor(crate.x/T)+2);x++){
+  const q={x:(x+.5)*T,y:(y+.5)*T},len=d(q,crate);if(len<13||len>26||blocked.has(y*this.cols+x))continue;
+  const cells=pathfind(this.cols,this.rows,blocked,a,{x,y});if(!cells.length&&(x!==a.x||y!==a.y))continue;
+  const route=cells.map(c=>({x:(c.x+.5)*T,y:(c.y+.5)*T}));if(!route.length)route.push(q);
+  if(!best||route.length<best.length)best=route
+ }
+ if(!best){toast('Move closer to the crate.');return}
+ this.stop();this.route=best;this.arrive=()=>{if(!this.pickCargo(crate)&&retry<2)this.approachCrate(crate,retry+1)};
+ const last=best[best.length-1];this.marker=this.add.image(last.x,last.y,this.effects.mark).setDepth(8000)
+}
 spawnCargo(){this.clearCargo();this.bay={x:344,y:228};this.bayMark=this.add.rectangle(344,228,48,36,0x8bb767,.2).setStrokeStyle(1,0xbce594).setDepth(4);this.bayLabel=this.label(344,202,'DELIVERY BAY',25);for(let i=0;i<3;i++)this.cargo.push(this.prop(80+i*20,220,F(4,10)))}
 clearCargo(){for(let c of this.cargo||[])if(c.active)c.destroy();this.cargo=[];this.carry=null;this.bayMark?.destroy();this.bayLabel?.destroy();this.bay=null}
 nearest(){let p=this.player;if(job?.b.kind==='cargo'){if(this.carry)return {kind:'cargo',sprite:this.carry};let c=this.cargo.filter(c=>c.active&&d(c,p)<30).sort((a,b)=>d(a,p)-d(b,p))[0];if(c)return {kind:'cargo',sprite:c}}
 if(room!==-1){if(p.y>257&&Math.abs(p.x-216)<34)return {kind:'exit'};if(room===8&&p.y<130)return {kind:'rest'};if(this.owner&&d(p,this.owner)<28)return {kind:'owner'};let visitor=this.people.find(n=>!n.owner&&n.sprite.visible&&d(n.sprite,p)<24);if(visitor)return {kind:'npc',n:visitor.n}}
 else{let b=SHOPS.find(b=>d(p,door(b))<20);if(b)return {kind:'door',b};let n=this.people.find(n=>n.sprite.visible&&d(n.sprite,p)<24);if(n)return {kind:'npc',n:n.n}}
 return null}
-act(){if(dialogue)return;let n=this.nearest();if(job?.b.kind==='cargo'){if(n?.kind==='cargo'){this.stop();if(this.carry){let c=this.carry;this.carry=null;c.body.enable=true;c.body.reset(this.player.x,this.player.y+14)}else{this.carry=n.sprite;this.carry.body.enable=false}return}toast('Deliver the crates to the marked bay.');return}if(n?.kind==='door')enter(n.b);else if(n?.kind==='npc')talk(n.n);else if(n?.kind==='owner')shopMenu();else if(n?.kind==='exit')switchRoom(-1);else if(n?.kind==='rest')modal('YOUR APARTMENT',['Rest to recover composure.'],[['Sleep until morning',rest],['Continue',close]]);else toast('Approach a resident or doorway.')}
+act(){if(dialogue)return;let n=this.nearest();if(job?.b.kind==='cargo'){if(n?.kind==='cargo'){this.stop();if(this.carry){let c=this.carry;this.carry=null;c.body.enable=true;c.body.reset(this.player.x,this.player.y+14)}else{this.pickCargo(n.sprite)}return}toast('Deliver the crates to the marked bay.');return}if(n?.kind==='door')enter(n.b);else if(n?.kind==='npc')talk(n.n);else if(n?.kind==='owner')shopMenu();else if(n?.kind==='exit')switchRoom(-1);else if(n?.kind==='rest')modal('YOUR APARTMENT',['Rest to recover composure.'],[['Sleep until morning',rest],['Continue',close]]);else toast('Approach a resident or doorway.')}
 updateResidents(dt){
  for(const q of this.people){const a=S.townAI.agents[q.n.id],sp=q.sprite,visible=room===-1?a.place===-1:a.place===room;const was=sp.visible;sp.setVisible(visible);sp.shadow.setVisible(visible);if(!visible)continue;
  if(room===-1)sp.setPosition(a.x,a.y);
@@ -153,7 +170,7 @@ rumorTimer+=sec;if(rumorTimer>=8){rumorTimer=0;let changed=spreadRumors(S,townCo
 if(saveTimer>=7){saveTimer=0;save()}
 if(this.lastLabel){let q=this.people.find(q=>q.n.id===this.lastLabelId);if(!q||!q.sprite.visible||d(q.sprite,p)>48){this.lastLabel.destroy();this.lastLabel=null;this.lastLabelId=null}else this.lastLabel.setPosition(q.sprite.x,q.sprite.y-25)}
 const m=S.minute,darkness=m<300||m>=1260?.40:m<420?.40*(420-m)/120:m>=1080?.40*(m-1080)/180:0;this.tint.setAlpha(room===-1?darkness:0);for(const light of this.lightMarks)light.setAlpha(darkness/.40);for(const v of this.vehicles)v.beam.setAlpha(darkness/.40);const ambient=room===-1?(darkness>=.3?'night':'street'):'interior';if(soundscape.desired!==ambient)soundscape.ambience(ambient);if(this.marker)this.marker.setAlpha(.72+Math.sin(t/190)*.12);
-let n=this.nearest();$('prompt').textContent=job?.b.kind==='cargo'?'DELIVERY '+job.score+'/3':n?.kind==='door'?'ACT · '+n.b.name:n?.kind==='npc'?'ACT · '+n.n.name:n?.kind==='owner'?'ACT · Business menu':n?.kind==='exit'?'ACT · Exit':n?.kind==='rest'?'ACT · Rest':'';
+let n=this.nearest();$('prompt').textContent=job?.b.kind==='cargo'?'DELIVERY '+job.score+'/3'+(this.carry?' · ACT to drop':n?.kind==='cargo'?' · ACT to pick up':' · Tap a crate'):n?.kind==='door'?'ACT · '+n.b.name:n?.kind==='npc'?'ACT · '+n.n.name:n?.kind==='owner'?'ACT · Business menu':n?.kind==='exit'?'ACT · Exit':n?.kind==='rest'?'ACT · Rest':'';
 }}
 const compact=window.matchMedia('(max-width:800px)').matches;game=new Phaser.Game({type:Phaser.AUTO,width:compact?480:768,height:compact?360:480,parent:'canvas',pixelArt:true,antialias:false,roundPixels:true,backgroundColor:'#252e31',banner:false,scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH},physics:{default:'arcade',arcade:{gravity:{x:0,y:0},debug:false}},scene:[Town]});
 }

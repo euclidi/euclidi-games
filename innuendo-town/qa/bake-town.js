@@ -220,7 +220,7 @@ async function actor(name,idx,filename,variant=0){
  for(let row=0;row<9;row++)for(let col=0;col<4;col++){
   const sc=scene(32,40,null,false),obj=configure(clone(g.scene)),root=new THREE.Group();root.add(obj);
   // Height-normalize the rig, not the wide unanimated bind-pose arms.
-  const initial=bounds(root),height=initial.max.y-initial.min.y,k=2.15/height;
+  const initial=bounds(root),height=initial.max.y-initial.min.y,k=1.70/height;
   root.scale.set(k*(variant===1?1.13:variant===2?.91:1),k*(variant===2?1.06:variant===1?.96:1),k);
   root.rotation.y=[-Math.PI/2,0,Math.PI,Math.PI/2][col];sc.add(root);
   const clip=row===0?idle:walk;
@@ -237,8 +237,8 @@ async function cars(){
  const a=canvas(48*6,28*2),c=a.getContext('2d');c.imageSmoothingEnabled=false;
  for(let i=0;i<6;i++)for(let j=0;j<2;j++){
   const g=await model('car-kit',carNames[i]),sc=scene(48,28,null,false),obj=configure(clone(g.scene)),p=new THREE.Group();p.add(obj);obj.rotation.y=j?-Math.PI/2:Math.PI/2;
-  fit(p,2.75,1.1,.90,true);sc.add(p);
-  c.drawImage(render(sc,camera(48,28,0,-3),48,28),i*48,j*28)
+  fit(p,2.65,1.45,1.12,true);sc.add(p);
+  c.drawImage(render(sc,camera(48,28,0,-5),48,28),i*48,j*28)
  }
  await output('traffic.png',a)
 }
