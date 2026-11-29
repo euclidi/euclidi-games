@@ -41,11 +41,11 @@ try{
     // Move to crate and delivery bay using the normal click navigation.
     async function go(x,y){
      const p=await page.evaluate(({x,y})=>window.townQAPoint(x,y),{x,y});
-     await page.mouse.click(p.x,p.y);await page.waitForFunction(({x,y})=>{const p=window.townQA().player;return Math.hypot(p.x-x,p.y-y)<14},{x,y},{timeout:16000})
+     await page.mouse.click(p.x,p.y);await page.waitForFunction(({x,y})=>{const p=window.townQA().player;return window.townQA().routeRemaining===0&&Math.hypot(p.x-x,p.y-y)<14},{x,y},{timeout:16000})
     }
     for(let i=0;i<3;i++){
      const crate=(await state()).cargo.find(c=>!c.carried);assert.ok(crate);
-     await go(crate.x,crate.y-13);await page.keyboard.press('e');
+     await go(crate.x,crate.y-16);await page.keyboard.press('e');
      await page.waitForFunction(()=>window.townQA().cargo.some(c=>c.carried),null,{timeout:3000});
      await go(344,214);await page.keyboard.press('e');
      await page.waitForFunction(i=>window.townQA().cargo.length<3-i,i,{timeout:4000});

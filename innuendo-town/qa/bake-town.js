@@ -5,7 +5,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {SHOPS,RESIDENTS} from '../content.js';
 import {INTERIORS} from '../world-art.js';
-const P=16,E=55*Math.PI/180,S=Math.sin(E),C=Math.cos(E);
+const P=16,E=40*Math.PI/180,S=Math.sin(E),C=Math.cos(E);
 const R=new THREE.WebGLRenderer({antialias:false,alpha:true,preserveDrawingBuffer:true});
 R.setPixelRatio(1);R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -99,15 +99,30 @@ function sign(sc,name,x,y,w,color,height){
  const t=new THREE.CanvasTexture(a);t.colorSpace=THREE.SRGBColorSpace;t.magFilter=THREE.NearestFilter;
  const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w/P,.63),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide}));const [X,Z]=groundPos(x,y);mesh.position.set(X,height,Z+.025);sc.add(mesh)
 }
+function bitmapSign(ctx,label,x,y,w,color){
+ const left=Math.round(x-w/2),top=Math.round(y);rect(ctx,left-1,top-1,w+2,13,'#37302b');
+ rect(ctx,left,top,w,11,'#'+color.toString(16).padStart(6,'0'));rect(ctx,left+1,top+1,w-2,1,'#d5b889');
+ ctx.font='bold 9px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff0c7';ctx.fillText(label,Math.round(x),top+6,w-4);
+}
 async function world(){
  const w=1152,h=672,sc=scene(w,h,0x9eab94);floor(sc,ground());
  for(const b of SHOPS){
   const x=b.x*16,y=b.y*16,W=b.w*16,H=b.h*16,front=y+H-3;
-  const d=H*.67,height=(H-d)/(P*C)*.86;
+  const d=H*.62,height=(H-d)/(P*C)*.95;
   await place(sc,'city-kit-commercial',cityNames[b.id],x+W/2,front-d/2,W-5,d,height);
   // A raised threshold and mounted sign establish the real interaction entrance.
   geometryBox(sc,x+W/2-12,front-1,24,5,.08,0xa9a69c);
-  sign(sc,b.sign,x+W/2,front+1,Math.min(W-22,Math.max(76,b.sign.length*6.6)),colors[b.id],Math.min(height*.68,2.9));
+  // Source building geometry is retained behind a purpose-built street-level shop facade.
+  const Y=front-1,facadeH=Math.min(1.85,height*.85),wallColor=[0xb66a51,0x6d8d9a,0xd0a779,0x78a3a1,0xaa7e4e,0x7ea5b5,0xb9a08c,0x9b6a83][b.id];
+  geometryBox(sc,x+3,Y,W-6,2,facadeH,wallColor);
+  const center=(b.x+Math.floor(b.w/2)+.5)*P;
+  for(let xx=x+14;xx<x+W-14;xx+=28){if(Math.abs(xx+9-center)<20)continue;
+   const [X,Z]=groundPos(xx+9,Y+2);box(sc,X,Z,1.14,.09,.82,0x263f4c,.30);box(sc,X,Z+.06,1.02,.035,.70,0x8aafbd,.36);box(sc,X,Z+.09,.045,.035,.70,0x334d55,.36)
+  }
+  const [DX,DZ]=groundPos(center,Y+2);box(sc,DX,DZ,.95,.12,1.42,0x383f3f,0);box(sc,DX,DZ+.075,.75,.06,1.18,0x56737d,.10);box(sc,DX+.26,DZ+.13,.055,.035,.10,0xf3ce84,.57);
+  // Licensed canopy geometry and physical window frames give the storefront a silhouette.
+  if([0,2,6,7].includes(b.id))await place(sc,'city-kit-commercial','detail-awning-wide',x+W/2,Y+2,W-15,8,.45,0,false,facadeH+.02);
+  else geometryBox(sc,x+4,Y-1,W-8,6,.14,colors[b.id],facadeH);
   for(const [xx,yy] of [[x+9,front+24],[x+W-15,front+24]]){
    await place(sc,'furniture-kit','pottedplant',xx,yy,12,11,.75,0,true);
   }
@@ -123,7 +138,9 @@ async function world(){
   geometryBox(sc,x-1,y-1,2,2,1.6,0x3e4c50);
   geometryBox(sc,x-3,y-3,6,5,.16,0xe3d6b1,1.6)
  }
- await output('town.png',render(sc,camera(w,h),w,h));
+ const im=canvas(w,h),ctx=im.getContext('2d');ctx.drawImage(render(sc,camera(w,h),w,h),0,0);
+ for(const b of SHOPS){const W=b.w*P,x=b.x*P,y=(b.y+b.h)*P-31;bitmapSign(ctx,b.sign,x+W/2,y,Math.min(W-18,b.sign.length*7+12),colors[b.id]);}
+ await output('town.png',im);
 }
 function roomFloor(i){
  const a=canvas(416,304),c=a.getContext('2d'),wood=[2,4,8].includes(i),base=floors[i];rect(c,0,0,416,304,base);
@@ -149,11 +166,15 @@ async function fixture(sc,i,index,x,y,w,h){
  }
  const repeats=w>=47&&i!==8&&name!=='desk'?2:1;
  for(let q=0;q<repeats;q++)await place(sc,'furniture-kit',name,x+w*(q+.5)/repeats,cy,w/repeats-2,h-2,i===2?1.05:i===0?.75:.75,0,false);
- if(i===0||i===4||i===3){
+ if(i===0){
+  const foods=['meat-raw','meat-ribs','meat-sausage','meat-patty','bacon-raw'];
+  for(let q=0;q<Math.max(1,Math.floor(w/10));q++)await place(sc,'food-kit',foods[(index+q)%foods.length],x+5+q*10,cy,8,7,.20,0,true,.70);
+ }
+ if(i===4||i===3){
   // Separate visible goods on counters using real source boxes/containers.
   for(let q=0;q<Math.floor(w/17);q++)await place(sc,'furniture-kit',i===0?'cardboardboxopen':'cardboardboxclosed',x+8+q*17,y+h/2,10,9,.30,0,true,.73)
  }
- if(i===7&&index>=2&&index<4)await place(sc,'furniture-kit','kitchencoffeemachine',cx,cy,10,8,.35,0,true,.65)
+ if(i===7&&index>=2&&index<4){await place(sc,'furniture-kit','kitchencoffeemachine',cx,cy,10,8,.35,0,true,.65);for(let q=0;q<3;q++)await place(sc,'food-kit',q===2?'lemon':'soda-glass',x+6+q*9,cy,7,7,.30,0,true,.73)}
 }
 async function room(i){
  const w=416,h=304,sc=scene(w,h,0x232a31);floor(sc,roomFloor(i));
@@ -169,19 +190,25 @@ async function room(i){
   box(sc,X,Z+.055,.84,.025,.42,0x95b6b9,.49);
   box(sc,X,Z+.08,.045,.025,.42,0x44585c,.49)
  }
+ // Continuous rear cabinetry and stock at wall edges, plus recognizable equipment.
+ for(const x of [42,116,302,374]){
+  await place(sc,'furniture-kit',i===2?'bookcaseopen':i===7?'bookcaseclosed':i===8?'bookcaseclosedwide':i===0?'kitchenfridgelarge':'kitchencabinet',x,30,32,12,1.12,0,false)
+ }
  const layout=INTERIORS[i]||INTERIORS[8];for(let j=0;j<layout.length;j++){const [x,y,, ,ww,hh]=layout[j];await fixture(sc,i,j,x*16,y*16,ww*16,hh*16)}
  if(i<8){
   await place(sc,'furniture-kit','kitchenbar',208,72,96,16,.76);
   await place(sc,'furniture-kit','computerscreen',173,71,14,8,.44,0,true,.76);
   await place(sc,'furniture-kit','cardboardboxclosed',240,72,11,9,.24,0,true,.76);
-  sign(sc,SHOPS[i].sign,208,31,Math.min(160,SHOPS[i].sign.length*7+15),colors[i],.68)
+  // Sign is rasterized after the scene render to preserve exact lettering.
  }
  // Full-height room accents along walls, clear of central navigation and job bay.
  for(const x of [24,392]){await place(sc,'furniture-kit','pottedplant',x,48,12,12,.9,0,true);await place(sc,'furniture-kit','lampsquarefloor',x,170,11,11,1.1,0,true)}
  if(i===8){await place(sc,'furniture-kit','cabinettelevision',216,49,52,14,.9);await place(sc,'furniture-kit','rugrectangle',208,191,78,40,.03,0,false)}
- if(i===1){for(const x of [59,347]){geometryBox(sc,x-14,203,28,2,.24,0x383f45,.32);for(const dx of [-14,14])geometryBox(sc,x+dx-3,198,6,12,.65,0x333c42)}}
+ if(i===1){for(const x of [59,347]){geometryBox(sc,x-14,203,28,2,.24,0x383f45,.32);for(const dx of [-14,14])geometryBox(sc,x+dx-3,198,6,12,.65,0x333c42);geometryBox(sc,x-10,222,20,4,.09,0x252c31);geometryBox(sc,x-2,212,4,23,.4,0x4d5860)}}
  if(i===5){for(const x of [59,347]){geometryBox(sc,x-19,184,38,2,.85,0x456b7b);geometryBox(sc,x-19,184,2,30,.8,0xabc2c1)}}
- await output('room-'+i+'.png',render(sc,camera(w,h),w,h))
+ const im=canvas(w,h),ctx=im.getContext('2d');ctx.drawImage(render(sc,camera(w,h),w,h),0,0);
+ if(i<8)bitmapSign(ctx,SHOPS[i].sign,208,35,Math.min(166,SHOPS[i].sign.length*7+14),colors[i]);
+ await output('room-'+i+'.png',im)
 }
 async function actor(name,idx,filename,variant=0){
  const g=await model('mini-characters',name);
@@ -189,16 +216,20 @@ async function actor(name,idx,filename,variant=0){
  const walk=g.animations.find(a=>/^walk$/i.test(a.name))||g.animations.find(a=>/walk/i.test(a.name)&&!/back|left|right|strafe/i.test(a.name))||g.animations.find(a=>/walk/i.test(a.name));
  if(!walk)throw Error(name+' missing actual walk animation: '+g.animations.map(a=>a.name).join(','));
  clipLog[filename]={model:name,idle:idle?.name??null,walk:walk.name,walkDuration:walk.duration};
- const a=canvas(32*4,40*3),c=a.getContext('2d');c.imageSmoothingEnabled=false;
- for(let row=0;row<3;row++)for(let col=0;col<4;col++){
+ const a=canvas(32*4,40*9),c=a.getContext('2d');c.imageSmoothingEnabled=false;
+ for(let row=0;row<9;row++)for(let col=0;col<4;col++){
   const sc=scene(32,40,null,false),obj=configure(clone(g.scene)),root=new THREE.Group();root.add(obj);
-  // Normalize bind geometry before sampling the genuine animation clip.
-  fit(root,1.56,1.22,2.22,true);if(variant){root.scale.x*=variant===1?1.14:.92;root.scale.y*=variant===1?.96:1.07}
+  // Height-normalize the rig, not the wide unanimated bind-pose arms.
+  const initial=bounds(root),height=initial.max.y-initial.min.y,k=2.15/height;
+  root.scale.set(k*(variant===1?1.13:variant===2?.91:1),k*(variant===2?1.06:variant===1?.96:1),k);
   root.rotation.y=[-Math.PI/2,0,Math.PI,Math.PI/2][col];sc.add(root);
   const clip=row===0?idle:walk;
-  if(clip){const mix=new THREE.AnimationMixer(obj),act=mix.clipAction(clip);act.play();mix.setTime(clip.duration*(row===0?.1:row===1?.22:.72));root.updateMatrixWorld(true)}
-  // All poses share the same foot baseline. No sprite frame clipping/rotation.
-  const img=render(sc,camera(32,40,0,-12),32,40);c.drawImage(img,col*32,row*40);
+  if(clip){const mix=new THREE.AnimationMixer(obj),act=mix.clipAction(clip);act.play();mix.setTime(clip.duration*(row===0?.1:(row-1)/8));root.updateMatrixWorld(true)}
+  root.traverse(o=>{if(o.isSkinnedMesh)o.computeBoundingBox()});
+  const pose=bounds(root),mid=pose.getCenter(new THREE.Vector3());
+  root.position.x-=mid.x;root.position.z-=mid.z;root.position.y-=pose.min.y;
+  // Eight actual walk poses at equal clip intervals; fixed foot baseline.
+  const img=render(sc,camera(32,40,0,-13),32,40);c.drawImage(img,col*32,row*40);
  }
  await output(filename,a)
 }
@@ -212,8 +243,8 @@ async function cars(){
  await output('traffic.png',a)
 }
 async function crate(){
- const sc=scene(16,16,null,false);await place(sc,'furniture-kit','cardboardboxclosed',0,0,13,12,.45,0,true);
- await output('crate.png',render(sc,camera(16,16,0,-2),16,16))
+ const sc=scene(16,16,null,false);await place(sc,'furniture-kit','cardboardboxclosed',0,0,12,10,.52,0,false);
+ await output('crate.png',render(sc,camera(16,16,0,-3),16,16))
 }
 async function output(name,c){await window.writeBakedFile(name,c.toDataURL('image/png'));console.log('wrote',name)}
 window.bakeTown=async()=>{
@@ -222,5 +253,5 @@ window.bakeTown=async()=>{
  for(let i=0;i<16;i++)await actor(people[i],i,'npc-'+i+'.png',i>=12?(i%2?1:2):0);
  for(let i=0;i<6;i++)await actor(people[avatar[i]],i,'player-'+i+'.png');
  await cars();await crate();
- await window.writeBakedFile('manifest.json',JSON.stringify({version:'090',projectionDegrees:55,modelSources:Object.keys(sourceLog).sort(),actors:clipLog,traffic:carNames,source:'assets/resource-library/foundations-3d/kenney-full/manifest.json'},null,2)+'\n');
+ await window.writeBakedFile('manifest.json',JSON.stringify({version:'090',projectionDegrees:40,modelSources:Object.keys(sourceLog).sort(),actors:clipLog,traffic:carNames,source:'assets/resource-library/foundations-3d/kenney-full/manifest.json'},null,2)+'\n');
 };

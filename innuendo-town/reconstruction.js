@@ -2,7 +2,9 @@
 import {characterFrame} from './sprite-art.js?v=051';
 import {installEffects as legacyEffects} from './presentation.js?v=080';
 export const ART_VERSION='090',VEHICLES=['sedan','taxi','hatch','wagon','coupe','van'];
-export const ACTOR_W=32,ACTOR_H=40;
+export const ACTOR_W=32,ACTOR_H=40,ACTOR_ROWS=9;
+const COL={left:23,down:24,up:25,right:26};
+export function actorFrame(look,dir,phase=0){return phase===0?characterFrame(look,dir,0):2700+look*270+Math.min(8,Math.floor(phase))*27+COL[dir]}
 const prefix='./assets/reconstruction/';
 export function preloadArt(scene){
  const files=['town','traffic','crate',...Array.from({length:9},(_,i)=>'room-'+i),...Array.from({length:16},(_,i)=>'npc-'+i),...Array.from({length:6},(_,i)=>'player-'+i)];
@@ -25,8 +27,8 @@ export function installRoomBackdrop(scene,room,shops,layouts){
 }
 export function installActor(scene,look,id=null){
  const src=id===null?'player-'+look:'npc-'+id,key='baked-actor-'+src+'-'+look;
- const tex=copy(scene,key,'baked-'+src,ACTOR_W*4,ACTOR_H*3);
- ['left','down','up','right'].forEach((dir,i)=>{for(let row=0;row<3;row++){let frame=characterFrame(look,dir,row===2?3:row);if(!tex.has(frame))tex.add(frame,0,i*ACTOR_W,row*ACTOR_H,ACTOR_W,ACTOR_H)}});
+ const tex=copy(scene,key,'baked-'+src,ACTOR_W*4,ACTOR_H*ACTOR_ROWS);
+ ['left','down','up','right'].forEach((dir,i)=>{for(let row=0;row<ACTOR_ROWS;row++){let frame=actorFrame(look,dir,row);if(!tex.has(frame))tex.add(frame,0,i*ACTOR_W,row*ACTOR_H,ACTOR_W,ACTOR_H)}});
  return key
 }
 export function actorPortrait(scene,look,id){

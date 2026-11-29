@@ -32,6 +32,7 @@ print('Packaged actual gameplay cover and one catalog card.')
 
 
 from PIL import ImageDraw,ImageFont
+import math
 qa=root/'innuendo-town/qa'
 evidence=Image.new('RGB',(1440,1800),(28,28,27))
 d=ImageDraw.Draw(evidence)
@@ -39,7 +40,7 @@ font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',16)
 def place(file,x,y,w,h,label,nearest=False):
     im=Image.open(root/file).convert('RGBA')
     if nearest:
-        k=max(1,min(w//im.width,h//im.height)); im=im.resize((im.width*k,im.height*k),Image.Resampling.NEAREST)
+        k=min(w/im.width,h/im.height); k=max(1,math.floor(k)) if k>=1 else k; im=im.resize((round(im.width*k),round(im.height*k)),Image.Resampling.NEAREST)
     else: im.thumbnail((w,h),Image.Resampling.LANCZOS)
     d.text((x,y-21),label,font=font,fill=(230,218,190))
     evidence.paste(im,(x,y),im)
