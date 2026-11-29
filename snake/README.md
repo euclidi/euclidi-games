@@ -1,10 +1,10 @@
 # SNAKE — LCD Organic
 
-Version 0.1.13, experimental compatibility build. [Play](https://euclidi.github.io/euclidi-games/snake/).
+Version 0.1.14, experimental compatibility build. [Play](https://euclidi.github.io/euclidi-games/snake/).
 
 Classic grid Snake and continuous organic hunting/survival share a monochrome dot-matrix display. Custom games mix movement, prey, environment and growth. Prey flees, the snake grows, and hunger affects survival. Original indexed pixel masks, procedural body rasterization and synthesized audio; no third-party assets.
 
-Controls: arrows/WASD, on-screen D-pad/joystick/swipe, standard gamepad stick/D-pad, Start/A to start/pause, P/Space/Escape to pause. Settings in menu. Survival save is automatic on intervals, pause and page hide; resume from menu. High scores are local per mode. The chassis automatically switches between desktop and mobile portrait/landscape; the LCD maximizes its available 3:2 rectangle. No sensor access or shell tilt. Settings use five tabs and paged controls within the LCD; SETUP pauses the current game and resumes on close.
+Controls: arrows/WASD, on-screen D-pad/joystick/swipe, standard gamepad stick/D-pad, Start/A to start/pause, P/Space/Escape to pause. Settings in menu. Survival save is automatic on intervals, pause and page hide; resume from menu. High scores are local per mode. The chassis automatically switches between desktop and mobile portrait/landscape; the LCD maximizes its available 3:2 rectangle. No sensor access or shell tilt. Settings use five tabs and direct choices within the LCD; SETUP pauses the current game and resumes on close.
 
 Run from repository root with `python3 -m http.server 8000` and visit /snake/. WebGL 2 preferred; software LCD fallback available; no external runtime dependencies. Service worker caches game assets after a successful HTTPS load. This is a compatibility implementation, not the approved PixiJS/TypeScript build.
 
@@ -21,3 +21,5 @@ Regression suite: `node snake/qa-regression.cjs` (dependency-free). Terrain trac
 Version 0.1.12 improves organic jaw and feeding presentation, wrapped prey movement/rendering, shelter expiration, and sampled body contact. The dependency-free regression suite now has 35 assertions.
 
 Version 0.1.13 adds two depth-tested volumetric classic styles with distinct geometry, shading, scenery and sound arrangements. Modern is a first-pass smooth mesh style, not the final fidelity target. Run `node snake/qa-regression.cjs` for the 44-assertion regression suite.
+
+In 0.1.14, choose Classic, Organic or Custom, pick mode-specific options, then press Play. Settings use visible choices and sliders rather than paginated cycling. Organic tail sway is restored; the 16-bit snake uses a continuous shaded pixel ribbon.
