@@ -32,6 +32,15 @@ function run(model,game,audio){
    check(art+" edge bridge",r.pixels[168*480+479]>80&&r.pixels[168*480]>80);
    z.step(.21);check(art+" grid movement",z.s.cells[0].x===1);
  }
+ // Shelter lifecycle, wrapped prey, capture cadence and articulated raster.
+ let frog=make({habitat:"arcade"});frog.s.food=[{type:"frog",x:350,y:160,a:0,t:1,v:0,shelter:{x:355,y:160},frame:0}];frog.step(1/120);
+ check("frog clears stale shelter",!frog.s.food[0].shelter);
+ let wrapPrey=make({boundary:"wrap",habitat:"arcade"});wrapPrey.s.head={x:180,y:168,a:0};wrapPrey.s.food=[{type:"mouse",x:479.8,y:70,a:0,t:1,v:48,frame:0,phase:1}];wrapPrey.step(1/120);
+ check("prey wraps without sticking",wrapPrey.s.food[0].x<2);
+ let feeding=make({habitat:"arcade",boundary:"wrap"});feeding.s.food=[{type:"mouse",x:181,y:168,a:0,t:1,v:0,frame:0},{type:"mouse",x:183,y:168,a:0,t:1,v:0,frame:0}];
+ feeding.step(1/120);check("single capture begins feeding",feeding.s.caught===1&&feeding.s.capture.type==="mouse");feeding.step(1/120);check("feeding prevents duplicate rapid capture",feeding.s.caught===1);
+ feeding.s.food=[];feeding.s.capture.age=.16;r.drawScene(feeding);const gape=r.pixels.reduce((a,b,i)=>(a+b*(i+1))>>>0,0);feeding.s.capture=null;r.drawScene(feeding);check("feeding changes actual raster",gape!==r.pixels.reduce((a,b,i)=>(a+b*(i+1))>>>0,0));
+ let edge=make({boundary:"wrap",habitat:"arcade"});edge.s.body=[];edge.s.food=[{type:"mouse",x:1,y:80,a:0,frame:0,v:0}];edge.s.rocks=[];r.drawScene(edge);check("prey sprite crosses edge",r.pixels.slice(75*480,85*480).some((v,i)=>i%480>474&&v>100));
  return tests;
 }
 const fs=require("node:fs"),path=require("node:path");
