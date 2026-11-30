@@ -23,3 +23,7 @@ Owner playtest is the next step. Treat the flight model as an approximation and 
 - `python3 tools/check_project_docs.py`: Earthbound was present with four documents; repository-wide audit could not be evaluated from the sparse checkout because unrelated game directories were absent.
 - `python3 tools/publish-covers.py --check`: Earthbound produced no error; 14 unrelated pre-existing catalog cover/route records failed. No unrelated games were modified.
 - `earthbound/tests/browser-smoke.mjs` is included for future automation; it was not run in this session. The browser interaction observations above were performed separately.
+
+
+## Canonical storage consolidation (2026-11-29)
+This path retains its compatibility redirect and historical records only. The active runtime, assets and tests live in `../udder-descent/`; prior Earthbound source remains in Git history. Do not restore separate runtime copies.

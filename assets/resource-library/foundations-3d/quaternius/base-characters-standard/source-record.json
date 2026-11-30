@@ -17,8 +17,8 @@
     },
     {
       "path": "Base Characters/Godot - UE/Superhero_Female_FullBody.gltf",
-      "bytes": 31656,
-      "sha256": "adedf28000a0716f689b009a70314506fc62f827498f77ba852acb5610f3f3f4"
+      "bytes": 31652,
+      "sha256": "215f2af81ad91eecfcee807bad19b541704b800844d997286b78d5dbed7a3b5e"
     },
     {
       "path": "Base Characters/Godot - UE/Superhero_Male_FullBody.bin",
@@ -27,8 +27,8 @@
     },
     {
       "path": "Base Characters/Godot - UE/Superhero_Male_FullBody.gltf",
-      "bytes": 30989,
-      "sha256": "e7fcea214ecf8855afbf910b50de6f9c7d1decfb71ca28bad8a4481452dafeb4"
+      "bytes": 30981,
+      "sha256": "e2a68c400eedbaed172fc0f2de8e665df66ceccab27fcbcf2152682322405ce4"
     },
     {
       "path": "Base Characters/Godot - UE/T_Eye_Brown.png",
@@ -41,17 +41,7 @@
       "sha256": "9ed61f7726a54fe346a78b9e5a18905d8e2b88f86235d97f53cd207a26f3f8c7"
     },
     {
-      "path": "Base Characters/Godot - UE/T_Eye_Normal_png.png",
-      "bytes": 15099,
-      "sha256": "9ed61f7726a54fe346a78b9e5a18905d8e2b88f86235d97f53cd207a26f3f8c7"
-    },
-    {
       "path": "Base Characters/Godot - UE/T_Hair_1_BaseColor.png",
-      "bytes": 1570376,
-      "sha256": "bc7aa863bd22ab0a995cd838cceb4d3a5186ee54ee2fb0108fad85d20c057e6e"
-    },
-    {
-      "path": "Base Characters/Godot - UE/T_Hair_1_BaseColor_png.png",
       "bytes": 1570376,
       "sha256": "bc7aa863bd22ab0a995cd838cceb4d3a5186ee54ee2fb0108fad85d20c057e6e"
     },
@@ -61,17 +51,7 @@
       "sha256": "57fd0ad8c96a4d01b38769637e066cecaa285b456f6e48ce00863754a457affb"
     },
     {
-      "path": "Base Characters/Godot - UE/T_Hair_1_Normal_png.png",
-      "bytes": 4326126,
-      "sha256": "57fd0ad8c96a4d01b38769637e066cecaa285b456f6e48ce00863754a457affb"
-    },
-    {
       "path": "Base Characters/Godot - UE/T_Hair_2_BaseColor.png",
-      "bytes": 1729467,
-      "sha256": "f9f4f2fb3eeeefb0b6f0fdef38b0770fd6607640c1c680b8139dd76697e9f9b3"
-    },
-    {
-      "path": "Base Characters/Godot - UE/T_Hair_2_BaseColor_png.png",
       "bytes": 1729467,
       "sha256": "f9f4f2fb3eeeefb0b6f0fdef38b0770fd6607640c1c680b8139dd76697e9f9b3"
     },
@@ -117,8 +97,8 @@
     },
     {
       "path": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Eyebrows_Female.gltf",
-      "bytes": 25053,
-      "sha256": "ec294eb3dbe1b2027090e336255fa34ade5f2182c8964530404f3af7ad45939e"
+      "bytes": 25137,
+      "sha256": "81f031d591c6b05edb9b6dcaf8c8c32af9bc198496dcaff622ba5a1c7d86b9cc"
     },
     {
       "path": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Eyebrows_Regular.bin",
@@ -127,8 +107,8 @@
     },
     {
       "path": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Eyebrows_Regular.gltf",
-      "bytes": 23117,
-      "sha256": "ced6afcce12cc72a27e30fc06880401aff2b3fe883a01739299a5b49e5f7509e"
+      "bytes": 23201,
+      "sha256": "6765a05812425d56432aa623e825e9ff96adc967de8220b19389148f7e8f2551"
     },
     {
       "path": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Beard.bin",
@@ -137,8 +117,8 @@
     },
     {
       "path": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Beard.gltf",
-      "bytes": 23104,
-      "sha256": "80013b9791ce12c65fbe693cf669b02ef5c38091c653bf13b9415d2d8380e0ce"
+      "bytes": 23188,
+      "sha256": "aecd82f10e8f586bbca407d0e095bcd6690e80ea472c962c2bcede395007d863"
     },
     {
       "path": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Buns.bin",
@@ -147,8 +127,8 @@
     },
     {
       "path": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Buns.gltf",
-      "bytes": 23807,
-      "sha256": "cbdd6f509ec8f1021361b53da6fa1a077b95762ebc8bc2d8acae59bb0cb263c1"
+      "bytes": 23891,
+      "sha256": "00b07c583fc923b6ab1df8b3d2ee0091b702c221c67c47912378b959b3e315df"
     },
     {
       "path": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Buzzed.bin",
@@ -157,8 +137,8 @@
     },
     {
       "path": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Buzzed.gltf",
-      "bytes": 23108,
-      "sha256": "6e709c691d4feccda9788df917bf9604e751f02da21cee2bc81bcc3d26b3b580"
+      "bytes": 23192,
+      "sha256": "ce250b2692913ee4375bc222e1f6f91ca905876b4b1caf0270434a3187ba60d0"
     },
     {
       "path": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_BuzzedFemale.bin",
@@ -167,8 +147,8 @@
     },
     {
       "path": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_BuzzedFemale.gltf",
-      "bytes": 23779,
-      "sha256": "096a7a4ea5bcadc588f4c1e95f04b3461f8a20f3643a0308cfd23e81e180ab32"
+      "bytes": 23863,
+      "sha256": "d2264af1d42cf5aad044e59800d0060e4372f1544946de6513fc012087b875a2"
     },
     {
       "path": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Long.bin",
@@ -177,8 +157,8 @@
     },
     {
       "path": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Long.gltf",
-      "bytes": 23813,
-      "sha256": "27e2c63e8f98c79fb600268ffcc92b36c621b8653b5a7dcbadb08328f3f887a9"
+      "bytes": 23897,
+      "sha256": "89f91bf2fb716677ad2112ae4ea02004398b69b5adb6437c394ba3ac29619b0d"
     },
     {
       "path": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_SimpleParted.bin",
@@ -187,28 +167,8 @@
     },
     {
       "path": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_SimpleParted.gltf",
-      "bytes": 23114,
-      "sha256": "fe0f354d7f95d83d38e15c60794dcc063fa4d60550706f3d7ba51491cdc07c56"
-    },
-    {
-      "path": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/T_Hair_1_BaseColor.png",
-      "bytes": 1570376,
-      "sha256": "bc7aa863bd22ab0a995cd838cceb4d3a5186ee54ee2fb0108fad85d20c057e6e"
-    },
-    {
-      "path": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/T_Hair_1_Normal.png",
-      "bytes": 4326126,
-      "sha256": "57fd0ad8c96a4d01b38769637e066cecaa285b456f6e48ce00863754a457affb"
-    },
-    {
-      "path": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/T_Hair_2_BaseColor.png",
-      "bytes": 1729467,
-      "sha256": "f9f4f2fb3eeeefb0b6f0fdef38b0770fd6607640c1c680b8139dd76697e9f9b3"
-    },
-    {
-      "path": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/T_Hair_2_Normal.png",
-      "bytes": 4710013,
-      "sha256": "172f230aae0d4366c3cfc0402b2e6d1811b11f8487344bff28605eeacac1558d"
+      "bytes": 23198,
+      "sha256": "f57e53da4b37c6246d3719689b4c94768a44ef97a19c25ba5cb9e32edb245d33"
     },
     {
       "path": "LICENSE-CC0-1.0.txt",
@@ -237,5 +197,51 @@
       "copied_from_upstream_file": "T_Hair_2_BaseColor_png.png",
       "sha256": "f9f4f2fb3eeeefb0b6f0fdef38b0770fd6607640c1c680b8139dd76697e9f9b3"
     }
-  ]
+  ],
+  "storage_consolidation": {
+    "date": "2026-11-29",
+    "note": "Historical source archive and upstream alias provenance retained. Only URI references changed; redundant textures removed after exact Git blob identity checks.",
+    "removed_paths": [
+      {
+        "previous": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/T_Hair_1_BaseColor.png",
+        "canonical": "Base Characters/Godot - UE/T_Hair_1_BaseColor.png",
+        "git_blob": "c398ca7d10a12d0a1c3fb19d459280bde868594b"
+      },
+      {
+        "previous": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/T_Hair_1_Normal.png",
+        "canonical": "Base Characters/Godot - UE/T_Hair_1_Normal.png",
+        "git_blob": "5aa652eded3befcd3cab03950309c715de42c297"
+      },
+      {
+        "previous": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/T_Hair_2_BaseColor.png",
+        "canonical": "Base Characters/Godot - UE/T_Hair_2_BaseColor.png",
+        "git_blob": "bda8d959b61fc57184bfc287ce2e62143c6faff6"
+      },
+      {
+        "previous": "Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/T_Hair_2_Normal.png",
+        "canonical": "Base Characters/Godot - UE/T_Hair_2_Normal.png",
+        "git_blob": "2d77b1dd52d5e2954b953364e2cf3555305971ed"
+      },
+      {
+        "previous": "Base Characters/Godot - UE/T_Hair_1_BaseColor_png.png",
+        "canonical": "Base Characters/Godot - UE/T_Hair_1_BaseColor.png",
+        "git_blob": "c398ca7d10a12d0a1c3fb19d459280bde868594b"
+      },
+      {
+        "previous": "Base Characters/Godot - UE/T_Hair_1_Normal_png.png",
+        "canonical": "Base Characters/Godot - UE/T_Hair_1_Normal.png",
+        "git_blob": "5aa652eded3befcd3cab03950309c715de42c297"
+      },
+      {
+        "previous": "Base Characters/Godot - UE/T_Hair_2_BaseColor_png.png",
+        "canonical": "Base Characters/Godot - UE/T_Hair_2_BaseColor.png",
+        "git_blob": "bda8d959b61fc57184bfc287ce2e62143c6faff6"
+      },
+      {
+        "previous": "Base Characters/Godot - UE/T_Eye_Normal_png.png",
+        "canonical": "Base Characters/Godot - UE/T_Eye_Normal.png",
+        "git_blob": "2da59128bac4b6d4a87fc0ee1d1835cd52e21028"
+      }
+    ]
+  }
 }

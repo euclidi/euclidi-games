@@ -12,4 +12,8 @@ Hold left/right to steer; hold thrust to brake the descent; hold beam directly a
 
 ## Running
 
-Serve the repository root with any static HTTP server and open `earthbound/`. The game draws raster sprites to a canvas; an optional Three.js r160 texture presentation is loaded from jsDelivr and a canvas fallback works without it. Images are local. Run `node earthbound/tests/physics.cjs` from the repo root. See STATUS for verified and unverified behavior.
+Serve the repository root with any static HTTP server and open `earthbound/`. The game draws raster sprites to a canvas; an optional Three.js r160 texture presentation is loaded from jsDelivr and a canvas fallback works without it. Images are local. Run `node udder-descent/tests/physics.cjs` from the repo root. See STATUS for verified and unverified behavior.
+
+
+## Canonical storage consolidation (2026-11-29)
+This path retains its compatibility redirect and historical records only. The active runtime, assets and tests live in `../udder-descent/`; prior Earthbound source remains in Git history. Do not restore separate runtime copies.

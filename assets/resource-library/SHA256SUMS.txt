@@ -27,7 +27,7 @@ b8e5e7ea464b785ef71df336cf25529611213584497a5755fc7e7d9d737917ef  foundations-2d
 efafdfc8ed44f2b0ade27c0246e11a2474ce3a793b4f8e16dbe7403824f6e77b  foundations-2d/pixel-frog/pixel-adventure.zip
 fb892d2191a3cc4294675b39949f63ffc477a83569cf5ca1ad977931ee62e47d  foundations-2d/pixel-frog/sources.json
 af4ec3afe06d65fac5b2a27dfce7cc1416d01516a7ce00f405e0a1b0abcd1081  foundations-2d/pixel-frog/sprite-player.mjs
-3f7ad2ad22c99a21414b004fba25c9baf5b8908fa6cab13da5743a6a3932e30c  foundations-3d/README.md
+e19432233fe4e9d77ec19f20b86d1b11a1341af03209c7aaec2f64537af4a4bc  foundations-3d/README.md
 caa77275434cbd1ca045b2ba83143c28cdd411c37e489e11b238f59db6d948e8  foundations-3d/fps-and-archery/README.md
 addf66a72861dd40c27261b9331157d49cba7db8062f5883bda55fc81c5181f0  foundations-3d/fps-and-archery/arcade-projectile.mjs
 5f725c0f745f36078c7238968cd5c04843cbc6260689eb6e7f5e2bbd7ffdd7ad  foundations-3d/fps-and-archery/kaykit/Animations/gltf/Rig_Medium/Rig_Medium_General.glb
@@ -146,18 +146,14 @@ ccd02718886b5a57f10f0a8911a38cfe10c36880e1d6dfa3445923fba32d2a72  foundations-3d
 814eee878f82934992d3ea746c539df25e981487109c591f5efbb8dd03286f99  foundations-3d/quaternius/animation-libraries/v2/UAL2_Standard_RM.glb
 0fb963481f763be2d9571136d286e6f5f9f329ccbbb96293ea8734c5be34b9a3  foundations-3d/quaternius/animation-libraries/v2/source-record.json
 3a8220a485b33d05d879115a50697728b45a151781106033afb8b8c243fca208  foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/Superhero_Female_FullBody.bin
-adedf28000a0716f689b009a70314506fc62f827498f77ba852acb5610f3f3f4  foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf
+215f2af81ad91eecfcee807bad19b541704b800844d997286b78d5dbed7a3b5e  foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/Superhero_Female_FullBody.gltf
 459003f9745853ae562a85506a2b94dd56515c1f37728f9fa3d2ce1a3e4cd92f  foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/Superhero_Male_FullBody.bin
-e7fcea214ecf8855afbf910b50de6f9c7d1decfb71ca28bad8a4481452dafeb4  foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf
+e2a68c400eedbaed172fc0f2de8e665df66ceccab27fcbcf2152682322405ce4  foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/Superhero_Male_FullBody.gltf
 d08e3356a83211bc6ca21fe3a8e39f4b5c1a3b8f85457fc2c0fb57be09935025  foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/T_Eye_Brown.png
 9ed61f7726a54fe346a78b9e5a18905d8e2b88f86235d97f53cd207a26f3f8c7  foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/T_Eye_Normal.png
-9ed61f7726a54fe346a78b9e5a18905d8e2b88f86235d97f53cd207a26f3f8c7  foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/T_Eye_Normal_png.png
 bc7aa863bd22ab0a995cd838cceb4d3a5186ee54ee2fb0108fad85d20c057e6e  foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/T_Hair_1_BaseColor.png
-bc7aa863bd22ab0a995cd838cceb4d3a5186ee54ee2fb0108fad85d20c057e6e  foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/T_Hair_1_BaseColor_png.png
 57fd0ad8c96a4d01b38769637e066cecaa285b456f6e48ce00863754a457affb  foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/T_Hair_1_Normal.png
-57fd0ad8c96a4d01b38769637e066cecaa285b456f6e48ce00863754a457affb  foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/T_Hair_1_Normal_png.png
 f9f4f2fb3eeeefb0b6f0fdef38b0770fd6607640c1c680b8139dd76697e9f9b3  foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/T_Hair_2_BaseColor.png
-f9f4f2fb3eeeefb0b6f0fdef38b0770fd6607640c1c680b8139dd76697e9f9b3  foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/T_Hair_2_BaseColor_png.png
 172f230aae0d4366c3cfc0402b2e6d1811b11f8487344bff28605eeacac1558d  foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/T_Hair_2_Normal.png
 d366843ee7d9e9f37ec87a0e1c98c7f2e45573c08eeb80a51a6d9344e68cf288  foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/T_Superhero_Female_Dark_BaseColor.png
 cf922460b43ccd31e983e34db05514c9d451dd2f9cdd01a843978e797719f859  foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/T_Superhero_Female_Normal.png
@@ -166,27 +162,23 @@ df680cbc1967a61e85998bfafb8f7bc0a36dd604bb3266486c4b06b1a184bb45  foundations-3d
 9b25cf9200216eb754b79cf4c63b5380c419780788322f3c57cdd2b3e02679a6  foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/T_Superhero_Male_Normal.png
 c70dabf48574cda55644d556beae1ee7cf1bdcf68a50d259d20f2f2358f27991  foundations-3d/quaternius/base-characters-standard/Base Characters/Godot - UE/T_Superhero_Male_Roughness.png
 7a450832ca276c3d8299acaf78cd83c53b4290d79375c85266286ef617932e46  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Eyebrows_Female.bin
-ec294eb3dbe1b2027090e336255fa34ade5f2182c8964530404f3af7ad45939e  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Eyebrows_Female.gltf
+81f031d591c6b05edb9b6dcaf8c8c32af9bc198496dcaff622ba5a1c7d86b9cc  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Eyebrows_Female.gltf
 11b8092c27f17b329210d057eb69019d73130154b45a396b32801975099ffdf5  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Eyebrows_Regular.bin
-ced6afcce12cc72a27e30fc06880401aff2b3fe883a01739299a5b49e5f7509e  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Eyebrows_Regular.gltf
+6765a05812425d56432aa623e825e9ff96adc967de8220b19389148f7e8f2551  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Eyebrows_Regular.gltf
 bf2f46ef5808665ef31082f787bc68c51ff063e81b76ca1a51ac86a9ae723be7  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Beard.bin
-80013b9791ce12c65fbe693cf669b02ef5c38091c653bf13b9415d2d8380e0ce  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Beard.gltf
+aecd82f10e8f586bbca407d0e095bcd6690e80ea472c962c2bcede395007d863  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Beard.gltf
 811606cc84f0bfdefa2e6f1396f3d94c35138308a96d78a4f447b2e7dfc6ed6c  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Buns.bin
-cbdd6f509ec8f1021361b53da6fa1a077b95762ebc8bc2d8acae59bb0cb263c1  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Buns.gltf
+00b07c583fc923b6ab1df8b3d2ee0091b702c221c67c47912378b959b3e315df  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Buns.gltf
 5d4b5452ff879ed1d516694be57d1106c070c7133e747a8c9432b01ebf20e908  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Buzzed.bin
-6e709c691d4feccda9788df917bf9604e751f02da21cee2bc81bcc3d26b3b580  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Buzzed.gltf
+ce250b2692913ee4375bc222e1f6f91ca905876b4b1caf0270434a3187ba60d0  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Buzzed.gltf
 48fcdac8751e85c1d08ac9ff25b5c4d649e5b5d450d37ad8743b9f111a3a7e04  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_BuzzedFemale.bin
-096a7a4ea5bcadc588f4c1e95f04b3461f8a20f3643a0308cfd23e81e180ab32  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_BuzzedFemale.gltf
+d2264af1d42cf5aad044e59800d0060e4372f1544946de6513fc012087b875a2  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_BuzzedFemale.gltf
 268fd531d2c2ac321783d36fcf106d15c5c76e8923eec2c8704d5fe9de953589  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Long.bin
-27e2c63e8f98c79fb600268ffcc92b36c621b8653b5a7dcbadb08328f3f887a9  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Long.gltf
+89f91bf2fb716677ad2112ae4ea02004398b69b5adb6437c394ba3ac29619b0d  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_Long.gltf
 ecd7c81959f3985d6254458a440daaaa18a8bfbb1dbe111c68a04a72374d54db  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_SimpleParted.bin
-fe0f354d7f95d83d38e15c60794dcc063fa4d60550706f3d7ba51491cdc07c56  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_SimpleParted.gltf
-bc7aa863bd22ab0a995cd838cceb4d3a5186ee54ee2fb0108fad85d20c057e6e  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/T_Hair_1_BaseColor.png
-57fd0ad8c96a4d01b38769637e066cecaa285b456f6e48ce00863754a457affb  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/T_Hair_1_Normal.png
-f9f4f2fb3eeeefb0b6f0fdef38b0770fd6607640c1c680b8139dd76697e9f9b3  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/T_Hair_2_BaseColor.png
-172f230aae0d4366c3cfc0402b2e6d1811b11f8487344bff28605eeacac1558d  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/T_Hair_2_Normal.png
+f57e53da4b37c6246d3719689b4c94768a44ef97a19c25ba5cb9e32edb245d33  foundations-3d/quaternius/base-characters-standard/Hairstyles/Rigged to Head Bone/glTF (Godot -Unreal)/Hair_SimpleParted.gltf
 a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499  foundations-3d/quaternius/base-characters-standard/LICENSE-CC0-1.0.txt
-3d02e41b8d5b5fe3e6d2bd8e18a4060d6b09b9b751812ee1178450a04201df45  foundations-3d/quaternius/base-characters-standard/source-record.json
+4817b6dbbe79ab97c681839c44c15d6fd6af280aae74fa7699704c8ac5d57fee  foundations-3d/quaternius/base-characters-standard/source-record.json
 2b3c8daba0d8253d985d4766d3ed7fab3df3b56813d2fd9c621e3ea904d7e8c6  foundations-3d/quaternius/ultimate-animated-animals/ANIMATIONS.md
 b5ca116d9415c5144ae4edde7f0cb82305f94330628134984de51e0158150511  foundations-3d/quaternius/ultimate-animated-animals/Alpaca.gltf
 7ac1d75fdc0cfdcbec8b89e171637cb21f696aa71417c4a859e69070f45757f8  foundations-3d/quaternius/ultimate-animated-animals/Bull.gltf
