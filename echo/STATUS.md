@@ -37,3 +37,7 @@ Follow-up integration review: exact bubble glyph conservation at burst (up to 18
 ## Migration — 2026-11-29
 
 ECHO was imported into Euclidi Labs at commit cd9a49a813b70b6711537196b51e94f0f69e857a. Games catalog listing removed; old route redirects to Labs. Original files and prior history retained here for archival continuity. Live deployment and CI verification pending.
+
+
+## 2026-11-29 — canonical storage consolidation
+The Games runtime and test copies were removed from the current tree after confirming the corresponding paths exist in Labs and the Games entry redirects there. Preserve this redirect and historical project records; previous source and test files remain in Git history. The Labs copy is the only maintained runtime. Automated and deployed verification are separate from this source-tree change.
