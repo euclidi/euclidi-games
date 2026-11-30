@@ -1,5 +1,5 @@
 
-import * as T from './vendor/three.module.min.js';
+import * as T from '../shared/vendor/three-r160/three.module.min.js';
 import {GLTFLoader} from './vendor/GLTFLoader.js';
 import R from './vendor/rapier.es.js';
 import {models as pilot} from './assets/pilot.mjs';

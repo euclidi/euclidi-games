@@ -15,3 +15,7 @@ See [SPEC](SPEC.md), [ROADMAP](ROADMAP.md) and [STATUS](STATUS.md).
 
 
 [V7 unified live 3D preview](https://euclidi.github.io/euclidi-games/electrocute-stuff/v7.html): the entire workbench renders with live meshes when WebGL initialization succeeds. Use RESET PROBES to fit the active specimen. LOADING / LIVE 3D / 2D FALLBACK status indicates actual renderer selection. Prior rack data imported; previous builds retained. Browser rendering remains unverified.
+
+
+## Storage consolidation — 2026-11-29
+V4, V5 and V6 intermediate entrypoints now redirect to V7. Their full original source is preserved in Git history. V7 includes the cumulative simulation and rack development; V3 remains the separate stable fallback until integrated V7 browser acceptance. Historical evidence above describes the original versions, not currently hosted copies.

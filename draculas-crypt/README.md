@@ -4,3 +4,5 @@ Atmospheric Gothic crypt simulation with a sole autonomous rat priest. Version 0
 [Asset sources and acquisition](ASSETS.md). Powered by [Poly Haven](https://polyhaven.com/). Real surface scans load from local files when available; append `?assets=procedural` for baseline comparison.
 
 Six real PBR JPEG maps (stone and timber) are committed locally. Linen maps remain pending. Runtime status is exposed via `data-asset-state` and `data-asset-families` on the scene root.
+
+Three.js r160 is shared with other projects at [`shared/vendor/three-r160/`](../shared/vendor/three-r160/); byte-identical runtime and MIT license retained. Other project-specific dependencies remain local.

@@ -2,9 +2,9 @@ name: Storage consolidation regression
 on:
   push:
     branches: [main]
-    paths: ['assets/resource-library/**','earthbound/**','udder-descent/**','tools/check_storage_consolidation.py','.github/workflows/storage-consolidation.yml']
+    paths: ['assets/resource-library/**','earthbound/**','udder-descent/**','tools/check_storage_consolidation.py','tools/audit_archive_payloads.py','shared/vendor/**','electrocute-stuff/**','guacamole/**','draculas-crypt/**','.github/workflows/storage-consolidation.yml']
   pull_request:
-    paths: ['assets/resource-library/**','earthbound/**','udder-descent/**','tools/check_storage_consolidation.py','.github/workflows/storage-consolidation.yml']
+    paths: ['assets/resource-library/**','earthbound/**','udder-descent/**','tools/check_storage_consolidation.py','tools/audit_archive_payloads.py','shared/vendor/**','electrocute-stuff/**','guacamole/**','draculas-crypt/**','.github/workflows/storage-consolidation.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,3 +18,10 @@ jobs:
           node-version: '22'
       - run: python3 tools/check_storage_consolidation.py
       - run: node udder-descent/tests/physics.cjs
+      - run: python3 tools/audit_archive_payloads.py > /tmp/archive-audit.json
+      - run: cat /tmp/archive-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archive-payload-audit
+          path: /tmp/archive-audit.json
+          retention-days: 7

@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'draculas-crypt/**'
+      - 'shared/vendor/three-r160/**'
       - '.github/workflows/draculas-crypt-smoke.yml'
   workflow_dispatch:
 jobs:

@@ -33,3 +33,7 @@ Kenney Particle Pack (CC0-1.0), https://kenney.nl/assets/particle-pack. Original
 - RobotExpressive by Tomas Laulhe, modified by Don McCurdy, CC0, from Three.js r180 examples. Original GLB encoded in five chunks; upstream README retained.
 - Duck by Sony (2006), SCEA Shared Source License 1.0, from Khronos glTF Sample Assets. Original GLB encoded in two chunks; upstream README and full license retained. Not CC0.
 - Bulb, chamber, probes, cables, and clamp custom functional geometry. Bulb has lathed envelope, threaded base, support wires and emissive filament. Shared Three.js renderer and lighting; existing Matter.js/audio/VFX retained. No specimen rasterization in live mode. Exact model appearance and browser decode/render remain unverified.
+
+
+## Storage consolidation — 2026-11-29
+V4, V5 and V6 intermediate entrypoints now redirect to V7. Their full original source is preserved in Git history. V7 includes the cumulative simulation and rack development; V3 remains the separate stable fallback until integrated V7 browser acceptance. Historical evidence above describes the original versions, not currently hosted copies.
