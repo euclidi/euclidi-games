@@ -13,3 +13,8 @@ Original material atlas, fixture light field, floor/ceiling mapping, 640×400 re
 
 ## 0.4.0 Relay Station
 Rebuilt the mission layout and placement; added seven named zones, signed routes, a protected entry room, optional supply rooms and guard detection/reaction pacing. Replaced original enemy sprites in normal authored-art mode with Freedoom masked-soldier frames, enlarged supply art and added scenery. This changes the original hooded uniform to masked armor; all eight directions have idle frames but only four directions have walking frames (some partial). Props are decorative, not collision geometry. Six logic/asset tests authored; CI, full playthrough, screenshots and deployed version remain unverified at commit time. No cover art changes. One mission, not multiple levels.
+
+
+## 2026-12-01 — Catalog CI regression
+
+Catalog browser audit timed out clicking PAUSE while desktop pointer lock routed clicks to the canvas (run 46648758793). Aligned catalog smoke test with the dedicated desktop graphics test: press Escape, assert visible pause overlay, RESUME button, and released pointer lock. No runtime change or skipped assertion. New CI pending.
