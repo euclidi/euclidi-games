@@ -7,3 +7,7 @@ Validated: seven pure-logic checks (perfect game, open frames, all spares, unres
 Approximations: simplified oil forces, compound cylinder pin colliders, re-spot standing pins between balls, synthesized sounds, custom procedural wood and geometry, fixed static scenery, no mechanical pinsetter animation. Original sprite stacking replaced with lathed cross-sections rendered in 3D; external asset candidates researched but not integrated. No full match resume, only high score persistence. Standard gamepad support is untested, raw DirectInput not guaranteed.
 
 Asset candidates: https://opengameart.org/content/bowling-pin (CC0 candidate); https://3dassets.dev/packs/bowling-alley-and-pool-hall (CC0 claimed by publisher; source not downloaded or audited).
+
+## 2026-12-01 — Bug patrol
+
+Repaired accessible catalog-return metadata on the existing navigation anchor. Static target and label checked; browser and deployment verification pending.

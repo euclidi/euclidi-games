@@ -23,3 +23,8 @@ Date: 2026-11-27.
 - No external art pack integrated yet; geometry still substantially procedural. Bowling finger holes and basketball panel seams need further visual fidelity. Fictional balls have estimates, not measured properties.
 - No gameplay screenshot or cover fabricated. Use a typographic catalog cover until a verified capture exists.
 - A commit is not evidence of successful Pages deployment; confirm direct play URL independently.
+
+
+## 2026-12-01 — Bug patrol
+
+Repaired accessible catalog-return metadata on the existing navigation anchor. Static target and label checked; browser and deployment verification pending.
