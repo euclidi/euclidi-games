@@ -6,3 +6,7 @@ Implemented in source: explicit heading control (buttons, keyboard and gamepad);
 Verified: node --check on full module; independent world-transform round-trip calculations (five headings) and knot/nautical-mile conversion. Repository import should be compared with local blob SHA 1d03602d3915fffb0b89a1ffe850c1905a5d6942.
 
 Not verified: browser startup/rendering, actual station interactions, controls on physical devices, performance, or public Pages deployment. Container cannot resolve GitHub/CDN domains. No real gameplay screenshot yet. Terrain and fish wrap in repeating tiles; vertical seabed is still depth-relative, depth change is accelerated, not realistic hydrodynamics; no independent diver, no fully physical arms, no geographic persistence, no acquired external art assets. No full-scope acceptance claim.
+
+## 2026-12-01 — Bug patrol
+
+Added a labeled, real catalog-return anchor to the existing header. Static target and markup checked; browser interaction and responsive fit pending verification.

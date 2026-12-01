@@ -19,3 +19,7 @@ Direct browser navigation to local test URL returned ERR_BLOCKED_BY_ADMINISTRATO
 
 ## Baseline
 `index.html` is the current browser preview, including the immutable compiled simulation. `legacy/preview-v0.14.1.html` is the pre-transfer rollback. `regression-v15.cjs` validates the compiled engine contract. Future source reconstruction must occur separately and pass parity tests before replacement.
+
+## 2026-12-01 — Bug patrol
+
+Added a labeled, real catalog-return anchor to the existing header. Static target and markup checked; browser interaction and responsive fit pending verification.
