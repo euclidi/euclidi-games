@@ -18,3 +18,8 @@ Connected seven-area environment; three weapon view models and energy effects; p
 
 ## Next acceptance checks
 Load cleanly with dependency network available; play all modes; verify Rapier constraints and material reactions; exercise all controls and recovery paths; perform save/reload tests including spawned objects and damaged specimens; measure native rendering on desktop/mobile; audit art assets; resolve gaps above before claiming complete scope.
+
+
+## 2026-12-01 — Bug patrol
+
+Repaired accessible catalog-return metadata on existing navigation anchors. Static target and label checked; browser and deployment verification pending.

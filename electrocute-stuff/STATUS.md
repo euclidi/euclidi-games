@@ -29,3 +29,8 @@ Validation: inline script and live module body syntax passed; actual Matter.js u
 
 ## Storage consolidation — 2026-11-29
 V4, V5 and V6 intermediate entrypoints now redirect to V7. Their full original source is preserved in Git history. V7 includes the cumulative simulation and rack development; V3 remains the separate stable fallback until integrated V7 browser acceptance. Historical evidence above describes the original versions, not currently hosted copies.
+
+
+## 2026-12-01 — Bug patrol
+
+Repaired accessible catalog-return metadata on existing navigation anchors. Static target and label checked; browser and deployment verification pending.

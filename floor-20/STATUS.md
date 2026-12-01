@@ -32,3 +32,8 @@ Recovered full v13 (105,997 bytes) from the existing conversation checkpoint. Th
 
 ## Not verified / incomplete
 Chromium failed to return even a minimal headless DOM in this environment. No real GPU screenshot, shader compile, human playtest, performance benchmark, touch device, or physical controller check in v15. Prior v13 GPU tests are historical only. Conservative collision proxies are not full 3D rigid bodies; friction and restitution are approximate, stacking/vertical prop contacts and exact concave furniture remain incomplete. Jar rendering/transparency and new geometry are not visually checked. Inspection uses a local 2D preview rather than full shared 3D rendering. Universal disassembly, richer material textures, audio, world saves and complete destruction remain unfinished. This preview is not a release-quality build.
+
+
+## 2026-12-01 — Bug patrol
+
+Repaired accessible catalog-return metadata on existing navigation anchors. Static target and label checked; browser and deployment verification pending.
