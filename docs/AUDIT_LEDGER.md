@@ -44,3 +44,10 @@ Catalog source blob: `b217f71864415d3043651e1ef5cd8fc951e70350`. 30 cards inspec
 - Medium: inspect alternate releases, references and storage guard before any deletion; no bytes reclaimed.
 - Pending: project-level substantive commit dates, CI results, Drive inventory and live route verification.
 - Rotate through pending rows; record revision, reproduction, severity, fix commit, test evidence and deployment separately. Preserve historical releases and concurrent work.
+
+## 2026-12-02 13:03 EST — repair verification checkpoint
+
+- Catalog refreshed: 30 game cards; source blob `b217f71864415d3043651e1ef5cd8fc951e70350` unchanged from previous checkpoint.
+- Dojo X: high-severity save queue rejection, missing seed archive and empty ranked archive guards committed in `49e3e45e71aa0d2202ab8b8844b4111e46179bfb`; current app blob `ffb5b3a8941778cb290c29f8c076d06c4a0e6f0e` inspected. Dedicated fault-injection tests remain pending.
+- Push CI for that commit: storage guard [pass](https://github.com/euclidi/euclidi-games/actions/runs/46908488150), documentation [pass](https://github.com/euclidi/euclidi-games/actions/runs/46908488279), shared automated playtesting [pass](https://github.com/euclidi/euclidi-games/actions/runs/46908488221), catalog audit [pass](https://github.com/euclidi/euclidi-games/actions/runs/46908488260). Playtest job confirms Chromium setup, selftest and recorded desktop replay steps passed; per-game coverage and specific Dojo fault cases not established.
+- Live deployment, screenshots, Drive inventory, inactivity ranking and storage deletion candidates remain unverified. No bytes reclaimed or new gameplay repairs in this checkpoint. Next: inspect per-game test evidence and rotate to next pending game.
