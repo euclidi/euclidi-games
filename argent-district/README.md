@@ -1,0 +1,2 @@
+# Argent District
+First-person outdoor exploration of a silver/chrome metropolis. Desktop WASD/drag or pointer lock; mobile movement pad and drag to look. Three.js r160.1, MIT. The generated chrome city image is a design reference, not a gameplay screenshot. [Spec](SPEC.md) · [Roadmap](ROADMAP.md) · [Status](STATUS.md).
