@@ -74,6 +74,8 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 
 | [WILD RUSH](wild-rush/README.md) | Browser-tested development preview — [direct route](https://euclidi.github.io/euclidi-games/wild-rush/); cover and catalog card pending | [Spec](wild-rush/SPEC.md) · [Roadmap](wild-rush/ROADMAP.md) · [Status](wild-rush/STATUS.md) |
 
+| [AFTER HOURS](after-hours/README.md) | v0.1.0 — direct-route development; capture pending | [Spec](after-hours/SPEC.md) · [Roadmap](after-hours/ROADMAP.md) · [Status](after-hours/STATUS.md) |
+
 ## Development
 
 - [Reusable art and development resources](assets/resource-library/README.md)
