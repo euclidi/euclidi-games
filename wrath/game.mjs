@@ -1,7 +1,7 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {ConvexGeometry} from 'three/addons/geometries/ConvexGeometry.js';
-import R from '@dimforge/rapier3d-compat';
+import * as R from '@dimforge/rapier3d-compat';
 const $=id=>document.getElementById(id), V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z), clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), rng=(a,b)=>a+Math.random()*(b-a);
 const scene=new T.Scene(); scene.background=new T.Color(0x262522);scene.fog=new T.FogExp2(0x262522,.027);
 const cam=new T.PerspectiveCamera(73,innerWidth/innerHeight,.045,45);cam.rotation.order='YXZ';
