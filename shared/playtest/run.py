@@ -21,6 +21,19 @@ def diff(current, reference, out):
     return {"status":"compared","changed_pixel_fraction":ratio,"threshold_per_channel":16}
 
 PROFILES = {
+ "wrath": {"route":"wrath/","ready":"window.WRATH?.snapshot().ready && !document.querySelector('#enter').disabled","steps":[
+  {"op":"click","target":"#enter"},
+  {"op":"expect","js":"window.WRATH.snapshot().started && window.WRATH.snapshot().assets === 8 && window.WRATH.snapshot().frames > 5 && window.WRATH.snapshot().finite"},
+  {"op":"checkpoint","name":"intact","sample":"window.WRATH.snapshot()"},
+  {"op":"click","target":"#kick"},
+  {"op":"expect","js":"window.WRATH.snapshot().impacts > 0 && window.WRATH.snapshot().broken > 0 && window.WRATH.snapshot().fragments > 0","timeout":20000},
+  {"op":"wait","ms":600},
+  {"op":"expect","js":"window.WRATH.snapshot().fragments > 0 && window.WRATH.snapshot().finite"},
+  {"op":"checkpoint","name":"destruction","sample":"window.WRATH.snapshot()"},
+  {"op":"click","target":"#reset"},
+  {"op":"expect","js":"window.WRATH.snapshot().broken === 0 && window.WRATH.snapshot().fragments === 0 && window.WRATH.snapshot().finite"},
+  {"op":"checkpoint","name":"restored","sample":"window.WRATH.snapshot()"}
+ ]},
  "dummy-lab": {"route":"dummy-lab-w18/","ready":"!!window.dummyLabAudit && !document.querySelector('#load')","steps":[
   {"op":"checkpoint","name":"observation-start","sample":"window.dummyLabAudit.snapshot()"},
   {"op":"click","target":"#actions"},
