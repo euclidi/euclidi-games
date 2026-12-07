@@ -1,0 +1,5 @@
+# Status — 0.1.0 development
+
+Source implementation: Three.js scene, articulated procedural stick figure, fixed-step rope constraint, roof/wall collision, movement, zip, jump, wall climb, ring collection and standard controller mapping. JavaScript parsed successfully using Function after removing module import. Browser, physical controller, visual performance and deployment verification pending; no screenshot or catalog cover claimed. Shared browser profile and full repository checks not executed.
+
+Asset discovery: checked private master catalog, workflow, README and manifest; urban candidates include Kenney City Kit Roads, Hotel Asset Pack, modular houses, retro house pack, plus mannequin/locomotion and sky/texture/VFX categories. No external art assets transferred; intentional abstract geometry preserves stickman aesthetic and supplies gameplay collision/anchor surfaces, not claimed as imported art. Asset search was not exhaustive. Uses pinned Three.js CDN, no other external dependencies. Direct route first; no catalog card until an actual gameplay capture is available.
