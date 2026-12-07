@@ -77,6 +77,8 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 
 | [AFTER HOURS](after-hours/README.md) | v0.1.0 — direct-route development; capture pending | [Spec](after-hours/SPEC.md) · [Roadmap](after-hours/ROADMAP.md) · [Status](after-hours/STATUS.md) |
 
+| [Stickman Spider](stickman-spider/README.md) | 0.1.0 — direct-route traversal development; browser and cover pending | [Spec](stickman-spider/SPEC.md) · [Roadmap](stickman-spider/ROADMAP.md) · [Status](stickman-spider/STATUS.md) |
+
 ## Development
 
 - [Reusable art and development resources](assets/resource-library/README.md)
