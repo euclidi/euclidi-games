@@ -23,15 +23,15 @@ def diff(current, reference, out):
 PROFILES = {
  "tideline": {"route":"tideline/","ready":"typeof window.tidelineState === 'function'","steps":[
   {"op":"click","target":"#begin"},
-  {"op":"expect","js":"document.querySelector('#start').hidden && !window.tidelineState().muted && Number.isFinite(window.tidelineState().boat.y)"},
+  {"op":"expect","js":"document.querySelector('#start').hidden && !window.tidelineState().muted && window.tidelineState().audioReady === 4 && Number.isFinite(window.tidelineState().boat.y)"},
   {"op":"checkpoint","name":"calm","sample":"window.tidelineState()"},
   {"op":"hold","key":" ","ms":2600},
-  {"op":"expect","js":"window.tidelineState().wavePeak > .025 && Number.isFinite(window.tidelineState().boat.a)"},
+  {"op":"expect","js":"window.tidelineState().waterRms > .12 && Number.isFinite(window.tidelineState().boat.a)"},
   {"op":"checkpoint","name":"disturbed","sample":"window.tidelineState()"},
   {"op":"click","target":"#sound"},
   {"op":"expect","js":"window.tidelineState().muted"},
   {"op":"click","target":"#reset"},
-  {"op":"expect","js":"window.tidelineState().damage === 0 && window.tidelineState().flood < .05 && window.tidelineState().wavePeak < .15"},
+  {"op":"expect","js":"window.tidelineState().damage === 0 && window.tidelineState().flood < .05 && window.tidelineState().waterRms < .14"},
   {"op":"checkpoint","name":"restored","sample":"window.tidelineState()"}
  ]},
  "wrath": {"route":"wrath/","ready":"window.WRATH?.snapshot().ready && !document.querySelector('#enter').disabled","steps":[
