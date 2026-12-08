@@ -79,6 +79,8 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 
 | [Stickman Spider](stickman-spider/README.md) | 0.1.0 — direct-route traversal development; browser and cover pending | [Spec](stickman-spider/SPEC.md) · [Roadmap](stickman-spider/ROADMAP.md) · [Status](stickman-spider/STATUS.md) |
 
+| [TIDELINE](tideline/README.md) | Development 0.1.0 — direct-route candidate, browser and cover pending | [Spec](tideline/SPEC.md) · [Roadmap](tideline/ROADMAP.md) · [Status](tideline/STATUS.md) |
+
 ## Development
 
 - [Reusable art and development resources](assets/resource-library/README.md)
