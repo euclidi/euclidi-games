@@ -21,6 +21,21 @@ def diff(current, reference, out):
     return {"status":"compared","changed_pixel_fraction":ratio,"threshold_per_channel":16}
 
 PROFILES = {
+ "ferrovein": {"route":"ferrovein/","ready":"typeof window.ferroveinReadout === 'function' && window.ferroveinReadout().textureReady","steps":[
+  {"op":"click","target":"#choices button:nth-child(4)"},
+  {"op":"expect","js":"window.ferroveinReadout().chosen === 3"},
+  {"op":"click","target":"#go"},
+  {"op":"expect","js":"window.ferroveinReadout().mode === 'playing' && window.ferroveinReadout().stage === 0"},
+  {"op":"checkpoint","name":"kinetic-start","sample":"window.ferroveinReadout()"},
+  {"op":"pad","axes":[0,-1,0,0]},
+  {"op":"expect","js":"window.ferroveinReadout().z < 4","timeout":15000},
+  {"op":"pad","axes":[0,0,0,0]},
+  {"op":"click","target":"#pause"},
+  {"op":"expect","js":"window.ferroveinReadout().mode === 'paused'"},
+  {"op":"click","target":"#go"},
+  {"op":"expect","js":"window.ferroveinReadout().mode === 'playing'"},
+  {"op":"checkpoint","name":"kinetic-resumed","sample":"window.ferroveinReadout()"}
+ ]},
  "tideline": {"route":"tideline/","ready":"typeof window.tidelineState === 'function'","steps":[
   {"op":"click","target":"#begin"},
   {"op":"expect","js":"document.querySelector('#start').hidden && !window.tidelineState().muted && window.tidelineState().audioReady === 3 && !window.tidelineState().audioError && Number.isFinite(window.tidelineState().boat.y)"},
