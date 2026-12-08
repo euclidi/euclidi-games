@@ -22,11 +22,10 @@ jobs:
       - name: Acquire original licensed field recordings
         run: |
           mkdir -p tideline/audio
-          curl --fail --location --retry 3 --user-agent 'EuclidiGames-Tideline/0.2 (public game asset acquisition)' 'https://upload.wikimedia.org/wikipedia/commons/0/07/Meeresrauschen.ogg' -o tideline/audio/sea.ogg
-          curl --fail --location --retry 3 --user-agent 'EuclidiGames-Tideline/0.2 (public game asset acquisition)' 'https://upload.wikimedia.org/wikipedia/commons/f/f1/Oceanwavescrushing.ogg' -o tideline/audio/surf.ogg
-          curl --fail --location --retry 3 --user-agent 'EuclidiGames-Tideline/0.2 (public game asset acquisition)' 'https://upload.wikimedia.org/wikipedia/commons/4/43/Gull_1.ogg' -o tideline/audio/gull.ogg
-          curl --fail --location --retry 3 --user-agent 'EuclidiGames-Tideline/0.2 (public game asset acquisition)' 'https://upload.wikimedia.org/wikipedia/commons/2/2d/Howling_wind.ogg' -o tideline/audio/wind.ogg
-          python -c "from pathlib import Path; files=list(Path('tideline/audio').glob('*.ogg')); assert len(files)==4 and all(f.read_bytes()[:4]==b'OggS' for f in files)"
+          test -s tideline/audio/sea.ogg || curl --fail --location --retry 3 --user-agent 'EuclidiGames-Tideline/0.3 (public game asset acquisition)' 'https://upload.wikimedia.org/wikipedia/commons/0/07/Meeresrauschen.ogg' -o tideline/audio/sea.ogg
+          test -s tideline/audio/surf.ogg || curl --fail --location --retry 3 --user-agent 'EuclidiGames-Tideline/0.3 (public game asset acquisition)' 'https://upload.wikimedia.org/wikipedia/commons/f/f1/Oceanwavescrushing.ogg' -o tideline/audio/surf.ogg
+          test -s tideline/audio/gull.ogg || curl --fail --location --retry 3 --user-agent 'EuclidiGames-Tideline/0.3 (public game asset acquisition)' 'https://upload.wikimedia.org/wikipedia/commons/4/43/Gull_1.ogg' -o tideline/audio/gull.ogg
+          python -c "from pathlib import Path; files=list(Path('tideline/audio').glob('*.ogg')); assert all((Path('tideline/audio')/(n+'.ogg')).is_file() for n in ('sea','surf','gull')) and all(f.read_bytes()[:4]==b'OggS' for f in files)"
       - run: python shared/playtest/run.py --project tideline --out tideline-qa
       - run: python tideline/qa_motion.py
       - uses: actions/upload-artifact@v4
@@ -61,7 +60,7 @@ jobs:
         env:
           TESTED_SOURCE: ${{ github.sha }}
         run: |
-          git diff --exit-code "$TESTED_SOURCE" HEAD -- tideline/index.html shared/playtest/run.py .github/workflows/tideline.yml
+          git diff --exit-code "$TESTED_SOURCE" HEAD -- tideline/index.html tideline/qa_motion.py shared/playtest/run.py .github/workflows/tideline.yml
           git add tideline/audio/*.ogg
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
@@ -77,8 +76,11 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{html_url,source,build_type,status}'
           for i in $(seq 1 30); do
             if curl -fsSL --max-time 12 -H 'Cache-Control: no-cache' "https://euclidi.github.io/euclidi-games/tideline/?check=$GITHUB_SHA-$i" -o /tmp/tideline-live.html && cmp -s tideline/index.html /tmp/tideline-live.html; then
-              echo 'Verified public TIDELINE route: HTTP success and exact source match'
-              exit 0
+              good=1
+              for n in sea surf gull; do
+                curl -fsSL --max-time 15 "https://euclidi.github.io/euclidi-games/tideline/audio/$n.ogg?check=$GITHUB_SHA" -o "/tmp/tideline-$n.ogg" && cmp -s "tideline/audio/$n.ogg" "/tmp/tideline-$n.ogg" || good=0
+              done
+              if [ "$good" = 1 ]; then echo 'Verified public TIDELINE route and three exact recording files'; exit 0; fi
             fi
             sleep 5
           done
