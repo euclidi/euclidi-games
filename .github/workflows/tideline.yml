@@ -1,0 +1,73 @@
+name: TIDELINE development and publication
+on:
+  push:
+    branches: [main]
+    paths: ['tideline/**','.github/workflows/tideline.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tideline-publication
+  cancel-in-progress: false
+jobs:
+  playtest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0 Pillow==11.3.0 && python -m playwright install --with-deps chromium
+      - run: python shared/playtest/run.py --project tideline --out tideline-qa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tideline-qa
+          path: tideline-qa/
+          retention-days: 14
+  publish:
+    needs: playtest
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Request direct-route Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - uses: actions/download-artifact@v4
+        with:
+          name: tideline-qa
+          path: tideline-qa
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.3.0
+      - name: Publish revision-matched gameplay cover
+        env:
+          TESTED_SOURCE: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          git diff --exit-code "$TESTED_SOURCE" HEAD -- tideline/index.html tideline/publish.py shared/playtest/run.py .github/workflows/tideline.yml
+          python tideline/publish.py
+          python tools/check_catalog_returns.py
+          python tools/publish-covers.py --check
+          git add index.html covers/manifest.json covers/tideline-gameplay.webp tideline/STATUS.md
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Publish TIDELINE with actual browser gameplay capture"
+            git push origin HEAD:main
+          fi
+      - name: Request catalog Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
