@@ -7,3 +7,5 @@
 - v0.2: steel material textures and navigation feedback integrated; verify texture decoding and public controls with the new browser profile. Keep all five sectors in scope.
 
 - v0.3: imported four station prop meshes and made the actual crate mesh a manipulation object. Dedicated CI now checks the full circuit and prepares a genuine catalog cover on success. Still pending: rigged hybrid characters, vehicle kits, sound assets, full hub/progression, real-device playtest and confirmed Pages publication.
+
+- v0.4: prior 5/5 circuit and 2/2 smoke verified. Direct play-route deployment is separated from global strict catalog audit, which remains enforced. New visuals and performance changes need revision-specific QA; actual rigged character art, ship assets, recorded audio and hub remain priorities.
