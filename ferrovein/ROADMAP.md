@@ -5,3 +5,5 @@
 - P1: analog tuning, real drivetrain/robot dynamics, improved opponent AI, spatial recordings, physical controller and Android frame-time validation.
 - P2: expand sectors, upgrades and hub only after visual/gameplay feedback.
 - v0.2: steel material textures and navigation feedback integrated; verify texture decoding and public controls with the new browser profile. Keep all five sectors in scope.
+
+- v0.3: imported four station prop meshes and made the actual crate mesh a manipulation object. Dedicated CI now checks the full circuit and prepares a genuine catalog cover on success. Still pending: rigged hybrid characters, vehicle kits, sound assets, full hub/progression, real-device playtest and confirmed Pages publication.
