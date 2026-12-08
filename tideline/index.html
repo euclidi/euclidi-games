@@ -2,49 +2,70 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#183b43"><title>TIDELINE — Euclidi Games</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;overflow:hidden;width:100%;height:100%;background:#183b43;color:#f4efe1;font-family:system-ui,sans-serif}canvas{display:block;width:100%;height:100%;touch-action:none}header{position:absolute;top:max(15px,env(safe-area-inset-top));left:max(20px,env(safe-area-inset-left));right:max(20px,env(safe-area-inset-right));display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none}h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(24px,4vw,42px);letter-spacing:.24em;margin:0;color:#28454a}small{color:#34565c;font-size:10px;letter-spacing:.19em;text-transform:uppercase}nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;pointer-events:auto}button,a{border:1px solid #53777a88;background:#e8e9dcbb;color:#28454a;padding:9px 12px;font:600 12px system-ui;text-decoration:none;border-radius:3px;cursor:pointer;min-height:38px}button:focus-visible,a:focus-visible{outline:2px solid white;outline-offset:2px}footer{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:20px;right:20px;display:flex;justify-content:space-between;gap:14px;font-size:11px;letter-spacing:.08em;color:#d7e5df;pointer-events:none;text-shadow:0 1px 3px #072d3a}#state{text-transform:uppercase}#hint{max-width:65%;text-align:right}#start{position:absolute;left:50%;top:22%;transform:translateX(-50%);text-align:center;color:#36585c;background:#e7e7d9d9;border:1px solid #809b99;padding:17px 24px;border-radius:3px;width:min(330px,87vw);box-shadow:0 8px 35px #304e4c1a}#start p{font:14px Georgia,serif;line-height:1.5;margin:0 0 12px}#start button{background:#365c60;color:#f5f3e4;border:0}#start[hidden]{display:none}@media(max-width:600px){header{left:12px;right:12px}h1{font-size:20px}small{font-size:8px}nav button,nav a{font-size:10px;padding:7px;min-height:34px}footer{left:12px;right:12px}}
-</style></head><body><canvas id="sea" aria-label="Interactive ocean and sailboat"></canvas><header><div><h1>TIDELINE</h1><small>an ocean sandbox · 0.2</small></div><nav><a href="../" data-catalog-return aria-label="Back to game catalog">Catalog</a><button id="motion">Motion</button><button id="sensitivity" aria-label="Motion sensitivity">Sens 1×</button><button id="sound" aria-pressed="false">Sound off</button><button id="reset">Reset</button><a href="./AUDIO.md" aria-label="Audio recording credits">Credits</a></nav></header><div id="start"><p>Hold your phone steady, then gently rock it.<br>Or drag across the water.</p><button id="begin">Enter the ocean</button></div><footer><span id="state">A quiet sea</span><span id="hint">Drag water · arrow keys rock the sea</span></footer>
+
+header,footer{transition:opacity .55s ease,transform .55s ease}
+body.hud-hidden header,body.hud-hidden footer{opacity:0;pointer-events:none;transform:translateY(-8px)}
+body.hud-hidden header nav{pointer-events:none}
+body.hud-hidden footer{transform:translateY(8px)}
+header{z-index:3;align-items:flex-start}
+header h1{font-size:clamp(19px,3.4vw,34px);letter-spacing:.26em;text-shadow:0 1px 8px #e8e0ca88}
+nav{gap:5px;max-width:min(68vw,510px)}
+nav button,nav a{background:#e4e7dcdf;border:1px solid #5d7976a0;font-size:11px;padding:8px 11px;min-height:38px}
+#reveal{position:absolute;top:max(11px,env(safe-area-inset-top));right:max(11px,env(safe-area-inset-right));z-index:4;opacity:0;pointer-events:none;background:#16343b33;border:1px solid #f1eee240;color:#f8f5e6;width:36px;height:36px;padding:0;display:grid;place-items:center;font-size:19px;border-radius:50%;transition:opacity .35s}
+body.hud-hidden #reveal{opacity:.55;pointer-events:auto}#reveal:focus-visible,#reveal:hover{opacity:1}
+#start{top:18%;background:#e8e9dcf2;border:1px solid #829897;box-shadow:0 12px 40px #243f4333}
+#start strong{display:block;font:400 22px Georgia,serif;letter-spacing:.07em;margin-bottom:11px}
+#start p{font:13px/1.65 system-ui,sans-serif}
+#signal{font-variant-numeric:tabular-nums}
+@media(max-width:620px){nav{max-width:64vw}nav button,nav a{padding:6px 8px;font-size:10px;min-height:34px}header h1{font-size:18px}small{font-size:7px}}
+</style></head><body><canvas id="sea" aria-label="Interactive ocean and sailboat"></canvas><header><div><h1>TIDELINE</h1><small>an ocean sandbox · 0.3</small></div><nav><a href="../" data-catalog-return aria-label="Back to game catalog">Catalog</a><button id="motion">Motion</button><button id="sensitivity" aria-label="Motion sensitivity">Sens 1×</button><button id="sound" aria-pressed="false">Sound off</button><button id="reset">Reset</button><button id="fullscreen" aria-pressed="false">Fullscreen</button><a href="./AUDIO.md" aria-label="Audio recording credits">Credits</a></nav></header><button id="reveal" aria-label="Show controls">···</button><div id="start"><strong>Hold the ocean.</strong><p>Hold your phone naturally, then tilt either side down to make the water flow. Drag the water to disturb it.</p><button id="begin">Enter the ocean</button></div><footer><span id="state">A quiet sea</span><span id="hint">Tilt or drag · <span id="signal"></span></span></footer>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),canvas=$('sea'),g=canvas.getContext('2d'),clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,t)=>a+(b-a)*t,TAU=Math.PI*2;
-const N=320,L=80,dx=L/N,dt=1/120,eta=new Float64Array(N),vel=new Float64Array(N),flow=new Float64Array(N),scratch=new Float64Array(N);
-// Dispersive gravity waves: omega^2 = g k tanh(k h), zero mean Fourier expansion.
-const modes=Array.from({length:48},(_,i)=>{const k=(i+1)*TAU/L,w=Math.sqrt(9.81*k*Math.tanh(k*8)),s=new Float64Array(N),c=new Float64Array(N);for(let j=0;j<N;j++){s[j]=Math.sin(k*j*dx);c[j]=Math.cos(k*j*dx)}return{k,w,s,c,a:0,b:0,va:0,vb:0}});
-let motionDrive=0,motionImpulse=0,previousTilt=0,sensorAge=0,waterRms=0,breakPower=0,slam=0;
-function initializeWater(){for(let i=0;i<modes.length;i++){let m=modes[i],amp=.045*Math.exp(-Math.pow((m.k-.52)/.34,2))+.013*Math.exp(-Math.pow((m.k-1.3)/.62,2)),phase=i*2.3999632297;m.a=amp*Math.cos(phase);m.b=amp*Math.sin(phase);m.va=-m.w*m.b;m.vb=m.w*m.a;}sampleSurface()}
-function sampleSurface(){eta.fill(0);vel.fill(0);flow.fill(0);for(const m of modes){const fac=1/Math.tanh(m.k*8);for(let j=0;j<N;j++){let c=m.c[j],s=m.s[j];eta[j]+=m.a*c+m.b*s;vel[j]+=m.va*c+m.vb*s;flow[j]+=(m.vb*c-m.va*s)*fac;}}}
-
+// Conservative finite-volume free-surface water solver in a phone-fixed basin.
+// State: depth h and horizontal discharge q. Closed boundaries conserve volume.
+// Tilt changes the actual body force, not the render transform or a decorative sine.
+const N=256,dt=1/120,D=5.4,depth=new Float64Array(N),q=new Float64Array(N),eta=new Float64Array(N),vel=new Float64Array(N),flow=new Float64Array(N),fH=new Float64Array(N+1),fQ=new Float64Array(N+1),oldDepth=new Float64Array(N);
+let L=18,dx=L/N,motionDrive=0,motionImpulse=0,sensorAge=0,waterRms=0,breakPower=0,slam=0,bulkFlow=0,waterMass=0,edgeDelta=0,foam=[];
+let gx=0,gy=9.81;
+function initializeWater(){for(let i=0;i<N;i++){let x=(i+.5)*dx-L/2;depth[i]=D+.055*Math.cos(TAU*(i+.5)/N*2)+.025*Math.cos(TAU*(i+.5)/N*5);q[i]=.055*depth[i]*Math.sin(x*.72)}waterRms=0;bulkFlow=0;edgeDelta=0;sampleSurface(dt)}
+function sampleSurface(delta){let sum=0,mass=0,discharge=0;for(let i=0;i<N;i++){let next=depth[i]-D;vel[i]=clamp((next-eta[i])/delta,-12,12);eta[i]=next;flow[i]=q[i]/Math.max(.04,depth[i]);sum+=next*next;mass+=depth[i]*dx;discharge+=q[i]*dx}waterRms=Math.sqrt(sum/N);waterMass=mass;bulkFlow=discharge/mass;edgeDelta=eta[N-1]-eta[0]}
 let W,H,S,base,t=0,cam=0,energy=0,tilt=0,rawTilt=0,tiltZero=0,haveTilt=false,shake=0,motionOn=false,motionSeen=false,keys={},pointer=null,particles=[],lastImpact=0,damage=0,flood=0,capsize=0,boat,wind=0,impact=0,started=false;
-const reset=()=>{initializeWater();particles=[];boat={x:0,y:0.14,vx:0,vy:0,a:0,w:0};damage=flood=capsize=energy=shake=impact=motionImpulse=motionDrive=0;cam=0;previousTilt=tilt=breakPower=slam=0;waterRms=Math.sqrt(modes.reduce((s,m)=>s+(m.a*m.a+m.b*m.b)*.5,0));lastImpact=-10;};
+const reset=()=>{initializeWater();particles=[];foam=[];boat={x:0,y:.14,vx:0,vy:0,a:0,w:0};damage=flood=capsize=energy=shake=impact=motionImpulse=motionDrive=0;cam=0;tilt=breakPower=slam=0;gx=0;gy=9.81;lastImpact=-10;};
 reset();
-function resize(){const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0);S=Math.min(W/11,H/8.8);base=H*.57}
+function resize(){const d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;let newL=clamp(W/H*8.8,10,24);if(Math.abs(newL-L)>.3){L=newL;dx=L/N;initializeWater();boat.x=clamp(boat.x,-L*.5+1.5,L*.5-1.5);foam=[]}S=W/L;base=H*.59;canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0)}
 addEventListener('resize',resize);resize();
-const wrap=i=>(i%N+N)%N;
-function field(arr,x){let j=x/dx,i=Math.floor(j);return lerp(arr[wrap(i)],arr[wrap(i+1)],j-i)}
+function field(arr,x){let j=clamp((x+L*.5)/dx-.5,0,N-1),i=Math.floor(j);return lerp(arr[i],arr[Math.min(N-1,i+1)],j-i)}
 function ocean(x){return field(eta,x)}
 function oceanV(x){return field(vel,x)}
 function oceanU(x){return field(flow,x)}
-function disturb(x,force,r=.8){for(const m of modes){const f=force*2*Math.sqrt(2*Math.PI)*r/L*Math.exp(-.5*(m.k*r)**2);m.va+=f*Math.cos(m.k*x);m.vb+=f*Math.sin(m.k*x)}}
+function disturb(x,force,r=.8){for(let i=0;i<N;i++){let p=(i+.5)*dx-L*.5-x,z=p/r;let impulse=force*z*Math.exp(-.5*z*z);q[i]+=depth[i]*impulse*.85}}
 function waterStep(){
- const center=boat.x,derivative=(tilt-previousTilt)/dt;previousTilt=tilt;
- const a=clamp(derivative*.13+motionDrive*.45,-1.8,1.8);
- if(Math.abs(a)>.005){disturb(center-3,a*dt*13,1.7);disturb(center+3,-a*dt*13,1.7)}
- if(Math.abs(motionImpulse)>.002){const f=motionImpulse*dt*17;disturb(center-1.8,f,1.05);disturb(center+1.8,-f,1.05);motionImpulse*=Math.exp(-dt*5)}
- let sum=0,breaking=0;
- for(let i=0;i<modes.length;i++){const m=modes[i],steep=m.k*Math.hypot(m.a,m.b),damp=.024+.018*m.k*m.k+Math.max(0,steep-.32)*3.8,natural=.012*Math.exp(-Math.pow((m.k-.52)/.4,2)),phase=m.w*t+i*2.3999632297;
- m.va+=(-m.w*m.w*m.a-damp*m.va+natural*Math.cos(phase))*dt;
- m.vb+=(-m.w*m.w*m.b-damp*m.vb+natural*Math.sin(phase))*dt;
- m.a+=m.va*dt;m.b+=m.vb*dt;sum+=m.a*m.a+m.b*m.b;breaking+=Math.max(0,steep-.25)}
- waterRms=Math.sqrt(sum*.5);breakPower=lerp(breakPower,clamp(breaking*2,0,1),.03);sampleSurface();
- // Crest/trough asymmetry, preserving the mean water level.
- let mean=0;for(let j=0;j<N;j++){let slope=(eta[wrap(j+1)]-eta[wrap(j-1)])/(2*dx);scratch[j]=.14*Math.min(4,slope*slope);mean+=scratch[j]/N}for(let j=0;j<N;j++)eta[j]+=scratch[j]-mean;
+ gx=9.81*Math.sin(tilt)-clamp(motionImpulse,-1.2,1.2)*2.6;gy=9.81*Math.cos(tilt);
+ const parts=Math.max(1,Math.ceil(dt*(Math.sqrt(gy*(D+L*.5))+10)/(.44*dx))),ds=dt/parts;motionImpulse*=Math.exp(-dt*4);
+ for(let s=0;s<parts;s++){
+  for(let i=0;i<=N;i++){
+   let il=Math.max(0,i-1),ir=Math.min(N-1,i),hl=depth[il],hr=depth[ir],ql=i===0?-q[0]:q[il],qr=i===N?-q[N-1]:q[ir],ul=ql/Math.max(.04,hl),ur=qr/Math.max(.04,hr),a=Math.max(Math.abs(ul)+Math.sqrt(gy*hl),Math.abs(ur)+Math.sqrt(gy*hr));
+   fH[i]=i===0||i===N?0:.5*(ql+qr-a*(hr-hl));
+   fQ[i]=.5*(ql*ul+qr*ur+.5*gy*(hl*hl+hr*hr)-a*(qr-ql))
+  }
+  let r=ds/dx;
+  for(let i=0;i<N;i++){let h=depth[i]-r*(fH[i+1]-fH[i]);let v=q[i]-r*(fQ[i+1]-fQ[i]);depth[i]=Math.max(.035,h);let u=v/depth[i];const drag=.18+.025*Math.abs(u);q[i]=clamp((v+ds*depth[i]*gx)/(1+ds*drag),-depth[i]*12,depth[i]*12)}
+ }
+ sampleSurface(dt);
+ let steep=0;for(let i=1;i<N-1;i++){const slope=Math.abs(eta[i+1]-eta[i-1])/(2*dx);steep+=Math.max(0,slope-.48);if(slope>.52&&Math.abs(flow[i])>.7&&foam.length<220&&Math.random()<.025){let x=(i+.5)*dx-L*.5;foam.push({x,life:.5+Math.random()*1.2,max:1.7})}}
+ breakPower=lerp(breakPower,clamp(steep/N*2+Math.abs(bulkFlow)*.14,0,1),.065);
+ for(const f of foam){f.x+=oceanU(f.x)*dt;f.life-=dt}foam=foam.filter(f=>f.life>0&&Math.abs(f.x)<L*.5);
 }
 function spray(x,y,n,power){for(let i=0;i<n&&particles.length<600;i++)particles.push({x,y,vx:(Math.random()-.5)*power,vy:Math.random()*power*.8+.2,life:.35+Math.random()*.85,max:1.2})}
 function world(lx,ly){const c=Math.cos(boat.a),s=Math.sin(boat.a);return {x:boat.x+lx*c-ly*s,y:boat.y+lx*s+ly*c,rx:lx*c-ly*s,ry:lx*s+ly*c}}
-function step(){t+=dt;const key=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0);const fresh=motionOn&&haveTilt&&(performance.now()-sensorAge<800);let target=fresh?rawTilt-tiltZero:0;target=Math.abs(target)<.025?0:Math.sign(target)*(Math.abs(target)-.025);tilt=lerp(tilt,clamp(target*sensitivity+key*.85,-1.5,1.5),1-Math.exp(-dt*11));motionDrive=lerp(motionDrive,tilt,1-Math.exp(-dt*3));shake*=Math.exp(-dt*2);energy=lerp(energy,clamp(waterRms*.7+shake*.5,0,1),.018);wind=.45+.18*Math.sin(t*.23)+energy*.45;
- if(keys[' ']){disturb(boat.x+2,Math.sin(t*5)*dt*12,1.1);disturb(boat.x-2,-Math.sin(t*5)*dt*12,1.1)}
+function step(){t+=dt;const key=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||keys.a?1:0);const fresh=motionOn&&haveTilt&&(performance.now()-sensorAge<900);let target=fresh?rawTilt-tiltZero:0;target=Math.abs(target)<.012?0:Math.sign(target)*(Math.abs(target)-.012);tilt=lerp(tilt,clamp(target*sensitivity*1.3+key*.32,-.48,.48),1-Math.exp(-dt*13));motionDrive=tilt;shake*=Math.exp(-dt*2);energy=lerp(energy,clamp(waterRms*.5+Math.abs(bulkFlow)*.4+shake*.4,0,1),.025);wind=.45+.14*Math.sin(t*.23)+energy*.25;
+ if(keys[' '])disturb(boat.x+1.8,Math.sin(t*5)*dt*10,1.1);
+ // A weak, alternating offshore swell keeps the sea alive without injecting net volume.
+ if(Math.abs(tilt)<.055&&Math.abs(bulkFlow)<.15){disturb(-L*.34,Math.sin(t*1.7)*dt*.28,1.8)}
  waterStep();
- const mass=1+flood*1.7, inertia=1.3+flood*.7;let fx=wind*.28,fy=-9.81*mass,torque=-boat.w*.75,maxHit=0,wet=0;
- for(let i=0;i<11;i++){const lx=-1.25+i*.25,ly=-.26+.19*Math.pow(Math.abs(lx)/1.25,2.5);const p=world(lx,ly),depth=ocean(p.x)-p.y,rv=boat.vy+boat.w*p.rx-oceanV(p.x);if(depth>0){const lift=clamp(10.8*depth-1.05*rv,0,7)*(1-damage*.24)*(1-flood*.65);fy+=lift;fx-=.24*(boat.vx-boat.w*p.ry-oceanU(p.x));torque+=p.rx*lift;maxHit=Math.max(maxHit,Math.max(0,-rv)*Math.min(depth,.8));wet++;if(Math.abs(rv)>2.2&&Math.random()<.09)spray(p.x,ocean(p.x),3,Math.abs(rv));}}
+ const mass=1+flood*1.7, inertia=1.3+flood*.7;let fx=wind*.22+gx*mass,fy=-gy*mass,torque=-boat.w*.95,maxHit=0,wet=0;
+ for(let i=0;i<11;i++){const lx=-1.25+i*.25,ly=-.26+.19*Math.pow(Math.abs(lx)/1.25,2.5);const p=world(lx,ly),depth=ocean(p.x)-p.y,rv=boat.vy+boat.w*p.rx-oceanV(p.x);if(depth>0){const lift=clamp(10.8*depth-1.05*rv,0,7)*(1-damage*.24)*(1-flood*.65);let liftY=lift*Math.cos(tilt),liftX=-lift*Math.sin(tilt);fy+=liftY;fx+=liftX-.38*(boat.vx-boat.w*p.ry-oceanU(p.x));torque+=p.rx*liftY-p.ry*liftX;maxHit=Math.max(maxHit,Math.max(0,-rv)*Math.min(depth,.8));wet++;if(Math.abs(rv)>2.2&&Math.random()<.09)spray(p.x,ocean(p.x),3,Math.abs(rv));}}
  const deck=world(0,.24),bow=world(1.18,.22),stern=world(-1.18,.22);let overt=Math.max(0,ocean(deck.x)-deck.y,ocean(bow.x)-bow.y-.12,ocean(stern.x)-stern.y-.12);
  if(overt>0.04){flood=clamp(flood+dt*(overt*.07+.018),0,1);if(Math.random()<.08)spray(deck.x,deck.y,2,1.6)}
  slam=lerp(slam,maxHit,.18);if(maxHit>1.8){damage=clamp(damage+dt*(maxHit-1.8)*.15,0,1);if(t-lastImpact>.16){impact=Math.min(1,maxHit/4);lastImpact=t;spray(boat.x,ocean(boat.x),12,maxHit)}}
@@ -52,12 +73,12 @@ function step(){t+=dt;const key=(keys.ArrowRight||keys.d?1:0)-(keys.ArrowLeft||k
  if(overt<.02&&damage<.15&&Math.abs(boat.a)<.5)flood=Math.max(0,flood-dt*.018);
  capsize=Math.abs(Math.atan2(Math.sin(boat.a),Math.cos(boat.a)))>1.3?capsize+dt:Math.max(0,capsize-dt*2);
  if(capsize>1.2)flood=clamp(flood+dt*.065,0,1);
- torque+=-Math.sin(boat.a)*4.1*(1-flood)*Math.max(0,1-damage*.45)-wind*.2*Math.cos(boat.a);fx-=boat.vx*.23;fy-=boat.vy*.19;
- if(flood>.94)fy-=mass*2.2;boat.vx=clamp(boat.vx+fx/mass*dt,-5,5);boat.vy=clamp(boat.vy+fy/mass*dt,-8,8);boat.w=clamp(boat.w+torque/inertia*dt,-5,5);boat.x+=boat.vx*dt;boat.y=Math.max(-12,boat.y+boat.vy*dt);boat.a+=boat.w*dt;
+ torque+=-Math.sin(boat.a-tilt)*4.1*(1-flood)*Math.max(0,1-damage*.45)-wind*.2*Math.cos(boat.a);fx-=boat.vx*.23;fy-=boat.vy*.19;
+ if(flood>.94)fy-=mass*2.2;boat.vx=clamp(boat.vx+fx/mass*dt,-5,5);boat.vy=clamp(boat.vy+fy/mass*dt,-8,8);boat.w=clamp(boat.w+torque/inertia*dt,-5,5);boat.x+=boat.vx*dt;boat.y=Math.max(-12,boat.y+boat.vy*dt);boat.a+=boat.w*dt;const wall=L*.5-1.35;if(Math.abs(boat.x)>wall){boat.x=Math.sign(boat.x)*wall;boat.vx*=-.14}
  if(boat.y<=-12)boat.vy=0;
  if(wet&&Math.abs(boat.vx)>.25){const p=world(-1.2,-.15);disturb(p.x,-boat.vx*dt*.5,.55);disturb(p.x-.8,boat.vx*dt*.5,.55)}
- cam=lerp(cam,boat.x,.025);impact*=.96;
- for(let p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy-=8*dt;p.life-=dt;if(p.y<ocean(p.x)-.12)p.life=0}particles=particles.filter(p=>p.life>0)
+ cam=0;impact*=.96;
+ for(let p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx+=gx*dt;p.vy-=gy*dt;p.life-=dt;if(p.y<ocean(p.x)-.12)p.life=0}particles=particles.filter(p=>p.life>0)
 }
 const X=x=>W*.5+(x-cam)*S,Y=y=>base-y*S;
 function pathWave(offset=0,depth=0){g.beginPath();g.moveTo(-3,H+3);for(let px=-3;px<W+6;px+=4){let x=cam+(px-W*.5)/S;g.lineTo(px,Y(ocean(x+offset)+depth))}g.lineTo(W+6,H+3);g.closePath()}
@@ -84,37 +105,48 @@ function render(){let sky=g.createLinearGradient(0,0,0,base);sky.addColorStop(0,
  for(let j=0;j<3;j++){let x=((t*(7+j*2)+j*187)%(W+120))-60,y=base*.28+j*13+Math.sin(t*.7+j)*6;g.strokeStyle='#526e70a8';g.lineWidth=1.2;g.beginPath();g.moveTo(x-9,y);g.quadraticCurveTo(x-4,y-4-Math.sin(t*2+j)*2,x,y+1);g.quadraticCurveTo(x+4,y-4-Math.sin(t*2+j)*2,x+9,y);g.stroke()}
  $('state').textContent=flood>.94?'Foundering':capsize>1?'Capsized':flood>.12?'Taking on water':damage>.12?'Hull strained':energy>.5?'Rough seas':'A quiet sea';
 }
-let audio=null,muted=true,nextGull=0,nextSplash=0,audioError=false;
-const recordings=['sea','surf','gull','wind'];
-function audioInit(){if(audio){audio.ctx.resume().catch(()=>{});return}const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C(),master=ctx.createGain(),low=ctx.createBiquadFilter(),compressor=ctx.createDynamicsCompressor();low.type='lowpass';low.frequency.value=17000;master.gain.value=0;master.connect(low).connect(compressor).connect(ctx.destination);audio={ctx,master,low,buffers:{},layers:{},ready:0};ctx.resume().catch(()=>{});
- for(const name of recordings){fetch('audio/'+name+'.ogg').then(r=>{if(!r.ok)throw Error('recording missing');return r.arrayBuffer()}).then(b=>ctx.decodeAudioData(b)).then(buffer=>{audio.buffers[name]=buffer;audio.ready++;if(name!=='gull'){const gain=ctx.createGain(),src=ctx.createBufferSource();src.buffer=buffer;src.loop=true;src.connect(gain).connect(master);gain.gain.value=0;src.start(0,Math.random()*Math.max(0,buffer.duration-1));audio.layers[name]={gain,src}}}).catch(()=>{audioError=true})}
+let audio=null,muted=true,nextGull=24,audioError=false;
+const recordings=['sea','surf','gull'];
+// Continuous crossfaded recording beds; no random snippets, pitch shifting, or indoor wind.
+function seamless(ctx,b){let overlap=Math.min(Math.floor(b.sampleRate*1.4),Math.floor(b.length*.12)),len=b.length-overlap;if(overlap<8)return b;let result=ctx.createBuffer(b.numberOfChannels,len,b.sampleRate);for(let ch=0;ch<b.numberOfChannels;ch++){let src=b.getChannelData(ch),dst=result.getChannelData(ch);for(let i=0;i<len;i++){if(i<overlap){let p=i/overlap;dst[i]=src[len+i]*Math.cos(p*Math.PI*.5)+src[i]*Math.sin(p*Math.PI*.5)}else dst[i]=src[i]}}return result}
+function audioInit(){if(audio){audio.ctx.resume().catch(()=>{});return}const C=window.AudioContext||window.webkitAudioContext;if(!C){audioError=true;return}const ctx=new C(),master=ctx.createGain(),low=ctx.createBiquadFilter(),compressor=ctx.createDynamicsCompressor();low.type='lowpass';low.frequency.value=16000;master.gain.value=0;master.connect(low).connect(compressor).connect(ctx.destination);audio={ctx,master,low,buffers:{},layers:{},ready:0,mix:0,gullPlaying:false};ctx.resume().catch(()=>{});
+ for(const name of recordings){fetch('audio/'+name+'.ogg').then(r=>{if(!r.ok)throw Error('recording missing');return r.arrayBuffer()}).then(b=>ctx.decodeAudioData(b)).then(buffer=>{audio.buffers[name]=buffer;audio.ready++;if(name!=='gull'){const gain=ctx.createGain(),src=ctx.createBufferSource(),filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=name==='sea'?4800:6500;src.buffer=seamless(ctx,buffer);src.loop=true;src.connect(filter).connect(gain).connect(master);gain.gain.value=0;src.start();audio.layers[name]={gain,src,filter}}}).catch(()=>{audioError=true})}
 }
-function sample(name,volume,length,rate=1){if(!audio||muted||!audio.buffers[name])return;let {ctx,master,buffers}=audio,buf=buffers[name],src=ctx.createBufferSource(),gain=ctx.createGain(),now=ctx.currentTime;src.buffer=buf;src.playbackRate.value=rate;src.connect(gain).connect(master);let dur=Math.min(length,buf.duration/rate),offset=Math.random()*Math.max(0,buf.duration-dur*rate);gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(volume,now+Math.min(.18,dur*.2));gain.gain.exponentialRampToValueAtTime(.0001,now+dur);src.start(now,offset,dur*rate)}
-function soundUpdate(){if(!audio)return;let {ctx,master,low,layers}=audio,now=ctx.currentTime,set=(p,v)=>p.setTargetAtTime(v,now,.18),surf=Math.abs(oceanV(boat.x));set(master.gain,muted?0:.72);set(low.frequency,boat.y<ocean(boat.x)-.7?650:16000);
- if(layers.sea)set(layers.sea.gain.gain,.36+Math.min(.24,waterRms*.18));
- if(layers.surf)set(layers.surf.gain.gain,.025+Math.min(.43,waterRms*.15+breakPower*.3));
- if(layers.wind)set(layers.wind.gain.gain,.025+energy*.19);
- if(t>nextSplash&&(slam>.65||surf>1.1)){nextSplash=t+.5+Math.random()*.9;sample('surf',clamp(.13+slam*.2,.13,.58),1.6,.85+Math.random()*.3)}
- if(t>nextGull&&!muted&&audio.buffers.gull){nextGull=t+19+Math.random()*22;sample('gull',.15*(1-energy*.6),5,.95+Math.random()*.1)}
+function gull(){if(!audio||muted||audio.gullPlaying||!audio.buffers.gull)return;let {ctx,master}=audio,src=ctx.createBufferSource(),gain=ctx.createGain();src.buffer=audio.buffers.gull;gain.gain.value=.055;src.connect(gain).connect(master);audio.gullPlaying=true;src.onended=()=>{audio.gullPlaying=false;src.disconnect();gain.disconnect()};src.start()}
+function soundUpdate(){if(!audio)return;let {ctx,master,low,layers}=audio,now=ctx.currentTime,set=(p,v,tc=.28)=>p.setTargetAtTime(v,now,tc);let rough=clamp(Math.abs(bulkFlow)*.42+Math.max(0,waterRms-.14)*.5+breakPower*.8+slam*.09,0,1);audio.mix=lerp(audio.mix,rough,.025);
+ set(master.gain,muted?0:.7,.25);set(low.frequency,boat.y<ocean(boat.x)-.7?440:14500,.5);
+ // One calm bed transitions into rougher surf; both are continuously playing in phase-independent long loops.
+ if(layers.sea)set(layers.sea.gain.gain,.40*(1-audio.mix*.76),.75);
+ if(layers.surf){set(layers.surf.gain.gain,.09+audio.mix*.38,.58);set(layers.surf.filter.frequency,2500+audio.mix*4300,.6)}
+ if(!muted&&audio.ready===3&&t>nextGull&&audio.mix<.24&&boat.y>ocean(boat.x)-.3){nextGull=t+42+Math.random()*38;gull()}
 }
 function toggleSound(on){audioInit();muted=!on;$('sound').textContent=muted?'Sound off':'Sound on';$('sound').setAttribute('aria-pressed',String(!muted))}
 let grav=null,lastSensor=0,calStart=0,calSum=0,calCount=0,source='none',lastOrientation=0,lastAccel=0,sensorCount=0,sensitivity=1;
 function angle(){return (screen.orientation?.angle??window.orientation??0)*Math.PI/180}
 function axis(x,y){let a=angle();return x*Math.cos(a)-y*Math.sin(a)}
-function accept(value,kind,now){if(!Number.isFinite(value))return;let delta=lastSensor?clamp((now-lastSensor)/1000,.004,.12):.04;lastSensor=now;sensorAge=now;source=kind;sensorCount++;motionSeen=true;rawTilt=lerp(rawTilt,clamp(value,-1,1)*1.7,1-Math.exp(-delta*15));if(calStart){calSum+=rawTilt;calCount++;if(now-calStart>650&&calCount>=4){tiltZero=calSum/calCount;calStart=0;haveTilt=true;$('motion').textContent='Recenter';$('hint').textContent='Motion live · '+source}}else if(!haveTilt){tiltZero=rawTilt;haveTilt=true}}
-function orientation(e){if(!motionOn||e.beta==null||e.gamma==null)return;let now=performance.now(),b=e.beta*Math.PI/180,g=e.gamma*Math.PI/180;lastOrientation=now;accept(axis(Math.sin(g)*Math.cos(b),Math.sin(b)),'orientation',now)}
+function accept(value,kind,now){if(!Number.isFinite(value))return;let delta=lastSensor?clamp((now-lastSensor)/1000,.004,.12):.04;lastSensor=now;sensorAge=now;source=kind;sensorCount++;motionSeen=true;rawTilt=lerp(rawTilt,Math.asin(clamp(value,-1,1)),1-Math.exp(-delta*17));if(calStart){calSum+=rawTilt;calCount++;if(now-calStart>650&&calCount>=4){tiltZero=calSum/calCount;calStart=0;haveTilt=true;$('motion').textContent='Recenter';$('hint').textContent='Motion live · '+source}}else if(!haveTilt){tiltZero=rawTilt;haveTilt=true}}
+function orientation(e){if(!motionOn||e.beta==null||e.gamma==null)return;let now=performance.now(),b=e.beta*Math.PI/180,g=e.gamma*Math.PI/180;lastOrientation=now;accept(axis(Math.sin(g)*Math.cos(b),-Math.sin(b)),'orientation',now)}
 function motion(e){if(!motionOn)return;let now=performance.now(),delta=lastAccel?clamp((now-lastAccel)/1000,.005,.12):.025;lastAccel=now;const a=e.acceleration,ig=e.accelerationIncludingGravity;let linear=null;
- if(ig&&ig.x!=null&&ig.y!=null&&ig.z!=null){let v=[ig.x,ig.y,ig.z];if(!grav)grav=v.slice();let alpha=1-Math.exp(-delta*2.6);for(let i=0;i<3;i++)grav[i]=lerp(grav[i],v[i],alpha);let norm=Math.hypot(...grav)||9.81;if(now-lastOrientation>350)accept(axis(grav[0],grav[1])/norm,'accelerometer',now);linear=axis(v[0]-grav[0],v[1]-grav[1])/9.81}
+ if(ig&&ig.x!=null&&ig.y!=null&&ig.z!=null){let v=[ig.x,ig.y,ig.z];if(!grav)grav=v.slice();let alpha=1-Math.exp(-delta*2.6);for(let i=0;i<3;i++)grav[i]=lerp(grav[i],v[i],alpha);let norm=Math.hypot(...grav)||9.81;if(now-lastOrientation>350)accept(-axis(grav[0],grav[1])/norm,'accelerometer',now);linear=axis(v[0]-grav[0],v[1]-grav[1])/9.81}
  if(a&&a.x!=null&&a.y!=null)linear=axis(a.x,a.y)/9.81;
- if(linear!=null&&Number.isFinite(linear)&&haveTilt){let f=Math.abs(linear)<.055?0:clamp(linear,-2,2);motionImpulse=lerp(motionImpulse,f*sensitivity,1-Math.exp(-delta*12));shake=lerp(shake,Math.min(2,Math.abs(f)),1-Math.exp(-delta*6))}
+ if(linear!=null&&Number.isFinite(linear)&&haveTilt){let f=Math.abs(linear)<.035?0:clamp(linear,-2,2);motionImpulse=lerp(motionImpulse,f*sensitivity,1-Math.exp(-delta*12));shake=lerp(shake,Math.min(2,Math.abs(f)),1-Math.exp(-delta*6))}
 }
-function beginCalibration(){calStart=performance.now()||1;calSum=0;calCount=0;haveTilt=false;motionSeen=false;grav=null;$('motion').textContent='Hold still';$('hint').textContent='Calibrating for 0.7 seconds…'}
+function beginCalibration(){showHud(5000);calStart=performance.now()||1;calSum=0;calCount=0;haveTilt=false;motionSeen=false;grav=null;$('motion').textContent='Hold still';$('hint').textContent='Calibrating for 0.7 seconds…'}
 async function enableMotion(){try{if(!motionOn){if(!window.isSecureContext)throw Error('Requires HTTPS');if(typeof DeviceOrientationEvent==='undefined'&&typeof DeviceMotionEvent==='undefined')throw Error('No sensor API');let req=[];if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function')req.push(DeviceOrientationEvent.requestPermission());if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function')req.push(DeviceMotionEvent.requestPermission());if(req.length&&!(await Promise.allSettled(req)).some(v=>v.status==='fulfilled'&&v.value==='granted'))throw Error('Permission denied');addEventListener('deviceorientation',orientation);addEventListener('devicemotion',motion);motionOn=true}beginCalibration();setTimeout(()=>{if(!motionSeen||!haveTilt){$('motion').textContent='Retry motion';$('hint').textContent='No usable sensor signal · use touch or open in browser'}},2300)}catch(e){$('motion').textContent='Retry motion';$('hint').textContent='Motion unavailable: '+e.message}}
 addEventListener('orientationchange',()=>{if(motionOn)beginCalibration()});
-$('motion').onclick=enableMotion;$('sensitivity').onclick=()=>{sensitivity=sensitivity===1?1.6:sensitivity===1.6?.6:1;$('sensitivity').textContent='Sens '+sensitivity+'×'};$('sound').onclick=()=>toggleSound(muted);$('reset').onclick=()=>{reset();tiltZero=rawTilt};$('begin').onclick=()=>{$('start').hidden=true;started=true;toggleSound(true);enableMotion()};
-canvas.addEventListener('pointerdown',e=>{if(!started){$('start').hidden=true;started=true}pointer={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);disturb(cam+(e.clientX-W/2)/S,-1.3,.8)});
-canvas.addEventListener('pointermove',e=>{if(!pointer||e.pointerId!==pointer.id)return;let dy=e.clientY-pointer.y,dd=e.clientX-pointer.x;disturb(cam+(e.clientX-W/2)/S,clamp(-dy/S*4.6+dd/S*.55,-3,3),.85);shake=clamp(shake+Math.hypot(dd,dy)/S*.09,0,1.5);pointer.x=e.clientX;pointer.y=e.clientY});
-for(let n of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(n,()=>pointer=null);addEventListener('keydown',e=>{keys[e.key]=true;if(e.key.startsWith('Arrow')||e.key===' ')e.preventDefault()});addEventListener('keyup',e=>keys[e.key]=false);addEventListener('blur',()=>{keys={};pointer=null});
-window.tidelineState=()=>({version:'0.2.0',damage,flood,capsize,boat:{...boat},wavePeak:Math.max(...eta.map(Math.abs)),waterRms,breakPower,motionOn,motionSeen,sensorCount,source,rawTilt,tiltZero,tilt,audioReady:audio?.ready||0,audioError,muted});
-let prev=performance.now(),lag=0;function frame(now){lag+=Math.min(.05,(now-prev)/1000);prev=now;while(lag>=dt){step();lag-=dt}render();soundUpdate();requestAnimationFrame(frame)}requestAnimationFrame(frame);
+let hudUntil=Infinity,fullMode=false;
+function showHud(ms=4200){hudUntil=performance.now()+ms;document.body.classList.remove('hud-hidden')}
+function updateHud(){if(started&&performance.now()>hudUntil&&!document.querySelector('nav:focus-within'))document.body.classList.add('hud-hidden')}
+function toggleFullscreen(){const el=document.documentElement,req=el.requestFullscreen||el.webkitRequestFullscreen,exit=document.exitFullscreen||document.webkitExitFullscreen;if(document.fullscreenElement||document.webkitFullscreenElement){if(exit)Promise.resolve(exit.call(document)).catch(()=>{});return}if(req)Promise.resolve(req.call(el)).catch(()=>{$('hint').textContent='Fullscreen denied by browser';showHud(5000)});else{$('hint').textContent='Fullscreen unavailable in this browser';showHud(5000)}}
+function fullChanged(){fullMode=!!(document.fullscreenElement||document.webkitFullscreenElement);$('fullscreen').textContent=fullMode?'Exit full':'Fullscreen';$('fullscreen').setAttribute('aria-pressed',String(fullMode));resize();showHud(2600)}
+document.addEventListener('fullscreenchange',fullChanged);document.addEventListener('webkitfullscreenchange',fullChanged);
+$('reveal').onclick=()=>showHud(6000);$('fullscreen').onclick=toggleFullscreen;
+document.querySelector('nav').addEventListener('pointerdown',()=>showHud(6000));document.querySelector('nav').addEventListener('focusin',()=>showHud(6000));document.querySelector('nav').addEventListener('pointerleave',()=>showHud(2500));
+$('motion').onclick=enableMotion;$('sensitivity').onclick=()=>{sensitivity=sensitivity===1?1.6:sensitivity===1.6?.6:1;$('sensitivity').textContent='Sens '+sensitivity+'×';showHud(4500)};
+$('sound').onclick=()=>{toggleSound(muted);showHud(4000)};$('reset').onclick=()=>{reset();showHud(3500)};$('begin').onclick=()=>{$('start').hidden=true;started=true;toggleSound(true);showHud(5500);enableMotion()};
+canvas.addEventListener('pointerdown',e=>{if(!started){$('start').hidden=true;started=true}pointer={id:e.pointerId,x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId);if(e.clientY>base*.72)disturb(cam+(e.clientX-W/2)/S,-.6,.8)});
+canvas.addEventListener('pointermove',e=>{if(!pointer||e.pointerId!==pointer.id)return;let dy=e.clientY-pointer.y,dd=e.clientX-pointer.x;if(Math.hypot(e.clientX-pointer.startX,e.clientY-pointer.startY)>9)pointer.moved=true;disturb(cam+(e.clientX-W/2)/S,clamp(-dy/S*2.7+dd/S*1.1,-2.3,2.3),.85);shake=clamp(shake+Math.hypot(dd,dy)/S*.09,0,1.5);pointer.x=e.clientX;pointer.y=e.clientY});
+canvas.addEventListener('pointerup',()=>{if(pointer&&!pointer.moved)showHud(4500);pointer=null});for(let n of ['pointercancel','lostpointercapture'])canvas.addEventListener(n,()=>pointer=null);addEventListener('keydown',e=>{keys[e.key]=true;if(e.key.startsWith('Arrow')||e.key===' ')e.preventDefault()});addEventListener('keyup',e=>keys[e.key]=false);addEventListener('blur',()=>{keys={};pointer=null});
+window.tidelineState=()=>({version:'0.3.0',damage,flood,capsize,boat:{...boat},wavePeak:Math.max(...eta.map(Math.abs)),waterRms,waterMass,bulkFlow,edgeDelta,basinWidth:L,gx,gy,breakPower,hudHidden:document.body.classList.contains('hud-hidden'),fullscreen:fullMode,audioMix:audio?.mix||0,motionOn,motionSeen,sensorCount,source,rawTilt,tiltZero,tilt,audioReady:audio?.ready||0,audioError,muted});
+let prev=performance.now(),lag=0;function frame(now){lag+=Math.min(.05,(now-prev)/1000);prev=now;while(lag>=dt){step();lag-=dt}render();soundUpdate();updateHud();requestAnimationFrame(frame)}requestAnimationFrame(frame);
 </script></body></html>
