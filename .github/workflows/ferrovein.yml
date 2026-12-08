@@ -1,0 +1,81 @@
+name: FERROVEIN development and publication
+on:
+  push:
+    branches: [main]
+    paths: ['ferrovein/**','shared/playtest/run.py','.github/workflows/ferrovein.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ferrovein-publication
+  cancel-in-progress: true
+jobs:
+  playtest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --check ferrovein/station-props.mjs
+      - run: pip install playwright==1.56.0 Pillow==11.3.0 && python -m playwright install --with-deps chromium
+      - run: python shared/playtest/run.py --project ferrovein --out ferrovein-qa
+      - run: python ferrovein/qa_circuit.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ferrovein-qa
+          path: |
+            ferrovein-qa/
+            ferrovein-circuit/
+          retention-days: 14
+  publish:
+    needs: playtest
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: ferrovein-qa
+          path: .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.3.0
+      - name: Publish tested gameplay and genuine screenshot
+        env:
+          TESTED_SOURCE: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          git diff --exit-code "$TESTED_SOURCE" HEAD -- ferrovein/ shared/playtest/run.py .github/workflows/ferrovein.yml
+          python ferrovein/publish.py
+          python tools/check_catalog_returns.py
+          git add index.html covers/manifest.json covers/ferrovein-gameplay.webp ferrovein/STATUS.md
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Publish browser-tested FERROVEIN with actual gameplay cover"
+            git push origin HEAD:main
+          fi
+      - name: Rebuild and verify public route
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          for i in $(seq 1 35); do
+            BASE=https://euclidi.github.io/euclidi-games
+            if curl -fsSL --max-time 12 "$BASE/ferrovein/?check=$GITHUB_SHA-$i" -o /tmp/f.html && cmp -s ferrovein/index.html /tmp/f.html && curl -fsSL --max-time 12 "$BASE/ferrovein/station-props.mjs?check=$GITHUB_SHA-$i" -o /tmp/f.mjs && cmp -s ferrovein/station-props.mjs /tmp/f.mjs && curl -fsSL --max-time 12 "$BASE/?check=$GITHUB_SHA-$i" -o /tmp/catalog.html && grep -q 'data-name="ferrovein"' /tmp/catalog.html; then
+              echo 'Verified live FERROVEIN exact source and catalog listing'; exit 0
+            fi
+            sleep 5
+          done
+          exit 1
