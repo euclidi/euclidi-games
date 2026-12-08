@@ -4,3 +4,4 @@
 - P1: import suitable station and vehicle kits from private asset library with authorized public distribution, rigged hybrid anatomy and motion clips, unify materials and scale, replace simplified geometry where warranted.
 - P1: analog tuning, real drivetrain/robot dynamics, improved opponent AI, spatial recordings, physical controller and Android frame-time validation.
 - P2: expand sectors, upgrades and hub only after visual/gameplay feedback.
+- v0.2: steel material textures and navigation feedback integrated; verify texture decoding and public controls with the new browser profile. Keep all five sectors in scope.
