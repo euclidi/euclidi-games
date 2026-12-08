@@ -23,11 +23,14 @@ def diff(current, reference, out):
 PROFILES = {
  "tideline": {"route":"tideline/","ready":"typeof window.tidelineState === 'function'","steps":[
   {"op":"click","target":"#begin"},
-  {"op":"expect","js":"document.querySelector('#start').hidden && !window.tidelineState().muted && window.tidelineState().audioReady === 4 && Number.isFinite(window.tidelineState().boat.y)"},
+  {"op":"expect","js":"document.querySelector('#start').hidden && !window.tidelineState().muted && window.tidelineState().audioReady === 3 && !window.tidelineState().audioError && Number.isFinite(window.tidelineState().boat.y)"},
+  {"op":"expect","js":"window.tidelineState().hudHidden","timeout":12000},
   {"op":"checkpoint","name":"calm","sample":"window.tidelineState()"},
   {"op":"hold","key":" ","ms":2600},
   {"op":"expect","js":"window.tidelineState().waterRms > .12 && Number.isFinite(window.tidelineState().boat.a)"},
   {"op":"checkpoint","name":"disturbed","sample":"window.tidelineState()"},
+  {"op":"click","target":"#reveal"},
+  {"op":"expect","js":"!window.tidelineState().hudHidden"},
   {"op":"click","target":"#sound"},
   {"op":"expect","js":"window.tidelineState().muted"},
   {"op":"click","target":"#reset"},
