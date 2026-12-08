@@ -21,6 +21,19 @@ def diff(current, reference, out):
     return {"status":"compared","changed_pixel_fraction":ratio,"threshold_per_channel":16}
 
 PROFILES = {
+ "tideline": {"route":"tideline/","ready":"typeof window.tidelineState === 'function'","steps":[
+  {"op":"click","target":"#begin"},
+  {"op":"expect","js":"document.querySelector('#start').hidden && !window.tidelineState().muted && Number.isFinite(window.tidelineState().boat.y)"},
+  {"op":"checkpoint","name":"calm","sample":"window.tidelineState()"},
+  {"op":"hold","key":" ","ms":2600},
+  {"op":"expect","js":"window.tidelineState().wavePeak > .025 && Number.isFinite(window.tidelineState().boat.a)"},
+  {"op":"checkpoint","name":"disturbed","sample":"window.tidelineState()"},
+  {"op":"click","target":"#sound"},
+  {"op":"expect","js":"window.tidelineState().muted"},
+  {"op":"click","target":"#reset"},
+  {"op":"expect","js":"window.tidelineState().damage === 0 && window.tidelineState().flood < .05 && window.tidelineState().wavePeak < .15"},
+  {"op":"checkpoint","name":"restored","sample":"window.tidelineState()"}
+ ]},
  "wrath": {"route":"wrath/","ready":"window.WRATH?.snapshot().ready && !document.querySelector('#enter').disabled","steps":[
   {"op":"click","target":"#enter"},
   {"op":"expect","js":"window.WRATH.snapshot().started && window.WRATH.snapshot().assets === 8 && window.WRATH.snapshot().frames > 5 && window.WRATH.snapshot().finite"},
