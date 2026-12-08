@@ -1,0 +1,4 @@
+# Approved scope
+One sailboat, continuous ocean, mobile-first landscape, calm ambient audio and reactive waves. Device orientation plus acceleration drive a spatially sampled damped wave equation; direct pointer disturbance provides a fallback. Distributed buoyancy, drag, wind load, hull damage, flooding, capsize and sinking feed each other. Minimal controls: motion calibration, mute, reset, catalog return. No scores, objectives, crafting or additional content.
+
+Architecture: dependency-free browser Canvas2D raster rendering, custom fixed-step 1D water solver and planar rigid body; Web Audio synthesized reactive layers. This is a game-scale approximation, not full fluid dynamics. The narrow scope does not justify a full engine; conventional rigid-body engines do not solve the wave coupling by themselves.
