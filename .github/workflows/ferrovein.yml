@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: node --check ferrovein/station-props.mjs
+      - run: node --check ferrovein/station-props.mjs && node --check ferrovein/isotope-core.mjs
       - run: pip install playwright==1.56.0 Pillow==11.3.0 && python -m playwright install --with-deps chromium
       - run: python shared/playtest/run.py --project ferrovein --out ferrovein-qa
       - run: python ferrovein/qa_circuit.py
@@ -30,8 +30,33 @@ jobs:
             ferrovein-qa/
             ferrovein-circuit/
           retention-days: 14
-  publish:
+  deploy-direct:
     needs: playtest
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Request existing branch Pages build and verify exact development route
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          BASE=https://euclidi.github.io/euclidi-games/ferrovein
+          for i in $(seq 1 35); do
+            ok=1
+            for file in index.html station-props.mjs isotope-core.mjs; do
+              if ! curl -fsSL --max-time 12 "$BASE/$file?check=$GITHUB_SHA-$i" -o "/tmp/ferrovein-$file" || ! cmp -s "ferrovein/$file" "/tmp/ferrovein-$file"; then ok=0; break; fi
+            done
+            if [ "$ok" = 1 ]; then echo "Verified live FERROVEIN development files at $GITHUB_SHA"; exit 0; fi
+            sleep 5
+          done
+          exit 1
+  publish:
+    needs: [playtest, deploy-direct]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 12
@@ -56,7 +81,7 @@ jobs:
           TESTED_SOURCE: ${{ github.sha }}
           RUN_ID: ${{ github.run_id }}
         run: |
-          git diff --exit-code "$TESTED_SOURCE" HEAD -- ferrovein/ shared/playtest/run.py .github/workflows/ferrovein.yml
+          git diff --exit-code "$TESTED_SOURCE" HEAD -- ferrovein/index.html ferrovein/station-props.mjs ferrovein/isotope-core.mjs ferrovein/qa_circuit.py ferrovein/publish.py shared/playtest/run.py .github/workflows/ferrovein.yml
           python ferrovein/publish.py
           python tools/check_catalog_returns.py
           git add index.html covers/manifest.json covers/ferrovein-gameplay.webp ferrovein/STATUS.md
