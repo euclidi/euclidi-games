@@ -39,10 +39,20 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - name: Request direct-route Pages rebuild
+      - name: Request and verify direct-route Pages publication
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{html_url,source,build_type,status}'
+          for i in $(seq 1 30); do
+            if curl -fsSL --max-time 12 -H 'Cache-Control: no-cache' "https://euclidi.github.io/euclidi-games/tideline/?check=$GITHUB_SHA-$i" -o /tmp/tideline-live.html && cmp -s tideline/index.html /tmp/tideline-live.html; then
+              echo 'Verified public TIDELINE route: HTTP success and exact source match'
+              exit 0
+            fi
+            sleep 5
+          done
+          echo 'Public route not yet verified'; exit 1
       - uses: actions/download-artifact@v4
         with:
           name: tideline-qa
