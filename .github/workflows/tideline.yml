@@ -8,7 +8,7 @@ permissions:
   contents: read
 concurrency:
   group: tideline-publication
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   playtest:
     runs-on: ubuntu-24.04
@@ -19,7 +19,20 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install playwright==1.56.0 Pillow==11.3.0 && python -m playwright install --with-deps chromium
+      - name: Acquire original licensed field recordings
+        run: |
+          mkdir -p tideline/audio
+          curl --fail --location --retry 3 --user-agent 'EuclidiGames-Tideline/0.2 (public game asset acquisition)' 'https://upload.wikimedia.org/wikipedia/commons/0/07/Meeresrauschen.ogg' -o tideline/audio/sea.ogg
+          curl --fail --location --retry 3 --user-agent 'EuclidiGames-Tideline/0.2 (public game asset acquisition)' 'https://upload.wikimedia.org/wikipedia/commons/f/f1/Oceanwavescrushing.ogg' -o tideline/audio/surf.ogg
+          curl --fail --location --retry 3 --user-agent 'EuclidiGames-Tideline/0.2 (public game asset acquisition)' 'https://upload.wikimedia.org/wikipedia/commons/4/43/Gull_1.ogg' -o tideline/audio/gull.ogg
+          curl --fail --location --retry 3 --user-agent 'EuclidiGames-Tideline/0.2 (public game asset acquisition)' 'https://upload.wikimedia.org/wikipedia/commons/2/2d/Howling_wind.ogg' -o tideline/audio/wind.ogg
+          python -c "from pathlib import Path; files=list(Path('tideline/audio').glob('*.ogg')); assert len(files)==4 and all(f.read_bytes()[:4]==b'OggS' for f in files)"
       - run: python shared/playtest/run.py --project tideline --out tideline-qa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tideline-recordings
+          path: tideline/audio/*.ogg
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -39,6 +52,22 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: tideline-recordings
+          path: tideline/audio
+      - name: Commit tested recordings before publication
+        env:
+          TESTED_SOURCE: ${{ github.sha }}
+        run: |
+          git diff --exit-code "$TESTED_SOURCE" HEAD -- tideline/index.html shared/playtest/run.py .github/workflows/tideline.yml
+          git add tideline/audio/*.ogg
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Integrate tested TIDELINE field recordings"
+            git push origin HEAD:main
+          fi
       - name: Request and verify direct-route Pages publication
         env:
           GH_TOKEN: ${{ github.token }}
