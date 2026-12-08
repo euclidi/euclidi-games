@@ -2,7 +2,7 @@ name: TIDELINE development and publication
 on:
   push:
     branches: [main]
-    paths: ['tideline/**','.github/workflows/tideline.yml']
+    paths: ['tideline/**','shared/playtest/run.py','.github/workflows/tideline.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,6 +28,7 @@ jobs:
           curl --fail --location --retry 3 --user-agent 'EuclidiGames-Tideline/0.2 (public game asset acquisition)' 'https://upload.wikimedia.org/wikipedia/commons/2/2d/Howling_wind.ogg' -o tideline/audio/wind.ogg
           python -c "from pathlib import Path; files=list(Path('tideline/audio').glob('*.ogg')); assert len(files)==4 and all(f.read_bytes()[:4]==b'OggS' for f in files)"
       - run: python shared/playtest/run.py --project tideline --out tideline-qa
+      - run: python tideline/qa_motion.py
       - uses: actions/upload-artifact@v4
         with:
           name: tideline-recordings
