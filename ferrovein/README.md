@@ -1,0 +1,4 @@
+# FERROVEIN — recovery circuit
+Development v0.1. A five-sector industrial station arcade run. Recover a kinetic core, tune a rail sled, defeat the guardian, use a manipulator to fit power cells, then dock a salvage ship. Four selectable hybrid operatives. Browser: https://euclidi.github.io/euclidi-games/ferrovein/ (publication not yet verified).
+
+Gamepad: left stick movement, RT primary/throttle/grip, LT brake/guard, A action/shift/continue, B pause, D-pad character selection. Keyboard WASD/arrows, Space primary, Shift secondary, Enter action, Esc pause. Touch overlay provided. Audio starts after input. Requires WebGL and Three.js r160 CDN. See [SPEC](SPEC.md), [ROADMAP](ROADMAP.md), [STATUS](STATUS.md).
