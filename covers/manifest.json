@@ -111,6 +111,22 @@
       800
     ]
   },
+  "euclidi rpg foundation": {
+    "file": "covers/rpg-foundation-gameplay.webp",
+    "kind": "gameplay",
+    "original_size": [
+      1100,
+      720
+    ],
+    "route": "./rpg-foundation/",
+    "selector": "body",
+    "sha256": "5c87799be45e925cbf177f0eec90f774b0cf21722c568ef631d6a76ff9fa63cc",
+    "source": "0b76946f44cbb86f84bf65b89d60acab1b84958e",
+    "viewport": [
+      1100,
+      720
+    ]
+  },
   "harvest 96": {
     "file": "covers/harvest-96-gameplay.webp",
     "kind": "gameplay",

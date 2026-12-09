@@ -1,0 +1,56 @@
+{
+  "source": "0b76946f44cbb86f84bf65b89d60acab1b84958e",
+  "version": "0.1.0-dev",
+  "checks": [
+    {
+      "name": "authoritative keyboard movement",
+      "initial": {
+        "foundationX": "300",
+        "foundationY": "300",
+        "foundationQuest": "new",
+        "foundationMap": "simplemap",
+        "foundationReady": "true"
+      },
+      "moved": {
+        "foundationX": "300",
+        "foundationY": "327",
+        "foundationQuest": "new",
+        "foundationMap": "simplemap",
+        "foundationReady": "true"
+      }
+    },
+    {
+      "name": "native main menu visible",
+      "state": {
+        "foundationX": "300",
+        "foundationY": "340",
+        "foundationQuest": "new",
+        "foundationMap": "simplemap",
+        "foundationReady": "true",
+        "foundationInput": "escape"
+      }
+    },
+    {
+      "name": "native main menu closed"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "native menu",
+      "passed": true
+    },
+    {
+      "name": "guide dialogue and branching quest",
+      "passed": true
+    },
+    {
+      "name": "item pickup and completion",
+      "passed": true
+    },
+    {
+      "name": "map travel",
+      "passed": true
+    }
+  ],
+  "scope": "development browser launch gate; individual gameplay test outcomes are not release certification"
+}
