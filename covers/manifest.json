@@ -1,4 +1,20 @@
 {
+  "0a-rpg": {
+    "file": "covers/0a-rpg-gameplay.webp",
+    "kind": "gameplay",
+    "original_size": [
+      1100,
+      720
+    ],
+    "route": "./0a-rpg/",
+    "selector": "body",
+    "sha256": "24a7f326709b0adfa2cb9d798669408ad714101855009ac9e53a77217592c7e8",
+    "source": "430e783a2cd323ce8bc3db528b1d03644b749826",
+    "viewport": [
+      1100,
+      720
+    ]
+  },
   "backyard astronaut": {
     "file": "covers/backyard-astronaut-gameplay.webp",
     "kind": "gameplay",
