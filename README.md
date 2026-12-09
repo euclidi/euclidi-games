@@ -84,6 +84,8 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 
 | [Euclidi RPG Foundation](rpg-foundation/README.md) | Source candidate — build and deployment unverified | [Spec](rpg-foundation/SPEC.md) · [Roadmap](rpg-foundation/ROADMAP.md) · [Status](rpg-foundation/STATUS.md) |
 
+| [Argent District](argent-district/README.md) | Development 0.1.0 — see project status | [Spec](argent-district/SPEC.md) · [Roadmap](argent-district/ROADMAP.md) · [Status](argent-district/STATUS.md) |
+
 ## Development
 
 - [Reusable art and development resources](assets/resource-library/README.md)
