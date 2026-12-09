@@ -80,10 +80,11 @@ jobs:
           git merge --ff-only origin/main
           git diff --exit-code "$TESTED_SOURCE" HEAD -- rpg-foundation .github/workflows/rpg-foundation.yml
           BASE=$(git rev-parse HEAD)
+          python3 rpg-foundation/audit-cover.py baseline "$RUNNER_TEMP/covers-before.json"
           python3 rpg-foundation/publish.py "$RUNNER_TEMP/verified-dist" "$RUNNER_TEMP/verified-qa" --source "$TESTED_SOURCE"
           python3 tools/check_project_docs.py
           python3 tools/check_catalog_returns.py
-          python3 tools/publish-covers.py --check
+          python3 rpg-foundation/audit-cover.py compare "$RUNNER_TEMP/covers-before.json"
           git add -f rpg-foundation/index.html rpg-foundation/assets rpg-foundation/map rpg-foundation/spritesheets rpg-foundation/RELEASE.json
           git add rpg-foundation/STATUS.md index.html covers/manifest.json covers/rpg-foundation-gameplay.webp
           git config user.name 'github-actions[bot]'
