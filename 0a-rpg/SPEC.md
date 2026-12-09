@@ -1,0 +1,2 @@
+# Specification
+Owner-approved project name: 0a-Rpg. Engine: genuine RPGJS v5, browser standalone, Tiled, TypeScript and Vite, inherited from the verified Euclidi RPG Foundation. Independent project path, save namespace and future release route. No chosen theme, story, game-specific mechanics, characters or art direction yet. Preserve the ability to select future foundation upgrades deliberately. Do not invent game design in the absence of owner direction.

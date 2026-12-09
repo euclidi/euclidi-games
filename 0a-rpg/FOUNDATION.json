@@ -1,0 +1,12 @@
+{
+  "project": "0a-Rpg",
+  "slug": "0a-rpg",
+  "foundation": "rpg-foundation",
+  "foundationRelease": "0.1.0-dev",
+  "foundationCommit": "5253aa3ad38ffb62b9295ba23e1fdafed7e0b3b1",
+  "foundationVerifiedSource": "0b76946f44cbb86f84bf65b89d60acab1b84958e",
+  "starterCommit": "2f74f1f70c1f3ddbcefa95d4b123d3e877a0b07b",
+  "inheritance": "independent snapshot; explicit selective upgrades only",
+  "saveNamespace": "euclidi-0a-rpg-v1",
+  "releaseBase": "/euclidi-games/0a-rpg/"
+}

@@ -86,6 +86,8 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 
 | [Argent District](argent-district/README.md) | Development 0.1.0 — see project status | [Spec](argent-district/SPEC.md) · [Roadmap](argent-district/ROADMAP.md) · [Status](argent-district/STATUS.md) |
 
+| [0a-Rpg](0a-rpg/README.md) | Initialized — independent RPGJS project, design pending | [Spec](0a-rpg/SPEC.md) · [Roadmap](0a-rpg/ROADMAP.md) · [Status](0a-rpg/STATUS.md) |
+
 ## Development
 
 - [Reusable art and development resources](assets/resource-library/README.md)
