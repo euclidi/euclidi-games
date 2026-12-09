@@ -18,6 +18,6 @@ s=p.read_text().replace('<title>RPGJS Game</title>','<title>Euclidi RPG Foundati
 s='\n'.join(line for line in s.splitlines() if 'fonts.googleapis.com' not in line)
 p.write_text(s)
 PY
-npm ci
-npm run test:production
-npm run build -- --base=/euclidi-games/rpg-foundation/
+corepack pnpm@10.11.0 install --frozen-lockfile
+corepack pnpm@10.11.0 run test:production
+corepack pnpm@10.11.0 run build -- --base=/euclidi-games/rpg-foundation/
