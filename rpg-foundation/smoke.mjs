@@ -29,11 +29,14 @@ try {
   const moved=await read();
   report.checks.push({name:"authoritative keyboard movement",initial,moved});
   await page.screenshot({path:"rpg-qa/after-input.png"});
-  await page.keyboard.press("Escape");
+  await page.locator("#foundation-menu").click();
   await page.locator(".rpg-ui-main-menu").waitFor({state:"visible",timeout:8000});
   await page.waitForTimeout(600);
   await page.screenshot({path:"rpg-qa/menu-input.png"});
   report.checks.push({name:"native main menu visible",state:await read()});
+  await page.locator(".rpg-ui-main-menu .rpg-ui-close-button").click();
+  await page.locator(".rpg-ui-main-menu").waitFor({state:"hidden",timeout:8000});
+  report.checks.push({name:"native main menu closed"});
   assert.equal(await page.locator("[data-catalog-return]").getAttribute("href"),"../");
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert.deepEqual(report.errors,[]);
