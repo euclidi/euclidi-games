@@ -1,0 +1,43 @@
+name: RPG Foundation source verification
+on:
+  push:
+    branches: [main]
+    paths: ['rpg-foundation/**', '.github/workflows/rpg-foundation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test rpg-foundation/quest.test.mjs
+      - run: bash rpg-foundation/build.sh "$RUNNER_TEMP/rpgjs-staging"
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Production route and input smoke
+        run: |
+          mkdir -p "$RUNNER_TEMP/site/euclidi-games/rpg-foundation"
+          cp -a "$RUNNER_TEMP/rpgjs-staging/dist/." "$RUNNER_TEMP/site/euclidi-games/rpg-foundation/"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/site" >/tmp/rpg-http.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" 2>/dev/null || true' EXIT
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8765/euclidi-games/rpg-foundation/ >/dev/null && break; sleep 1; done
+          RPG_URL=http://127.0.0.1:8765/euclidi-games/rpg-foundation/ node rpg-foundation/smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rpg-foundation-verification
+          path: |
+            rpg-qa/
+            ${{ runner.temp }}/rpgjs-staging/dist/
+          retention-days: 7
+          if-no-files-found: warn

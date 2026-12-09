@@ -82,6 +82,8 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 
 | [TIDELINE](tideline/README.md) | Development 0.1.0 — direct-route candidate, browser and cover pending | [Spec](tideline/SPEC.md) · [Roadmap](tideline/ROADMAP.md) · [Status](tideline/STATUS.md) |
 
+| [Euclidi RPG Foundation](rpg-foundation/README.md) | Source candidate — build and deployment unverified | [Spec](rpg-foundation/SPEC.md) · [Roadmap](rpg-foundation/ROADMAP.md) · [Status](rpg-foundation/STATUS.md) |
+
 ## Development
 
 - [Reusable art and development resources](assets/resource-library/README.md)

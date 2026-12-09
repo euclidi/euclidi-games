@@ -1,0 +1,4 @@
+# Approved scope — 2026-12-09
+A reusable 2D RPG development foundation, browser-first, not a fixed genre or story. Adopt genuine RPGJS v5 standalone (local server in browser), Tiled, TypeScript, Vite. Pin upstream starter 2f74f1f70c1f3ddbcefa95d4b123d3e877a0b07b and use its npm lockfile. No public multiplayer service in this release.
+Native player movement, collision, camera, sprites, keyboard, touch, standard gamepad, dialogue and choices, inventory and item pickup, stats/skills, combat, persistent quest flags, map travel, save/load and menus. A neutral test world exposes each mechanism independently. Shared content and event definitions must be replaceable without engine edits.
+Acceptance: production build under /euclidi-games/rpg-foundation/, browser inputs with outcome assertions, real screenshot, asset provenance, scoped publication and catalog checks. No fabricated evidence or substitute engine.
