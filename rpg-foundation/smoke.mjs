@@ -43,6 +43,86 @@ try {
     report.scenarios.push({name:"native menu",passed:false,error:String(e)});
     await page.screenshot({path:"rpg-qa/menu-failure.png",timeout:5000}).catch(()=>{});
   }
+
+  // Each gameplay exercise uses real keyboard / pointer input and observes server state.
+  // Failed exercises are explicit report entries, never counted as launch successes.
+  const runScenario=async(name,exercise)=>{
+    try {
+      await exercise();
+      report.scenarios.push({name,passed:true});
+    }catch(e){
+      report.scenarios.push({name,passed:false,error:String(e),state:await read().catch(()=>null)});
+      await page.screenshot({path:"rpg-qa/"+name.replace(/[^a-z0-9]+/gi,"-")+".png",timeout:5000}).catch(()=>{});
+    }
+  };
+  const walk=async(key,ms)=>{
+    await page.keyboard.down(key);
+    try{await page.waitForTimeout(ms)}finally{await page.keyboard.up(key)}
+    await page.waitForTimeout(160);
+  };
+  const axis=async(field,target)=>{
+    const horizontal=field==="foundationX";
+    for(let i=0;i<30;i++){
+      const n=Number((await read())[field]);
+      if(Math.abs(n-target)<=10)return;
+      await walk(horizontal?(n<target?"ArrowRight":"ArrowLeft"):(n<target?"ArrowDown":"ArrowUp"),Math.min(250,Math.max(60,Math.abs(n-target)*3)));
+    }
+    throw Error("Could not reach "+field+" "+target);
+  };
+  const interact=async()=>{await page.locator("#foundation-interact").click();};
+  const choice=async(label)=>{
+    await page.locator(".rpg-ui-dialog-choice").filter({hasText:label}).first().click({timeout:5000});
+  };
+  const closeText=async()=>{
+    const button=page.locator(".rpg-ui-dialog-continue").last();
+    await button.click({timeout:5000});
+    await page.locator(".rpg-ui-dialog-layer").waitFor({state:"hidden",timeout:5000});
+    await page.waitForTimeout(250);
+  };
+  const quest=async(value)=>page.waitForFunction(v=>document.documentElement.dataset.foundationQuest===v,value,{timeout:5000});
+  await runScenario("guide dialogue and branching quest",async()=>{
+    await page.reload();
+    await page.waitForFunction(()=>document.documentElement.dataset.foundationReady==="true",{},{timeout:45000});
+    await axis("foundationY",360);
+    await walk("ArrowDown",450);
+    await interact();
+    await choice("Not now");
+    await quest("new");
+    await closeText();
+    await interact();
+    await choice("Accept exercise");
+    await quest("accepted");
+    await closeText();
+    await page.screenshot({path:"rpg-qa/guide-accepted.png"});
+  });
+  await runScenario("item pickup and completion",async()=>{
+    await quest("accepted");
+    await axis("foundationY",350);
+    await axis("foundationX",428);
+    await walk("ArrowDown",700);
+    await interact();
+    await quest("collected");
+    await closeText();
+    await interact();
+    await quest("collected");
+    await closeText();
+    await axis("foundationY",350);
+    await axis("foundationX",300);
+    await walk("ArrowDown",700);
+    await interact();
+    await quest("complete");
+    await closeText();
+    await page.screenshot({path:"rpg-qa/quest-complete.png"});
+  });
+  await runScenario("map travel",async()=>{
+    await axis("foundationY",300);
+    await axis("foundationX",395);
+    await walk("ArrowRight",250);
+    await interact();
+    await choice("Travel");
+    await page.waitForFunction(()=>document.documentElement.dataset.foundationMap==="map",{},{timeout:8000});
+    await page.screenshot({path:"rpg-qa/training-map.png"});
+  });
   assert.equal(await page.locator("[data-catalog-return]").getAttribute("href"),"../");
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert.deepEqual(report.errors,[]);
