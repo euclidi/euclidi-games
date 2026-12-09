@@ -57,8 +57,10 @@ def main():
     catalog=pattern.sub(lambda _:card,catalog) if pattern.search(catalog) else catalog.replace(marker,marker+card,1)
     index.write_text(catalog)
     manifest.write_text(json.dumps(records,indent=2,sort_keys=True)+"\n")
-    (PROJECT/"RELEASE.json").write_text(json.dumps({"source":args.source,"version":"0.1.0-dev","checks":report["checks"],"scope":"development browser launch and keyboard movement only"},indent=2)+"\n")
+    (PROJECT/"RELEASE.json").write_text(json.dumps({"source":args.source,"version":"0.1.0-dev","checks":report["checks"],"scenarios":report.get("scenarios",[]),"scope":"development browser launch gate; individual gameplay test outcomes are not release certification"},indent=2)+"\n")
     status=PROJECT/"STATUS.md"
-    status.write_text(status.read_text()+f"\n\n## Verified release candidate\nSource {args.source}: production build and Chromium desktop movement/input smoke passed; actual screenshot registered as cover. Full dialogue, inventory, collision, combat, save reload, mobile, and physical controller tests remain outstanding. This record describes a generated publication candidate, not proof of the live Pages response.\n")
+    scenarios=report.get("scenarios",[])
+    results="\n".join("- "+x["name"]+": "+("PASS" if x["passed"] else "FAIL — "+x.get("error","unknown")) for x in scenarios)
+    status.write_text(status.read_text()+f"\n\n## Verified development release candidate\nSource {args.source}: production build and Chromium desktop movement launch gate passed; actual screenshot registered as cover. Gameplay regression outcomes (not certification):\n{results}\nPhysical controller and other untested features remain outstanding. This record describes a generated publication candidate, not proof of the live Pages response.\n")
     print("Prepared tested release",args.source)
 if __name__=="__main__": main()
