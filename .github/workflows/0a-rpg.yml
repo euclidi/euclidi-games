@@ -1,0 +1,116 @@
+name: 0a-Rpg browser verification and publication
+on:
+  push:
+    branches: [main]
+    paths: ['0a-rpg/**', '.github/workflows/0a-rpg.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: 0a-rpg-release
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow==11.3.0 fonttools[woff]==4.60.1
+      - run: node --test 0a-rpg/quest.test.mjs
+      - run: bash 0a-rpg/build.sh "$RUNNER_TEMP/rpgjs-staging"
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Production route and input smoke
+        run: |
+          mkdir -p "$RUNNER_TEMP/site/euclidi-games/0a-rpg"
+          cp -a "$RUNNER_TEMP/rpgjs-staging/dist/." "$RUNNER_TEMP/site/euclidi-games/0a-rpg/"
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/site" >/tmp/rpg-http.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" 2>/dev/null || true' EXIT
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8765/euclidi-games/0a-rpg/ >/dev/null && break; sleep 1; done
+          RPG_URL=http://127.0.0.1:8765/euclidi-games/0a-rpg/ node 0a-rpg/smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 0a-rpg-verification
+          path: rpg-qa/
+          retention-days: 7
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 0a-rpg-tested-dist
+          path: ${{ runner.temp }}/rpgjs-staging/dist/
+          retention-days: 7
+          if-no-files-found: error
+  publish:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow==11.3.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: 0a-rpg-tested-dist
+          path: "${{ runner.temp }}/verified-dist"
+      - uses: actions/download-artifact@v4
+        with:
+          name: 0a-rpg-verification
+          path: "${{ runner.temp }}/verified-qa"
+      - name: Validate and publish only the tested development build
+        env:
+          TESTED_SOURCE: ${{ github.sha }}
+        run: |
+          git fetch origin main
+          git merge --ff-only origin/main
+          git diff --exit-code "$TESTED_SOURCE" HEAD -- 0a-rpg .github/workflows/0a-rpg.yml
+          BASE=$(git rev-parse HEAD)
+          python3 0a-rpg/audit-cover.py baseline "$RUNNER_TEMP/covers-before.json"
+          python3 0a-rpg/publish.py "$RUNNER_TEMP/verified-dist" "$RUNNER_TEMP/verified-qa" --source "$TESTED_SOURCE"
+          python3 tools/check_project_docs.py
+          python3 tools/check_catalog_returns.py
+          python3 0a-rpg/audit-cover.py compare "$RUNNER_TEMP/covers-before.json"
+          git add -f 0a-rpg/index.html 0a-rpg/assets 0a-rpg/map 0a-rpg/spritesheets 0a-rpg/RELEASE.json
+          git add 0a-rpg/STATUS.md index.html covers/manifest.json covers/0a-rpg-gameplay.webp
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Publish browser-tested 0a-Rpg development build"
+          python3 tools/storage_guard.py "$BASE" HEAD
+          git push origin HEAD:main
+      - name: Request existing Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Verify public route and source provenance
+        env:
+          TESTED_SOURCE: ${{ github.sha }}
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl -fsS "https://euclidi.github.io/euclidi-games/0a-rpg/RELEASE.json?check=$TESTED_SOURCE" -o "$RUNNER_TEMP/live-release.json" && python3 -c 'import json,sys; assert json.load(open(sys.argv[1]))["source"]==sys.argv[2]' "$RUNNER_TEMP/live-release.json" "$TESTED_SOURCE"; then
+              curl -fsS "https://euclidi.github.io/euclidi-games/0a-rpg/" | grep -q 'data-catalog-return'
+              curl -fsS "https://euclidi.github.io/euclidi-games/" | grep -q 'data-name="0a-rpg"'
+              echo "Verified public build and catalog"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1

@@ -16,6 +16,7 @@ export default { providers: [
         button.style.cssText="font:12px system-ui;color:#eee;background:#202020;border:1px solid #777;padding:8px 12px;cursor:pointer";
         button.onclick=()=>{button.blur();engine.processAction({action});};panel.append(button);
       };
+      const identity=document.createElement("span");identity.textContent="0a-Rpg";identity.style.cssText="align-self:center;font:12px system-ui;color:#eee;background:#202020;padding:8px";panel.append(identity);
       add("foundation-menu","Menu","escape");
       add("foundation-interact","Interact","action");
       document.getElementById(panel.id)?.remove();document.body.append(panel);

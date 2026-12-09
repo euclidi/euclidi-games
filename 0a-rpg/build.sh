@@ -47,6 +47,7 @@ for f in root.iterdir():
         f.unlink()
 print('Referenced Tiled files:',sorted(p.name for p in keep))
 PY
+python3 "$HERE/optimize-assets.py" src/tiled maps
 python3 - <<'PY'
 from pathlib import Path
 p=Path('index.html')
@@ -58,6 +59,7 @@ PY
 corepack pnpm@10.11.0 install --frozen-lockfile
 corepack pnpm@10.11.0 run test:production
 corepack pnpm@10.11.0 exec vite build --base=/euclidi-games/0a-rpg/
+python3 "$HERE/optimize-assets.py" dist fonts
 
 python3 - <<'PY'
 from pathlib import Path
