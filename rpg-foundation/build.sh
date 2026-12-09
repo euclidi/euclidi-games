@@ -10,6 +10,43 @@ git -C "$OUT" fetch --depth=1 origin 2f74f1f70c1f3ddbcefa95d4b123d3e877a0b07b
 git -C "$OUT" checkout --detach FETCH_HEAD
 cp -a "$HERE/overlay/." "$OUT/"
 cd "$OUT"
+# Keep only map dependencies used by the two game maps, and consolidate exact
+# duplicate image bytes while preserving all TSX image-source semantics.
+python3 - <<'PY'
+from pathlib import Path
+import hashlib, xml.etree.ElementTree as ET
+root=Path('src/tiled')
+maps=[root/'simplemap.tmx',root/'map.tmx']
+keep=set(maps)
+tilesets=set()
+for mapfile in maps:
+    for ts in ET.parse(mapfile).iter('tileset'):
+        if ts.get('source'): tilesets.add(mapfile.parent/ts.get('source'))
+keep.update(tilesets)
+canonical={}
+for ts in sorted(tilesets):
+    tree=ET.parse(ts)
+    changed=False
+    for im in tree.iter('image'):
+        if not im.get('source'): continue
+        p=ts.parent/im.get('source')
+        digest=hashlib.sha256(p.read_bytes()).hexdigest()
+        if digest in canonical:
+            other=canonical[digest]
+            if p!=other:
+                assert p.read_bytes()==other.read_bytes()
+                im.set('source',other.name)
+                changed=True
+            keep.add(other)
+        else:
+            canonical[digest]=p
+            keep.add(p)
+    if changed: tree.write(ts,encoding='UTF-8',xml_declaration=True)
+for f in root.iterdir():
+    if f.is_file() and f.suffix in ('.tmx','.tsx','.png') and f not in keep:
+        f.unlink()
+print('Referenced Tiled files:',sorted(p.name for p in keep))
+PY
 python3 - <<'PY'
 from pathlib import Path
 p=Path('index.html')
