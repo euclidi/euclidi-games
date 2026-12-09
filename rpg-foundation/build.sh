@@ -20,4 +20,19 @@ p.write_text(s)
 PY
 corepack pnpm@10.11.0 install --frozen-lockfile
 corepack pnpm@10.11.0 run test:production
-corepack pnpm@10.11.0 run build -- --base=/euclidi-games/rpg-foundation/
+corepack pnpm@10.11.0 exec vite build --base=/euclidi-games/rpg-foundation/
+
+python3 - <<'PY'
+from pathlib import Path
+from html.parser import HTMLParser
+class Assets(HTMLParser):
+    urls=[]
+    def handle_starttag(self,tag,attrs):
+        d=dict(attrs)
+        if tag=='script' and d.get('src'): self.urls.append(d['src'])
+        if tag=='link' and d.get('rel')=='stylesheet': self.urls.append(d.get('href',''))
+p=Assets();p.feed(Path('dist/index.html').read_text())
+assert any(u.endswith('.js') for u in p.urls), 'Missing bundled JavaScript'
+assert all(u.startswith('/euclidi-games/rpg-foundation/') for u in p.urls), p.urls
+print('Verified generated Pages asset paths:',p.urls)
+PY
