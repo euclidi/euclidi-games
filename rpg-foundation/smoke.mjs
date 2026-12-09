@@ -30,10 +30,10 @@ try {
   report.checks.push({name:"authoritative keyboard movement",initial,moved});
   await page.screenshot({path:"rpg-qa/after-input.png"});
   await page.keyboard.press("Escape");
-  await page.waitForFunction(()=>document.documentElement.dataset.foundationInput==="escape",{},{timeout:8000});
+  await page.locator(".rpg-ui-main-menu").waitFor({state:"visible",timeout:8000});
   await page.waitForTimeout(600);
   await page.screenshot({path:"rpg-qa/menu-input.png"});
-  report.checks.push({name:"menu input received",state:await read()});
+  report.checks.push({name:"native main menu visible",state:await read()});
   assert.equal(await page.locator("[data-catalog-return]").getAttribute("href"),"../");
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert.deepEqual(report.errors,[]);
