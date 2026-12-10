@@ -33,3 +33,18 @@
 .appearance footer a{margin-right:auto;color:#b6b9ac;font-size:11px}
 .appearance .appearance-primary{background:#c3cdb4;color:#11170f;border-color:#d1d9c4;font-weight:600}
 @media(max-width:570px){.appearance{max-height:96dvh;width:97vw}.appearance-body{grid-template-columns:1fr}.appearance-stage{border-right:0;border-bottom:1px solid #454946;padding:8px}.appearance canvas{max-height:120px}.appearance header,.appearance footer{padding:8px}.appearance #appearance-fields{min-height:0}.appearance-edit{padding:8px}.appearance-zoom{display:none}.appearance footer button{flex:1;font-size:12px;padding:6px}.appearance footer a{width:100%}}
+
+/* Prison records: restrained paper-and-steel palette and dedicated courtroom captions. */
+.appearance{background:#17191a;border-color:#77756d;color:#ece7da}
+.appearance-stage{background:#22292a}.appearance canvas{background:#171e20;border-color:#565e5e}
+.appearance header,.appearance footer{background:#282927}
+.appearance .appearance-primary{background:#c6b99e;color:#151718;border-color:#d4c7ad}
+.prison-court{position:fixed;z-index:12000;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(720px,92vw);box-sizing:border-box;background:#161a1eef;border:1px solid #9b8e73;border-top:3px solid #a18d66;color:#eae4d6;padding:14px 20px;font:15px system-ui,sans-serif;box-shadow:0 10px 24px #000a}
+.prison-court header{display:flex;align-items:center;gap:12px;color:#b7a588;font:10px monospace;letter-spacing:1px;border-bottom:1px solid #605a4f;padding-bottom:9px}.prison-court header output{margin-left:auto}
+#court-speaker{text-transform:uppercase;font:12px monospace;color:#d6bd8f;margin-top:12px;letter-spacing:1px}
+#court-line{min-height:38px;line-height:1.5;margin:7px 0 12px}
+#court-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#court-actions button{background:#282d30;color:#e3ddd0;border:1px solid #77786c;padding:9px 14px;font:13px system-ui;cursor:pointer}
+#court-actions button:focus-visible{outline:2px solid #e3c58e}
+#court-actions button:first-child{background:#b6a683;color:#161b1d}
+@media(max-height:450px){.prison-court{bottom:4px;padding:7px 12px}.prison-court header{padding-bottom:4px}#court-speaker{margin-top:5px}#court-line{min-height:0;margin:4px 0 6px}}

@@ -3,6 +3,7 @@ import { provideTiledMap } from "@rpgjs/tiledmap/client";
 import { provideActionBattle } from "@rpgjs/action-battle/client";
 import { provideMain } from "../modules/main";
 import { resolveAppearance } from "../modules/appearance/compositor";
+import { installCourt } from "../modules/main/court";
 import { installPrisonHUD } from "../modules/main/hud";
 import { installCreator } from "../modules/appearance/creator";
 export default { providers: [
@@ -23,7 +24,7 @@ export default { providers: [
       add("foundation-menu","Menu","escape");const credits=document.createElement("a");credits.href="https://stcrbcn.itch.io/furniture-office-set";credits.target="_blank";credits.rel="noopener";credits.textContent="Furniture: Antea";credits.style.cssText="font:10px system-ui;color:#ddd;background:#202020;padding:4px;align-self:center";panel.append(credits);
       add("foundation-interact","Interact","action");
       document.getElementById(panel.id)?.remove();document.body.append(panel);
-      installCreator(engine,panel); installPrisonHUD(panel); if(!localStorage.getItem("euclidi-time-served-state-v1")){const wait=setInterval(()=>{if(document.documentElement.dataset.prisonReady==="true"){clearInterval(wait);document.getElementById("appearance-open")?.click();}},150); }
+      installCreator(engine,panel); installPrisonHUD(panel); installCourt(engine); if(!localStorage.getItem("euclidi-time-served-state-v1")){const wait=setInterval(()=>{if(document.documentElement.dataset.prisonReady==="true"){clearInterval(wait);document.getElementById("appearance-open")?.click();}},150); }
       document.addEventListener("keydown",e=>{if(e.code==="KeyM"&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!document.querySelector(".rpg-ui-main-menu")){e.preventDefault();engine.processAction({action:"escape"});}});
     } },
     spritesheetResolver: resolveAppearance,

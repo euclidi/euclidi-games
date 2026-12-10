@@ -3,7 +3,7 @@ from PIL import Image, ImageDraw
 import random, struct, base64, sys, hashlib, json
 root=Path(sys.argv[1]);root.mkdir(parents=True,exist_ok=True)
 random.seed(120)
-im=Image.new("RGBA",(32*18,32));d=ImageDraw.Draw(im)
+im=Image.new("RGBA",(32*22,32));d=ImageDraw.Draw(im)
 colors=["#575e5e","#655144","#72776b","#343f44","#737e79","#876c51","#536d71","#777f7c","#a2a09b","#4b5658","#3d494d","#888d82"]
 for i,c in enumerate(colors):
  x=i*32;d.rectangle((x,0,x+31,31),fill=c)
@@ -40,10 +40,19 @@ with Image.open(furniture) as art:
   tile=im.crop((0,0,32,32))
   tile.alpha_composite(original)
   im.paste(tile,((12+j)*32,0))
+# Four noncolliding floor details: aggregate, scuffed tile, timber, worn yard.
+for k,src in enumerate((0,0,1,2),18):
+ tile=im.crop((src*32,0,(src+1)*32,32));pix=ImageDraw.Draw(tile)
+ for j in range(18):
+  xx=random.randrange(2,30);yy=random.randrange(2,30)
+  pix.point((xx,yy),fill=("#69716e" if src==0 else "#7a6751" if src==1 else "#828578"))
+ if k==19:
+  pix.line((5,20,15,22,22,19),fill="#485152")
+ im.paste(tile,(k*32,0))
 # opaque RGB texture
 im.convert("RGB").save(root/"institution.png")
 props=''.join(f'<tile id="{i}"><properties><property name="collision" type="bool" value="true"/></properties></tile>' for i in range(3,18))
-(root/"institution.tsx").write_text(f'<tileset version="1.9" tiledversion="1.9.2" name="institution" tilewidth="32" tileheight="32" tilecount="18" columns="18"><image source="institution.png" width="576" height="32"/>{props}</tileset>')
+(root/"institution.tsx").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<tileset version="1.9" tiledversion="1.9.2" name="institution" tilewidth="32" tileheight="32" tilecount="22" columns="22"><image source="institution.png" width="704" height="32"/>{props}</tileset>')
 rooms=["intake","court","cell","block","mess","yard","laundry","commissary"]
 geometry={}
 for room in rooms:
@@ -70,7 +79,12 @@ for room in rooms:
   fill(3,10,4,2,8);fill(18,10,4,2,8)
  elif room=="commissary":fill(5,4,15,2,12);fill(4,10,3,2,8);fill(21,7,1,1,16)
  else:fill(5,4,6,2,8);fill(18,4,3,2,17);fill(6,6,1,1,18);fill(8,6,1,1,18);fill(19,8,1,1,16)
- geometry[room]=[[x*32,y*32,32,32] for y,row in enumerate(a) for x,v in enumerate(row) if v>=4]
+ # Vary floor pixels without changing collision; preserve the shared pixel grid.
+ for yy,row in enumerate(a):
+  for xx,v in enumerate(row):
+   if v==floor and (xx*7+yy*11+xx*yy)%13<4:
+    row[xx]=21 if floor==2 else 22 if floor==3 else 19+(xx+yy)%2
+ geometry[room]=[[x*32,y*32,32,32] for y,row in enumerate(a) for x,v in enumerate(row) if 4<=v<=18]
  data=base64.b64encode(struct.pack("<"+"I"*500,*[n for row in a for n in row])).decode()
  (root/(room+".tmx")).write_text(f'<?xml version="1.0" encoding="UTF-8"?><map version="1.9" tiledversion="1.9.2" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextlayerid="2" nextobjectid="1"><tileset firstgid="1" source="institution.tsx"/><layer id="1" name="Ground" width="25" height="20"><data encoding="base64">{data}</data></layer></map>')
 
