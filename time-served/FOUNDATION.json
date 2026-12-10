@@ -1,0 +1,10 @@
+{
+  "project": "TIME SERVED",
+  "foundation": "rpg-foundation",
+  "foundationRelease": "0.1.0-dev",
+  "foundationCommit": "5253aa3ad38ffb62b9295ba23e1fdafed7e0b3b1",
+  "appearanceAdapterSource": "902c1888ceb30b89ce7192e9362eb9bb900b917a",
+  "inheritance": "Independent source snapshot with selective reuse of verified 0a-Rpg character compositor; parent files untouched",
+  "saveNamespace": "euclidi-time-served-v1",
+  "releaseBase": "/euclidi-games/time-served/"
+}

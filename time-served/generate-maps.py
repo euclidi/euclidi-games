@@ -1,0 +1,63 @@
+from pathlib import Path
+from PIL import Image, ImageDraw
+import random, struct, base64, sys
+root=Path(sys.argv[1]);root.mkdir(parents=True,exist_ok=True)
+random.seed(120)
+im=Image.new("RGBA",(32*12,32));d=ImageDraw.Draw(im)
+colors=["#575e5e","#655144","#72776b","#343f44","#737e79","#876c51","#536d71","#777f7c","#a2a09b","#4b5658","#3d494d","#888d82"]
+for i,c in enumerate(colors):
+ x=i*32;d.rectangle((x,0,x+31,31),fill=c)
+ for j in range(28):
+  a=random.randrange(1,31);b=random.randrange(1,31);d.point((x+a,b),fill=(0,0,0,25))
+ d.line((x,31,x+31,31),fill="#343a3b");d.line((x,0,x,31),fill="#434849")
+ if i==1:
+  for y in [7,15,23]:d.line((x,y,x+31,y),fill="#483b34")
+ if i==3:
+  d.rectangle((x,0,x+31,7),fill="#9ba29c");d.rectangle((x,26,x+31,31),fill="#232b2e")
+ if i==4:
+  d.rectangle((x+2,2,x+29,29),fill="#303a3c");d.rectangle((x+5,4,x+26,27),fill="#7e9597");d.rectangle((x+6,5,x+25,11),fill="#d7d7c5")
+ if i==5:
+  d.rectangle((x+2,2,x+29,23),fill="#70513c");d.rectangle((x+3,3,x+28,19),fill="#b28b61");d.line((x+3,19,x+28,19),fill="#46362f",width=3)
+ if i==6:
+  d.rectangle((x+3,2,x+28,28),fill="#343f41");d.ellipse((x+7,6,x+24,24),fill="#a6b1ae",outline="#24373e",width=3);d.ellipse((x+11,10,x+20,19),fill="#58717a")
+ if i==7:
+  d.rectangle((x+3,4,x+28,27),fill="#3d494b");d.rectangle((x+5,5,x+26,23),fill="#b8bdb2")
+ if i==8:
+  d.rectangle((x+4,4,x+27,27),fill="#676f6c");d.ellipse((x+8,7,x+23,22),fill="#cbd0c5",outline="#454f51",width=2)
+ if i==9:
+  for a in range(2,32,6):d.rectangle((x+a,0,x+a+1,31),fill="#a1aaa4")
+ if i==10:
+  d.rectangle((x+3,6,x+28,24),fill="#20292e");d.rectangle((x+6,8,x+25,21),fill="#80928c")
+ if i==11:
+  d.rectangle((x+2,2,x+29,30),fill="#aaa99d");d.rectangle((x+5,6,x+26,12),fill="#3e4949");d.rectangle((x+6,16,x+25,26),fill="#555e5e")
+# opaque RGB texture
+im.convert("RGB").save(root/"institution.png")
+props=''.join(f'<tile id="{i}"><properties><property name="collision" type="bool" value="true"/></properties></tile>' for i in range(3,12))
+(root/"institution.tsx").write_text(f'<tileset version="1.9" tiledversion="1.9.2" name="institution" tilewidth="32" tileheight="32" tilecount="12" columns="12"><image source="institution.png" width="384" height="32"/>{props}</tileset>')
+rooms=["intake","court","cell","block","mess","yard","laundry","commissary"]
+for room in rooms:
+ floor=2 if room=="court" else 3 if room=="yard" else 1
+ a=[[floor]*25 for _ in range(20)]
+ def fill(x,y,w,h,t):
+  for yy in range(y,y+h):
+   for xx in range(x,x+w):a[yy][xx]=t
+ fill(0,0,25,3,4);fill(0,3,1,17,4);fill(24,3,1,17,4);fill(1,19,23,1,4)
+ if room=="court":
+  fill(8,4,9,1,6);fill(5,7,4,1,6);fill(16,7,4,1,6)
+  for y in [13,15,17]:fill(3,y,6,1,6);fill(16,y,6,1,6)
+ elif room=="cell":
+  fill(3,4,2,3,5);fill(3,9,2,3,5);fill(19,4,2,1,9);fill(19,6,2,1,8);fill(5,2,5,1,10)
+ elif room=="block":
+  for x in [2,7,13,18]:fill(x,4,4,2,10)
+ elif room=="mess":
+  fill(5,4,15,1,8)
+  for y in [9,14]:fill(3,y,5,1,8);fill(17,y,5,1,8)
+ elif room=="yard":
+  fill(3,3,19,1,10);fill(17,8,4,1,11)
+ elif room=="laundry":
+  for x in [3,7,11,15,19]:fill(x,4,2,2,7)
+  fill(3,10,4,2,8);fill(18,10,4,2,8)
+ elif room=="commissary":fill(5,4,15,2,12);fill(4,10,3,2,8)
+ else:fill(5,4,6,2,8);fill(18,4,3,2,12)
+ data=base64.b64encode(struct.pack("<"+"I"*500,*[n for row in a for n in row])).decode()
+ (root/(room+".tmx")).write_text(f'<?xml version="1.0" encoding="UTF-8"?><map version="1.9" tiledversion="1.9.2" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextlayerid="2" nextobjectid="1"><tileset firstgid="1" source="institution.tsx"/><layer id="1" name="Ground" width="25" height="20"><data encoding="base64">{data}</data></layer></map>')

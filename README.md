@@ -12,6 +12,7 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 
 | Project / release | Status | Documentation |
 |---|---|---|
+| [TIME SERVED](time-served/README.md) | Independent RPGJS development source — publication pending | [Spec](time-served/SPEC.md) · [Roadmap](time-served/ROADMAP.md) · [Status](time-served/STATUS.md) |
 | [FERROVEIN](ferrovein/README.md) | Development v0.2 — implementation, live verification pending | [Spec](ferrovein/SPEC.md) · [Roadmap](ferrovein/ROADMAP.md) · [Status](ferrovein/STATUS.md) |
 | [WRATH](wrath/README.md) | Development 0.1.0 — initial interaction build, verification pending | [Spec](wrath/SPEC.md) · [Roadmap](wrath/ROADMAP.md) · [Status](wrath/STATUS.md) |
 | [Chocolate Overload](chocolate-overload/README.md) | Development v0.3.0 — desktop/mobile smoke passed | [Spec](chocolate-overload/SPEC.md) · [Roadmap](chocolate-overload/ROADMAP.md) · [Status](chocolate-overload/STATUS.md) |
