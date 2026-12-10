@@ -1,2 +1,2 @@
-# Last Transfer
-A first-person, PS1-inspired impossible abandoned NYC subway sandbox. Three.js, original procedural low-poly geometry. Keyboard/mouse, touch and standard gamepad inputs. No real station replicated. Development preview.
+# Last Transfer — development v0.2
+First-person PS1-inspired impossible abandoned NYC subway sandbox. [Direct play route](https://euclidi.github.io/euclidi-games/last-transfer/) (publication unverified). Eight connected spaces, persistent in-session rooms, shadowed local lighting and flashlight, animated critters, portable litter and food. Three.js 0.160.1 loaded from pinned CDN fallback origins. WASD, mouse/arrow look, E use, Q crumple, F throw, R swat, L light; touch and standard gamepad. Serve repository root with a static HTTP server for local development. [Scope](SPEC.md) · [Roadmap](ROADMAP.md) · [Status](STATUS.md). No real station replicated; portal discontinuity is intentional.
