@@ -80,22 +80,27 @@ jobs:
         env:
           TESTED_SOURCE: ${{ github.sha }}
         run: |
-          git fetch origin main
-          git merge --ff-only origin/main
-          git diff --exit-code "$TESTED_SOURCE" HEAD -- time-served .github/workflows/time-served.yml
-          BASE=$(git rev-parse HEAD)
-          python3 time-served/audit-cover.py baseline "$RUNNER_TEMP/covers-before.json"
-          python3 time-served/publish.py "$RUNNER_TEMP/verified-dist" "$RUNNER_TEMP/verified-qa" --source "$TESTED_SOURCE"
-          python3 tools/check_project_docs.py
-          python3 tools/check_catalog_returns.py
-          python3 time-served/audit-cover.py compare "$RUNNER_TEMP/covers-before.json"
-          git add -f time-served/index.html time-served/assets time-served/map time-served/spritesheets time-served/RELEASE.json
-          git add time-served/STATUS.md index.html covers/manifest.json covers/time-served-gameplay.webp
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Publish browser-tested TIME SERVED development build"
-          python3 tools/storage_guard.py "$BASE" HEAD
-          git push origin HEAD:main
+          for attempt in $(seq 1 8); do
+            git fetch origin main
+            git reset --hard origin/main
+            git diff --exit-code "$TESTED_SOURCE" HEAD -- time-served .github/workflows/time-served.yml
+            BASE=$(git rev-parse HEAD)
+            python3 time-served/audit-cover.py baseline "$RUNNER_TEMP/covers-before.json"
+            python3 time-served/publish.py "$RUNNER_TEMP/verified-dist" "$RUNNER_TEMP/verified-qa" --source "$TESTED_SOURCE"
+            python3 tools/check_project_docs.py
+            python3 tools/check_catalog_returns.py
+            python3 time-served/audit-cover.py compare "$RUNNER_TEMP/covers-before.json"
+            git add -A -f -- time-served/index.html time-served/assets time-served/map time-served/spritesheets time-served/RELEASE.json
+            git add -- time-served/STATUS.md index.html covers/manifest.json covers/time-served-gameplay.webp
+            git commit -m "Publish browser-tested TIME SERVED development build"
+            python3 tools/storage_guard.py "$BASE" HEAD
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Publication push rejected; rebuilding release against latest main (attempt $attempt)"
+            sleep 2
+          done
+          exit 1
       - name: Request existing Pages rebuild
         env:
           GH_TOKEN: ${{ github.token }}
