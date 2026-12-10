@@ -12,6 +12,7 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 
 | Project / release | Status | Documentation |
 |---|---|---|
+| [AFTER HOURS — Mall](after-hours-mall/README.md) | v0.1.0 source — runtime and publication verification pending | [Spec](after-hours-mall/SPEC.md) · [Roadmap](after-hours-mall/ROADMAP.md) · [Status](after-hours-mall/STATUS.md) |
 | [LAST TRANSFER](last-transfer/README.md) | Development v0.2 — direct route, catalog cover pending | [Spec](last-transfer/SPEC.md) · [Roadmap](last-transfer/ROADMAP.md) · [Status](last-transfer/STATUS.md) |
 | [TIME SERVED](time-served/README.md) | Independent RPGJS development source — publication pending | [Spec](time-served/SPEC.md) · [Roadmap](time-served/ROADMAP.md) · [Status](time-served/STATUS.md) |
 | [FERROVEIN](ferrovein/README.md) | Development v0.2 — implementation, live verification pending | [Spec](ferrovein/SPEC.md) · [Roadmap](ferrovein/ROADMAP.md) · [Status](ferrovein/STATUS.md) |
