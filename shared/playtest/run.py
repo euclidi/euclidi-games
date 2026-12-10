@@ -21,6 +21,23 @@ def diff(current, reference, out):
     return {"status":"compared","changed_pixel_fraction":ratio,"threshold_per_channel":16}
 
 PROFILES = {
+ "hollowbrook": {"route":"hollowbrook/","ready":"typeof window.hollowbrookState === 'function' && window.hollowbrookState().frames > 3 && window.hollowbrookState().assets === 2","steps":[
+ {"op":"expect","js":"window.hollowbrookState().coins===40 && window.hollowbrookState().finite && window.hollowbrookState().people.length===4"},
+ {"op":"checkpoint","name":"settlement","sample":"window.hollowbrookState()"},
+ {"op":"key","key":"e"},
+ {"op":"expect","js":"window.hollowbrookState().paused && window.hollowbrookState().people[0].rel===5"},
+ {"op":"click","target":"#accept"},
+ {"op":"expect","js":"window.hollowbrookState().quest===1 && !window.hollowbrookState().paused"},
+ {"op":"click","target":"#bag"},
+ {"op":"expect","js":"window.hollowbrookState().paused && document.querySelector('#body').innerText.includes('Apple × 2')"},
+ {"op":"click","target":"#close"},
+ {"op":"key","key":"l"},
+ {"op":"expect","js":"!window.hollowbrookState().lantern"},
+ {"op":"key","key":"l"},
+ {"op":"hold","key":"s","ms":600},
+ {"op":"expect","js":"window.hollowbrookState().steps>0 && window.hollowbrookState().y>310 && window.hollowbrookState().finite"},
+ {"op":"checkpoint","name":"movement","sample":"window.hollowbrookState()"}
+ ]},
  "after-hours-mall": {"route":"after-hours-mall/","ready":"window.afterHoursMallState?.().ready && !document.querySelector('#wake').disabled","steps":[
   {"op":"click","target":"#wake"},
   {"op":"expect","js":"window.afterHoursMallState().playing && window.afterHoursMallState().rooms===8 && window.afterHoursMallState().assets===10 && window.afterHoursMallState().version==='0.3.0' && window.afterHoursMallState().foleySamples===2 && window.afterHoursMallState().fixtureTextures>10 && window.afterHoursMallState().objects>75 && window.afterHoursMallState().finite"},
