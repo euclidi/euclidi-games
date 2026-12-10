@@ -27,3 +27,5 @@ Asset discovery: read private catalog, manifest, rules and README; full 886-entr
 
 Local container DNS could not resolve CDN, preventing local actual Chromium execution. Syntax-only check is not playtest. No screenshot fabricated; catalog listing requires genuine gameplay capture. Older first-person /after-hours/ preserved; independent /after-hours-mall/ chosen to avoid overwrite.
 Browser evidence: desktop and mobile-emulated AFTER HOURS Mall input profiles passed at 3b97a35c763eef3c29d7a3e8814c38fd5f252300 (GitHub Actions run 48446572242). Real carrying checkpoint captured for catalog. Physical controller, full interaction coverage and performance remain unverified. Global cover audit existing unrelated failures: 13; mall cover passed strict check.
+
+Browser evidence: desktop and mobile-emulated AFTER HOURS Mall input profiles passed at 8293ed57b3cb2b4313903b113045f9ddae3cc303 (GitHub Actions run 48461133026). Real carrying checkpoint captured for catalog. Physical controller, full interaction coverage and physical-device performance remain unverified. Global cover audit existing unrelated failures: 13; mall cover passed strict check.
