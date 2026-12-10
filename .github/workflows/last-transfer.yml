@@ -1,0 +1,95 @@
+name: Last Transfer development and publication
+on:
+  push:
+    branches: [main]
+    paths: ['last-transfer/**','.github/workflows/last-transfer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: last-transfer-publication
+  cancel-in-progress: true
+jobs:
+  playtest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0 Pillow==11.3.0 && python -m playwright install --with-deps chromium
+      - run: python shared/playtest/run.py --project last-transfer --out last-transfer-qa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: last-transfer-qa
+          path: last-transfer-qa/
+          retention-days: 14
+  deploy-direct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Request Pages build and verify direct route
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          for i in $(seq 1 35); do
+            if curl -fsSL --max-time 12 "https://euclidi.github.io/euclidi-games/last-transfer/?check=$GITHUB_SHA-$i" -o /tmp/live.html && cmp -s last-transfer/index.html /tmp/live.html; then
+              echo 'Verified exact Last Transfer source at the live URL'; exit 0
+            fi
+            sleep 5
+          done
+          exit 1
+  publish:
+    needs: [playtest, deploy-direct]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: last-transfer-qa
+          path: last-transfer-qa
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.3.0
+      - name: Register authentic gameplay cover and catalog card
+        env:
+          TESTED_SOURCE: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          git diff --exit-code "$TESTED_SOURCE" HEAD -- last-transfer/index.html last-transfer/publish.py shared/playtest/run.py .github/workflows/last-transfer.yml
+          python last-transfer/publish.py
+          python tools/check_catalog_returns.py
+          git add index.html covers/manifest.json covers/last-transfer-gameplay.webp last-transfer/STATUS.md
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Publish Last Transfer with authentic gameplay capture"
+            git push origin HEAD:main
+          fi
+      - name: Verify catalog and route
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          for i in $(seq 1 35); do
+            if curl -fsSL --max-time 12 "https://euclidi.github.io/euclidi-games/?check=$GITHUB_SHA-$i" -o /tmp/catalog.html && grep -q 'data-name="last-transfer"' /tmp/catalog.html && curl -fsSL --max-time 12 "https://euclidi.github.io/euclidi-games/last-transfer/?check=$GITHUB_SHA-$i" -o /tmp/live.html && cmp -s last-transfer/index.html /tmp/live.html; then
+              echo 'Verified catalog listing and exact live source'; exit 0
+            fi
+            sleep 5
+          done
+          exit 1
