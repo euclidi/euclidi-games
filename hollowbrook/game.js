@@ -6,7 +6,7 @@ let rng=1234567;const rnd=()=>((rng=Math.imul(1664525,rng)+1013904223>>>0)/42949
 const fill=(ctx,x,y,w,h,col)=>{ctx.fillStyle=col;ctx.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h))};
 const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h});
 const ground=canvas(W,H),gr=ground.getContext('2d'),shade=canvas(VW,VH),sg=shade.getContext('2d'),lit=canvas(VW,VH),lg=lit.getContext('2d');
-const images=['hero','female'].map(n=>{let i=new Image();i.src='../0a-rpg/spritesheets/'+n+'.png';return i});
+const images=['hero','female'].map(n=>{let i=new Image();i.src='spritesheets/'+n+'.png';return i});
 const houses=[{x:230,y:115,w:166,h:132,name:'THE TAVERN',color:'#794d42',door:{x:313,y:254}},{x:467,y:115,w:145,h:110,name:'MARKET',color:'#526b60',door:{x:539,y:232}},{x:786,y:119,w:157,h:116,name:'WORKSHOP',color:'#625c57',door:{x:864,y:242}},{x:850,y:523,w:145,h:111,name:'YOUR COTTAGE',color:'#7b6047',door:{x:922,y:642}},{x:190,y:550,w:110,h:97,name:'HERBALIST',color:'#6c7354',door:{x:245,y:654}}];
 const pond={x:192,y:410,rx:110,ry:72},roads=[{x:0,y:278,w:1280,h:67},{x:660,y:0,w:64,h:896},{x:690,y:611,w:170,h:62},{x:280,y:614,w:393,h:55},{x:287,y:230,w:52,h:51},{x:513,y:222,w:52,h:58},{x:836,y:228,w:52,h:55}];
 const trees=[],stones=[],herbs=[],props=[],drops=[],particles=[],ripples=[];

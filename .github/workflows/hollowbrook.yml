@@ -1,0 +1,95 @@
+name: Hollowbrook development and publication
+on:
+  push:
+    branches: [main]
+    paths: ['hollowbrook/**','.github/workflows/hollowbrook.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: hollowbrook-publication
+  cancel-in-progress: true
+jobs:
+  playtest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --check hollowbrook/game.js
+      - run: python3 tools/check_project_docs.py && python3 tools/check_catalog_returns.py
+      - run: pip install playwright==1.56.0 Pillow==11.3.0 && python -m playwright install --with-deps chromium
+      - run: python shared/playtest/run.py --project hollowbrook --out hollowbrook-qa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hollowbrook-qa
+          path: hollowbrook-qa/
+          retention-days: 14
+  publish:
+    needs: playtest
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: hollowbrook-qa
+          path: hollowbrook-qa
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.3.0
+      - name: Publish tested source and actual gameplay capture
+        env:
+          TESTED_SOURCE: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          git diff --exit-code "$TESTED_SOURCE" HEAD -- hollowbrook/ shared/playtest/run.py .github/workflows/hollowbrook.yml
+          python hollowbrook/publish.py
+          python tools/check_catalog_returns.py
+          python tools/check_project_docs.py
+          git add index.html covers/manifest.json covers/hollowbrook-gameplay.webp hollowbrook/STATUS.md
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "Publish browser-tested Hollowbrook with gameplay cover"
+            python3 tools/storage_guard.py HEAD^ HEAD
+            git push origin HEAD:main
+          fi
+      - name: Request existing Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Verify published route, code revision, and catalog card
+        env:
+          TESTED_SOURCE: ${{ github.sha }}
+        run: |
+          set -eu
+          base=https://euclidi.github.io/euclidi-games
+          expected=$(git show "$TESTED_SOURCE:hollowbrook/game.js" | sha256sum | cut -d' ' -f1)
+          for attempt in $(seq 1 20); do
+            stamp=$(date +%s)
+            if curl --fail --silent --show-error --location "$base/hollowbrook/?verify=$stamp" -o /tmp/hollowbrook-index.html &&
+               grep -q 'game.js' /tmp/hollowbrook-index.html &&
+               curl --fail --silent --show-error --location "$base/hollowbrook/game.js?verify=$stamp" -o /tmp/hollowbrook-game.js &&
+               [ "$(sha256sum /tmp/hollowbrook-game.js | cut -d' ' -f1)" = "$expected" ] &&
+               curl --fail --silent --show-error --location "$base/?verify=$stamp" -o /tmp/hollowbrook-catalog.html &&
+               grep -q 'data-name="hollowbrook"' /tmp/hollowbrook-catalog.html &&
+               curl --fail --silent --show-error --location "$base/covers/hollowbrook-gameplay.webp?verify=$stamp" -o /tmp/hollowbrook-cover.webp; then
+              echo "VERIFIED live Hollowbrook route, exact tested JavaScript bytes, catalog card and cover at $TESTED_SOURCE"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "Live deployment did not match tested source within verification window" >&2
+          exit 1
