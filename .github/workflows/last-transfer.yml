@@ -87,7 +87,22 @@ jobs:
           TESTED_SOURCE: ${{ github.sha }}
           RUN_ID: ${{ github.run_id }}
         run: |
-          git diff --exit-code "$TESTED_SOURCE" HEAD -- last-transfer/index.html last-transfer/publish.py last-transfer/qa_interactions.py shared/playtest/run.py .github/workflows/last-transfer.yml
+          git diff --exit-code "$TESTED_SOURCE" HEAD -- last-transfer/index.html last-transfer/publish.py last-transfer/qa_interactions.py .github/workflows/last-transfer.yml
+          python - <<'PY'
+          import ast, os, subprocess
+          def relevant(ref):
+              source = subprocess.check_output(["git","show",ref+":shared/playtest/run.py"],text=True)
+              tree = ast.parse(source)
+              for node in tree.body:
+                  if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id=="PROFILES" for t in node.targets):
+                      assert isinstance(node.value,ast.Dict)
+                      selected=[(k,v) for k,v in zip(node.value.keys,node.value.values) if isinstance(k,ast.Constant) and k.value=="last-transfer"]
+                      assert len(selected)==1
+                      node.value.keys=[selected[0][0]]
+                      node.value.values=[selected[0][1]]
+              return ast.dump(tree,include_attributes=False)
+          assert relevant(os.environ["TESTED_SOURCE"])==relevant("HEAD"),"Last Transfer profile or runner logic changed since testing"
+          PY
           python last-transfer/publish.py
           python tools/check_catalog_returns.py
           git add index.html covers/manifest.json covers/last-transfer-gameplay.webp last-transfer/STATUS.md
