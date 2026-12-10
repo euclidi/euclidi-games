@@ -12,7 +12,17 @@ cp -a "$HERE/overlay/." "$OUT/"
 cd "$OUT"
 python3 "$HERE/prepare-lpc.py" "$OUT/public/spritesheets/appearance"
 rm -f src/tiled/*.tmx src/tiled/*.tsx src/tiled/*.png
-python3 "$HERE/generate-maps.py" src/tiled
+python3 "$HERE/generate-maps.py" src/tiled "$HERE/art/furniture-atlas.png" src/modules/main/light-geometry.json
+# Adapt upstream regression to every actual project map; preserve root and subpath/theme assertions.
+python3 - <<'PY'
+from pathlib import Path
+p=Path("test/production-preview.test.mjs")
+s=p.read_text()
+s=s.replace("await access(join(outDir, 'map', 'simplemap.tmx'))", "for (const map of ['intake','court','cell','block','mess','yard','laundry','commissary']) await access(join(outDir, 'map', map+'.tmx'))")
+s=s.replace("const mapResponse = await fetch(new URL(`${variant.route}map/simplemap.tmx`, origin))", "for (const map of ['intake','court','cell','block','mess','yard','laundry','commissary']) { const mapResponse = await fetch(new URL(`${variant.route}map/${map}.tmx`, origin))").replace("assert.match(await mapResponse.text(), /<map\\b/)", "assert.match(await mapResponse.text(), /<map\\b/) }")
+assert "simplemap.tmx" not in s
+p.write_text(s)
+PY
 python3 - <<'PY'
 from pathlib import Path
 p=Path('index.html')

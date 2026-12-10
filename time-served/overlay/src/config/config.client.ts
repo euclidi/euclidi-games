@@ -20,7 +20,7 @@ export default { providers: [
         button.onclick=()=>{button.blur();engine.processAction({action});};panel.append(button);
       };
       const identity=document.createElement("span");identity.textContent="TIME SERVED";identity.style.cssText="align-self:center;font:12px system-ui;color:#eee;background:#202020;padding:8px";panel.append(identity);
-      add("foundation-menu","Menu","escape");
+      add("foundation-menu","Menu","escape");const credits=document.createElement("a");credits.href="https://stcrbcn.itch.io/furniture-office-set";credits.target="_blank";credits.rel="noopener";credits.textContent="Furniture: Antea";credits.style.cssText="font:10px system-ui;color:#ddd;background:#202020;padding:4px;align-self:center";panel.append(credits);
       add("foundation-interact","Interact","action");
       document.getElementById(panel.id)?.remove();document.body.append(panel);
       installCreator(engine,panel); installPrisonHUD(panel); if(!localStorage.getItem("euclidi-time-served-state-v1")){const wait=setInterval(()=>{if(document.documentElement.dataset.prisonReady==="true"){clearInterval(wait);document.getElementById("appearance-open")?.click();}},150); }

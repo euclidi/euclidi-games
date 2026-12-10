@@ -101,6 +101,8 @@ def load_part(item):
     atlas.save(OUT/(id+".png"),optimize=True)
     print(id,len(sources),"animation strips",flush=True)
     return id,result
+# Human-only prison creator: do not fetch or distribute unused fantasy layers.
+parts={k:v for k,v in parts.items() if not (k.startswith(("sword","cape","armor")) or k in ("shield","head-goblin","ears"))}
 manifest={}; failures=[]
 with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
     jobs={pool.submit(load_part,item):item[0] for item in parts.items()}
