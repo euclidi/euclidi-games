@@ -1,0 +1,5 @@
+# Approved specification — 2026-12-09
+
+Owner approved true overhead 2D PixiJS 8 and Rapier2D with selective sprite stacking. Start in clothing store; modular outfits and independent aim/body/legs, adaptive arm grips, mouse/keyboard/twin-stick gamepad/touch. Eight stores: clothing, arcade, aquarium, sporting goods, dollar, firearms, food court, maintenance. Central overgrown brutalist atrium, service spaces, grounded atmosphere, no forced tutorial or enemies. Systemic mass, collision, carrying, containers, throwing, crafting, water, destruction, responsive audio, power and valves. Advanced lighting: occlusion, material response, normal maps, reflections, glow, exposure and atmospheric shafts. Low overhead via fixed physics step, sleeping bodies, culled rendering and staggered audio/light update. Asset-first, verified source art, real browser QA and screenshots; publish in Euclidi Games with verified cover and direct route.
+
+Initial implementation is a single floor with eight stores and simplified surface/lighting simulations; full depth and final art remain required. Do not confuse original first-person AFTER HOURS route with this approved project.
