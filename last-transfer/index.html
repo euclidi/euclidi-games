@@ -23,7 +23,7 @@ function object(type,x,z,y=.11){let g=new T.Group();g.position.set(x,y,z);root.a
 // Rat and VampireBat meshes: David OReilly, Everything Library 01 - ANIMALS, CC BY 4.0.
 // Extracted from the supplied FBX, vertex-cluster simplified, quantized, rematerialized; procedural animation.
 const critterMeshes={rat:['5+Yj8ecJ7ukO7+cb7Och8eZA8e8I8OsS8PIZ7fcP7voY7/Yj8f408QAI7gAP8AAi8QA58Qsi8RQ78BU8++nq++r08+cJ8+kQ9OsU8eYe9eg59ec++O8E+OwR+u4X9vIj+vQx9u849u88+vz/8vYH8vg3+Po/9AQG8wgO8ggy9QU/+AVI+QZS+wda+AwG+BIO8w4X9BIh+BAw9Q059g4/9w5M+Q5S+wla+xYX+hUh9Rg69xU++RNQAOecBOemBeewBei6BOjEAujOAOjX/unh/ujq/ujzAOn8AOkF/Ovq/uzz/+76AOsJAOwOAO0XAO8jAPMyAPQ7APk/AAL9AAFJAAJSAAVeAAdkAA4GABI4AA1dAApkABUOABcXABchABMvABM3ABVDABRQBuewBui6BujEDecJDekQDOsUD+YeC+g5C+c+CO8ECOwRBu4XCvIjBvQxCu84Cu88Bvz/DvYHDvg3CPo/DAQGDQgODggyCwU/CAVIBwZSBQdaCAwGCBIODQ4XDBIhCBAwCw05Cg4/CQ5MBw5SBQlaBRYXBhUhCxg6CRU+BxNQD+gJEukOEecbFOchD+ZAD+8IEOsSEPIZE/cPEvoYEfYjD/40DwAIEgAPEAAiDwA5DwsiDxQ7EBU8GeYj','amtxa3JxjWZnjWeSZ5RoZ5OWZ5aUk46Vk5WWjo2SjpKVZo9nZ4+Qk2eQjpOQZo2PjpCPjY6PkI9pkmdskmx0Z21sZ2htaJRtlpWalZmalZJ0lXSZglmDUHBSUFJRmHmDmIOcgnmdgp2BmHWXmJebcXBvX4KJX4lefndzfnNTmXRsbExIXYhcgHh/hINZhFlhjGJafH1WhlqHWoaMh1pWVn2Hh318h3yGVlV8hoSLhouMhYSGfHuFfIWGhXt2hXZ6VVR7VXt8e1RSe1J2i2Fii2KMYGFZd3iad5qZmniAmoCWf3h3f3d+TG1NTE1ITW1uTW5ObUxsWFx/WH9+f1yIf4iAU1h+bEhHS3NsS2xHbHN3bHeZU3NLiImBiIGAgYmCXomIXohdbm9Pbk9OT29wT3BQb25tlJdvlG9tb5d1b3Vxm5eUm5SWgJ2bgJuWm515m3mYgZ2Ag3mCnIOEnIR6dnWcdpx6nHWYUVJ2YFmCYIJfWltXWldWcXV2cnF2cXZScVJwnoqfhIV6hGGKYYuKhIqDg4qei4Sfi5+KhIOehJ6fGiEbGyEiAQYXARcWFxgIFwgKFwoHBwoJBwkCAgkGAgYBFhcDFwQDBwQXAgQHFgMBAgMEAQMCBBkDBiQcBhwXFxwdFx0YGB0ICg4JCQ4NCQ0kCSQGMjNZUFIgDBAzDDMpMjERMhEpDA8LDAslIR8gX145XzkyLlMjLiMnDRwkHEhMXVw4MC8oNGFZNFkzPFpiLFYtNjdaWjw2N1ZaVjctNzYsNywtVixVNjw7Njs0NTY0LDY1LDUrNSomNSYrVSwrVStUKyZSK1JUOzxiO2JhJw0OJw4oDgowDjAoLy4nLycoTE0dTU4eTR4dHRxMWC4vWC9cLzA4LzhcUy5YHEdIS0ccSxwjHA0nHCcjU0sjODAxODE5MTI5Xl04Xjg5Hk5PHk8fT1AgTyAfHx0eCB0fCB8LHyElHyULDwoIDwgLMAoPMA8RDwwpDykRMTARMzIpECo0EDQzJioQJhAlEAwlUVImYF8yYDJZISYlIiYhIVImISBSEhM6NCo1NDphYTo7NDM6MxI6OzoTOxM0NBMSNBIzS0dGS0ZKSkZFQkFlZUFkQUBkZEBjRxVGRhUURhRFRRREQD9jYz8+R0tKR0oVFUpJFUkUFElESkVJSUVE'],bat:['nP8Lsf/+qP8Guf8YwP/8x/8Rxv8c0P/1z/8P0wAa0wEf2P8M2v8X5P706P8G6f8J+frh+fvn+P75+P4C9/8K+AMV+AcZAPj4APcCAPgJAP3rAP70AAICAAANAAAZAAUFAAUNAAYZB/rhB/vnCP75CP4CCf8KCAMVCAcZHP70GP8GF/8JKP8MJv8XMP/1Mf8PLQAaLQEfQP/8Of8ROv8cR/8YT//+WP8GZP8L','HxwdExQdEx0cGR0UFxgTFxMbExIbEhMcEhwbIB8dGRQTGRMYHR4UHiAdHiEWHhYVFSEeFR4UGxoRAwIABQQBBwgLDQ4TDRMRBQYJCwgJCwkMEw4PEw8UCAcECAQFCQgFBQECBQIDBgUDDQcLDQsODgsMDgwPExwRFB0cFBwTHBoRNTg3MzYyLiwvKSMlKSUqMzA0LC0wLDAvJSYrJSsqLzMyLzIuMDMvMzU3Mzc2NDUzKSosKSwuKistKi0sJSMcJiUcJhwdHCMaJRwdJR0mGSYdFxslFyUYJRskJBscJBwlGRglGSUmHSYeJyYeJx4hISgnGyMaIRUWHighHico']};
-function critter(type,x,z){let g=new T.Group();g.position.set(x,type==='bat'?2.4:.105,z);root.add(g);let [v,i]=critterMeshes[type],geo=new T.BufferGeometry(),size=type==='rat'?.68:.83;let points=Array.from(atob(v),c=>{let n=c.charCodeAt(0);return (n>127?n-256:n)*size/200});geo.setAttribute('position',new T.Float32BufferAttribute(points,3));geo.setIndex(Array.from(atob(i),c=>c.charCodeAt(0)));geo.computeVertexNormals();let body=mesh(geo,mat(type==='rat'?0x67574a:0x443b39),0,0,0,g);body.material.side=T.DoubleSide;animals.push({g,type,body,base:points,angle:rand(0,6),sleep:0,fed:false})}
+function critter(type,x,z){let g=new T.Group();g.position.set(x,type==='bat'?2.4:.105,z);root.add(g);let [v,i]=critterMeshes[type],geo=new T.BufferGeometry(),size=type==='rat'?.68:.83;let points=Array.from(atob(v),c=>{let n=c.charCodeAt(0);return (n>127?n-256:n)*size/200});geo.setAttribute('position',new T.Float32BufferAttribute(points,3));geo.setIndex(Array.from(atob(i),c=>c.charCodeAt(0)));geo.computeVertexNormals();let body=mesh(geo,mat(type==='rat'?0x67574a:0x443b39),0,0,0,g);body.material.side=T.DoubleSide;let angle=rand(0,6);const a={g,type,body,base:points,angle,sleep:0,fed:false,heading:angle,speed:0,phase:rand(0,1),state:'walk',next:time+rand(2,5),goal:null,food:null,carryUntil:0,pose:{crouch:0,groom:0,run:0,chew:0},lastMove:0,forwardDot:1,footContact:4,visited:new Set(['walk'])};if(type==='rat'){g.position.y=-Math.min(...points.filter((_,i)=>i%3===1));g.rotation.y=angle;a.ground=g.position.y;let shadow=contact(x,z,.28,.55);a.shadow=shadow;shadow.castShadow=false}animals.push(a)}
 const names={platform:'TRACK 2 · DOWNTOWN',concourse:'MEZZANINE · 42 ST',cafe:'CLOSED · PIZZA & COFFEE',bath:'RESTROOMS · OUT OF ORDER',custodian:'EMPLOYEES ONLY',tunnel:'SERVICE TUNNEL · NO EXIT',stairs:'STAIRWELL · STREET LEVEL',lower:'TRACK 2 · LOWER LEVEL'};
 const links={platform:['concourse','tunnel','stairs'],concourse:['cafe','bath','lower'],cafe:['platform','custodian','bath'],bath:['custodian','concourse','tunnel'],custodian:['lower','cafe','stairs'],tunnel:['stairs','platform','custodian'],stairs:['lower','bath','platform'],lower:['concourse','tunnel','stairs']};const labels={platform:'2  DOWNTOWN',concourse:'MEZZANINE',cafe:'PIZZA / CAFE',bath:'RESTROOM',custodian:'STAFF ONLY',tunnel:'SERVICE',stairs:'EXIT ↑',lower:'UPSTAIRS ↑'};
 function roomBuild(name,from){if(root.children.length){cache.set(room,{children:[...root.children],solids,objects:objects.filter(o=>o!==held),portals,animals,lights,roomData});root.clear()}if(cache.has(name)){const c=cache.get(name);root.add(...c.children);({solids,objects,portals,animals,lights,roomData}=c);if(held)objects.push(held);room=name;visit++;stats.rooms.add(name);$('place').textContent=names[name];player.set(0,1.64,roomData.d/2-3);yaw=0;pitch=0;camera.position.copy(player);notify('The station rearranges itself.');return}solids=[];objects=[];portals=[];animals=[];lights=[];room=name;visit++;stats.rooms.add(name);$('place').textContent=names[name];scene.background=new T.Color(0x080e0d);scene.fog=new T.FogExp2(0x080e0d,.047);let w=name==='platform'||name==='lower'?16:name==='tunnel'?9:12,d=name==='platform'||name==='lower'?28:18;roomData={w,d};surface(w,.18,d,0,-.09,0,'floor',w/2,d/2);surface(w,.18,d,0,3.45,0,'ceiling',w/3,d/3);for(let side of [-1,1]){surface(.22,3.4,d,side*w/2,1.7,0,'tile',d/2,2);surface(w,3.4,.22,0,1.7,side*d/2,'tile',w/2,2);box(.25,.16,d,side*w/2-.02*side,.15,0,palette.green);box(w,.16,.25,0,2.55,side*d/2-.02*side,palette.green)}let dd=links[name];let ll=dd.map(k=>labels[k]);if(name==='stairs')ll[0]='STREET ↑';if(name==='bath')ll[0]='RESTROOM';door(0,-d/2+.17,0,ll[0],dd[0],name==='stairs'||name==='platform');door(-w/2+.17,-d*.19,Math.PI/2,ll[1],dd[1]);door(w/2-.17,d*.19,-Math.PI/2,ll[2],dd[2],dd[2]==='stairs'||dd[2]==='lower');for(let z=-d/2+3;z<d/2;z+=5.2){light(0,z,name==='cafe'?0xffce8a:name==='tunnel'?0xb6e4df:0xd3e5ca,name==='tunnel'?21:32);for(let x of [-w/2+.18,w/2-.18]){let pipe=cylinder(.065,3,x,1.6,z,palette.rust,6);box(.15,.16,.45,x,2.9,z,palette.steel)}}
@@ -39,18 +39,131 @@ function aimPoint(a){let p=a.g?a.g.position.clone():V(a.x,1.4,a.z);if(a.type==='
 function grab(o){held=o;root.remove(o.g);camera.add(o.g);o.g.position.set(.36,-.35,-.65);o.g.rotation.set(.15,0,-.1);o.moving=false;notify('Picked up '+o.type+'.')}
 function release(speed){if(!held)return;if(speed) throws++;let o=held;held=null;let p=o.g.getWorldPosition(V(0,0,0));camera.remove(o.g);root.add(o.g);o.g.position.copy(p);o.v.copy(V(0,0,-1).applyQuaternion(camera.quaternion).multiplyScalar(speed));o.v.y+=speed?1.5:0;o.moving=true;o.offered=o.type==='pizza'}
 function removeObj(o){if(held===o){camera.remove(o.g);held=null}else root.remove(o.g);objects=objects.filter(x=>x!==o)}
-function use(){let a=target();if(a?.dest){roomBuild(a.dest,room);return}if(held&&a?.type==='bin'){stats.binned++;removeObj(held);notify('Into the bin.');return}if(held?.type==='pizza'&&a?.type==='rat'){a.fed=true;a.sleep=0;stats.fed++;removeObj(held);notify('The rat takes the slice.');return}if(a?.type==='switch'){for(let l of lights)l.l.visible=!l.l.visible;breakers++;notify('Breaker toggled.');return}if(!held&&a&&['pizza','paper','can'].includes(a.type)){grab(a);return}if(held){release(0);return}if(a?.type==='rat')notify('It sniffs at your shoe.');else if(a?.type==='bin')notify('An old subway trash can.')}
+function use(){let a=target();if(a?.dest){roomBuild(a.dest,room);return}if(held&&a?.type==='bin'){stats.binned++;removeObj(held);notify('Into the bin.');return}if(held?.type==='pizza'&&a?.type==='rat'){if(a.food){notify('It already has a slice.');return}ratTake(a,held);notify('The rat grips the slice and looks for cover.');return}if(a?.type==='switch'){for(let l of lights)l.l.visible=!l.l.visible;breakers++;notify('Breaker toggled.');return}if(!held&&a&&['pizza','paper','can'].includes(a.type)){grab(a);return}if(held){release(0);return}if(a?.type==='rat')notify('It sniffs at your shoe.');else if(a?.type==='bin')notify('An old subway trash can.')}
 function crumple(){if(held?.type==='paper'&&!held.crumpled){let g=held.g;while(g.children.length)g.remove(g.children[0]);mesh(new T.IcosahedronGeometry(.105,1),palette.paper,0,0,0,g);held.crumpled=true;crumples++;notify('Paper crumpled.')}else notify('Pick up a piece of paper first.')}
 function swat(){let a=target();if(a?.sleep!==undefined){a.sleep=time+5;stuns++;a.g.rotation.z=Math.PI/2;notify(a.type+' stunned.')}else notify('You swat at the air.')}
 $('use').onclick=use;$('alt').onclick=crumple;$('throw').onclick=()=>release(7);$('hit').onclick=swat;let audio;function sound(){if(audio)return;try{audio=new(window.AudioContext||window.webkitAudioContext)();const n=audio.createBuffer(1,audio.sampleRate*3,audio.sampleRate),arr=n.getChannelData(0);let q=0;for(let i=0;i<arr.length;i++){q=.97*q+.03*(Math.random()*2-1);arr[i]=q}const s=audio.createBufferSource(),g=audio.createGain(),f=audio.createBiquadFilter();s.buffer=n;s.loop=true;f.type='lowpass';f.frequency.value=320;g.gain.value=.23;s.connect(f).connect(g).connect(audio.destination);s.start();let hum=audio.createOscillator(),h=audio.createGain();hum.frequency.value=60;h.gain.value=.016;hum.connect(h).connect(audio.destination);hum.start()}catch(e){}}
 function foot(){if(!audio)return;let o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.setValueAtTime(85,audio.currentTime);o.frequency.exponentialRampToValueAtTime(38,audio.currentTime+.09);g.gain.setValueAtTime(.04,audio.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.12);o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.13)}
 $('start').onclick=()=>{started=true;$('intro').hidden=true;sound();yaw=0;pitch=0;camera.rotation.set(0,0,0,'YXZ');renderer.domElement.tabIndex=0;renderer.domElement.focus({preventScroll:true})};addEventListener('keydown',e=>{if(!started)return;let k=e.key.toLowerCase();keys[k]=true;if(e.repeat)return;if(k==='e')use();if(k==='q')crumple();if(k==='f')release(7);if(k==='r')swat();if(k==='l')lamp()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);addEventListener('blur',()=>{keys={};joy=[0,0]});renderer.domElement.addEventListener('click',()=>{if(started&&matchMedia('(pointer:fine)').matches&&!document.pointerLockElement){try{let p=renderer.domElement.requestPointerLock?.();p?.catch?.(()=>{})}catch(e){}}});function look(dx,dy){yaw-=dx*.003;pitch=T.MathUtils.clamp(pitch-dy*.003,-1.35,1.35)}document.addEventListener('mousemove',e=>{if(document.pointerLockElement===renderer.domElement)look(e.movementX,e.movementY)});let drag=null;renderer.domElement.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||!document.pointerLockElement){drag={id:e.pointerId,x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture(e.pointerId)}});renderer.domElement.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){look((e.clientX-drag.x)*1.6,(e.clientY-drag.y)*1.6);drag.x=e.clientX;drag.y=e.clientY}});renderer.domElement.addEventListener('pointerup',()=>drag=null);renderer.domElement.addEventListener('pointercancel',()=>drag=null);let stick=$('stick');function stickMove(e){let b=stick.getBoundingClientRect(),x=(e.clientX-b.left-b.width/2)/35,y=(e.clientY-b.top-b.height/2)/35,m=Math.max(1,Math.hypot(x,y));joy=[x/m,y/m];$('knob').style.transform='translate('+joy[0]*32+'px,'+joy[1]*32+'px)'}stick.onpointerdown=e=>{stick.setPointerCapture(e.pointerId);stickMove(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))stickMove(e)};stick.onpointerup=stick.onpointercancel=()=>{joy=[0,0];$('knob').style.transform=''};
+
+// Rat mesh calibration: +Z nose, -Z tail, low Y paws. Local dimensions in meters.
+// Stance travels opposite the body's displacement; swing recovers with a smooth arc.
+// Separate weighted deformation regions keep planted paws from following belly bounce.
+const ratClamp=(n,l=0,r=1)=>Math.max(l,Math.min(r,n)),ratSmooth=(a,b,n)=>{let q=ratClamp((n-a)/(b-a));return q*q*(3-2*q)},ratWrap=x=>Math.atan2(Math.sin(x),Math.cos(x));
+function ratState(a,s,d=0){if(a.state!==s){a.state=s;a.visited.add(s)}a.next=time+d}
+function ratTake(a,o){
+  if(a.food||!o)return;
+  if(o===held){camera.remove(o.g);held=null}else root.remove(o.g);
+  objects=objects.filter(q=>q!==o);a.g.add(o.g);a.food=o.g;o.g.scale.setScalar(.78);o.g.rotation.set(.18,0,0);
+  a.fed=true;a.sleep=0;stats.fed++;a.goal=ratShelter(a);a.carryUntil=time+rand(8,13);ratState(a,'carry',2);
+}
+function ratShelter(a){
+  const p=a.g.position,w=roomData.w/2-.47,d=roomData.d/2-.47;let candidates=[];
+  for(let s of solids){for(let side of [-1,1]){candidates.push([s.x+side*(s.w/2+.36),s.z],[s.x,s.z+side*(s.d/2+.36)])}}
+  for(let k=0;k<5;k++){let x=ratClamp(p.x+rand(-3,3),-w,w),z=ratClamp(p.z+rand(-3,3),-d,d);candidates.push([-w,z],[w,z],[x,-d],[x,d])}
+  let best=null,score=1e9;for(let q of candidates){if(!valid(q[0],q[1]))continue;let dist=Math.hypot(q[0]-p.x,q[1]-p.z);if(dist<.35||dist>7)continue;let away=Math.hypot(q[0]-player.x,q[1]-player.z);let n=dist-away*.4+rand(0,.35);if(n<score){best=q;score=n}}return best;
+}
+function ratGait(phase,stance,stride,lift){
+ let p=((phase%1)+1)%1;
+ if(p<stance)return {z:stride*(.5-p/stance),y:0,down:true};
+ let t=(p-stance)/(1-stance),s=t*t*(3-2*t);
+ return {z:stride*(-.5+s),y:Math.sin(Math.PI*t)*lift,down:false}
+}
+function ratPose(a,dt){
+ const moving=a.speed>.025,run=a.pose.run,crouch=a.pose.crouch,groom=a.pose.groom,chew=a.pose.chew;
+ const stride=.095+.065*run-.025*crouch,stance=.72-.16*run+.08*crouch;
+ // distance-driven cycle; when stopped, settle to neutral without sliding on the floor.
+ a.phase=(a.phase+(moving?a.lastMove/(stride/stance):0))%1;
+ let swing=.022+.025*run-.009*crouch, amp=ratSmooth(0,.16,a.speed)*(1-groom);
+ let phases=[0,.5,.5,0];if(run>.4)phases=[0,.16,.57,.73];
+ let feet=phases.map(p=>ratGait(a.phase+p,stance,stride,swing));
+ a.footContact=feet.filter(f=>f.down||amp<.06).length;
+ let pos=a.body.geometry.attributes.position;
+ let breath=Math.sin(time*4+a.g.id)*.003,weight=-.008*crouch+(.006*Math.sin(a.phase*Math.PI*4)-.003)*amp+.005*run*Math.sin(a.phase*Math.PI*2);
+ let roll=Math.sin(a.phase*Math.PI*2)*.009*amp, tailWave=Math.sin(time*(moving?8:3)+a.g.id);
+ let nose=V(0,0,0),noseN=0;
+ for(let i=0;i<pos.count;i++){
+  let x=a.base[3*i],y=a.base[3*i+1],z=a.base[3*i+2],side=x<0?-1:1;
+  let foot=(1-ratSmooth(-.075,-.025,y))*ratSmooth(.018,.04,Math.abs(x))*ratSmooth(-.003,.026,z);
+  let front=ratSmooth(.105,.17,z),head=ratSmooth(.16,.285,z),tail=1-ratSmooth(-.10,.025,z);
+  let rearIdx=side<0?0:1,frontIdx=side<0?2:3,fr=feet[frontIdx],rr=feet[rearIdx];
+  let fz=(rr.z*(1-front)+fr.z*front)*amp,fy=(rr.y*(1-front)+fr.y*front)*amp;
+  let belly=(1-foot)*(1-tail)*(1-head*.5);
+  // Low hanging abdomen compresses during crouch and follows the center of mass.
+  let nx=x*(1+.065*crouch*belly+.025*breath/.003*belly),ny=y+weight*belly+breath*belly+roll*side*belly+fy*foot,nz=z+fz*foot;
+  ny-=head*(.018*crouch+.020*groom);nz+=head*.009*chew*Math.sin(time*15);
+  // Both front paws reach the face in offset strokes, hindquarters stay grounded.
+  let rub=groom*front*foot*(.75+.25*Math.sin(time*11+side*1.4));
+  nx-=side*.025*rub;ny+=.135*rub;nz+=.078*rub;
+  ny+=head*.008*groom*Math.sin(time*11);
+  nx+=tail*.035*tailWave;ny+=tail*.009*Math.sin(time*5+z*10);
+  ny=Math.max(-a.ground,ny);
+  pos.setXYZ(i,nx,ny,nz);
+  if(z>.313){nose.add(V(nx,ny,nz));noseN++}
+ }
+ pos.needsUpdate=true;a.body.geometry.computeVertexNormals();
+ if(a.food&&noseN){nose.multiplyScalar(1/noseN);a.food.position.copy(nose).add(V(0,-.012,.145));a.food.rotation.set(.17+.025*Math.sin(time*15)*chew,0,.05*Math.sin(time*6));}
+}
+function updateRat(a,dt){
+ if(a.sleep>time){a.speed=0;a.lastMove=0;a.g.rotation.z=Math.PI/2;ratState(a,'stunned',0);return}
+ a.g.rotation.z=0;
+ let p=a.g.position,dx=player.x-p.x,dz=player.z-p.z,dist=Math.hypot(dx,dz);
+ let offered=objects.find(o=>o.type==='pizza'&&o.offered&&o!==held&&Math.hypot(o.g.position.x-p.x,o.g.position.z-p.z)<2.5&&o.g.position.y<.5);
+ let wanted=a.heading,speed=0,alert=held?.type!=='pizza'&&dist<1.6&&!a.food;
+ if(a.state==='stunned')ratState(a,'sneak',rand(1,2));
+ if(a.food){
+   if(a.state!=='carry'&&a.state!=='eat')ratState(a,'carry',2);
+   if(a.state==='carry'){
+    if(!a.goal||Math.hypot(a.goal[0]-p.x,a.goal[1]-p.z)<.25||time>a.carryUntil-3){ratState(a,'eat',rand(3,5));a.goal=null}
+    else{wanted=Math.atan2(a.goal[0]-p.x,a.goal[1]-p.z);speed=.88}
+   }
+   if(a.state==='eat'&&time>a.next){a.g.remove(a.food);a.food=null;a.goal=null;ratState(a,'groom',rand(2,3.5))}
+ }else if(offered&&!a.fed){
+   ratState(a,'forage',.5);let q=offered.g.position;wanted=Math.atan2(q.x-p.x,q.z-p.z);speed=.42;
+   if(Math.hypot(q.x-p.x,q.z-p.z)<.38){ratTake(a,offered);notify('A rat picked up the pizza.');speed=0}
+ }else if(held?.type==='pizza'&&dist<2.8&&!a.fed){
+   wanted=Math.atan2(dx,dz);ratState(a,'sniff',1);speed=dist>1.15?.32:0;
+ }else if(alert){
+   if(a.state!=='run'||!a.goal)a.goal=ratShelter(a);
+   ratState(a,'run',rand(1,2));wanted=a.goal?Math.atan2(a.goal[0]-p.x,a.goal[1]-p.z):Math.atan2(-dx,-dz);speed=1.65;
+   if(a.goal&&Math.hypot(a.goal[0]-p.x,a.goal[1]-p.z)<.25){ratState(a,'hide',rand(2,5));speed=0}
+ }else{
+   if(a.state==='run'||a.state==='forage'||a.state==='sniff'){ratState(a,'sneak',rand(1.4,3));a.goal=null}
+   if(time>a.next){
+     let q=Math.random();a.goal=null;
+     if(q<.23)ratState(a,'groom',rand(2,4));
+     else if(q<.38){a.goal=ratShelter(a);ratState(a,'seek-hide',rand(3,6))}
+     else if(q<.58)ratState(a,'sneak',rand(2,4));
+     else ratState(a,'walk',rand(3,6));
+   }
+   if(a.state==='seek-hide'&&a.goal){wanted=Math.atan2(a.goal[0]-p.x,a.goal[1]-p.z);speed=.38;if(Math.hypot(a.goal[0]-p.x,a.goal[1]-p.z)<.26){ratState(a,'hide',rand(2.5,5));speed=0}}
+   else if(a.state==='walk'||a.state==='sneak'){wanted=a.heading+Math.sin(time*.7+a.g.id)*dt*.8;speed=a.state==='walk'?.63:.25}
+ }
+ let turn=ratWrap(wanted-a.heading);a.heading+=ratClamp(turn,-dt*7,dt*7);
+ // Brake for sharp corners instead of skating sideways; the +Z mesh nose matches the actual velocity.
+ let goalSpeed=speed*(.3+.7*Math.max(0,Math.cos(turn)));
+ a.speed+=(goalSpeed-a.speed)*(1-Math.exp(-dt*(goalSpeed>a.speed?6:12)));
+ let step=a.speed*dt,ox=p.x,oz=p.z,nx=ox+Math.sin(a.heading)*step,nz=oz+Math.cos(a.heading)*step;
+ if(valid(nx,nz)){p.x=nx;p.z=nz}else{
+  // Turn in place when a wall or solid blocks a step, never translate backward.
+  let sign=Math.sin(a.g.id+time*.7)>0?1:-1;a.heading+=sign*dt*8;a.speed*=.55;
+  if(a.goal&&a.state!=='carry')a.goal=null;
+ }
+ a.lastMove=Math.hypot(p.x-ox,p.z-oz);a.forwardDot=a.lastMove>1e-6?((p.x-ox)*Math.sin(a.heading)+(p.z-oz)*Math.cos(a.heading))/a.lastMove:1;
+ a.g.rotation.y=a.heading;a.angle=a.heading;
+ p.y=a.ground+floorHeight(p.x,p.z);
+ if(a.shadow){a.shadow.position.x=p.x;a.shadow.position.z=p.z;a.shadow.position.y=floorHeight(p.x,p.z)+.015;}
+ const desired={crouch:['sneak','seek-hide','hide','forage','sniff','eat'].includes(a.state)?1:0,groom:a.state==='groom'?1:0,run:a.state==='run'?1:0,chew:a.state==='eat'?1:0};
+ for(let k in desired)a.pose[k]+=(desired[k]-a.pose[k])*(1-Math.exp(-dt*6));
+ ratPose(a,dt);
+}
+
 function floorHeight(x,z){if(room==='stairs'&&Math.abs(x)<1.45&&z<-2.75)return T.MathUtils.clamp(Math.floor((-z-2.75)/.46)*.12+.13,.13,1.21);return 0}function valid(x,z){let {w,d}=roomData;if(Math.abs(x)>w/2-.35||Math.abs(z)>d/2-.35)return false;return !solids.some(s=>Math.abs(x-s.x)<s.w/2+.27&&Math.abs(z-s.z)<s.d/2+.27)}
 let prev=0,buttons=[],lastPortal=0;function frame(ms){requestAnimationFrame(frame);let dt=Math.min(.05,(ms-prev)/1000||.016);prev=ms;time+=dt;let pad=Array.from(navigator.getGamepads?.()||[]).find(p=>p);let ax=joy[0]+(keys.d?1:0)-(keys.a?1:0),az=joy[1]+(keys.s?1:0)-(keys.w?1:0);if(pad){let dead=v=>Math.abs(v)>.17?v:0;ax+=dead(pad.axes[0]||0);az+=dead(pad.axes[1]||0);if(started)look(dead(pad.axes[2]||0)*dt*900,dead(pad.axes[3]||0)*dt*900);let act=[use,()=>release(7),crumple,swat];for(let i=0;i<4;i++)if(started&&pad.buttons[i]?.pressed&&!buttons[i])act[i]();if(pad.buttons[9]?.pressed&&!started)$('start').click();buttons=pad.buttons.map(b=>b.pressed)}
 if(started){if(keys.arrowleft)yaw+=dt*1.8;if(keys.arrowright)yaw-=dt*1.8;if(keys.arrowup)pitch=Math.min(1.35,pitch+dt*1.25);if(keys.arrowdown)pitch=Math.max(-1.35,pitch-dt*1.25);let n=Math.max(1,Math.hypot(ax,az)),speed=keys.shift?4.5:2.75;let dx=(Math.cos(yaw)*ax+Math.sin(yaw)*az)*speed*dt/n,dz=(-Math.sin(yaw)*ax+Math.cos(yaw)*az)*speed*dt/n;if(valid(player.x+dx,player.z))player.x+=dx;if(valid(player.x,player.z+dz))player.z+=dz;let moving=Math.hypot(ax,az)>.12;if(moving){steps+=dt*speed*2.4;if(Math.floor(steps/Math.PI)!==Math.floor((steps-dt*speed*2.4)/Math.PI))foot()}player.y+=(1.64+floorHeight(player.x,player.z)-player.y)*Math.min(1,dt*13);camera.position.copy(player);camera.position.y+=moving?Math.sin(steps)*.025:0;camera.rotation.set(pitch,yaw,moving?Math.sin(steps*.5)*.008:0,'YXZ');if(time-lastPortal>1){for(let p of portals)if(Math.hypot(player.x-p.x,player.z-p.z)<.9&&moving){lastPortal=time;roomBuild(p.dest,room);break}}}
 for(let o of objects){if(o===held||!o.moving)continue;o.v.y-=9.8*dt;o.g.position.addScaledVector(o.v,dt);o.g.rotation.x+=dt*4;if(o.g.position.y<.11){o.g.position.y=.11;o.v.y=Math.abs(o.v.y)>.7?-o.v.y*.28:0;o.v.x*=.75;o.v.z*=.75;if(o.v.length()<.1)o.moving=false}if(!valid(o.g.position.x,o.g.position.z)){o.g.position.x=T.MathUtils.clamp(o.g.position.x,-roomData.w/2+.5,roomData.w/2-.5);o.g.position.z=T.MathUtils.clamp(o.g.position.z,-roomData.d/2+.5,roomData.d/2-.5);o.v.x*=-.3;o.v.z*=-.3}for(let b of objects){if(b.type==='bin'&&o.g.position.distanceTo(b.g.position.clone().add(V(0,.7,0)))<.48){stats.binned++;removeObj(o);notify('Nice shot.');break}}}
-for(let a of animals){if(a.sleep>time)continue;a.g.rotation.z=0;let dist=a.g.position.distanceTo(player);let food=objects.find(o=>o.type==='pizza'&&o.offered&&o!==held&&o.g.position.distanceTo(a.g.position)<2.1);if(a.type==='rat'&&food&&!a.fed){a.angle=Math.atan2(food.g.position.x-a.g.position.x,food.g.position.z-a.g.position.z);if(food.g.position.distanceTo(a.g.position)<.38){removeObj(food);stats.fed++;a.fed=true;notify('A rat found your pizza.')}}else if(dist<2&&!a.fed&&held?.type!=='pizza')a.angle=Math.atan2(a.g.position.x-player.x,a.g.position.z-player.z);else a.angle+=Math.sin(time*.8+a.g.id)*dt*.6;let speed=a.type==='bat'?1.5:a.fed?.3:held?.type==='pizza'&&dist<3?.15:dist<2?1.2:.55;let x=a.g.position.x+Math.sin(a.angle)*speed*dt,z=a.g.position.z+Math.cos(a.angle)*speed*dt;if(valid(x,z)){a.g.position.x=x;a.g.position.z=z}else a.angle+=2.1;a.g.rotation.y=a.angle+Math.PI;if(a.type==='rat'){a.body.position.y=Math.sin(time*17+a.g.id)*.014;a.body.rotation.z=Math.sin(time*13+a.g.id)*.04;}if(a.type==='bat'){a.g.position.y=2.3+Math.sin(time*2+a.g.id)*.4;let p=a.body.geometry.attributes.position;for(let i=0;i<p.count;i++){let x=a.base[i*3],y=a.base[i*3+1],z=a.base[i*3+2];let bend=Math.sin(time*19)*Math.max(0,Math.abs(x)-.07)*1.1;p.setXYZ(i,x,y+bend,z)}p.needsUpdate=true;a.body.geometry.computeVertexNormals()}}
+for(let a of animals){if(a.type==='rat'){updateRat(a,dt);continue}if(a.sleep>time)continue;a.g.rotation.z=0;let dist=a.g.position.distanceTo(player);if(dist<2)a.angle=Math.atan2(a.g.position.x-player.x,a.g.position.z-player.z);else a.angle+=Math.sin(time*.8+a.g.id)*dt*.6;let x=a.g.position.x+Math.sin(a.angle)*1.5*dt,z=a.g.position.z+Math.cos(a.angle)*1.5*dt;if(valid(x,z)){a.g.position.x=x;a.g.position.z=z}else a.angle+=2.1;a.g.rotation.y=a.angle+Math.PI;a.g.position.y=2.3+Math.sin(time*2+a.g.id)*.4;let p=a.body.geometry.attributes.position;for(let i=0;i<p.count;i++){let x=a.base[i*3],y=a.base[i*3+1],z=a.base[i*3+2];let bend=Math.sin(time*19)*Math.max(0,Math.abs(x)-.07)*1.1;p.setXYZ(i,x,y+bend,z)}p.needsUpdate=true;a.body.geometry.computeVertexNormals()}
 for(let l of lights)if(l.bad)l.l.intensity=l.p*(Math.sin(time*23+l.phase)>.93?.13:1+.06*Math.sin(time*3+l.phase));let a=target();$('hint').textContent=!started?'':a?.dest?'E · '+a.label:a?.type==='bin'&&held?'E · DISPOSE OF '+held.type.toUpperCase():held?.type==='pizza'&&a?.type==='rat'?'E · FEED RAT':a?.type?'E · '+a.type.toUpperCase():held?'F · THROW / E · DROP':'';$('status').textContent=(held?'HOLDING: '+(held.crumpled?'CRUMPLED PAPER':held.type.toUpperCase())+'\n':'')+'AREAS '+stats.rooms.size+' / 8   ·   FED '+stats.fed+'   ·   BIN '+stats.binned;if(time>toastUntil)$('msg').textContent='';renderer.render(scene,camera);frameCount++}
-roomBuild('platform');window.__LAST_TRANSFER__=()=>({version:'0.3',started,room,visit,objects:objects.length,animals:animals.length,links:portals.map(p=>p.dest),fed:stats.fed,binned:stats.binned,player:player.toArray(),yaw,pitch,held:held?.type||null,crumpled:!!held?.crumpled,crumples,throws,stuns,breakers,torch,retro,frameCount,cachedRooms:cache.size,target:target()?.type||target()?.dest||null,targets:[...objects.filter(o=>o!==held),...animals,...portals].map(a=>({type:a.type||'portal',dest:a.dest||null,position:aimPoint(a).toArray(),fed:!!a.fed,stunned:!!(a.sleep>time)})),solids:solids.map(s=>({...s})),bounds:roomData,renderer:renderer.info.render});requestAnimationFrame(frame);
+roomBuild('platform');window.__LAST_TRANSFER__=()=>({version:'0.4',started,room,visit,objects:objects.length,animals:animals.length,links:portals.map(p=>p.dest),fed:stats.fed,binned:stats.binned,player:player.toArray(),yaw,pitch,held:held?.type||null,crumpled:!!held?.crumpled,crumples,throws,stuns,breakers,torch,retro,frameCount,cachedRooms:cache.size,rats:animals.filter(a=>a.type==='rat').map(a=>({id:a.g.id,state:a.state,position:a.g.position.toArray(),yaw:a.heading,speed:a.speed,forwardDot:a.forwardDot,footContact:a.footContact,carriesPizza:!!a.food,groom:a.pose.groom,crouch:a.pose.crouch,states:[...a.visited],phase:a.phase})),target:target()?.type||target()?.dest||null,targets:[...objects.filter(o=>o!==held),...animals,...portals].map(a=>({type:a.type||'portal',dest:a.dest||null,position:aimPoint(a).toArray(),fed:!!a.fed,stunned:!!(a.sleep>time)})),solids:solids.map(s=>({...s})),bounds:roomData,renderer:renderer.info.render});requestAnimationFrame(frame);
 })().catch(e=>{document.getElementById('intro').innerHTML='<h2>Unable to start</h2><p></p><button onclick="location.reload()">RETRY</button>';document.querySelector('#intro p').textContent=e.message});
 </script></body></html>
