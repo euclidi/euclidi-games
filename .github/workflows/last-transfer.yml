@@ -26,6 +26,22 @@ jobs:
           name: last-transfer-qa
           path: last-transfer-qa/
           retention-days: 14
+  interaction-circuit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - run: python last-transfer/qa_interactions.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: last-transfer-interactions
+          path: last-transfer-interactions/
+          retention-days: 14
   deploy-direct:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -71,7 +87,7 @@ jobs:
           TESTED_SOURCE: ${{ github.sha }}
           RUN_ID: ${{ github.run_id }}
         run: |
-          git diff --exit-code "$TESTED_SOURCE" HEAD -- last-transfer/index.html last-transfer/publish.py shared/playtest/run.py .github/workflows/last-transfer.yml
+          git diff --exit-code "$TESTED_SOURCE" HEAD -- last-transfer/index.html last-transfer/publish.py last-transfer/qa_interactions.py shared/playtest/run.py .github/workflows/last-transfer.yml
           python last-transfer/publish.py
           python tools/check_catalog_returns.py
           git add index.html covers/manifest.json covers/last-transfer-gameplay.webp last-transfer/STATUS.md
