@@ -54,7 +54,7 @@ jobs:
           TESTED_SOURCE: ${{ github.sha }}
           RUN_ID: ${{ github.run_id }}
         run: |
-          git diff --exit-code "$TESTED_SOURCE" HEAD -- after-hours-mall/ .github/workflows/after-hours-mall.yml
+          git diff --exit-code "$TESTED_SOURCE" HEAD -- after-hours-mall/ shared/playtest/run.py .github/workflows/after-hours-mall.yml
           python after-hours-mall/publish.py
           python tools/check_catalog_returns.py
           python tools/check_project_docs.py
@@ -69,3 +69,26 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Verify published route, code revision, and catalog card
+        env:
+          TESTED_SOURCE: ${{ github.sha }}
+        run: |
+          set -eu
+          base=https://euclidi.github.io/euclidi-games
+          expected=$(git show "$TESTED_SOURCE:after-hours-mall/game.mjs" | sha256sum | cut -d' ' -f1)
+          for attempt in $(seq 1 20); do
+            stamp=$(date +%s)
+            if curl --fail --silent --show-error --location "$base/after-hours-mall/?verify=$stamp" -o /tmp/mall-index.html &&
+               grep -q 'game.mjs' /tmp/mall-index.html &&
+               curl --fail --silent --show-error --location "$base/after-hours-mall/game.mjs?verify=$stamp" -o /tmp/mall-game.mjs &&
+               [ "$(sha256sum /tmp/mall-game.mjs | cut -d' ' -f1)" = "$expected" ] &&
+               curl --fail --silent --show-error --location "$base/?verify=$stamp" -o /tmp/mall-catalog.html &&
+               grep -q 'data-name="after hours mall"' /tmp/mall-catalog.html &&
+               curl --fail --silent --show-error --location "$base/covers/after-hours-mall-gameplay.webp?verify=$stamp" -o /tmp/mall-cover.webp; then
+              echo "VERIFIED live mall route, exact tested JavaScript bytes, catalog card and cover at $TESTED_SOURCE"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "Live deployment did not match tested source within verification window" >&2
+          exit 1
