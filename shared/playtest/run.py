@@ -21,6 +21,29 @@ def diff(current, reference, out):
     return {"status":"compared","changed_pixel_fraction":ratio,"threshold_per_channel":16}
 
 PROFILES = {
+ "after-hours-mall": {"route":"after-hours-mall/","ready":"window.afterHoursMallState?.().ready && !document.querySelector('#wake').disabled","steps":[
+  {"op":"click","target":"#wake"},
+  {"op":"expect","js":"window.afterHoursMallState().playing && window.afterHoursMallState().rooms===8 && window.afterHoursMallState().assets===6 && window.afterHoursMallState().objects>75 && window.afterHoursMallState().finite"},
+  {"op":"checkpoint","name":"clothing-awakening","sample":"window.afterHoursMallState()"},
+  {"op":"pad","axes":[0,0,0,1]},
+  {"op":"expect","js":"window.afterHoursMallState().head>1.2"},
+  {"op":"key","key":"e"},
+  {"op":"expect","js":"window.afterHoursMallState().held!==null"},
+  {"op":"key","key":"q"},
+  {"op":"expect","js":"window.afterHoursMallState().held===null && window.afterHoursMallState().bag.length===1"},
+  {"op":"key","key":"q"},
+  {"op":"expect","js":"window.afterHoursMallState().held!==null && window.afterHoursMallState().bag.length===0"},
+  {"op":"checkpoint","name":"carrying","sample":"window.afterHoursMallState()"},
+  {"op":"key","key":"f"},
+  {"op":"expect","js":"window.afterHoursMallState().held===null"},
+  {"op":"pad","axes":[0,1,1,0]},
+  {"op":"expect","js":"window.afterHoursMallState().y>260 && window.afterHoursMallState().steps>0 && window.afterHoursMallState().finite"},
+  {"op":"pad","axes":[0,0,0,0]},
+  {"op":"click","target":"#map"},
+  {"op":"expect","js":"!document.querySelector('#panel').hidden && document.querySelector('#pbody').innerText.includes('AQUARIUM')"},
+  {"op":"click","target":"#close"},
+  {"op":"checkpoint","name":"after-interaction","sample":"window.afterHoursMallState()"}
+ ]},
  "last-transfer": {"route":"last-transfer/","ready":"typeof window.__LAST_TRANSFER__ === 'function' && window.__LAST_TRANSFER__().frameCount > 3","steps":[
   {"op":"click","target":"#start"},
   {"op":"expect","js":"window.__LAST_TRANSFER__().started && window.__LAST_TRANSFER__().links.length === 3"},
