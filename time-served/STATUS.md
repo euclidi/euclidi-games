@@ -30,3 +30,11 @@ Physical controller and other untested features remain outstanding. This record 
 
 ## First verified public release and bunk interaction repair
 Run 48446294853 verified source f8589e18b0b174cbe4dc32bf96c8ce320d26e7d1: production, 10 simulation tests, browser launch, state restoration, cell/block HUD, movement, roll call and persistent identity passed. Browser daily loop reached all six facility rooms and executed introduction, roll call, meal, laundry job and work, exercise, conversation, purchase and consumption, then returned to cell with cash $3, energy 60, strength 2 and correct flags. Failed walking to old bunk approach y304, blocked near Milo (x232 y384). Moved bunk interaction next to upper bunk (192,192) with clear floor approach from below; strengthened day-two assertions and capture. Existing artwork retained for targeted interaction repair. Prior release publication, storage, documentation/return checks, no-new-cover-defects check and Pages source/route/catalog verification all succeeded; public route https://euclidi.github.io/euclidi-games/time-served/. New bunk fix not yet verified; previous playable release remains live. Physical controller, seamless transitions, richer art/audio and extended progression still outstanding.
+
+
+## Verified development release candidate
+Source 47b93193534cdab420f42e46197d31bf4be59e73: production build and Chromium desktop movement launch gate passed; actual screenshot registered as cover. Gameplay regression outcomes (not certification):
+- character creator and courtroom sentencing: PASS
+- full prison daily loop: PASS
+- persistent inmate identity: PASS
+Physical controller and other untested features remain outstanding. This record describes a generated publication candidate, not proof of the live Pages response.

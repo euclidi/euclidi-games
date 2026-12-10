@@ -1,5 +1,5 @@
 {
-  "source": "f8589e18b0b174cbe4dc32bf96c8ce320d26e7d1",
+  "source": "47b93193534cdab420f42e46197d31bf4be59e73",
   "version": "0.1.0-dev",
   "checks": [
     {
@@ -13,6 +13,9 @@
     },
     {
       "name": "roll call interaction and block HUD label"
+    },
+    {
+      "name": "bunk sleep, daily reset and HUD rollover"
     }
   ],
   "scenarios": [
@@ -22,19 +25,7 @@
     },
     {
       "name": "full prison daily loop",
-      "passed": false,
-      "error": "Error: Cannot reach prisonY 304",
-      "state": {
-        "appearanceGraphic": "lpc1:0.0.0.2.2.0.0.0.6.0.3.1.0.0.0.0.0.0.0.0.0",
-        "appearanceName": "Mira",
-        "prisonX": "232",
-        "prisonY": "384",
-        "prisonState": "{\"version\":1,\"name\":\"Mira\",\"crime\":\"Fraud\",\"background\":\"Street hustler\",\"months\":18,\"day\":1,\"minute\":670,\"energy\":60,\"hunger\":0,\"cash\":3,\"inmate\":3,\"officer\":4,\"strength\":2,\"intellect\":1,\"charisma\":4,\"met\":true,\"meal\":true,\"shift\":true,\"job\":true,\"room\":\"cell\",\"snacks\":0,\"served\":false,\"rollDay\":1,\"chatDay\":1}",
-        "prisonPhase": "Work period",
-        "appearanceTexture": "lpc1:0.0.5.2.2.0.0.0.6.0.3.1.0.0.0.0.0.0.0.0.0",
-        "prisonMap": "cell",
-        "prisonReady": "true"
-      }
+      "passed": true
     },
     {
       "name": "persistent inmate identity",
