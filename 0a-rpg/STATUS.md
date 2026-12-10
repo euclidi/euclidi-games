@@ -16,3 +16,13 @@ Physical controller and other untested features remain outstanding. This record 
 Source includes pinned LPC asset acquisition and normalization, engine-independent validated recipes, palette-aware compositor, native sprite resolver, responsive workshop, outfit slots, visual equipment and independent persistence. No game-specific stats/classes added. Previous 0.1 public release verified by run 48433346611. New 0.2 build and browser verification pending; physical controller unverified. Foundation untouched.
 
 Initial creator CI: 12/12 unit tests pass. Asset import caught nonstandard formal clothing colors (adapted actual three-color ramp), separated ponytail front/back sheets, and oversized 128px sword swing cells. Adapter now retains original pixels and centers normal 64px layers in larger equipment frames only when needed. Browser verification pending.
+
+
+## Verified development release candidate
+Source 18391d796c2e30d13c5a6f5402ad4a53f6274fbe: production build and Chromium desktop movement launch gate passed; actual screenshot registered as cover. Gameplay regression outcomes (not certification):
+- native menu: PASS
+- guide dialogue and branching quest: PASS
+- item pickup and completion: PASS
+- map travel: PASS
+- character creator preview, apply, reload and map travel: PASS
+Physical controller and other untested features remain outstanding. This record describes a generated publication candidate, not proof of the live Pages response.

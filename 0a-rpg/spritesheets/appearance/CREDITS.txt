@@ -1,0 +1,3 @@
+Artwork: Liberated Pixel Cup contributors. Original source and individual art licenses: https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/CREDITS.csv
+Pinned revision: 5062450da9533a28e24c80fb5da959af3c225b82
+Modified assets: normalized atlas layouts and palette-recolored composites, shared under CC-BY-SA 4.0 where applicable. See CREDITS.csv for authors and source URLs.

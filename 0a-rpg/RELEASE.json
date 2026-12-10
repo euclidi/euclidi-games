@@ -1,6 +1,6 @@
 {
-  "source": "430e783a2cd323ce8bc3db528b1d03644b749826",
-  "version": "0.1.0-dev",
+  "source": "18391d796c2e30d13c5a6f5402ad4a53f6274fbe",
+  "version": "0.2.0-dev",
   "checks": [
     {
       "name": "authoritative keyboard movement",
@@ -49,6 +49,10 @@
     },
     {
       "name": "map travel",
+      "passed": true
+    },
+    {
+      "name": "character creator preview, apply, reload and map travel",
       "passed": true
     }
   ],
