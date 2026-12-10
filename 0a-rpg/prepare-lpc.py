@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Fetch only pinned, compatible LPC parts; normalize animation strips into one atlas per layer."""
+import collections, concurrent.futures, csv, hashlib, io, json, re, sys, time, urllib.request
+from pathlib import Path
+from PIL import Image
+PIN="5062450da9533a28e24c80fb5da959af3c225b82"
+BASE=f"https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/{PIN}/"
+OUT=Path(sys.argv[1]); OUT.mkdir(parents=True,exist_ok=True)
+ANIMS=[("walk",9),("idle",2),("slash",6),("spellcast",7)]
+parts={}
+def part(id,path,material=None):
+    parts[id]={"path":path,"material":material}
+for b in ("male","female"):
+    t="thin" if b=="female" else "male"
+    part("body-"+b,f"body/bodies/{b}","skin")
+    part("head-"+b,f"head/heads/human/{b}","skin")
+    part("top-tee-"+b,f"torso/clothes/shortsleeve/tshirt/{b}","cloth")
+    part("top-longsleeve-"+b,f"torso/clothes/longsleeve/longsleeve2/{b}","cloth")
+    part("legs-pants-"+t,f"legs/pants/{t}","cloth")
+    part("legs-formal-"+t,f"legs/formal/{t}","cloth")
+    part("feet-shoes-"+t,f"feet/shoes/basic/{t}","cloth")
+    part("feet-boots-"+t,f"feet/boots/basic/{t}","cloth")
+    part("armor-"+b,f"torso/armour/leather/{b}")
+part("head-goblin","head/heads/goblin/adult","skin")
+part("ears","head/ears/elven/adult","skin")
+for h in ("buzzcut","pixie","bob","long","ponytail","afro"):part("hair-"+h,f"hair/{h}/adult","hair")
+for e in ("brown","blue","green","gray"):part("eyes-"+e,"eyes/human/adult/default/{anim}/"+e+".png")
+part("beard","beards/beard/basic","hair")
+part("glasses","facial/glasses/round/adult")
+part("hat","hat/cloth/bandana/adult","cloth")
+part("cape-back","cape/solid/bg","cloth");part("cape-front","cape/solid/fg","cloth")
+part("sword-back","weapon/sword/arming/{weapon}/bg.png")
+part("sword-front","weapon/sword/arming/{weapon}/fg.png")
+part("shield","shield/round")
+def fetch(path):
+    for i in range(4):
+        try:
+            with urllib.request.urlopen(BASE+path,timeout=30) as f:
+                data=f.read()
+            if not data:raise ValueError("empty")
+            return data
+        except Exception:
+            if i==3:raise
+            time.sleep(i+1)
+palette_paths={
+"skin":["body/body_ulpc.json","body/body_lpcr.json"],
+"hair":["hair/hair_ulpc.json","hair/hair_lpcr.json"],
+"cloth":["cloth/cloth_ulpc.json"]}
+palettes={k:[json.loads(fetch("palette_definitions/"+p)) for p in paths] for k,paths in palette_paths.items()}
+def rgb(h):return tuple(bytes.fromhex(h.lstrip("#")[:6]))
+def normalize(im,n,path):
+    im=im.convert("RGBA")
+    assert im.height==256 and im.width%64==0,(path,im.size)
+    assert im.width//64>=n,(path,im.size,n)
+    # Keep the original LPC ordering, transparency, and frame anchors.
+    return im.crop((0,0,n*64,256))
+def load_part(item):
+    id,rec=item;path=rec["path"];material=rec["material"]
+    atlas=Image.new("RGBA",(576,1024)); sources=[]; colors=collections.Counter()
+    for row,(anim,n) in enumerate(ANIMS):
+        # Shield has no dedicated idle/cast sheet; use its actual walk stand frame
+        # for idle, and hide equipment without an authored casting animation.
+        if (id.startswith("sword") or id=="shield") and anim=="spellcast":continue
+        a="walk" if id=="shield" and anim=="idle" else anim
+        if "{weapon}" in path:
+            rel=path.format(weapon="attack_slash" if a=="slash" else "universal/"+a)
+        elif "{anim}" in path:rel=path.format(anim=a)
+        else:rel=path+"/"+a+".png"
+        data=fetch("spritesheets/"+rel)
+        raw=Image.open(io.BytesIO(data))
+        im=normalize(raw,1 if id=="shield" and anim=="idle" else n,rel)
+        if id=="shield" and anim=="idle":
+            tile=im;im=Image.new("RGBA",(128,256));im.paste(tile,(0,0));im.paste(tile,(64,0))
+        atlas.paste(im,(0,row*256))
+        colors.update(p[:3] for p in im.getdata() if p[3]>0)
+        sources.append({"file":rel,"sha256":hashlib.sha256(data).hexdigest()})
+    assert colors,id
+    result={"image":id+".png","sources":sources}
+    if material:
+        candidates=[(sum(colors[rgb(c)] for c in set(ramp)),ramp) for p in palettes[material] for ramp in p.values() if isinstance(ramp,list) and all(isinstance(c,str) for c in ramp)]
+        hits,source=max(candidates,key=lambda x:x[0])
+        assert hits>0,(id,"no matching source palette")
+        # Canonical targets all use the ULPC six-color ramps; LPC revised source
+        # ramps are selected by exact pixel-match coverage rather than guessing.
+        target=palettes[material][0]
+        result["palette"]={"source":source,"targets":{k:v for k,v in target.items() if isinstance(v,list) and len(v)==len(source)},"matchedPixels":hits,"opaquePixels":sum(colors.values())}
+    atlas.save(OUT/(id+".png"),optimize=True)
+    print(id,len(sources),"animation strips",flush=True)
+    return id,result
+with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+    manifest=dict(pool.map(load_part,parts.items()))
+# Include only relevant attribution rows, with a link to the original full CSV.
+credits=fetch("CREDITS.csv").decode("utf-8-sig")
+rows=list(csv.reader(io.StringIO(credits)))
+paths={s["file"] for part in manifest.values() for s in part["sources"]}
+def relevant(row):
+    for cell in row:
+        value=cell.strip().replace("\\","/").removeprefix("spritesheets/").rstrip("/")
+        if "/" in value and not value.startswith("http") and any(p==value or p.startswith(value+"/") for p in paths):return True
+    return False
+selected=[r for r in rows[1:] if relevant(r)]
+# If upstream changes its credits format, keep the full authoritative file.
+if not selected: selected=rows[1:]
+with (OUT/"CREDITS.csv").open("w",encoding="utf-8",newline="") as f:csv.writer(f).writerows([rows[0],*selected])
+(OUT/"CREDITS.txt").write_text("Artwork: Liberated Pixel Cup contributors. Original source and individual art licenses: "+BASE+"CREDITS.csv\nPinned revision: "+PIN+"\nModified assets: normalized atlas layouts and palette-recolored composites, shared under CC-BY-SA 4.0 where applicable. See CREDITS.csv for authors and source URLs.\n")
+(OUT/"manifest.json").write_text(json.dumps({"version":1,"source":PIN,"parts":manifest},separators=(",",":")))
+print("Prepared",len(manifest),"layer atlases;",len(selected),"attribution records")

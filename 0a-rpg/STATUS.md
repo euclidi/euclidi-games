@@ -11,3 +11,6 @@ Source 430e783a2cd323ce8bc3db528b1d03644b749826: production build and Chromium d
 - item pickup and completion: PASS
 - map travel: PASS
 Physical controller and other untested features remain outstanding. This record describes a generated publication candidate, not proof of the live Pages response.
+
+## Character creator development candidate
+Source includes pinned LPC asset acquisition and normalization, engine-independent validated recipes, palette-aware compositor, native sprite resolver, responsive workshop, outfit slots, visual equipment and independent persistence. No game-specific stats/classes added. Previous 0.1 public release verified by run 48433346611. New 0.2 build and browser verification pending; physical controller unverified. Foundation untouched.

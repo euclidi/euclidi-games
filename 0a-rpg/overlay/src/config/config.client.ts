@@ -2,6 +2,8 @@ import { provideClientGlobalConfig, provideClientModules, Presets, withMobile } 
 import { provideTiledMap } from "@rpgjs/tiledmap/client";
 import { provideActionBattle } from "@rpgjs/action-battle/client";
 import { provideMain } from "../modules/main";
+import { resolveAppearance } from "../modules/appearance/compositor";
+import { installCreator } from "../modules/appearance/creator";
 export default { providers: [
   provideTiledMap({basePath: "map"}), provideClientGlobalConfig(), provideMain(),
   provideClientModules([withMobile({buttons:{action:true,back:true,dash:true}}), {
@@ -20,8 +22,10 @@ export default { providers: [
       add("foundation-menu","Menu","escape");
       add("foundation-interact","Interact","action");
       document.getElementById(panel.id)?.remove();document.body.append(panel);
+      installCreator(engine,panel);
       document.addEventListener("keydown",e=>{if(e.code==="KeyM"&&!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!document.querySelector(".rpg-ui-main-menu")){e.preventDefault();engine.processAction({action:"escape"});}});
     } },
+    spritesheetResolver: resolveAppearance,
     spritesheets: [
       {id:"hero",image:"spritesheets/hero.png",...Presets.RMSpritesheet(3,4)},
       {id:"female",image:"spritesheets/female.png",...Presets.RMSpritesheet(3,4)}

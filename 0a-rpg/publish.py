@@ -24,7 +24,8 @@ def main():
     assert {x.name for x in args.dist.iterdir()} <= allowed
     assert {"index.html","assets","map","spritesheets"} <= {x.name for x in args.dist.iterdir()}
     assert not any(f.is_symlink() for f in args.dist.rglob("*"))
-    capture=args.qa/"after-input.png"
+    assert any(x["name"].startswith("character creator") and x["passed"] for x in report.get("scenarios",[]))
+    capture=args.qa/"appearance-world.png"
     with Image.open(capture) as image:
         rgb=image.convert("RGB")
         original=list(rgb.size)
@@ -53,11 +54,11 @@ def main():
     cover.save(coverpath,"WEBP",quality=88,method=6)
     records[NAME]={"kind":"gameplay","file":"covers/0a-rpg-gameplay.webp","route":ROUTE,"source":args.source,"selector":"body","viewport":[1100,720],"original_size":original,"sha256":hashlib.sha256(coverpath.read_bytes()).hexdigest()}
     links="".join(f'<a href="https://github.com/euclidi/euclidi-games/blob/main/0a-rpg/{doc}.md">{label}</a>' for doc,label in (("README","About"),("SPEC","Spec"),("ROADMAP","Roadmap"),("STATUS","Status")))
-    card='<article class="game" data-category="Exploration" data-name="0a-rpg" style="--ink:#ddd;--cover:#262626"><a class="cover" href="./0a-rpg/" aria-label="Open 0a-Rpg" data-cover-kind="gameplay"><img src="./covers/0a-rpg-gameplay.webp" alt="Actual RPGJS sandbox gameplay" width="800" height="500" loading="lazy" decoding="async"></a><div class="info"><div class="meta"><span>Exploration</span><span>0.1 · Development</span></div><h2>0a-Rpg</h2><p>Independent RPGJS development sandbox. Theme and story are not yet chosen.</p><div class="actions"><a class="play" href="./0a-rpg/" aria-label="Play 0a-Rpg">Play</a></div></div><nav class="project-docs" aria-label="0a-Rpg documentation">'+links+'</nav></article>'
+    card='<article class="game" data-category="Exploration" data-name="0a-rpg" style="--ink:#ddd;--cover:#262626"><a class="cover" href="./0a-rpg/" aria-label="Open 0a-Rpg" data-cover-kind="gameplay"><img src="./covers/0a-rpg-gameplay.webp" alt="Actual RPGJS sandbox gameplay" width="800" height="500" loading="lazy" decoding="async"></a><div class="info"><div class="meta"><span>Exploration</span><span>0.2 · Development</span></div><h2>0a-Rpg</h2><p>Independent RPGJS sandbox with layered animated character customization. Theme and story remain undecided.</p><div class="actions"><a class="play" href="./0a-rpg/" aria-label="Play 0a-Rpg">Play</a></div></div><nav class="project-docs" aria-label="0a-Rpg documentation">'+links+'</nav></article>'
     catalog=pattern.sub(lambda _:card,catalog) if pattern.search(catalog) else catalog.replace(marker,marker+card,1)
     index.write_text(catalog)
     manifest.write_text(json.dumps(records,indent=2,sort_keys=True)+"\n")
-    (PROJECT/"RELEASE.json").write_text(json.dumps({"source":args.source,"version":"0.1.0-dev","checks":report["checks"],"scenarios":report.get("scenarios",[]),"scope":"development browser launch gate; individual gameplay test outcomes are not release certification"},indent=2)+"\n")
+    (PROJECT/"RELEASE.json").write_text(json.dumps({"source":args.source,"version":"0.2.0-dev","checks":report["checks"],"scenarios":report.get("scenarios",[]),"scope":"development browser launch gate; individual gameplay test outcomes are not release certification"},indent=2)+"\n")
     status=PROJECT/"STATUS.md"
     scenarios=report.get("scenarios",[])
     results="\n".join("- "+x["name"]+": "+("PASS" if x["passed"] else "FAIL — "+x.get("error","unknown")) for x in scenarios)

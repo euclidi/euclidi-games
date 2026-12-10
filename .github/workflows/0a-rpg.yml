@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pillow==11.3.0 fonttools[woff]==4.60.1
-      - run: node --test 0a-rpg/quest.test.mjs
+      - run: node --test 0a-rpg/quest.test.mjs 0a-rpg/appearance.test.mjs
       - run: bash 0a-rpg/build.sh "$RUNNER_TEMP/rpgjs-staging"
       - name: Install browser
         run: |

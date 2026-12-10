@@ -10,6 +10,7 @@ git -C "$OUT" fetch --depth=1 origin 2f74f1f70c1f3ddbcefa95d4b123d3e877a0b07b
 git -C "$OUT" checkout --detach FETCH_HEAD
 cp -a "$HERE/overlay/." "$OUT/"
 cd "$OUT"
+python3 "$HERE/prepare-lpc.py" "$OUT/public/spritesheets/appearance"
 # Keep only map dependencies used by the two game maps, and consolidate exact
 # duplicate image bytes while preserving all TSX image-source semantics.
 python3 - <<'PY'

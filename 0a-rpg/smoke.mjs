@@ -123,9 +123,42 @@ try {
     await page.waitForFunction(()=>document.documentElement.dataset.foundationMap==="map",{},{timeout:8000});
     await page.screenshot({path:"rpg-qa/training-map.png"});
   });
+  await runScenario("character creator preview, apply, reload and map travel",async()=>{
+    await page.locator("#appearance-open").click();
+    await page.locator("#appearance-creator").waitFor({state:"visible"});
+    await page.locator("#appearance-body").selectOption("female");
+    await page.locator("#appearance-skin").selectOption("olive");
+    await page.locator("#appearance-tab-head").click();
+    await page.locator("#appearance-hair").selectOption("bob");
+    await page.locator("#appearance-hairColor").selectOption("platinum");
+    await page.locator("#appearance-tab-wardrobe").click();
+    await page.locator("#appearance-topColor").selectOption("red");
+    await page.locator("#appearance-tab-equipment").click();
+    await page.locator("#appearance-weapon").selectOption("sword");
+    await page.locator("#appearance-tab-identity").click();
+    await page.locator("#appearance-name").fill("Mira");
+    await page.locator("#appearance-anim-walk").click();
+    await page.waitForFunction(()=>document.querySelector("#appearance-preview")?.dataset.recipe&&!document.querySelector("#appearance-apply")?.disabled,{},{timeout:30000});
+    const initial=await page.locator("#appearance-preview").getAttribute("data-frame");
+    await page.waitForFunction(frame=>document.querySelector("#appearance-preview")?.getAttribute("data-frame")!==frame,initial);
+    await page.locator("#appearance-right").click();
+    await page.screenshot({path:"rpg-qa/appearance-creator.png"});
+    const id=await page.locator("#appearance-preview").getAttribute("data-recipe");
+    await page.getByRole("button",{name:"Save outfit 1",exact:true}).click();
+    await page.locator("#appearance-apply").click();
+    await page.waitForFunction(id=>document.documentElement.dataset.appearanceGraphic===id&&document.documentElement.dataset.appearanceTexture===id,id,{timeout:30000});
+    await page.waitForTimeout(700);await page.screenshot({path:"rpg-qa/appearance-world.png"});
+    await page.reload();await page.waitForFunction(id=>document.documentElement.dataset.foundationReady==="true"&&document.documentElement.dataset.appearanceGraphic===id&&document.documentElement.dataset.appearanceTexture===id,id,{timeout:30000});
+    assert.equal((await read()).appearanceName,"Mira");
+    await axis("foundationY",300);await axis("foundationX",395);await walk("ArrowRight",250);await interact();await choice("Travel");
+    await page.waitForFunction(()=>document.documentElement.dataset.foundationMap==="map",{},{timeout:8000});
+    assert.equal((await read()).appearanceGraphic,id);
+    await page.screenshot({path:"rpg-qa/appearance-persisted.png"});
+  });
   assert.equal(await page.locator("[data-catalog-return]").getAttribute("href"),"../");
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert.deepEqual(report.errors,[]);
+  assert(report.scenarios.find(x=>x.name.startsWith("character creator"))?.passed,"Character creator regression failed");
   report.passed=true;
   // A passing launch gate is not certification of all gameplay systems.
 } catch(e) {

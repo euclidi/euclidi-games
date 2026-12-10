@@ -1,4 +1,5 @@
 import { type RpgPlayerHooks, type RpgPlayer } from "@rpgjs/server";
+import { restoreAppearance, applyAppearance } from "../appearance/server";
 function readout(p:RpgPlayer, map?:string) {
   if(typeof document==="undefined" || !new URLSearchParams(location.search).has("qa")) return;
   const data=document.documentElement.dataset;
@@ -10,7 +11,7 @@ function readout(p:RpgPlayer, map?:string) {
 export const player:RpgPlayerHooks={
   async onConnected(p:RpgPlayer){
     p.initializeDefaultStats();
-    p.name="Explorer";p.setGraphic("hero");
+    p.name="Explorer";p.setGraphic("hero");restoreAppearance(p);
     await p.changeMap("simplemap",{x:300,y:300});
   },
   onJoinMap(p,map){
@@ -19,8 +20,9 @@ export const player:RpgPlayerHooks={
       document.documentElement.dataset.foundationReady="true";
   },
   onMove(p){readout(p);},
-  onLoad(p){readout(p);},
-  onInput(p,{action}){
+  onLoad(p){restoreAppearance(p,true);readout(p); },
+  onInput(p,{action,data}){
+    if(action==="appearance:apply"){applyAppearance(p,data);return;}
     if(typeof document!=="undefined"&&new URLSearchParams(location.search).has("qa"))document.documentElement.dataset.foundationInput=String(action);
     if(action==="escape")p.callMainMenu();
   },
