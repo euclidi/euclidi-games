@@ -101,3 +101,6 @@ Related project: [Euclidi Labs catalog](https://euclidi.github.io/euclidi-labs/)
 - [Automated catalog and project audits](https://github.com/euclidi/euclidi-games/actions)
 
 Scrap Orbit is retained in source but intentionally excluded from the playable catalog.
+
+### The Enclosure (development)
+- [Overview](enclosure/README.md) · [Specification](enclosure/SPEC.md) · [Roadmap](enclosure/ROADMAP.md) · [Status](enclosure/STATUS.md)

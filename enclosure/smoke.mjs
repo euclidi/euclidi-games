@@ -1,0 +1,8 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const page=await browser.newPage({viewport:{width:1280,height:800}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://127.0.0.1:8090/enclosure/');await page.waitForFunction(()=>window.__enclosure?.ready===true||window.__enclosure?.error,{timeout:90000});
+const state=await page.evaluate(()=>({ready:window.__enclosure.ready,error:window.__enclosure.error,levels:window.__enclosure.levelCount,models:window.__enclosure.modelCount,radius:window.__enclosure.domeRadius,height:window.__enclosure.domeHeight}));assert.equal(state.ready,true,state.error);assert.equal(state.levels,6);assert.equal(state.models,41);
+await page.screenshot({path:'enclosure-qa/dollhouse.png'});for(const mode of ['exterior','floor','plan','walk']){await page.locator('[data-mode="'+mode+'"]').click();await page.waitForTimeout(400);const d=await page.evaluate(()=>[window.__enclosure.domeRadius,window.__enclosure.domeHeight]);assert.deepEqual(d,[state.radius,state.height]);await page.screenshot({path:'enclosure-qa/'+mode+'.png'})}
+await page.keyboard.press('w');await page.locator('#up').click();assert.equal(errors.length,0,errors.join('\n'));console.log(JSON.stringify({state,errors,views:5},null,2));await browser.close();
