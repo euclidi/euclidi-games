@@ -26,7 +26,7 @@ for(let i=0;i<270;i++){let o={x:20+rnd()*(W-40),y:20+rnd()*(H-40),r:8,h:37+rnd()
 for(let i=0;i<44;i++){let o={x:28+rnd()*(W-56),y:30+rnd()*(H-60),r:5+rnd()*3};if(!roads.some(b=>rectHit(o,b,12))&&!houses.some(b=>rectHit(o,b,18))&&!water(o)&&!trees.some(t=>d(t,o)<18)){(i%2?stones:herbs).push({...o,active:true})}}
 herbs.push({x:381,y:351,active:true},{x:398,y:364,active:true},{x:420,y:355,active:true});
 function prop(x,y,kind='crate'){return {x,y,r:kind==='log'?8:10,vx:0,vy:0,a:0,av:0,kind,hp:kind==='barrel'?3:2,mass:kind==='barrel'?2:1}}
-props.push(prop(367,282),prop(405,250,'barrel'),prop(449,255),prop(785,257,'log'),prop(813,258,'log'),prop(950,259,'barrel'),prop(1003,280),prop(1006,655,'log'));
+props.push(prop(385,282),prop(405,250,'barrel'),prop(449,255),prop(785,257,'log'),prop(813,258,'log'),prop(950,259,'barrel'),prop(1003,280),prop(1006,655,'log'));
 function surface(){fill(gr,0,0,W,H,'#3d5239');for(let y=0;y<H;y+=8)for(let x=0;x<W;x+=8){fill(gr,x,y,8,8,['#3f5338','#40563b','#40543a','#43583c','#3d5037'][rnd()*5|0]);if(rnd()<.43){fill(gr,x+rnd()*6,y+rnd()*6,1,3,'#6c7951');fill(gr,x+rnd()*6,y+rnd()*6,2,1,'#304632')}}
 for(let b of roads){fill(gr,b.x-4,b.y-4,b.w+8,b.h+8,'#54604a');fill(gr,b.x,b.y,b.w,b.h,'#827761');for(let i=0;i<b.w*b.h/80;i++){let x=b.x+rnd()*b.w,y=b.y+rnd()*b.h;fill(gr,x,y,2+rnd()*5,1+rnd()*2,rnd()<.5?'#a2987d':'#706851')}}
 for(let i=0;i<5;i++){gr.beginPath();gr.ellipse(pond.x,pond.y,pond.rx+9-i*3,pond.ry+9-i*3,0,0,Math.PI*2);gr.fillStyle=['#777a50','#596547','#354e42','#375b55','#365f5d'][i];gr.fill()}
