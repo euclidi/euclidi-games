@@ -1,0 +1,7 @@
+# Roadmap
+
+1. Verify pinned PixiJS and Rapier load in actual browser; self-host dependency bundles if CDN reliability fails. Test movement/collision, touch/gamepad, wardrobe, pickup/stow/throw, craft, fracture, puddle, power/audio. Capture gameplay evidence and register catalog cover after tests.
+2. Finish asset harmonization: inspect the acquired workshop, pipes, trash archives; import selected perspective-compatible sprites; inspect modular human/arm/clothing assets and convert top-down components; add real Foley and store sounds. Upgrade prop silhouettes, multiple sprite slices and grip IK.
+3. Deepen connected mechanics: durable material entities, physically retained/retrievable container contents, local flow and wetness transfer, impact-energy glass polygon fracture, fish/tank simulation, additional cabinet games and more believable store-specific interactions.
+4. Improve lighting: normal maps and roughness, dynamic shadow/penumbra, bounded water reflections, volume shafts, exposure, optional higher resolution. Profile desktop/mobile, verify physical controller with owner playtest.
+5. Publish and verify canonical route/catalog, retain QA screenshots and findings; iterate over entire approved scope.
