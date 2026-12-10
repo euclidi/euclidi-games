@@ -1,0 +1,2 @@
+# Roadmap
+v0.4: actual asset integration, architectural circulation, contrasting materials, cutaway presets, first-person controls, doors, stairs, lighting and environmental props. Next: visual playtest and placement corrections; add true ambient occlusion and reflection probes, richer fabric/garment meshes, appliance and debris assets, more vegetation variety, audio, genuine gameplay cover and catalog entry. Preserve fixed dome and user-approved requirements.
