@@ -23,7 +23,9 @@ for b in ("male","female"):
     part("armor-"+b,f"torso/armour/leather/{b}")
 part("head-goblin","head/heads/goblin/adult","skin")
 part("ears","head/ears/elven/adult","skin")
-for h in ("buzzcut","pixie","bob","long","ponytail","afro"):part("hair-"+h,f"hair/{h}/adult","hair")
+for h in ("buzzcut","pixie","bob","long","afro"):part("hair-"+h,f"hair/{h}/adult","hair")
+part("hair-ponytail-back","hair/ponytail/adult/bg","hair")
+part("hair-ponytail-front","hair/ponytail/adult/fg","hair")
 for e in ("brown","blue","green","gray"):part("eyes-"+e,"eyes/human/adult/default/{anim}/"+e+".png")
 part("beard","beards/beard/basic","hair")
 part("glasses","facial/glasses/round/adult")
@@ -48,15 +50,20 @@ palette_paths={
 "cloth":["cloth/cloth_ulpc.json"]}
 palettes={k:[json.loads(fetch("palette_definitions/"+p)) for p in paths] for k,paths in palette_paths.items()}
 def rgb(h):return tuple(bytes.fromhex(h.lstrip("#")[:6]))
-def normalize(im,n,path):
-    im=im.convert("RGBA")
-    assert im.height==256 and im.width%64==0,(path,im.size)
-    assert im.width//64>=n,(path,im.size,n)
-    # Keep the original LPC ordering, transparency, and frame anchors.
-    return im.crop((0,0,n*64,256))
+def normalize(im,n,path,cell=64):
+    im=im.convert("RGBA");src=im.height//4
+    assert src in (64,128) and im.height==src*4 and im.width%src==0 and src<=cell,(path,im.size,cell)
+    assert im.width//src>=n,(path,im.size,n)
+    if src==cell:return im.crop((0,0,n*cell,4*cell))
+    result=Image.new("RGBA",(n*cell,4*cell));pad=(cell-src)//2
+    for y in range(4):
+        for x in range(n):
+            result.paste(im.crop((x*src,y*src,(x+1)*src,(y+1)*src)),(x*cell+pad,y*cell+pad))
+    return result
 def load_part(item):
     id,rec=item;path=rec["path"];material=rec["material"]
-    atlas=Image.new("RGBA",(576,1024)); sources=[]; colors=collections.Counter()
+    cell=128 if id.startswith("sword") else 64
+    atlas=Image.new("RGBA",(9*cell,16*cell)); sources=[]; colors=collections.Counter()
     for row,(anim,n) in enumerate(ANIMS):
         # Shield has no dedicated idle/cast sheet; use its actual walk stand frame
         # for idle, and hide equipment without an authored casting animation.
@@ -68,14 +75,14 @@ def load_part(item):
         else:rel=path+"/"+a+".png"
         data=fetch("spritesheets/"+rel)
         raw=Image.open(io.BytesIO(data))
-        im=normalize(raw,1 if id=="shield" and anim=="idle" else n,rel)
+        im=normalize(raw,1 if id=="shield" and anim=="idle" else n,rel,cell)
         if id=="shield" and anim=="idle":
             tile=im;im=Image.new("RGBA",(128,256));im.paste(tile,(0,0));im.paste(tile,(64,0))
-        atlas.paste(im,(0,row*256))
+        atlas.paste(im,(0,row*4*cell))
         colors.update(p[:3] for p in im.getdata() if p[3]>0)
         sources.append({"file":rel,"sha256":hashlib.sha256(data).hexdigest()})
     assert colors,id
-    result={"image":id+".png","sources":sources}
+    result={"image":id+".png","cell":cell,"sources":sources}
     if material:
         candidates=[(sum(colors[rgb(c)] for c in set(ramp)),ramp) for p in palettes[material] for ramp in p.values() if isinstance(ramp,list) and all(isinstance(c,str) for c in ramp)]
         hits,source=max(candidates,key=lambda x:x[0])

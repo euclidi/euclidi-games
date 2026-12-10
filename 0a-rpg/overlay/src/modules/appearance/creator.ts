@@ -57,8 +57,8 @@ export function installCreator(engine:any,panel:HTMLElement){
       const c=q<HTMLCanvasElement>("appearance-preview"), ctx=c.getContext("2d")!;ctx.imageSmoothingEnabled=false;
       ctx.clearRect(0,0,c.width,c.height);
       if(rendered){const a=animations[animation], i=Math.floor((now-clock)*a.fps/1000)%a.frames;
-        const size=64*zoom;c.width=size;c.height=size;ctx.imageSmoothingEnabled=false;
-        ctx.drawImage(rendered,i*64,(a.row+direction)*64,64,64,0,0,size,size);
+        const cell=rendered.width/9, size=cell*(cell===128?Math.max(1,zoom-1):zoom);if(c.width!==size||c.height!==size){c.width=size;c.height=size;}ctx.imageSmoothingEnabled=false;
+        ctx.drawImage(rendered,i*cell,(a.row+direction)*cell,cell,cell,0,0,size,size);
         c.dataset.frame=String(i);c.dataset.direction=String(direction);c.dataset.animation=animation;
       }
       frameLoop=requestAnimationFrame(draw);

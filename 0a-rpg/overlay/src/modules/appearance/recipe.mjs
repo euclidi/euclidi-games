@@ -75,11 +75,12 @@ export function layers(r){
   return [
     r.cape!=="none"&&["cape-back",r.capeColor],
     r.weapon!=="none"&&["sword-back",null],
+    r.hair==="ponytail"&&["hair-ponytail-back",r.hairColor],
     ["body-"+b,r.skin],["feet-"+r.feet+"-"+thin,r.feetColor],
     ["legs-"+r.bottom+"-"+thin,r.bottomColor],["top-"+r.top+"-"+b,r.topColor],
     r.armor!=="none"&&["armor-"+b,null],["head-"+head,r.skin],
     r.species==="elf"&&["ears",r.skin],["eyes-"+r.eyes,null],
-    r.beard!=="none"&&["beard",r.hairColor],r.hair!=="none"&&["hair-"+r.hair,r.hairColor],
+    r.beard!=="none"&&["beard",r.hairColor],r.hair!=="none"&&[r.hair==="ponytail"?"hair-ponytail-front":"hair-"+r.hair,r.hairColor],
     r.glasses!=="none"&&["glasses",null],r.hat!=="none"&&["hat",r.hatColor],
     r.cape!=="none"&&["cape-front",r.capeColor],r.weapon!=="none"&&["sword-front",null],
     r.shield!=="none"&&["shield",null]

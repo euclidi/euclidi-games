@@ -14,3 +14,5 @@ Physical controller and other untested features remain outstanding. This record 
 
 ## Character creator development candidate
 Source includes pinned LPC asset acquisition and normalization, engine-independent validated recipes, palette-aware compositor, native sprite resolver, responsive workshop, outfit slots, visual equipment and independent persistence. No game-specific stats/classes added. Previous 0.1 public release verified by run 48433346611. New 0.2 build and browser verification pending; physical controller unverified. Foundation untouched.
+
+Initial creator CI: 12/12 unit tests pass. Asset import caught nonstandard formal clothing colors (adapted actual three-color ramp), separated ponytail front/back sheets, and oversized 128px sword swing cells. Adapter now retains original pixels and centers normal 64px layers in larger equipment frames only when needed. Browser verification pending.
