@@ -79,16 +79,31 @@ def load_part(item):
     if material:
         candidates=[(sum(colors[rgb(c)] for c in set(ramp)),ramp) for p in palettes[material] for ramp in p.values() if isinstance(ramp,list) and all(isinstance(c,str) for c in ramp)]
         hits,source=max(candidates,key=lambda x:x[0])
-        assert hits>0,(id,"no matching source palette")
+        # Nonstandard source art (e.g. formal trousers) can have its own exact ramp.
+        # Preserve rare trim and accents; adapt the dominant opaque colors by luminance.
+        if hits < sum(colors.values()) * .5:
+            dominant=[c for c,_ in colors.most_common(6)]
+            dominant.sort(key=lambda c: .2126*c[0]+.7152*c[1]+.0722*c[2])
+            source=["#%02x%02x%02x"%c for c in dominant]
+            hits=sum(colors[c] for c in dominant)
+            print(id,"custom source ramp",source,"coverage",round(hits/sum(colors.values()),3),flush=True)
         # Canonical targets all use the ULPC six-color ramps; LPC revised source
         # ramps are selected by exact pixel-match coverage rather than guessing.
         target=palettes[material][0]
-        result["palette"]={"source":source,"targets":{k:v for k,v in target.items() if isinstance(v,list) and len(v)==len(source)},"matchedPixels":hits,"opaquePixels":sum(colors.values())}
+        result["palette"]={"source":source,"targets":{k:[v[round(i*(len(v)-1)/max(1,len(source)-1))] for i in range(len(source))] for k,v in target.items() if isinstance(v,list) and v},"matchedPixels":hits,"opaquePixels":sum(colors.values())}
     atlas.save(OUT/(id+".png"),optimize=True)
     print(id,len(sources),"animation strips",flush=True)
     return id,result
+manifest={}; failures=[]
 with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-    manifest=dict(pool.map(load_part,parts.items()))
+    jobs={pool.submit(load_part,item):item[0] for item in parts.items()}
+    for future in concurrent.futures.as_completed(jobs):
+        try:
+            id,record=future.result();manifest[id]=record
+        except Exception as e:
+            failures.append((jobs[future],repr(e))); print("ASSET FAILURE",jobs[future],repr(e),flush=True)
+if failures:raise RuntimeError(failures)
+manifest=dict(sorted(manifest.items()))
 # Include only relevant attribution rows, with a link to the original full CSV.
 credits=fetch("CREDITS.csv").decode("utf-8-sig")
 rows=list(csv.reader(io.StringIO(credits)))
