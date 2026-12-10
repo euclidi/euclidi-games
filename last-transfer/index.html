@@ -57,11 +57,12 @@ function ratTake(a,o){
   objects=objects.filter(q=>q!==o);a.g.add(o.g);a.food=o.g;o.g.scale.setScalar(.78);o.g.rotation.set(.18,0,0);
   a.fed=true;a.sleep=0;stats.fed++;a.goal=ratShelter(a);a.carryUntil=time+rand(8,13);ratState(a,'carry',2);
 }
+function ratOccluded(x,z){let dx=x-player.x,dz=z-player.z;return solids.some(s=>{let low=0,high=1;for(let [origin,delta,min,max] of [[player.x,dx,s.x-s.w/2,s.x+s.w/2],[player.z,dz,s.z-s.d/2,s.z+s.d/2]]){if(Math.abs(delta)<1e-7){if(origin<min||origin>max)return false;continue}let a=(min-origin)/delta,b=(max-origin)/delta;if(a>b)[a,b]=[b,a];low=Math.max(low,a);high=Math.min(high,b);if(low>high)return false}return high>.05&&low<.95})}
 function ratShelter(a){
   const p=a.g.position,w=roomData.w/2-.47,d=roomData.d/2-.47;let candidates=[];
   for(let s of solids){for(let side of [-1,1]){candidates.push([s.x+side*(s.w/2+.36),s.z],[s.x,s.z+side*(s.d/2+.36)])}}
   for(let k=0;k<5;k++){let x=ratClamp(p.x+rand(-3,3),-w,w),z=ratClamp(p.z+rand(-3,3),-d,d);candidates.push([-w,z],[w,z],[x,-d],[x,d])}
-  let best=null,score=1e9;for(let q of candidates){if(!valid(q[0],q[1]))continue;let dist=Math.hypot(q[0]-p.x,q[1]-p.z);if(dist<.35||dist>7)continue;let away=Math.hypot(q[0]-player.x,q[1]-player.z);let n=dist-away*.4+rand(0,.35);if(n<score){best=q;score=n}}return best;
+  let best=null,score=1e9;for(let q of candidates){if(!valid(q[0],q[1]))continue;let dist=Math.hypot(q[0]-p.x,q[1]-p.z);if(dist<.35||dist>7)continue;let away=Math.hypot(q[0]-player.x,q[1]-player.z);let n=dist-away*.4-(ratOccluded(q[0],q[1])?2.3:0)+rand(0,.35);if(n<score){best=q;score=n}}return best;
 }
 function ratGait(phase,stance,stride,lift){
  let p=((phase%1)+1)%1;
@@ -75,7 +76,7 @@ function ratPose(a,dt){
  // distance-driven cycle; when stopped, settle to neutral without sliding on the floor.
  a.phase=(a.phase+(moving?a.lastMove/(stride/stance):0))%1;
  let swing=.022+.025*run-.009*crouch, amp=ratSmooth(0,.16,a.speed)*(1-groom);
- let phases=[0,.5,.5,0];if(run>.4)phases=[0,.16,.57,.73];
+ let phases=[0,.5-.34*run,.5+.07*run,.73*run];
  let feet=phases.map(p=>ratGait(a.phase+p,stance,stride,swing));
  a.footContact=feet.filter(f=>f.down||amp<.06).length;
  let pos=a.body.geometry.attributes.position;
@@ -109,7 +110,7 @@ function updateRat(a,dt){
  a.g.rotation.z=0;
  let p=a.g.position,dx=player.x-p.x,dz=player.z-p.z,dist=Math.hypot(dx,dz);
  let offered=objects.find(o=>o.type==='pizza'&&o.offered&&o!==held&&Math.hypot(o.g.position.x-p.x,o.g.position.z-p.z)<2.5&&o.g.position.y<.5);
- let wanted=a.heading,speed=0,alert=held?.type!=='pizza'&&dist<1.6&&!a.food;
+ let wanted=a.heading,speed=0,alert=held?.type!=='pizza'&&dist<(a.state==='hide'?.65:1.6)&&!a.food;
  if(a.state==='stunned')ratState(a,'sneak',rand(1,2));
  if(a.food){
    if(a.state!=='carry'&&a.state!=='eat')ratState(a,'carry',2);
@@ -139,6 +140,8 @@ function updateRat(a,dt){
    if(a.state==='seek-hide'&&a.goal){wanted=Math.atan2(a.goal[0]-p.x,a.goal[1]-p.z);speed=.38;if(Math.hypot(a.goal[0]-p.x,a.goal[1]-p.z)<.26){ratState(a,'hide',rand(2.5,5));speed=0}}
    else if(a.state==='walk'||a.state==='sneak'){wanted=a.heading+Math.sin(time*.7+a.g.id)*dt*.8;speed=a.state==='walk'?.63:.25}
  }
+ // Test a short body-length path before steering into a fixture.
+ if(speed>.05){let best=wanted,score=-Infinity;for(let offset of [0,.45,-.45,.9,-.9,1.5,-1.5,2.2,-2.2,Math.PI]){let v=wanted+offset;let clear=valid(p.x+Math.sin(v)*.28,p.z+Math.cos(v)*.28)&&valid(p.x+Math.sin(v)*.10,p.z+Math.cos(v)*.10);let score2=(clear?3:-4)-Math.abs(offset)*.7-Math.abs(ratWrap(v-a.heading))*.2;if(score2>score){best=v;score=score2}}wanted=best}
  let turn=ratWrap(wanted-a.heading);a.heading+=ratClamp(turn,-dt*7,dt*7);
  // Brake for sharp corners instead of skating sideways; the +Z mesh nose matches the actual velocity.
  let goalSpeed=speed*(.3+.7*Math.max(0,Math.cos(turn)));
@@ -164,6 +167,6 @@ if(started){if(keys.arrowleft)yaw+=dt*1.8;if(keys.arrowright)yaw-=dt*1.8;if(keys
 for(let o of objects){if(o===held||!o.moving)continue;o.v.y-=9.8*dt;o.g.position.addScaledVector(o.v,dt);o.g.rotation.x+=dt*4;if(o.g.position.y<.11){o.g.position.y=.11;o.v.y=Math.abs(o.v.y)>.7?-o.v.y*.28:0;o.v.x*=.75;o.v.z*=.75;if(o.v.length()<.1)o.moving=false}if(!valid(o.g.position.x,o.g.position.z)){o.g.position.x=T.MathUtils.clamp(o.g.position.x,-roomData.w/2+.5,roomData.w/2-.5);o.g.position.z=T.MathUtils.clamp(o.g.position.z,-roomData.d/2+.5,roomData.d/2-.5);o.v.x*=-.3;o.v.z*=-.3}for(let b of objects){if(b.type==='bin'&&o.g.position.distanceTo(b.g.position.clone().add(V(0,.7,0)))<.48){stats.binned++;removeObj(o);notify('Nice shot.');break}}}
 for(let a of animals){if(a.type==='rat'){updateRat(a,dt);continue}if(a.sleep>time)continue;a.g.rotation.z=0;let dist=a.g.position.distanceTo(player);if(dist<2)a.angle=Math.atan2(a.g.position.x-player.x,a.g.position.z-player.z);else a.angle+=Math.sin(time*.8+a.g.id)*dt*.6;let x=a.g.position.x+Math.sin(a.angle)*1.5*dt,z=a.g.position.z+Math.cos(a.angle)*1.5*dt;if(valid(x,z)){a.g.position.x=x;a.g.position.z=z}else a.angle+=2.1;a.g.rotation.y=a.angle+Math.PI;a.g.position.y=2.3+Math.sin(time*2+a.g.id)*.4;let p=a.body.geometry.attributes.position;for(let i=0;i<p.count;i++){let x=a.base[i*3],y=a.base[i*3+1],z=a.base[i*3+2];let bend=Math.sin(time*19)*Math.max(0,Math.abs(x)-.07)*1.1;p.setXYZ(i,x,y+bend,z)}p.needsUpdate=true;a.body.geometry.computeVertexNormals()}
 for(let l of lights)if(l.bad)l.l.intensity=l.p*(Math.sin(time*23+l.phase)>.93?.13:1+.06*Math.sin(time*3+l.phase));let a=target();$('hint').textContent=!started?'':a?.dest?'E · '+a.label:a?.type==='bin'&&held?'E · DISPOSE OF '+held.type.toUpperCase():held?.type==='pizza'&&a?.type==='rat'?'E · FEED RAT':a?.type?'E · '+a.type.toUpperCase():held?'F · THROW / E · DROP':'';$('status').textContent=(held?'HOLDING: '+(held.crumpled?'CRUMPLED PAPER':held.type.toUpperCase())+'\n':'')+'AREAS '+stats.rooms.size+' / 8   ·   FED '+stats.fed+'   ·   BIN '+stats.binned;if(time>toastUntil)$('msg').textContent='';renderer.render(scene,camera);frameCount++}
-roomBuild('platform');window.__LAST_TRANSFER__=()=>({version:'0.4',started,room,visit,objects:objects.length,animals:animals.length,links:portals.map(p=>p.dest),fed:stats.fed,binned:stats.binned,player:player.toArray(),yaw,pitch,held:held?.type||null,crumpled:!!held?.crumpled,crumples,throws,stuns,breakers,torch,retro,frameCount,cachedRooms:cache.size,rats:animals.filter(a=>a.type==='rat').map(a=>({id:a.g.id,state:a.state,position:a.g.position.toArray(),yaw:a.heading,speed:a.speed,forwardDot:a.forwardDot,footContact:a.footContact,carriesPizza:!!a.food,groom:a.pose.groom,crouch:a.pose.crouch,states:[...a.visited],phase:a.phase})),target:target()?.type||target()?.dest||null,targets:[...objects.filter(o=>o!==held),...animals,...portals].map(a=>({type:a.type||'portal',dest:a.dest||null,position:aimPoint(a).toArray(),fed:!!a.fed,stunned:!!(a.sleep>time)})),solids:solids.map(s=>({...s})),bounds:roomData,renderer:renderer.info.render});requestAnimationFrame(frame);
+roomBuild('platform');window.__LAST_TRANSFER__=()=>({version:'0.4',started,room,visit,objects:objects.length,animals:animals.length,links:portals.map(p=>p.dest),fed:stats.fed,binned:stats.binned,player:player.toArray(),yaw,pitch,held:held?.type||null,crumpled:!!held?.crumpled,crumples,throws,stuns,breakers,torch,retro,frameCount,cachedRooms:cache.size,rats:animals.filter(a=>a.type==='rat').map(a=>({id:a.g.id,state:a.state,position:a.g.position.toArray(),yaw:a.heading,speed:a.speed,forwardDot:a.forwardDot,footContact:a.footContact,carriesPizza:!!a.food,groom:a.pose.groom,crouch:a.pose.crouch,states:[...a.visited],phase:a.phase,occluded:ratOccluded(a.g.position.x,a.g.position.z)})),target:target()?.type||target()?.dest||null,targets:[...objects.filter(o=>o!==held),...animals,...portals].map(a=>({type:a.type||'portal',dest:a.dest||null,position:aimPoint(a).toArray(),fed:!!a.fed,stunned:!!(a.sleep>time)})),solids:solids.map(s=>({...s})),bounds:roomData,renderer:renderer.info.render});requestAnimationFrame(frame);
 })().catch(e=>{document.getElementById('intro').innerHTML='<h2>Unable to start</h2><p></p><button onclick="location.reload()">RETRY</button>';document.querySelector('#intro p').textContent=e.message});
 </script></body></html>
