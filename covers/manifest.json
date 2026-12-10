@@ -15,6 +15,23 @@
       720
     ]
   },
+  "after hours mall": {
+    "file": "covers/after-hours-mall-gameplay.webp",
+    "kind": "gameplay",
+    "note": "Actual browser playtest carrying checkpoint from run 48446572242",
+    "original_size": [
+      1280,
+      850
+    ],
+    "route": "./after-hours-mall/",
+    "selector": "body",
+    "sha256": "b01678673bd308a602f01132bcd80527bc50e62f0a20d1827571553e18f34ee1",
+    "source": "3b97a35c763eef3c29d7a3e8814c38fd5f252300",
+    "viewport": [
+      1280,
+      850
+    ]
+  },
   "backyard astronaut": {
     "file": "covers/backyard-astronaut-gameplay.webp",
     "kind": "gameplay",
