@@ -1,0 +1,45 @@
+{
+  "source": "f8589e18b0b174cbe4dc32bf96c8ce320d26e7d1",
+  "version": "0.1.0-dev",
+  "checks": [
+    {
+      "name": "restored sentence and reputation"
+    },
+    {
+      "name": "correct cell HUD label"
+    },
+    {
+      "name": "authoritative keyboard movement"
+    },
+    {
+      "name": "roll call interaction and block HUD label"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "character creator and courtroom sentencing",
+      "passed": true
+    },
+    {
+      "name": "full prison daily loop",
+      "passed": false,
+      "error": "Error: Cannot reach prisonY 304",
+      "state": {
+        "appearanceGraphic": "lpc1:0.0.0.2.2.0.0.0.6.0.3.1.0.0.0.0.0.0.0.0.0",
+        "appearanceName": "Mira",
+        "prisonX": "232",
+        "prisonY": "384",
+        "prisonState": "{\"version\":1,\"name\":\"Mira\",\"crime\":\"Fraud\",\"background\":\"Street hustler\",\"months\":18,\"day\":1,\"minute\":670,\"energy\":60,\"hunger\":0,\"cash\":3,\"inmate\":3,\"officer\":4,\"strength\":2,\"intellect\":1,\"charisma\":4,\"met\":true,\"meal\":true,\"shift\":true,\"job\":true,\"room\":\"cell\",\"snacks\":0,\"served\":false,\"rollDay\":1,\"chatDay\":1}",
+        "prisonPhase": "Work period",
+        "appearanceTexture": "lpc1:0.0.5.2.2.0.0.0.6.0.3.1.0.0.0.0.0.0.0.0.0",
+        "prisonMap": "cell",
+        "prisonReady": "true"
+      }
+    },
+    {
+      "name": "persistent inmate identity",
+      "passed": true
+    }
+  ],
+  "scope": "development browser launch gate; individual gameplay test outcomes are not release certification"
+}

@@ -337,6 +337,22 @@
       800
     ]
   },
+  "time-served": {
+    "file": "covers/time-served-gameplay.webp",
+    "kind": "gameplay",
+    "original_size": [
+      1100,
+      720
+    ],
+    "route": "./time-served/",
+    "selector": "body",
+    "sha256": "cdeac4cffa2ec0b0c58860aaf1481a9c2c1b793337f3ca9125bc551c9cbc2a90",
+    "source": "f8589e18b0b174cbe4dc32bf96c8ce320d26e7d1",
+    "viewport": [
+      1100,
+      720
+    ]
+  },
   "udder descent": {
     "file": "covers/earthbound-gameplay.webp",
     "kind": "gameplay",

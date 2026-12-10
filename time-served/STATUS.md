@@ -19,3 +19,11 @@ Run 48445019654: 10 unit tests, production build and browser creator/court/trans
 
 ## Release concurrency and interaction repair
 Run 48445540001 / 549a707: 10 simulation cases, production build, browser launch, restored sentence/reputation, keyboard movement, introduction, block travel and persistent identity passed; full daily routine failed at roll call because adjacent commissary event intercepted interaction. Zero runtime/network errors. Actual cell and failure captures retrieved. Publication packaged real screenshot and build, passed docs, return links, no-new-cover-defects comparison and storage guard, then lost a non-fast-forward push race. No Pages request made. New workflow retries ordinary non-force pushes on current main, regenerating the catalog/card and rerunning all audits each attempt; refuses changed TIME SERVED source. Relocated commissary and laundry door interactions to separated positions, refresh HUD on actual map change, assert cell/block labels and roll-call state in Chromium. Existing asset pack preserved; no new art selected. Updated browser and public release results pending. Other games' 13 existing cover audit issues were not changed.
+
+
+## Verified development release candidate
+Source f8589e18b0b174cbe4dc32bf96c8ce320d26e7d1: production build and Chromium desktop movement launch gate passed; actual screenshot registered as cover. Gameplay regression outcomes (not certification):
+- character creator and courtroom sentencing: PASS
+- full prison daily loop: FAIL — Error: Cannot reach prisonY 304
+- persistent inmate identity: PASS
+Physical controller and other untested features remain outstanding. This record describes a generated publication candidate, not proof of the live Pages response.
