@@ -21,6 +21,28 @@ def diff(current, reference, out):
     return {"status":"compared","changed_pixel_fraction":ratio,"threshold_per_channel":16}
 
 PROFILES = {
+ "last-transfer": {"route":"last-transfer/","ready":"typeof window.__LAST_TRANSFER__ === 'function' && window.__LAST_TRANSFER__().frameCount > 3","steps":[
+  {"op":"click","target":"#start"},
+  {"op":"expect","js":"window.__LAST_TRANSFER__().started && window.__LAST_TRANSFER__().links.length === 3"},
+  {"op":"checkpoint","name":"platform-initial","sample":"window.__LAST_TRANSFER__()"},
+  {"op":"key","key":"e"},
+  {"op":"expect","js":"window.__LAST_TRANSFER__().held === 'paper'"},
+  {"op":"key","key":"q"},
+  {"op":"expect","js":"window.__LAST_TRANSFER__().crumpled && window.__LAST_TRANSFER__().crumples === 1"},
+  {"op":"checkpoint","name":"paper-crumpled","sample":"window.__LAST_TRANSFER__()"},
+  {"op":"key","key":"f"},
+  {"op":"expect","js":"window.__LAST_TRANSFER__().held === null && window.__LAST_TRANSFER__().throws === 1"},
+  {"op":"key","key":"l"},
+  {"op":"expect","js":"!window.__LAST_TRANSFER__().torch"},
+  {"op":"key","key":"l"},
+  {"op":"expect","js":"window.__LAST_TRANSFER__().torch"},
+  {"op":"hold","key":"s","ms":600},
+  {"op":"expect","js":"window.__LAST_TRANSFER__().player[2] > 11.3"},
+  {"op":"pad","axes":[1,0,0,0]},
+  {"op":"expect","js":"window.__LAST_TRANSFER__().player[0] > .4"},
+  {"op":"pad","axes":[0,0,0,0]},
+  {"op":"checkpoint","name":"platform-moved","sample":"window.__LAST_TRANSFER__()"}
+ ]},
  "ferrovein": {"route":"ferrovein/","ready":"typeof window.ferroveinReadout === 'function' && window.ferroveinReadout().textureReady","steps":[
   {"op":"click","target":"#choices button:nth-child(4)"},
   {"op":"expect","js":"window.ferroveinReadout().chosen === 3"},
