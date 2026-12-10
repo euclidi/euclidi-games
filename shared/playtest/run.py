@@ -23,7 +23,7 @@ def diff(current, reference, out):
 PROFILES = {
  "after-hours-mall": {"route":"after-hours-mall/","ready":"window.afterHoursMallState?.().ready && !document.querySelector('#wake').disabled","steps":[
   {"op":"click","target":"#wake"},
-  {"op":"expect","js":"window.afterHoursMallState().playing && window.afterHoursMallState().rooms===8 && window.afterHoursMallState().assets===10 && window.afterHoursMallState().objects>75 && window.afterHoursMallState().finite"},
+  {"op":"expect","js":"window.afterHoursMallState().playing && window.afterHoursMallState().rooms===8 && window.afterHoursMallState().assets===10 && window.afterHoursMallState().version==='0.3.0' && window.afterHoursMallState().foleySamples===2 && window.afterHoursMallState().fixtureTextures>10 && window.afterHoursMallState().objects>75 && window.afterHoursMallState().finite"},
   {"op":"checkpoint","name":"clothing-awakening","sample":"window.afterHoursMallState()"},
   {"op":"pad","axes":[0,0,0,1]},
   {"op":"expect","js":"window.afterHoursMallState().head>1.2"},
@@ -38,10 +38,10 @@ PROFILES = {
   {"op":"expect","js":"window.afterHoursMallState().held===null"},
   {"op":"pad","axes":[0,1,1,0]},
   {"op":"expect","js":"window.afterHoursMallState().y>260 && window.afterHoursMallState().steps>0 && window.afterHoursMallState().finite"},
-  {"op":"expect","js":"window.afterHoursMallState().broken>0"},
+  {"op":"expect","js":"window.afterHoursMallState().broken>0 && window.afterHoursMallState().foleyLoaded>0"},
   {"op":"pad","axes":[0,0,0,0]},
   {"op":"click","target":"#map"},
-  {"op":"expect","js":"!document.querySelector('#panel').hidden && document.querySelector('#pbody').innerText.includes('AQUARIUM')"},
+  {"op":"expect","js":"!document.querySelector('#panel').hidden && document.querySelector('#pbody').innerText.includes('AQUARIUM') && !!document.querySelector('#pbody canvas')"},
   {"op":"click","target":"#close"},
   {"op":"checkpoint","name":"after-interaction","sample":"window.afterHoursMallState()"}
  ]},
