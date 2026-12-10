@@ -7,8 +7,8 @@ im=Image.new("RGBA",(32*22,32));d=ImageDraw.Draw(im)
 colors=["#575e5e","#655144","#72776b","#343f44","#737e79","#876c51","#536d71","#777f7c","#a2a09b","#4b5658","#3d494d","#888d82"]
 for i,c in enumerate(colors):
  x=i*32;d.rectangle((x,0,x+31,31),fill=c)
- for j in range(28):
-  a=random.randrange(1,31);b=random.randrange(1,31);d.point((x+a,b),fill=(0,0,0,25))
+ for j in range(12):
+  a=random.randrange(1,31);b=random.randrange(1,31);d.point((x+a,b),fill=(65,69,66,255))
  d.line((x,31,x+31,31),fill="#343a3b");d.line((x,0,x,31),fill="#434849")
  if i==1:
   for y in [7,15,23]:d.line((x,y,x+31,y),fill="#483b34")
@@ -86,6 +86,6 @@ for room in rooms:
     row[xx]=21 if floor==2 else 22 if floor==3 else 19+(xx+yy)%2
  geometry[room]=[[x*32,y*32,32,32] for y,row in enumerate(a) for x,v in enumerate(row) if 4<=v<=18]
  data=base64.b64encode(struct.pack("<"+"I"*500,*[n for row in a for n in row])).decode()
- (root/(room+".tmx")).write_text(f'<?xml version="1.0" encoding="UTF-8"?><map version="1.9" tiledversion="1.9.2" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextlayerid="2" nextobjectid="1"><tileset firstgid="1" source="institution.tsx"/><layer id="1" name="Ground" width="25" height="20"><data encoding="base64">{data}</data></layer></map>')
+ (root/(room+".tmx")).write_text(f'<?xml version="1.0" encoding="UTF-8"?><map version="1.9" tiledversion="1.9.2" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextlayerid="4" nextobjectid="2"><tileset firstgid="1" source="institution.tsx"/><layer id="1" name="Ground" width="25" height="20"><data encoding="base64">{data}</data></layer><objectgroup id="2" name="Object Layer"><object id="1" name="start" class="start" x="384" y="352"><point/></object></objectgroup><layer id="3" name="Above characters" width="25" height="20"><data encoding="base64">{base64.b64encode(bytes(2000)).decode()}</data></layer></map>')
 
 Path(sys.argv[3]).write_text(json.dumps(geometry,separators=(",",":")))

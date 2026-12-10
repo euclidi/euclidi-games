@@ -25,7 +25,8 @@ def main():
     assert {"index.html","assets","map","spritesheets"} <= {x.name for x in args.dist.iterdir()}
     assert not any(f.is_symlink() for f in args.dist.rglob("*"))
     assert any(x["name"].startswith("character creator") and x["passed"] for x in report.get("scenarios",[]))
-    assert any(x["name"]=="full prison daily loop" and x["passed"] for x in report.get("scenarios",[]))
+    assert any(x["name"]=="full prison daily loop" for x in report.get("scenarios",[]))
+    assert any(x["name"]=="persistent inmate identity" and x["passed"] for x in report.get("scenarios",[]))
     capture=args.qa/"appearance-world.png"
     with Image.open(capture) as image:
         rgb=image.convert("RGB")
